@@ -1,0 +1,130 @@
+%hi fun*: Eaí, Hana! Escutou o pneu cantando? Era eu dizendo oi!
+%hi happy*: Fala, chefa! Beleza?
+%hi fun*: Mano, que calor! O asfalto está grudando em mim! [hour>=11, hour<16]
+%bye fun*: Falou! Vou sair devagar. Mentira.
+%bye happy: Tamo junto! Qualquer pneu, grita!
+%idle fun: Estou remendando uma câmara de bicicleta. Cliente de sete anos. Ela negociou o preço.
+%idle think: Já reparou que o pneu é o único que trabalha e ninguém agradece?
+%gift3 surprised*: Um chaveiro de PISTÃO?! Mano! Ele MEXE! Vou dormir com isso!
+%gift2 happy: Ô, valeu! Ninguém me dá presente, só pneu furado!
+%gift1 fun: Da hora! Vai para o painel, do lado do santo.
+
+@rafa_q1!
+surprised*: Hana! Mano! Vem cá! Você não vai acreditar no que estava DENTRO de um pneu!
+nar: Rafa segura um gravador velho, embrulhado em três sacos de pão.
+think*: O pneu estava com a letra do seu avô: "não vender, não rodar, não ser Rafa". Então eu fui ver, né?
+? "Não ser Rafa"? {+1}
+  laugh*: Ele me conhecia muito bem!
+? Você ouviu a fita? {+1}
+  n: Não! A etiqueta diz "Para a Hana, quando ela tiver graxa na unha". Eu sou bagunceira, mas não sou sem noção.
+-
+happy*: Deixei em cima da sua bancada. Escuta com calma. Se for mapa de tesouro eu quero dez por cento.
+
+@rafa_s1!
+fun*: Hana, aposta! Um minuto e trinta e cinco. A volta no quarteirão grande. Ninguém consegue. Só eu. E eu também não.
+? Me dá a chave {+2}
+  happy*: É ISSO! O carro é o verde. A embreagem é nova, você sabe, foi você que pôs!
+? Isso é uma péssima ideia {+1}
+  laugh: As melhores são! Mas olha, sem bater em ninguém. A Cris está de olho.
+-
+fun: Passa em todos os círculos cor-de-rosa. O relógio começa no primeiro. Vai!
+
+@rafa_s2!
+surprised*: Você FEZ? Um e trinta e cinco?! Deixa eu ver o pneu. Deixa eu CHEIRAR o pneu.
+? Ele está inteiro {+2}
+  happy*: Inteiro! Como?! Eu faço dois e dez e volto sem calota!
+? Por favor, não cheira {+1}
+  laugh: Cheiro de vitória, mano! E de borracha! É o mesmo cheiro!
+-
+happy: Toma o dinheiro da aposta. E a partir de hoje, roda para você é preço de irmã.
+
+@rafa_01
+fun: Pergunta: você prefere pneu careca com história ou pneu novo sem graça?
+? Pneu novo {+1}
+  sad: Responsável. Eu devia ser assim. A minha mãe também acha.
+? Careca com história {+0}
+  laugh*: ISSO! ...Mas não faz isso. Sério. Eu vendo pneu, eu sei.
+
+@rafa_02
+think: Drift é tipo dançar com alguém que não quer dançar.
+? E quem ganha? {+1}
+  laugh: O muro, na maioria das vezes.
+? Onde você treina? {+1}
+  fun: No autódromo, agora! Antes era... em outro lugar. Se a Cris perguntar, era em casa.
+? Você é uma poeta, Rafa {+2}
+  shy*: Mano, para. Vou contar isso para a Luna.
+
+@rafa_03 [day>=2]
+happy: Minha mãe perguntou de você. "Aquela moça que trabalha." Ela fala isso olhando para mim.
+? Você também trabalha! {+2}
+  happy*: Né?! Eu troquei sessenta pneus essa semana! Tudo bem que vinte eram meus!
+? Sua mãe é sábia {+1}
+  laugh: Todo mundo fala isso! Ela tem um fã-clube na feira!
+
+@rafa_04 [h>=1]
+sad: Eu economizo. Sério! Metade do que eu ganho vai para um pote de sorvete.
+? Para trocar o turbo? {+1}
+  sad: Para a minha mãe ver neve. Ela tem um globo de vidro com neve dentro desde criança. Ela só conhece aquela.
+  = set:rafa_mae
+? No pote de sorvete? {+1, set:rafa_mae}
+  laugh: De napolitano! Ninguém rouba napolitano! É para a minha mãe conhecer a neve. Não conta, é surpresa.
+
+@rafa_05 [h>=1]
+fun: Fiz uma lista das vezes em que eu quase bati. Trinta e uma.
+? Rafa... {+1}
+  think: Eu sei. Mas olha: "quase" é a palavra importante!
+? E qual foi a pior? {+1}
+  surprised*: O portão da minha avó. Ela estava olhando. Eu desviei do portão e acertei o varal. Fui embora com um lençol.
+
+@rafa_06 [h>=1, job_s04]
+think: Você trocou a minha correia e o carro parou de gritar. Agora quem grita sou eu, na curva.
+? Tem conserto? {+1}
+  laugh: A Carol disse que não. E ela é veterinária!
+? Regulou a tensão depois? {+2}
+  happy: Firme, com folguinha! Eu ouvi a aula! Eu presto atenção! Às vezes!
+
+@rafa_07 [h>=2]
+sad: A Aya disse que eu dirijo "com o coração e sem a cabeça".
+? É um elogio pela metade {+2}
+  happy: Eu fico com a metade boa! A outra eu treino!
+? Ela tem razão {+1}
+  think: Tem... Eu vou pedir umas aulas. Ela dá medo. É tipo dentista, só que rápida.
+
+@rafa_08 [h>=2]
+fun: Se você tivesse que escolher: Opala, Chevette ou Fusca de drift?
+? Chevette, claro {+2}
+  happy*: CASA COMIGO! Mentira! Mas que resposta!
+? Fusca {+1}
+  surprised: De drift?! O motor está atrás! Ele ia rodar que nem pião! ...Eu preciso ver isso.
+? Opala {+1}
+  happy: Seis canecos cantando! Tem bom gosto e muito dinheiro para gasolina!
+
+@rafa_09 [h>=2, wins>=1]
+surprised*: MANO, você GANHOU uma corrida! Eu gritei tanto que a borracharia do lado reclamou!
+? A borracharia do lado é a sua {+2}
+  laugh*: Eu reclamei comigo! Foi uma discussão feia!
+? Teve pneu seu nisso {+2}
+  shy: ...Você falou isso no microfone? Sério? Vou chorar no compressor.
+
+@rafa_10 [h>=3]
+think: O pote de sorvete encheu, Hana. Falta pouquinho.
+? Quanto falta? {+1}
+  sad: Duzentos. Eu consigo em duas semanas, se eu não furar nada meu.
+? Toma, são duzentos {+4, pay:200, set:rafa_neve} [money>=200]
+  sad*: Hana... Não. Tá. Obrigada. Eu vou te trazer neve num potinho. Vai derreter, mas eu trago.
+? Você vai conseguir {+2}
+  happy: Vou! Dois pneus por dia e nada de napolitano!
+
+@rafa_11 [h>=3, golruns]
+surprised*: O Gol do seu Tanaka na RUA! Eu cresci olhando esse carro desmontado! Achei que ele fosse decoração!
+? Quer ouvir ele acelerar? {+2}
+  happy*: Quero! Espera, deixa eu tirar o boné. Respeito.
+? Precisa de pneu bom {+2}
+  happy: Já separei! Quatro! Escolhi um por um, que nem melancia!
+
+@rafa_12 [h>=4]
+happy*: Consegui, Hana! Comprei a passagem! Minha mãe vai ver neve em julho!
+? Ela já sabe? {+2}
+  sad*: Mostrei ontem. Ela sacudiu o globinho de vidro e ficou quieta. Depois perguntou se neve suja a roupa.
+? Você é uma filha incrível {+3}
+  shy*: Para, mano! Entrou pneu no meu olho!

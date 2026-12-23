@@ -1,0 +1,68 @@
+%hi n*: Hana. A noite estava com lugar vago.
+%hi think*: Você chegou com barulho de chave no bolso. É um bom som.
+%bye n*: Vai devagar. A lua não tem pressa.
+%idle think: Estou procurando uma rima para "carburador". Só vem "amor". É óbvio demais.
+%idle n: Às vezes eu embaralho só para ouvir a chuva das cartas.
+%gift3 surprised*: Um livro com dedicatória de um estranho... Isso já é um poema inteiro.
+%gift2 happy: Vou deixar perto da janela, onde a noite entra primeiro.
+%gift1 shy: Obrigada. Coisas pequenas pesam certo.
+
+@luna_s1!
+sad: Meu caderno perdeu três páginas. O vento da rua lê muito e não devolve.
+? Eu procuro para você {+2}
+  shy*: São folhas claras, com letra torta. Se ler, leia baixinho.
+? O que estava escrito? {+1}
+  think: Não sei mais. É isso que assusta. A gente escreve para poder esquecer.
+
+@luna_s2!
+surprised*: As três. Uma tem marca de pneu. ...Ficou melhor.
+? Eu li. Desculpa {+2}
+  shy: Então agora elas têm dois donos. Poema com um dono só é bilhete.
+? Aquela do motor que dorme... {+2}
+  sad: É sobre o carro do seu avô. Eu passava em frente à oficina fechada e escutava. Ele não estava morto. Só estava quieto.
+-
+happy: Copiei essa para você. Pode sujar.
+
+@luna_01
+think: Você prefere consertar de dia ou de noite?
+? De noite {+1}
+  happy: De noite o parafuso cai e faz eco. A gente acha mais fácil.
+? De dia {+1}
+  n: O dia mostra. A noite sugere. As duas coisas consertam.
+
+@luna_02
+n: Sabia que toda carta de baralho já foi tocada por alguém com medo?
+? E por alguém com esperança {+2}
+  surprised*: ...Vou ter que reescrever um verso. Obrigada. Que raiva. Obrigada.
+? Credo, Luna {+1}
+  laugh: É. Eu lavo as mãos com frequência.
+
+@luna_03 [h>=1]
+shy: Ontem dei um dez e um ás para um senhor. Ele chorou. Disse que era a data do casamento.
+? E ele ganhou? {+1}
+  sad: Levantou e foi embora sem pegar as fichas. Acho que ganhou.
+? Você chorou também? {+2}
+  shy: Só com um olho. O outro estava contando as cartas.
+
+@luna_04 [h>=1, night]
+think: Se a cidade fosse um motor, qual peça você seria?
+? A vela {+1}
+  happy: A que acende. Sim. Combina com o seu cabelo de manhã.
+? A junta {+2}
+  surprised*: A que fica no meio e não deixa nada vazar. Hana. Isso é lindíssimo.
+? A que sobrou depois de montar {+1}
+  laugh*: A mais humana de todas.
+
+@luna_05 [h>=2]
+shy: Estou escrevendo um livro. Você está nele. Num poema. Página quarenta.
+? O que diz? {+2, set:luna_livro}
+  think: "Ela chega antes do sol e conserta até o que não pediram." Os outros versos ainda estão secando.
+? Só um poema? {+1, set:luna_livro}
+  laugh: São dois. O outro é sobre o seu macacão.
+
+@luna_06 [h>=3]
+happy: Uma editora respondeu. Querem publicar. Pequeno, duzentos exemplares.
+? Eu quero o número 27! {+3}
+  sad*: Já estava separado. Eu também sei escutar.
+? Parabéns, poeta {+2}
+  shy*: Agora eu preciso acreditar. Isso não tem no baralho.

@@ -1,0 +1,54 @@
+%hi n*: Saudações. Tenho dezesseis perguntas. Vou começar por uma.
+%hi think*: Hana. Seu motor bateu às oito e doze. Eu anotei.
+%bye n*: Até breve. Vou refletir sobre arruelas.
+%idle think: Por que o parafuso aperta para a direita? Quem decidiu? Estava sozinho?
+%idle n: Preto é prático. A graxa não aparece. A alma também não.
+%gift3 surprised*: Volume sete?! Era o que me faltava. Agora só faltam o um, o dois, o três...
+%gift2 happy: Um objeto para a minha escrivaninha. Ela estava triste.
+%gift1 n: Agradeço. Vou estudar.
+
+@iris_01
+think: Pergunta um. O que faz um motor a etanol precisar de vela fria?
+? A taxa de compressão é alta, esquenta mais {+2}
+  happy*: Correto. A vela fria joga o calor fora mais rápido. Dez pontos para a prática.
+? O etanol é gelado {-1}
+  n: Poético. Incorreto. A Luna adoraria.
+? É só marketing {+0}
+  think: Hipótese testada. Resultado: pistão furado. Rejeitada.
+
+@iris_02
+think: Pergunta dois. O carro ferve parado, mas na estrada fica frio. Suspeito?
+? Ventoinha {+2}
+  happy*: Exato. Andando, o vento faz o serviço. Parado, só ela.
+? Bomba d'água {+0}
+  n: A bomba falharia sempre. Risca. Próximo.
+? Um fantasma {+1}
+  laugh*: Eu gostaria. Já pus um copo d'água no capô, por garantia.
+
+@iris_03 [h>=1]
+think: Pergunta nove. Correia dentada um dente fora. O que acontece?
+? O motor fica fraco {+2}
+  happy: Hamster. A literatura técnica confirma: hamster.
+? Explode {+0}
+  n: Isso é com três dentes. E não explode, ele... se entristece. Com barulho.
+
+@iris_04 [h>=1]
+sad: Meu pai queria que eu fizesse Direito. Eu disse que ia trabalhar com mecanismos de justiça. Omiti a palavra "mecanismos".
+? Ele já sabe? {+1}
+  shy: Achou uma chave de boca na minha bolsa de festa. Foi uma longa noite.
+? Você é boa nisso {+2}
+  surprised*: Você acha? Isso... isso não estava na lista de perguntas.
+
+@iris_05 [h>=2, job_s09]
+happy: Tatuei a ordem de ignição. Um, três, quatro, dois. No pulso.
+? Mostra! {+1}
+  happy: É de canetinha. Estou em fase de testes. Mas já ajudou numa prova.
+? E se você trocar de motor? {+2}
+  laugh*: Seis cilindros: um, cinco, três, seis, dois, quatro. Vou precisar do outro braço.
+
+@iris_06 [h>=3]
+shy: Última pergunta da lista. Posso fazer estágio com você? Oficialmente. Com crachá.
+? Está contratada {+3}
+  sad*: ...Eu tinha preparado onze argumentos. Não usei nenhum. Obrigada.
+? O crachá você mesma faz {+2}
+  happy*: Já fiz. Está escrito "Íris, aprendiz das trevas". Tem durex.

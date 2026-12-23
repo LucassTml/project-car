@@ -1,0 +1,694 @@
+# Conversations of the missions people hand out. The person is the part of the id before the first "_".
+
+@renata_m1!
+n: Hana Tanaka? Sente-se. O café é fraco, mas é de graça. É a única coisa de graça aqui.
+think: O IPTU da oficina. Tem um pagamento de 2009 que não consta no sistema. O sistema também não consta muito, para ser sincera.
+? O Vovô guardava todos os recibos {+1}
+  happy: Então traga. Papel velho vale mais que sistema novo.
+? Dá para resolver sem papel?
+  laugh: No Brasil? Nem nascer.
+? Agora não posso {act:recusar}
+  n: O banco espera. É literalmente o nosso negócio.
+-
+n: Preciso do recibo de 2009 e da cópia da escritura. Dizem que uma vizinha sua guarda tudo.
+
+@renata_m2!
+surprised: Recibo com mancha de café, escritura com cheiro de naftalina... está tudo aqui.
+n: Pergunta de praxe: a senhora pretende fechar a oficina?
+? Nunca. Eu acabei de aprender a trocar junta {+2}
+  happy: Vou anotar "cliente com futuro". Não tem campo para isso, mas vou anotar.
+? Só se o senhor Kenji parar de me olhar {+1}
+  laugh: Ele também não larga o meu balcão. Pede simulação toda semana.
+-
+happy: Dois mil reais abatidos. E, Hana? Meu carro faz um barulhinho. Depois conversamos.
+
+@renata_m3!
+n: Má notícia ou péssima notícia?
+hana: Tem a boa?
+think: Não trabalhamos com esse produto. Seu avô comprou o elevador da oficina em 48 vezes. Faltam três: novecentos reais.
+? O Vovô e as parcelas dele... {+1}
+  happy: Ele pagava em moedas. Moedas! A gente fazia fila para contar.
+? E se eu não pagar?
+  n: Aí vão buscar o elevador. Com o carro em cima, provavelmente.
+? Volto outra hora {act:recusar}
+  n: Os juros mandam lembranças.
+
+@renata_m4!
+n: Trouxe os novecentos?
+hana: Em notas, moedas e um botão que veio junto.
+happy: Quitado! O elevador é oficialmente seu. Quer uma cópia do carnê? Tem um desenho de Gol em cada folha.
+? Eu quero todas {+2}
+  shy: Já deixei separadas. Eu também gosto dos desenhos.
+? O botão pode ficar com a senhora {+1}
+  laugh: Vai para o cofre.
+
+@tereza_m1!
+happy: A escritura? Está na caixa de biscoito. A de biscoito mesmo está na gaveta de costura.
+think: Seu avô me pediu para guardar "até a menina precisar". Eu achei que ele falava da Vovó Glória. Era de você.
+? A senhora sabia que ele ia embora? {+1}
+  sad: Eu sabia que ele ia ver o mar. É diferente.
+? Obrigada por guardar {+2}
+  shy: Imagina. Professora guarda até redação feia.
+
+@kenji_m1!
+n: Senhorita Tanaka. Quero apresentar uma proposta. Num lugar neutro.
+? Neutro tipo ponto morto? {+1}
+  laugh: Tipo o mirante. Tem café, vista e nenhuma testemunha com chave de boca.
+? É sobre o terreno de novo?
+  think: É sobre números. O terreno é um deles.
+? Hoje não {act:recusar}
+  n: Eu tenho uma agenda. Você é a única linha a lápis.
+-
+n: Suba a Serra. Eu vou na frente. O M3 não gosta de esperar.
+
+@kenji_m2!
+nar: O Kenji segura um copinho de plástico como se fosse porcelana.
+n: Cinquenta mil pelo terreno. Quito a sua dívida e você vira gerente da Yamada Performance.
+? E a oficina?
+  think: Vira estacionamento. Coberto.
+  hana: Coberto de vergonha.
+  laugh: ...Essa foi boa. Eu odeio que foi boa.
+? Eu não estou à venda {+2}
+  surprised: Eu disse o terreno.
+  hana: Para mim é a mesma coisa.
+  n: É. Eu estava com medo dessa resposta.
+-
+sad: Meu pai trazia a gente aqui. Ele parava bem ali e não dizia nada. Voltava dirigindo devagar.
+? O que ele via? {+2, set:kenji_mirante}
+  think: A sua oficina. A luz ficava acesa até tarde.
+? O café está bom, pelo menos {+1}
+  happy: É de coador. Não conte aos sócios.
+-
+n: Fique com o guardanapo. Tem a conta. E uma ideia que eu ainda não sei explicar.
+
+@kenji_m3!
+n: Cinquenta e seis segundos. Da placa da Serra até a capivara.
+hana: Eu não perguntei.
+n: Cinquenta e seis.
+? Eu faço em menos {+2}
+  happy: Com quê? Com amor? O M3 tem trezentos cavalos.
+? Você cronometra café também?
+  think: Três minutos e dez. Por quê?
+? Hoje não {act:recusar}
+  n: Eu já imaginava. Cinquenta e seis, aliás.
+-
+n: Um aviso de adversário: sem turbo, você vai ver as minhas lanternas. São bonitas, mas são lanternas.
+
+@kenji_m4!
+surprised: Você freou depois de mim na última curva. Ninguém freia depois de mim.
+hana: Eu tenho um segredo: freio regulado.
+laugh: Meu pai diria "foi o carro". Eu vou dizer outra coisa: foi você.
+? Revanche quando quiser {+2}
+  happy: Quando eu quiser é sempre. Traga café.
+? Seu M3 está falhando na terceira {+2, set:kenji_terceira}
+  surprised: ...Você ouviu isso da outra pista? Quanto cobra para olhar?
+
+@marcelo_m1!
+happy: Bom dia boa tarde boa noite! Dou-lhe uma cadeira, dou-lhe duas cadeiras, sentou, vendido!
+hana: Eu só queria saber do Voyage.
+fun: Lote dezessete! Voyage 86, um dono só, que chora até hoje! Motor cansado, lataria honesta, porta-luvas com surpresa!
+? Quanto custa mais ou menos? {+1}
+  think: Começa em mil e quinhentos. Para em quem piscar primeiro. Venha com uns quatro mil e sem piscar.
+? Que surpresa no porta-luvas?
+  surprised: Se eu contar, vira garantia!
+? Vou pensar {act:recusar}
+  n: Pensar é de graça! Aqui, a única coisa!
+
+@marcelo_m2!
+happy: VENDIDO para a moça da graxa! Assina aqui, aqui, aqui, e aqui eu inventei agora.
+n: O carro está na porta. Ele pega. Ele não quer, mas pega.
+? E a surpresa do porta-luvas? {+1}
+  laugh: Uma fita cassete e um pé de meia. A fita é boa.
+? Foi um prazer perder dinheiro {+1}
+  fun: Dinheiro vai, Voyage fica!
+
+@batista_m1!
+n: Você tem o nariz do Tanaka.
+surprised: Não, não é ofensa. É um nariz bom. Fareja chuva e gasolina.
+? O senhor conhece o meu avô? {+2}
+  happy: Pesca aqui toda manhã. Quer dizer, dá banho na minhoca. Peixe mesmo, nunca vi.
+? Onde ele está agora?
+  think: Aí você me complica. Eu prometi não dizer. Prometi para o peixe também.
+? Volto depois {act:recusar}
+  n: O mar não sai daí.
+-
+n: Mas de madeira eu não prometi nada. Olhe o corrimão, do lado esquerdo. Tem coisa escrita de antes de você nascer.
+
+@batista_m2!
+hana: "T.T. + G., 1974." Glória. A Vovó.
+sad: Ele passa a mão aí todo dia, antes de abrir a caixa de isca.
+n: Eu nunca perguntei nada. Pescador que pergunta espanta peixe.
+? Obrigada, Seu Batista {+2}
+  happy: Vá olhar a capivara lá em cima. A Tainá vive dizendo que ela esconde alguma coisa.
+? Diga a ele que eu passei aqui {+2}
+  shy: Eu não vou dizer nada. Mas vou deixar a vara dele virada para a estrada.
+
+@batista_m3!
+n: Primeira regra da pesca: não corra. Segunda: não fale do primeiro peixe que fugiu. Eu falo, mas eu posso.
+? Me ensina? {+1}
+  happy: Pegue a minha vara reserva. Lance, espere a boia afundar e puxe com jeito. Jeito, não força.
+? É igual a sangrar freio? {+2}
+  laugh: É! Paciência e bolha! Você é neta do Tanaka mesmo.
+? Outro dia {act:recusar}
+  n: Peixe é paciente. Eu também.
+-
+n: Traga dois peixes e a vara é sua.
+
+@batista_m4!
+surprised: Dois! No primeiro dia eu peguei uma sandália.
+happy: A vara é sua. Pode vir quando quiser, de dia ou de noite. A Peixaria Baiacu paga por quilo.
+? Qual foi o maior que o senhor pegou? {+1}
+  think: Deste tamanho. Ontem era menor. Amanhã vai ser um tubarão.
+? O senhor sorriu agora? {+1}
+  shy: Foi o vento.
+
+@batista_m5!
+angry: Hana! Você tem carro? Que anda? Rápido?
+hana: Tenho. O que o senhor fez?
+n: Vendi dez quilos de robalo para a Nonna Ivete, no Centro. O isopor rachou. O gelo está pedindo as contas.
+? Deixa comigo! {+1}
+  happy: Encoste na entrada do píer que eu ponho no banco de trás. Vai pingar. Vai cheirar. Vai valer a pena.
+? No MEU carro? Peixe?
+  laugh: Cheiro de peixe sai em uma semana. Cheiro de dívida, não.
+? Agora não dá {act:recusar}
+  sad: Então hoje os gatos jantam bem.
+
+@taina_m1!
+happy: Bem-vinda ao mirante! Regra um: lixo na lixeira. Regra dois: não discuta com o tucano.
+hana: Quem fez essa capivara?
+think: Mistério! A placa diz "o povo da vila". Mas alguém raspou um nome embaixo. Eu olho para isso há três anos.
+? Posso dar uma olhada? {+1}
+  happy: Pode, só não suba nela. A última pessoa que subiu está no Instagram da prefeitura.
+? Aquela chave de boca é uma 13? {+2}
+  surprised: Eu nunca tinha pensado nisso! É!
+? Estou só de passagem {act:recusar}
+  n: Todo mundo está. Leva uma pamonha.
+
+@taina_m2!
+hana: Foram o meu avô e o Seu Tião. Em 1989.
+surprised: Aquele senhor do macacão?! Ele sobe aqui todo mês e limpa os óculos dela com um lenço!
+think: Então ela não olha para o mar. Ela olha para uma casa.
+? Uma casa azul, na praia {+2}
+  happy: Ai, eu me arrepiei toda. Pergunta no quiosque da Marina. Ela conhece todo mundo que toma café de manhã.
+? Não conta para ninguém? {+1}
+  fun: Eu só conto para o tucano. E ele repete tudo errado.
+
+@taina_m3!
+fun: Está vendo essa lista na guarita? Recorde da Serra, do portal até a praia. Primeiro lugar: T. Tanaka, 1979. Um minuto e cinquenta e oito.
+surprised: De Fusca, menina. De FUSCA.
+? Me dá essa caneta aqui {+2}
+  happy: Só depois de descer! Alinhe na entrada da Serra e boa sorte.
+? Isso é permitido?
+  think: Eu multo quem joga lixo. De velocidade eu só entendo de tucano.
+? Hoje não {act:recusar}
+  n: O recorde está aí desde 1979. Aguenta mais um dia.
+
+@taina_m4!
+surprised: Você passou na frente da guarita e eu só vi o vento!
+happy: Vou escrever com caneta permanente. HANA. Em cima do seu avô. Ele vai adorar e vai fingir que não.
+? Deixa o nome dele grande também {+2}
+  shy: Já está. Eu passei a caneta por cima no ano passado, estava sumindo.
+? Escreve "por enquanto" do lado {+1}
+  laugh: Humilde e competitiva. Gostei.
+
+@taina_m5!
+fun: Todo mundo vem ver a capivara. Ninguém vê o resto. Quer brincar de achar?
+n: Seis lugares que não estão no mapa. Eu dou as pistas, você dá a sola do sapato.
+? Adoro! Me conta {+1}
+  happy: Uma santa na curva. Uma moeda na água. Um tesouro embaixo da palha. Uma pedra que fala. Uma garrafa que espera. E um banco com memória.
+? Tem prêmio?
+  think: Trezentos reais do fundo de turismo. E a minha admiração, que vale uns doze.
+? Depois eu volto {act:recusar}
+  n: Eles também não saem do lugar.
+
+@taina_m6!
+hana: Achei os seis. O chiclete de 1994 foi um golpe baixo.
+laugh: É patrimônio histórico! Ninguém tem coragem de tirar!
+happy: Toma: o prêmio, e uma figurinha da Akemi que eu achei dentro de um pacote de salgadinho. Ela ia odiar saber.
+? Agora eu sou guia oficial? {+1}
+  fun: Guia, não. Pior: você é daqui.
+? Eu devolvi a garrafa {+2}
+  shy: Eu sabia. Fui eu que escrevi o bilhete.
+
+@marina_m1!
+n: Você é a mecânica que anda perguntando do senhor da casa azul?
+hana: Sou neta dele.
+surprised: AH. Agora faz sentido. Ele deixa gorjeta em parafuso! Tenho um pote cheio!
+? Ele está bem? {+2}
+  happy: Está ótimo. Come peixe, dorme cedo e conserta o motor de todo barco que tosse. Só fica quieto quando passa um Gol na avenida.
+? Posso ver um parafuso? {+1}
+  fun: M8, zincado. Ele disse que é a moeda mais honesta que existe.
+? Eu ainda não estou pronta {act:recusar}
+  shy: Tudo bem. A casa continua lá. A cadeira na varanda também.
+-
+n: É a última da avenida, antes da subida da Serra. Vai com calma.
+
+@vo_m1!
+nar: O papel está preso na porta com um clipe de bateria.
+vo.n: "Hana, se você achou a casinha, já aprendeu a parte mais difícil: olhar para onde a capivara olha."
+vo.happy: "Ainda não é hora. Termine o Gol. Eu quero ouvir daqui."
+vo.fun: "Tem pão na lata. Fui pescar. Mal, como sempre."
+hana: ...Teimoso.
+nar: A chaleira ainda está morna. Na varanda, duas cadeiras. Uma delas está com plástico: é nova.
+
+@marina_m2!
+hana: Ele não estava. Deixou um bilhete.
+sad: Ele saiu pela porta dos fundos quando viu o seu carro na esquina. Correndo. De chinelo.
+? Ele tem medo de mim? {+1}
+  shy: Tem medo de chorar na sua frente. É outro medo.
+? Avisa que o Gol vai pegar {+2}
+  happy: Pode deixar. E olha: quando pegar, buzina. Aqui, quando venta do norte, a gente ouve tudo.
+-
+happy: Toma, um peixinho por conta da casa. Ele que pagou. Com um parafuso.
+
+@marina_m3!
+happy: Doze potes, zero cacos! A Dona Neide já ligou quatro vezes.
+? A senhora sua fornecedora é brava {+1}
+  laugh: Ela pergunta do doce, depois do troco, depois de você. Nessa ordem.
+? Um pote sumiu. Brincadeira! {+1}
+  surprised: Não brinca com doce de leite! Meu coração é fraco e a minha colher é forte!
+
+@marina_m4!
+sad: Hana, você acha coisas, né? Achou defeito em carro que ninguém achava.
+n: Eu perdi a aliança da minha avó na areia. Entre o quiosque e a rede de vôlei. O detector é emprestado e apita até para tampinha.
+? Vou achar {+2}
+  happy: Quando o apito ficar maluco, cava. Se for tampinha, guarda: eu coleciono.
+? Já olhou no freezer? {+1}
+  think: ...Já. Duas vezes. Achei um pastel de 2019.
+? Mais tarde {act:recusar}
+  n: A maré tem paciência. Eu, nem tanto.
+
+@marina_m5!
+surprised: É ELA! É ELA! Olha a letrinha: "M. e J., para sempre ou até o verão".
+happy: Minha avó era romântica com cláusula.
+? Guarda no dedo, não no avental {+1}
+  laugh: Combinado. E você guarda essa gorjeta no bolso, não no motor.
+? Achei uma porca M8 também {+1}
+  fun: Essa eu sei de quem é.
+
+@neide_m1!
+n: Você é a Hana. A Lara falou. Magrinha, mão suja, coração bom. Come isso.
+hana: Obrig...
+n: Come. Depois fala. Tenho doze potes de doce de leite para a Marina, lá na praia. Minha filha está na feira e a galinha não dirige.
+? Eu levo! {+1}
+  happy: Vidro, viu? Curva macia, freada macia, conversa macia. Se quebrar, eu sinto daqui.
+? Quanto tempo eu tenho?
+  think: Tempo não falta. Pote falta. Devagar é mais rápido.
+? Hoje não consigo {act:recusar}
+  n: Doce de leite não estraga. Paciência de mãe, sim.
+
+@neide_m2!
+n: Você trouxe os potes vazios? Não? Eu também não perguntei de propósito.
+think: A Nonna Ivete quer cinco dúzias de ovos. Mas só confio na Estrada Velha: na Serra o sol cozinha tudo.
+? A Estrada Velha é um queijo suíço {+1}
+  laugh: É! Seu avô dizia: "ou conserta a estrada, ou conserta o carro". Ponha uma suspensão que preste.
+? E se a galinha for junto?
+  angry: A Josefina enjoa em curva.
+? Preciso de um tempo {act:recusar}
+  n: As galinhas também. Botam quando querem.
+
+@tereza_m2!
+n: Hana, minha filha, não é nada. É só o remédio da pressão que acabou. Anteontem.
+surprised: ANTEONTEM?
+think: Eu fiz chá. Mas a farmácia do Centro fecha daqui a pouco e o Azulão está na revisão... a sua, aliás.
+? Eu vou voando! {+2}
+  happy: Voando não! No limite! ...Bom, um pouquinho acima.
+? Senta e respira, Dona Tereza {+1}
+  shy: Estou sentada desde 1998, meu bem. Vai.
+? Agora não consigo {act:recusar}
+  sad: Está bem. Eu tomo mais um chá.
+
+@tereza_m3!
+happy: Já?! Eu nem terminei de me preocupar.
+n: Toma o dinheiro, e um pedaço de bolo de fubá. O bolo é mais importante.
+? A Vick mandou medir a pressão {+1}
+  laugh: A minha pressão mede o mundo, minha filha. Mas eu meço.
+? Da próxima vez, me avisa antes {+2}
+  shy: Aviso. É que a gente fica velha e com vergonha. Bobagem, né?
+
+@farmacia_m1!
+n: Receita da Dona Tereza... deixa eu ver. Isto aqui é "Losartana" ou "Lasanha"?
+? Losartana, eu acho {+1}
+  laugh: Também acho. Mas a letra é tão bonita que eu quase vendi a lasanha.
+? As duas, por garantia {+1}
+  fun: Você é das minhas.
+-
+n: Pronto. Diz para ela medir a pressão ANTES de brigar com o vizinho, não depois.
+
+@tereza_m4!
+think: Hana, você tem um carro com quatro rodas e boa vontade?
+hana: Hoje ele está com as quatro.
+n: Faz dez anos que eu não vejo o mar. Dez! O Osvaldo prometia toda sexta. Depois as sextas acabaram.
+? Bota o chapéu que a gente vai {+3}
+  happy: Já estou de chapéu! Encoste ali na frente. E eu quero janela!
+? Tem lugar para o bolo? {+1}
+  laugh: O bolo vai no colo. Sempre foi.
+? Hoje não dá {act:recusar}
+  n: Tudo bem. O mar já esperou dez anos.
+
+@tereza_m5!
+nar: Ela tira o sapato, põe a meia dentro e pisa na areia bem devagar.
+shy: Está mais frio do que eu lembrava. Ou eu estou mais quente.
+? Ele teria vindo hoje, Dona Tereza {+2}
+  sad: Teria. E teria reclamado da areia no carpete.
+? Quer ficar mais um pouco? {+2}
+  happy: Só até o sol encostar na água. Depois você me leva... não, deixa. A Marina me dá carona. Eu quero ficar.
+-
+happy: Toma. Uma conchinha. É a nota da sua direção. Nove e meio.
+
+@tereza_m6!
+angry: Hana! A Neide do sítio disse que a chaleira DELA demora mais que a minha!
+hana: ...E isso é ruim?
+think: É uma questão de honra! Eu apostei que você sobe até o mirante antes de a minha chaleira ferver. Ela ferve em um minuto.
+? Sobe a Serra em um minuto?! {+1}
+  fun: O Osvaldo dizia que com turbo até Kombi vira andorinha. Põe um turbo e me orgulha.
+? A senhora aposta?
+  shy: Só doce de leite. Nunca dinheiro. Quase nunca.
+? Hoje não {act:recusar}
+  n: A chaleira esfria. A honra, não.
+
+@tereza_m7!
+happy: O rádio da Tainá chiou: "chegou!", e a chaleira nem tinha suado!
+laugh: A Neide pagou seis potes! E ainda mandou lembranças, entre os dentes!
+? E o meu prêmio? {+1}
+  happy: O dinheiro é seu. O doce a gente divide. Três colheradas para você.
+? Da próxima, escolhe um forno {+1}
+  fun: Boa ideia! Um pudim leva cinquenta minutos! Dá para ir até São Paulo!
+
+@iris_m1!
+n: Vou desenhar a cachoeira agora. O ônibus das três vai. O das cinco volta. O das cinco não existe mais. Descobri ontem.
+hana: E como você volta?
+sad: Essa era a pergunta que eu ia te fazer.
+? Eu te busco lá {+2}
+  happy: No recuo antes da ponte. Se tiver um mico comendo o meu lanche, é o lugar certo.
+? Por que não desenha de memória? {+1}
+  surprised: Porque a água muda. A memória também.
+? Agora não consigo {act:recusar}
+  think: Tudo bem. Eu desenho o mico.
+
+@iris_m2!
+n: Obrigada pela carona. Eu contei as curvas: vinte e três. A nona é a mais triste.
+happy: Este desenho é para você. É o seu carro, visto pelo mico.
+? Ficou lindo {+2}
+  shy: Ele achou o farol muito expressivo.
+? Quer aprender a trocar óleo amanhã? {+3, set:iris_oleo}
+  surprised: Amanhã?! Eu vou levar três cadernos.
+
+@nina_m1!
+happy: Gente, chegou ela, a única mecânica com quarenta tons de graxa!
+hana: Você está ao vivo?
+n: Sempre. Hana, eu vou me mudar para o Centro! Vista para a praça! O problema: um sofá, uma estante, um ring light e o Cleiton.
+? Quem é o Cleiton? {+1}
+  fun: Minha planta. Ele tem mais seguidores que você.
+? Preciso de uma picape {+1}
+  think: Ou um furgão! O depósito do Centro empresta o Fiorino para quem pede com jeitinho.
+? Estou cheia de serviço {act:recusar}
+  sad: Gente, ela disse não. Mandem força.
+
+@nina_m2!
+happy: O Cleiton está na janela, virado para a praça! Já fez três stories!
+? E o sofá sobreviveu? {+1}
+  laugh: Está com uma marca de pneu. Eu disse que é design.
+? Cobra mais caro da próxima {+1}
+  fun: Você é minha transportadora oficial! Sem contrato, com purpurina!
+
+@nina_m3!
+surprised: Hana! O diretor cancelou o carro do clipe! Era um conversível. Ele descobriu que era alugado e chorou.
+n: Eu preciso de um carro VERMELHO na Beira-Mar. Vermelho mesmo, não "vinho", não "tijolo".
+? Eu pinto um {+2}
+  happy: Você resolve a vida com tinta. Isso é tão artístico.
+? Laranja serve?
+  angry: Laranja é vermelho desistindo.
+? Agora não {act:recusar}
+  sad: O chapéu está comprado, Hana. O CHAPÉU.
+
+@nina_m4!
+surprised: Essa foto. ESSA. O mar atrás, o vermelho na frente, a areia em tudo.
+? Tem areia no meu câmbio, Nina {+1}
+  laugh: É textura!
+? O chapéu voou, né? {+1}
+  fun: Voou na primeira tomada. O Seu Batista pescou.
+
+@nina_m5!
+n: A prefeitura quer cartões-postais novos. Os antigos têm um orelhão, uma pomba e um borrão.
+fun: O borrão era o prefeito.
+? Eu fotografo, você assina? {+1}
+  happy: Nós duas assinamos! São quatro: o mirante, a cachoeira, o pistão da praça e o píer.
+? Quanto pagam?
+  think: Mais que a pomba.
+? Outro dia {act:recusar}
+  n: Eu espero. A luz, não.
+
+@nina_m6!
+happy: Hana, você tem olho! E o olho não está tremido!
+? A capivara piscou na foto {+1}
+  surprised: ELA PISCOU MESMO. Gente, vídeo novo.
+? Coloca o meu nome? {+2}
+  shy: Já coloquei. Na frente do meu.
+
+@rafa_m1!
+fun: Hana! Sabe o que combina com a Serra depois das sete? Farol alto e gente boba.
+? Você está me chamando para um racha? {+1}
+  laugh: Passeio! Um passeio... muito... pontual.
+? Quem perde paga o milho {+2}
+  happy: Fechou! E eu gosto do milho com MUITA manteiga.
+? Hoje eu durmo cedo {act:recusar}
+  sad: Que desperdício de asfalto frio.
+-
+n: Depois das 19h, na entrada da Serra. Eu vou de Chevette. Ele não tem luz de painel, então eu canto o giro.
+
+@rafa_m2!
+surprised: Você entrou na curva da capelinha SEM FREAR?
+hana: Eu freei. De olhos fechados.
+laugh: Toma o dinheiro. O milho eu já paguei. Estava bom. Eu chorei um pouco, mas era o vento.
+? O Chevette está saindo de traseira {+1}
+  fun: Ele não sai. Ele DANÇA.
+? De novo na semana que vem? {+2}
+  happy: Já estou regulando a embreagem!
+
+@cris_m1!
+think: Civil Hana, preciso de discrição. E de um carro que não tenha sirene.
+n: Santana cinza. Passa toda tarde, a oito por hora, de vidro fechado. Ou é bandido, ou é aposentado. Quero saber qual.
+? Pode contar comigo, agente {+1}
+  happy: Distância de trinta metros. Nem perto demais, nem longe demais. Igual a pretendente.
+? Por que não segue você mesma?
+  shy: Eu tentei. Ele acenou.
+? Não quero encrenca {act:recusar}
+  n: Entendido. Esta conversa não aconteceu. Você está estacionada em local proibido.
+
+@cris_m2!
+n: Relatório.
+hana: É um senhor. Ele... gosta de passear.
+think: Só isso? Três meses de investigação e ele gosta de passear?
+? Tira folga no seu aniversário {+2}
+  surprised: Como você sabe que é o meu aniversário?
+  hana: ...Intuição.
+? Eu não vi nenhum bolo {+1}
+  surprised: Que bolo?
+  hana: Exato.
+
+@vick_m1!
+fun: Boa noite! Regras do Encontro: som até as duas, pneu quieto, e ninguém fala mal de carro 1.0.
+n: Você é a mecânica, né? O pessoal quer ouvir o seu escape. O de fábrica não conta. O de fábrica pede desculpa.
+? Vou instalar um esportivo {+1}
+  happy: Volta aqui à noite, para no meio do pátio e segura lá em cima. Três segundos. É a nossa bandeirada.
+? E os vizinhos?
+  laugh: O vizinho é o DJ!
+? Outra noite {act:recusar}
+  n: Aqui é toda noite. Menos quando chove. O Supra encolhe.
+
+@vick_m2!
+surprised: Disparou o alarme de um Uno na outra rua. Isso é tipo... nota dez.
+? Eu peço desculpa ao Uno {+1}
+  laugh: Ele agradeceu. Ninguém lembrava dele desde março.
+? Regulei no ouvido {+2}
+  happy: Dá para ouvir! Senta aí. Você agora tem vaga marcada. É a do cone rosa.
+
+@duda_m1!
+fun: Hana, posso falar uma coisa com carinho? Seu carro está gordinho.
+hana: Ele tem ossos largos.
+laugh: Tira o estepe, o banco de trás, o porta-luvas... Quero ver fazer a volta do Centro no tempo da minha moto.
+? Aceito a dieta {+1}
+  happy: Largada na Avenida Central, até o fim da rua de cima. Trinta e seis segundos. Eu fiz comendo coxinha.
+? O estepe fica
+  think: Aí é por sua conta e fé.
+? Hoje não {act:recusar}
+  n: A balança espera.
+
+@duda_m2!
+surprised: Você ganhou da minha moto. Com quatro rodas. Eu vou ter que comer coxinha mais rápido.
+? Quer o estepe de volta? É pesado {+1}
+  laugh: Pendura na parede! Virou troféu!
+? A curva da praça é minha {+1}
+  happy: Pode ficar. Eu fico com o atalho que eu não te contei.
+
+@duda_m3!
+sad: Hana! O menino do jornal pegou catapora. São dez jornais, sete ruas, e a notícia já é de ontem.
+n: Leva a minha moto. A de reserva. Ela puxa para a esquerda, igualzinho ao dono.
+? Duas rodas, zero juízo. Vamos! {+1}
+  happy: Joga na porta sem parar! Se cair na poça, era previsão do tempo!
+? E se eu cair?
+  think: Sorria. Sempre tem alguém filmando. Geralmente é a Nina.
+? Tenho medo de moto {act:recusar}
+  n: Respeito. Moto também tem medo de gente.
+
+@duda_m4!
+happy: Dez de dez! O Seu Tião ligou para reclamar que chegou CEDO!
+? A moto puxa para a direita, viu? {+1}
+  surprised: Direita? ...Eu ando com ela há dois anos.
+? Alinhei o guidão para você {+2}
+  shy: Ninguém nunca alinhou nada para mim.
+
+@caio_m1!
+fun: Bem-vinda à Turbo & Cia! Seu problema é pressão? O meu é falta dela!
+hana: Eu quero falar de freio.
+surprised: ...Freio. Alguém entrou aqui e disse FREIO. Eu preciso sentar.
+think: Todo mundo quer subir. Ninguém pensa na descida. Desce do mirante até a praia em pouco mais de um minuto, com os freios maiores... e com o meu café no porta-copos.
+? Cheio até a boca? {+2}
+  happy: Até a boca! Se não derramar, eu escrevo o seu nome na vitrine.
+? O café é a parte difícil {+1}
+  laugh: O café é SEMPRE a parte difícil.
+? Outra hora {act:recusar}
+  n: Eu fico aqui. Freando.
+
+@caio_m2!
+surprised: Nem uma gota. NEM UMA GOTA. Eu bebi e ainda estava morno.
+? Freia antes, solta na curva {+1}
+  happy: Vou mandar bordar isso numa almofada.
+? Cadê o meu nome na vitrine? {+1}
+  laugh: Embaixo do "aceitamos cartão". Lugar nobre!
+
+@felipe_m1!
+happy: Boa noite, boa tarde, bom dia! Aqui não existe afinação, existe coragem!
+? Eu só canto no chuveiro {+1}
+  fun: Então finge que chove! A máquina dá a nota. Com sessenta pontos você ganha o vale-noite.
+? Qual música?
+  sad: "Evidente (que é o carburador)". É sobre um amor que afoga na partida. Eu não consigo falar disso.
+? Tenho vergonha {act:recusar}
+  n: Todo mundo tem. O microfone também.
+
+@felipe_m2!
+sad: Quando você cantou "você me engasga e eu te dou calor"... eu liguei para a minha ex.
+? E aí? {+1}
+  laugh: Era engano. Mas a moça foi muito gentil.
+? Era só o afogador, Felipe {+2}
+  happy: É SEMPRE só o afogador, Hana. Essa é a poesia!
+
+@malu_m1!
+n: Hana, conceito: propaganda. Só que com rodas.
+fun: Você cola uma personagem bem grande no capô, dá uma volta pela cidade inteira e grita "FLIPERAMA!".
+? Gritar é obrigatório?
+  think: Tecnicamente não. Moralmente, sim.
+? Eu já queria um adesivo {+1}
+  happy: Sabia! Tem na loja do computador. Escolhe a mais bonita. Todas são. Menos a do Kenji.
+? Hoje não {act:recusar}
+  n: Tudo bem. Game over. Continue: nove, oito, sete...
+
+@malu_m2!
+surprised: Vieram TRÊS pessoas novas! Uma perguntou se aqui é lavanderia, mas ficou!
+? Buzinei na praia inteira {+1}
+  laugh: Eu ouvi daqui! Achei que era o chefão da fase quatro!
+? O adesivo fica {+2}
+  happy: Fica! Você agora é nossa carta rara.
+
+@malu_m3!
+fun: Hana, não fica brava. Eu te inscrevi numa coisa.
+n: O Quiz da Rádio Vila! Cinco perguntas, sessenta reais por acerto. Eles ligam em um minuto.
+? Malu... {+1}
+  laugh: Você sabe tudo de carro! E de hoje em diante você também sabe tudo de capivara!
+? Eu nasci pronta {+2}
+  happy: ESSA é a minha jogadora dois!
+? Desmarca, por favor {act:recusar}
+  sad: Vou dizer que você está no banho. Desde terça.
+
+@malu_m4!
+nar: "Rádio Vila, a que pega até com antena torta! Primeira pergunta: motor AP batendo pino na subida. O que é?"
+? Ponto adiantado ou combustível ruim {add:quizpts=1}
+  nar: "Certa! A ouvinte já rodou muito!"
+? O pino da parede
+  nar: "Errada! Mas a produção riu."
+? Falta de carinho
+  nar: "Errada... tecnicamente."
+-
+nar: "Segunda! Correia dentada arrebentou num motor de válvula que encosta. E agora?"
+? Válvula torta e cabeçote no chão {add:quizpts=1}
+  nar: "Certa! Um minuto de silêncio."
+? Só trocar a correia e seguir
+  nar: "Errada! O motor discorda!"
+-
+nar: "Terceira! Em que ano foi inaugurada a Capivara Mecânica do mirante?"
+? 1989 {add:quizpts=1}
+  nar: "Certa! E ela não envelheceu um dia!"
+? 1500
+  nar: "Errada! Ela não veio nas caravelas!"
+? 2002
+  nar: "Errada! Esse foi o penta!"
+-
+nar: "Quarta! Etanol a R$ 4,49 e gasolina a R$ 6,49. Qual compensa?"
+? Etanol: está abaixo de 70% {add:quizpts=1}
+  nar: "Certa! Quatro e quarenta e nove dividido por seis e quarenta e nove dá sessenta e nove por cento!"
+? Gasolina, sempre
+  nar: "Errada! O bolso chorou!"
+-
+nar: "Última! Fumaça branca, cheiro doce, água sumindo. Diagnóstico?"
+? Junta do cabeçote {add:quizpts=1}
+  nar: "CERTA! Alguém contrate essa moça!"
+? O carro virou papa novo
+  nar: "Errada! Mas a produção caiu da cadeira."
+-
+happy: VOCÊ FOI INCRÍVEL! Eu gravei tudo numa fita!
+
+@bia_m1!
+happy: Hana! Domingo! Jogo! Churrasco! Você!
+hana: Eu o quê?
+fun: Você faz as compras! Carvão no posto, pão de alho na padaria e linguiça no mercadinho. E sem linguiça de frango: isso é falta para cartão!
+? Escala a titular {+1}
+  happy: Camisa dez da grelha!
+? E o dinheiro? {+1}
+  think: Eu pago no apito final. Palavra de camisa nove.
+? Domingo eu trabalho {act:recusar}
+  sad: Então é W.O. e o carvão chora.
+
+@bia_m2!
+surprised: Trouxe TUDO! E o pão de alho está quente! GOOOL!
+nar: O churrasco vai até o sol cair. O Caramelo marcou dois gols e roubou uma linguiça.
+? Que jogo foi esse? {+1}
+  laugh: Doze a onze! Ou onze a doze! Ninguém contou, a carne ficou pronta!
+? Guardei uma linguiça para o Caramelo {+1}
+  happy: Ele já guardou três.
+
+@bia_m3!
+n: Hana. Assunto sério. Todo mundo acha que pênalti é loteria.
+angry: Pênalti é VERDADE. É você, a bola e o que você tem medo.
+? Então vamos ver {+1}
+  happy: Cinco cobranças no campinho. Três gols e você passa. Eu pego quase tudo que é óbvio.
+? E o que você tem medo? {+2, set:bia_medo}
+  shy: De defender. Porque aí a outra pessoa fica triste.
+? Agora não {act:recusar}
+  n: O gol continua lá. Aberto.
+
+@bia_m4!
+surprised: A terceira! Você olhou para um lado e chutou para o outro! Isso é crueldade!
+? Aprendi com carburador {+1}
+  laugh: O carburador te enganou primeiro!
+? Você quase pegou todas {+2}
+  shy: Quase é a minha palavra favorita. Quer dizer que amanhã tem mais.
+
+@carol_m1!
+n: Hana, senta. É sobre o Caramelo.
+hana: Ele está doente?!
+laugh: Não. Ele é pai. Cinco filhotes, lá na praia. Cor de caramelo. Com o mesmo olhar de quem não fez nada.
+? CINCO?! {+1}
+  sad: E fugiram da cesta. Dizem que latem fininho. Você acha para mim? Eu não posso largar a clínica.
+? Ele vai pagar pensão? {+1}
+  fun: Em ossos. Já combinamos.
+? Hoje não consigo {act:recusar}
+  n: Tudo bem. Eu ligo para a Marina ficar de olho.
+
+@carol_m2!
+happy: Um, dois, três, quatro... este mordeu o meu crachá... cinco!
+n: Parafina, Manga, Sargento, Octano e Capitão. Quem dá esses nomes é você ou é a fome?
+? Os cinco são meus {+1}
+  laugh: Um por vez! A fila de adoção já dobrou a esquina. A Dona Tereza pediu o Sargento.
+? O Caramelo já viu? {+2}
+  shy: Veio de madrugada. Deixou um osso na porta e saiu fingindo que passeava.

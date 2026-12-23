@@ -1,0 +1,20 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+/// Player preferences, shared by all profiles. Other code reads the static values.
+public static class Settings
+{
+    [Serializable] class D { public int quality = 2, fps = 0, fullscreen = 1, resW, resH; public bool vsync = true, blur, mirrors = true, invert, hints = true, torqueHelp = true, bob = true, subs = true, showFps; public float bright = 1, master = .7f, music = .45f, sfx = .85f, voice = .9f, sens = 1, fov = 68, uiHints = 1; }
+    static D d = new D(); static string File_ { get { return Path.Combine(Application.persistentDataPath, "opcoes.json"); } }
+    /// Volumes 0..1 for sources you create yourself (master is applied globally).
+    public static float Music { get { return d.music; } set { d.music = value; } } public static float Voice { get { return d.voice; } set { d.voice = value; } } public static float SfxVol { get { return d.sfx; } set { d.sfx = value; } } public static float Master { get { return d.master; } set { d.master = value; if (!Test) AudioListener.volume = value; } }
+    public static float Sens { get { return d.sens; } set { d.sens = value; } } public static float Fov { get { return d.fov; } set { d.fov = value; } } public static bool InvertY { get { return d.invert; } set { d.invert = value; } } public static bool TorqueHelp { get { return d.torqueHelp; } set { d.torqueHelp = value; } } public static bool Hints { get { return d.hints; } set { d.hints = value; } } public static bool HeadBob { get { return d.bob; } set { d.bob = value; } } public static bool Subtitles { get { return d.subs; } set { d.subs = value; } } public static bool ShowFps { get { return d.showFps; } set { d.showFps = value; } }
+    public static int Quality { get { return d.quality; } set { d.quality = value; Gfx.SetQuality(value); } } public static bool VSync { get { return d.vsync; } set { d.vsync = Gfx.VSync = value; Gfx.Apply(); } } public static int FpsCap { get { return d.fps; } set { d.fps = Gfx.FpsCap = value; Gfx.Apply(); } } public static bool Blur { get { return d.blur; } set { d.blur = Gfx.MotionBlur = value; Gfx.Apply(); } } public static bool Mirrors { get { return d.mirrors; } set { d.mirrors = Gfx.Mirrors = value; } } public static float Bright { get { return d.bright; } set { if (Mathf.Abs(d.bright - value) > .001f) { d.bright = Gfx.Brightness = value; Gfx.Apply(); } } }
+    public static int Fullscreen { get { return d.fullscreen; } set { d.fullscreen = value; Res(); } } public static void Resolution(int w, int h) { d.resW = w; d.resH = h; Res(); } public static string ResText { get { return d.resW > 0 ? d.resW + " × " + d.resH : "Automática"; } }
+    static void Res() { if (Test) return; int w = d.resW > 0 ? d.resW : Display.main.systemWidth, h = d.resH > 0 ? d.resH : Display.main.systemHeight; if (d.fullscreen == 0 && d.resW == 0) { w = w * 3 / 4; h = h * 3 / 4; } Screen.SetResolution(w, h, d.fullscreen == 1 ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed); }
+    public static bool Listen; public static bool Testing { get { return Test && !Listen; } } static bool Test { get { return Array.IndexOf(Environment.GetCommandLineArgs(), "-selftest") >= 0; } }
+    public static void Load() { try { if (!Test && File.Exists(File_)) d = JsonUtility.FromJson<D>(File.ReadAllText(File_)) ?? new D(); } catch (Exception e) { Debug.LogWarning(e.Message); d = new D(); } Gfx.Quality = d.quality; Gfx.VSync = d.vsync; Gfx.FpsCap = d.fps; Gfx.MotionBlur = d.blur; Gfx.Mirrors = d.mirrors; Gfx.Brightness = d.bright; AudioListener.volume = 0; Gfx.Apply(); if (d.resW > 0 || d.fullscreen == 0) Res(); }
+    public static void Save() { if (Test) return; try { File.WriteAllText(File_, JsonUtility.ToJson(d)); } catch (Exception e) { Debug.LogWarning(e.Message); } }
+    public static void Reset() { d = new D(); Gfx.Quality = 2; Gfx.VSync = true; Gfx.FpsCap = 0; Gfx.MotionBlur = false; Gfx.Mirrors = true; Gfx.Brightness = 1; Gfx.Apply(); AudioListener.volume = d.master; Save(); }
+}

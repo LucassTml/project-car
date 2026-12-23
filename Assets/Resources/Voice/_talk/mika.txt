@@ -1,0 +1,68 @@
+%hi happy*: HANAAA! Você veio! Você tá linda! Isso é óleo? Amei!
+%hi laugh*: Amigaaa! Senta aqui e me conta TUDO!
+%bye happy*: Tchau, tchau, tchau, tchau! Te amo! Tchau!
+%idle fun: Minha unha nova tem um carrinho! Olha! Ele até pisca! Eu acho que é a pilha!
+%idle happy: Hoje eu já dancei em quatro músicas e uma delas era o alarme de incêndio!
+%gift3 surprised*: ADESIVOS QUE BRILHAM?! Vou colar no balcão! No espelho! NA SAKURA!
+%gift2 happy: Pra mim?! Ai, vou chorar e borrar tudo!
+%gift1 happy: Você lembrou de mim! Isso já é o presente! Mas o presente também é!
+
+@mika_s1!
+surprised*: HANA! Os panfletos! O ventilador! Eu liguei no três! Voaram TODOS!
+? Quantos? {+1}
+  sad: Mil! Peguei novecentos e noventa e sete! Com a boca, alguns!
+? Eu ajudo a procurar {+2}
+  happy: Você é a MELHOR pessoa! São três, cor-de-rosa, aqui pela calçada!
+-
+shy: A Sakura não ficou brava. Ela só levantou uma sobrancelha. UMA. Hana, eu preciso baixar aquela sobrancelha.
+
+@mika_s2!
+laugh*: MIL! Todos os mil! Eu contei cantando!
+? Põe um peso em cima {+1}
+  happy: Já pus! O Caramelo! Ele topou por uma linguiça!
+? A sobrancelha baixou? {+2}
+  happy: BAIXOU! E ela disse "bom trabalho"! BOM! TRABALHO! Vou emoldurar o som!
+
+@mika_01
+fun: Pergunta importantíssima! Se você fosse um drink, qual seria?
+? Café gelado {+1}
+  happy: Com chantilly e uma chave de fenda de canudo! PERFEITO!
+? Guaraná {+1}
+  laugh*: Clássica! Todo mundo ama! Faz barulhinho quando abre!
+? Óleo 20W50 {+2}
+  surprised: Amiga, não pode beber isso. PODE?!
+
+@mika_02
+think: As pessoas acham que eu sou boba porque eu falo alto.
+? Eu não acho {+2}
+  shy: Eu falo quatro línguas, Hana. Eu falo alto nas quatro!
+? Quem acha é que é bobo {+2}
+  happy*: ISSO! Vou mandar bordar!
+
+@mika_03 [h>=1]
+sad: Uma cliente chorou ontem no balcão. Eu não sabia o que dizer, então fiz uma vitamina de morango.
+? E funcionou? {+1}
+  happy: Ela tomou e riu, porque eu errei e pus sal! Aí a gente riu junto!
+? Você tem um coração enorme {+2}
+  shy*: Para! Está no exame, até! O médico falou "que grande"!
+
+@mika_04 [h>=1, job_s15]
+happy: Meu farol tá tão forte que eu vi um gato pensando!
+? O alternador agradece {+1}
+  laugh: Fala para ele que EU agradeço! Manda beijo! Qual peça é? Eu mando beijo certinho!
+? Manda beijo para a correia também {+1}
+  happy: BEIJO, CORREIA! Gente, tem tanta peça para amar!
+
+@mika_05 [h>=2]
+shy: Sabe por que eu falo tanto? Porque a minha casa era muito quieta. Muito.
+? Pode falar à vontade comigo {+2}
+  happy*: Cuidado com o que promete! Eu tenho assunto até março!
+? Hoje eu fico quietinha e você descansa {+3}
+  sad*: ...Ninguém nunca me ofereceu isso. Tá. Um minuto. ...Pronto, passou! ENTÃO, ontem...
+
+@mika_06 [h>=3]
+happy: Eu e a Luna vamos fazer um show! Ela lê poema e eu danço o poema!
+? Como se dança um poema? {+1}
+  laugh*: Com o cotovelo! O cotovelo é o verso!
+? Reservo a primeira fila {+2}
+  happy: Traz a oficina inteira! Traz o Gol! Ele pode buzinar no refrão!

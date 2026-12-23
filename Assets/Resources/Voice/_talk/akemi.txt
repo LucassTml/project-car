@@ -1,0 +1,189 @@
+%hi n*: Boa tarde. Se for vela, terceira gaveta. Se for conselho, é por minha conta. [hour>=12, !night]
+%hi n*: Bom dia, Hana. Você está com graxa na testa. Combina. [morning]
+%hi think*: Já está escuro. Você ainda está de macacão. Previsível. [night]
+%hi happy*: Ah. É você. Ainda bem. [h>=3]
+%bye n*: Vá pela sombra. E não esqueça o torquímetro.
+%bye happy*: Volte quando quebrar alguma coisa. Ou antes. [h>=2]
+%idle n: Estou conferindo o estoque. Faltam três arruelas. Eu sei exatamente quais.
+%idle think: Se um cliente te disser "é só uma coisinha", cobre o dobro.
+%idle fun: O Caramelo dorme em cima dos filtros de ar. Virou controle de qualidade.
+%gift3 surprised*: Café da serra... Torra média. Você prestou atenção. Que perigo.
+%gift2 shy: Isso é... atencioso. Vou pôr atrás do balcão, onde ninguém mexe.
+%gift1 n: Obrigada. Vou catalogar em "coisas que a Hana me deu".
+
+@akemi_q1!
+n*: Então você é a neta do Tanaka. Achei que fosse mais alta.
+hana: Oi! Eu sou a Hana. Vim me apresentar.
+n*: Akemi. Vendo peças. As certas. As erradas você acha na internet, com frete grátis.
+? Prazer! Vou precisar muito de você {+1}
+  think*: Hm. Honestidade. Artigo raro nesta rua.
+? Vovô falava de mim? {+1}
+  happy: Toda semana. "Minha neta vai ter mãos melhores que as minhas." Eu disse que só acreditava vendo.
+? Eu sou alta sim {+1, set:akemi_alta}
+  laugh*: Pff. Certo. Alta. Vou anotar no cadastro.
+-
+n: Regras da casa: leia a etiqueta antes de comprar. Confira o motor. Vela quente não é vela fria. E nunca, nunca diga "serviu, então está certo".
+happy: Dona Tereza já contou da bobina para a rua inteira. A Yuki da padaria mandou um e-mail. O computador fica no escritório. Vai.
+
+@akemi_q2!
+n: Ouvi um motor AP pegar às... não importa a hora. Eu não estava com a cara na janela.
+hana: Ele pegou, Akemi. O Gol pegou!
+? Você estava na janela, sim {+2}
+  shy*: Eu estava... limpando a janela. Por quarenta minutos.
+? Sem as suas peças eu não conseguia {+2}
+  shy: As peças eram só metal. Quem pôs na ordem foi você.
+? Quer ouvir de perto? {+2}
+  happy*: Quero. Muito. Quer dizer: tecnicamente, seria útil.
+-
+sad: Seu avô me deu a primeira chave de boca da minha vida que não era da empresa. Disse: "engenheira que não suja a mão só sabe metade".
+happy*: Parabéns, Hana. Nota dez. Eu não dou dez.
+
+@akemi_s1!
+think: Preciso de um favor. Odeio essa frase. Um jogo de velas de competição precisa estar no box três, hoje.
+? Deixa comigo, eu levo {+1}
+  happy: Rápido e sem amassar. Você é mais confiável que a transportadora.
+? Por que você não vai? {+1}
+  sad: Eu não entro em autódromo. Tem história. Um dia eu conto.
+-
+n: É para a Jô, a chefe de box. Diga que são as do grau térmico certo. Ela vai conferir. Confira ela conferindo.
+
+@akemi_s2!
+think: E então? Ela conferiu?
+hana: Conferiu três vezes. E mandou dizer: "a Akemi ainda acerta sem medir".
+surprised*: Ela disse isso?
+? Vocês trabalharam juntas? {+2, set:akemi_jo}
+  sad: Dois anos. Ela no box, eu nos números. A melhor equipe em que eu já estive.
+? Ela sente sua falta {+2, set:akemi_jo}
+  shy: Isso não consta no recado. Mas... anotado.
+-
+happy: Obrigada, Hana. Qualquer dia eu mesma levo a próxima caixa. Qualquer dia.
+
+@akemi_01
+n: Sabe qual é a peça que eu mais vendo?
+? Filtro de óleo? {+1}
+  happy*: Correto. E a que mais devia vender também.
+? Vela? {+0}
+  n: Segunda. A primeira é filtro de óleo. As pessoas trocam o que é fácil e esquecem o que é importante.
+? Aquela que quebra depois da garantia? {+1}
+  laugh*: Cínica. Gostei. Mas não. É filtro de óleo.
+-
+think: Regra de ouro: peça "paralela" custa metade e dura um terço. Faça a conta. Nem precisa ser engenheira.
+
+@akemi_02
+fun: Um rapaz entrou aqui pedindo "o parafuso que segura tudo".
+? E você vendeu o quê? {+1}
+  laugh: Um chaveiro. Ele ficou felicíssimo.
+? Todo parafuso segura tudo {+2}
+  think*: ...Isso foi filosófico. Vou fingir que não me impressionou.
+? Tadinho {+1}
+  n: Eu expliquei o que era torque. Desenhei. Ele tirou foto do desenho. Tem esperança.
+
+@akemi_03 [day>=2]
+n: Você tem cara de quem não tomou café.
+? Tomei três {+0}
+  think: Três não é café. É combustível. Coma alguma coisa.
+? Você tem? {+2, set:akemi_cafe}
+  shy*: Tenho. Sem açúcar. Quer dizer... hoje pus um pouquinho. Se contar para alguém, eu nego.
+? Está preocupada comigo? {+1}
+  n: Estou preocupada com a minha cliente que mais compra. É diferente. Um pouco.
+
+@akemi_04 [h>=1]
+think: Posso perguntar uma coisa? Por que você não vendeu a oficina?
+? Porque é do Vovô {+1}
+  n: Era. Agora é sua. Coisa herdada só fica de pé se a gente escolher ela de novo.
+? Porque eu quero aprender {+2}
+  happy*: Resposta certa. Tem gente que passa a vida sem uma resposta certa.
+? Ninguém ofereceu um preço bom ainda {+0}
+  think: Ah, vão oferecer. Cuidado com homem de sapato limpo.
+
+@akemi_05 [h>=1]
+n: Eu trabalhava numa montadora. Doze anos. Motores. Tinha crachá, sala e uma planta de plástico.
+? Por que saiu? {+2, set:akemi_ex}
+  sad*: Achei um defeito num projeto. Pediram para eu não ter achado. Eu tinha achado.
+  n: Saí na sexta. Na segunda aluguei este balcão. A planta ficou lá. Era de plástico, sobreviveu.
+? A planta era de plástico mesmo? {+1, set:akemi_ex}
+  laugh: Doze anos regando. Descobri no último dia. Diz muito sobre a empresa.
+? Sente falta? {+1, set:akemi_ex}
+  think: Dos números, sim. Das reuniões sobre reuniões, nem um pouco.
+
+@akemi_06 [h>=2]
+fun: Teste surpresa. Motor gira forte e não pega. Três coisas para conferir.
+? Faísca, combustível, compressão {+2}
+  happy*: Exato. Nessa ordem, porque é do mais barato para o mais caro.
+? Bateria, bateria e bateria {-1}
+  n: Se ele gira FORTE, a bateria está ótima. Volte três casas.
+? Horóscopo, fé e guincho {+1}
+  laugh*: Também é um método. O da Rafa, por exemplo.
+
+@akemi_07 [h>=2, night]
+think: Gosto da loja fechada. O silêncio das peças é um silêncio organizado.
+? Quer companhia? {+2}
+  shy*: Pode ficar. Só não organize nada. Eu sei onde cada coisa está.
+? Isso é meio triste, Akemi {+1}
+  n: É meio triste. É meio bonito. As duas coisas cabem na mesma gaveta.
+? Eu ouço as peças falando {+1}
+  laugh: Então durma, Hana. Imediatamente.
+
+@akemi_08 [h>=2, akemi_ex]
+think: O tal defeito que eu achei. Três anos depois fizeram recall. Mandaram uma carta com um elogio genérico.
+? Eles deviam pedir desculpas {+2}
+  sad: Deviam. Mas os carros foram consertados. Era isso que eu queria. Eu me repito isso às vezes.
+? Você salvou gente {+2}
+  shy*: Eu fiz uma conta e não aceitei apagar. Mas obrigada por dizer desse jeito.
+? E o que você fez com a carta? {+1}
+  laugh*: Está calçando a perna daquela prateleira. Finalmente útil.
+
+@akemi_09 [h>=3]
+shy: Tem uma coisa embaixo do balcão. Um caderno azul. Não é nada.
+? Posso ver? {+2, set:akemi_dream}
+  think*: ...É um motor. Meu. Três cilindros, simples de consertar. Qualquer pessoa com uma chave e um domingo.
+? Nada com capa dura? {+2, set:akemi_dream}
+  shy: É um motor. Que eu desenhei. Não ria. Bom, você não está rindo.
+? Não precisa mostrar {+2}
+  think: ...Por isso mesmo eu vou mostrar. Um dia. Em breve. É um motor.
+-
+n: Quando o Gol estiver andando, a gente conversa sobre ele. Preciso de alguém que tenha sujado as duas mãos.
+
+@akemi_10 [h>=3, golruns]
+happy: Trouxe uma coisa. É para o painel do Gol. Funciona como enfeite e como lembrete.
+nar: É uma plaquinha de alumínio, gravada à mão: "Li a etiqueta".
+? Eu vou chorar {+2}
+  shy*: Não chore em cima do alumínio. Mancha.
+? Eu li a etiqueta! Todas! {+2}
+  laugh*: Eu sei. Eu conferi os seus pedidos. Quarenta e duas peças, zero erros. Bom, um. O filtro. Eu troquei em silêncio.
+? Você gravou isso sozinha? {+2}
+  n: Três tentativas. As outras duas dizem "Li a etiqeuta". Vou guardar. Para humildade.
+
+@akemi_11 [h>=3, akemi_jo]
+think: A Jô ligou. Ela quer que eu volte a fazer os números da equipe. Meio período.
+? Vai! {+3, set:akemi_volta}
+  happy*: Você respondeu antes de eu terminar. Isso também é uma resposta.
+? E a loja? {+2}
+  n: A loja continua. A Íris pode ficar no balcão às terças. Ela já leu todas as etiquetas. Por prazer.
+? Está com medo? {+2, set:akemi_volta}
+  sad: Um pouco. Da última vez que eu gostei de um trabalho, doeu sair. Mas ficar parada também é um tipo de ferrugem.
+
+@akemi_12 [h>=4]
+shy: Hana. Você sabe que é a primeira pessoa que senta deste lado do balcão, né?
+? É uma honra {+2}
+  happy*: É uma cadeira. Mas... sim. É uma honra para a cadeira também.
+? Você é minha melhor amiga {+3}
+  surprised*: Eu... Certo. Deixa eu processar. Processado. Você também.
+? Ganhei desconto? {+1}
+  laugh*: Ganhou. Já ganhou faz tempo. Eu só não avisei para você não acostumar.
+
+@akemi_13 [h>=4, akemi_dream]
+think: O motor do caderno azul. Falta um nome.
+? Kawaii Três {+2, set:motor_kawaii}
+  laugh: Um motor de verdade chamado Kawaii. ...Eu odeio o quanto gostei disso.
+? Tanaka {+3, set:motor_tanaka}
+  sad*: Hana... Ele ia fingir que estava com cisco no olho. Tanaka. Está decidido.
+? Akemi {+2, set:motor_akemi}
+  shy*: Ninguém põe o próprio nome em... Henry Ford pôs. Enzo pôs. Hm. Vou pensar.
+
+@akemi_14 [h>=5]
+happy*: Decidi uma coisa. O primeiro motor do caderno azul vai ser montado na sua oficina. Por nós duas.
+? Eu trago o torquímetro {+2}
+  happy: Eu trago o café. Com açúcar. Pode contar para todo mundo.
+? Quando começamos? {+2}
+  laugh*: Calma. Primeiro tenho que vender trezentos filtros. Mas começamos. Isso já é a parte difícil.

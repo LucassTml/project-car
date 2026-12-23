@@ -1,0 +1,87 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.PostProcessing;
+
+/// Picture quality: deferred lighting, post effects, interior light volumes, room reflections.
+public static class Gfx
+{
+    public static int Quality = 2;                    // 0 low, 1 medium, 2 high, 3 ultra
+    public static bool MotionBlur, Mirrors = true, VSync = true; public static float Brightness = 1; public static int FpsCap = 0;
+    static PostProcessResources res; static PostProcessVolume vol; static readonly List<PostProcessLayer> layers = new List<PostProcessLayer>();
+    static AmbientOcclusion ao; static Bloom bloom; static ColorGrading grade; static ScreenSpaceReflections ssr; static Vignette vig; static MotionBlur mb; static DepthOfField dof;
+
+    /// Full effects on a camera (player, title, cutscene).
+    public static void Setup(Camera c)
+    {
+        c.allowHDR = true; c.allowMSAA = false; c.renderingPath = RenderingPath.DeferredShading;
+        if (!res) res = Resources.Load<PostProcessResources>("PostProcessResources"); if (!res) { Debug.LogError("PostProcessResources missing"); return; }
+        var l = c.gameObject.AddComponent<PostProcessLayer>(); l.Init(res); l.volumeLayer = 1; l.volumeTrigger = c.transform; l.antialiasingMode = PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing; layers.Add(l); Volume(); Apply(); if (far[Tiny] > 0) Limits(c);
+    }
+    static void Volume()
+    {
+        if (vol) return;
+        ao = ScriptableObject.CreateInstance<AmbientOcclusion>(); ao.enabled.Override(true); ao.mode.Override(AmbientOcclusionMode.MultiScaleVolumetricObscurance); ao.intensity.Override(.75f); ao.thicknessModifier.Override(1.4f); ao.ambientOnly.Override(false);
+        bloom = ScriptableObject.CreateInstance<Bloom>(); bloom.enabled.Override(true); bloom.intensity.Override(2.2f); bloom.threshold.Override(1.05f); bloom.softKnee.Override(.6f); bloom.diffusion.Override(6.5f);
+        grade = ScriptableObject.CreateInstance<ColorGrading>(); grade.enabled.Override(true); grade.gradingMode.Override(GradingMode.HighDefinitionRange); grade.tonemapper.Override(Tonemapper.Neutral); grade.postExposure.Override(.18f); grade.contrast.Override(9); grade.saturation.Override(13); grade.temperature.Override(4);
+        vig = ScriptableObject.CreateInstance<Vignette>(); vig.enabled.Override(true); vig.intensity.Override(.2f); vig.smoothness.Override(.5f);
+        ssr = ScriptableObject.CreateInstance<ScreenSpaceReflections>(); ssr.enabled.Override(false); ssr.preset.Override(ScreenSpaceReflectionPreset.Medium); ssr.maximumMarchDistance.Override(25); ssr.distanceFade.Override(.3f); ssr.vignette.Override(.4f);
+        mb = ScriptableObject.CreateInstance<MotionBlur>(); mb.enabled.Override(false); mb.shutterAngle.Override(140); mb.sampleCount.Override(8);
+        dof = ScriptableObject.CreateInstance<DepthOfField>(); dof.enabled.Override(false); dof.focusDistance.Override(3); dof.aperture.Override(3.2f); dof.focalLength.Override(60); dof.kernelSize.Override(KernelSize.Medium);
+        vol = PostProcessManager.instance.QuickVolume(0, 100, ao, bloom, grade, vig, ssr, mb, dof); vol.isGlobal = true; Object.DontDestroyOnLoad(vol.gameObject);
+    }
+    /// Blur the background behind something at this distance (0 = off). For dialogue close-ups and menus.
+    public static void Focus(float dist, float aperture = 3.2f) { Volume(); dof.enabled.Override(dist > 0 && Quality > 0); if (dist > 0) { dof.focusDistance.Override(dist); dof.aperture.Override(aperture); } }
+
+    public static void SetQuality(int q) { Quality = Mathf.Clamp(q, 0, 3); Apply(); }
+    public static void Apply()
+    {
+        int q = Quality; QualitySettings.shadows = q == 0 ? UnityEngine.ShadowQuality.HardOnly : UnityEngine.ShadowQuality.All; QualitySettings.shadowResolution = q >= 2 ? UnityEngine.ShadowResolution.VeryHigh : q == 1 ? UnityEngine.ShadowResolution.High : UnityEngine.ShadowResolution.Medium;
+        QualitySettings.shadowDistance = new[] { 40, 65, 90, 130 }[q]; QualitySettings.shadowCascades = q == 0 ? 2 : 4; QualitySettings.shadowCascade4Split = new Vector3(.06f, .17f, .42f); QualitySettings.shadowProjection = ShadowProjection.StableFit; QualitySettings.shadowNearPlaneOffset = 3;
+        QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = new[] { 3, 5, 8, 10 }[q]; QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable; QualitySettings.skinWeights = SkinWeights.FourBones; QualitySettings.lodBias = new[] { 1f, 1.5f, 2, 3 }[q]; QualitySettings.globalTextureMipmapLimit = q == 0 ? 1 : 0; QualitySettings.softParticles = q > 1;
+        QualitySettings.vSyncCount = VSync ? 1 : 0; Application.targetFrameRate = VSync || FpsCap <= 0 ? -1 : FpsCap;
+        if (!vol) return; layers.RemoveAll(l => !l); foreach (var l in layers) l.antialiasingMode = q == 0 ? PostProcessLayer.Antialiasing.FastApproximateAntialiasing : PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing;
+        ao.enabled.Override(q > 0); ssr.enabled.Override(q >= 3); ssr.preset.Override(ScreenSpaceReflectionPreset.Medium); mb.enabled.Override(MotionBlur); bloom.fastMode.Override(q < 2); grade.postExposure.Override(.18f + (Brightness - 1) * 1.5f);
+    }
+
+    // ---------- distance limits ----------
+    const int Tiny = 12, Small = 13; static readonly float[] far = new float[32], shadowFar = new float[32];
+    /// Things that cannot be seen from afar get their own layers with a shorter drawing distance; the tiniest cast no shadow. Only scenery: nothing that moves, is picked up or has a collider of its own.
+    public static void Optimise(Transform world, Light sun)
+    {
+        int a = 0, b = 0, c = 0; foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            if (r.gameObject.layer != 0 || r.GetComponent<Collider>() || r.GetComponentInParent<Rigidbody>() || r.GetComponentInParent<Girl>() || r.GetComponentInParent<Assembly>() || r.GetComponentInParent<Carryable>()) continue; var s = r.bounds.size; float m = Mathf.Max(s.x, Mathf.Max(s.y, s.z)); if (m <= 0) continue;
+            if (m < .22f) { r.shadowCastingMode = ShadowCastingMode.Off; c++; } if (m < .55f) { r.gameObject.layer = Tiny; a++; } else if (m < 2.2f) { r.gameObject.layer = Small; b++; }
+        }
+        for (int i = 0; i < 32; i++) far[i] = shadowFar[i] = 0; far[Tiny] = 32; far[Small] = 110; shadowFar[Tiny] = 12; shadowFar[Small] = 38; if (sun) sun.layerShadowCullDistances = shadowFar; foreach (var l in layers) if (l) Limits(l.GetComponent<Camera>()); Debug.Log("[gfx] near-only objects: " + a + " tiny, " + b + " small, " + c + " without shadow");
+    }
+    static void Limits(Camera c) { c.layerCullDistances = far; c.layerCullSpherical = true; }
+
+    // ---------- interiors ----------
+    static readonly Vector4[] rMin = new Vector4[12], rMax = new Vector4[12], rFade = new Vector4[12]; static int rN;
+    public static void ClearRooms() { rN = 0; Shader.SetGlobalFloat("_RoomN", 0); }
+    /// Inside this world-space box the sky light is multiplied by 'ambient' (0..1). Make it reach the middle of the walls. zFade0 / zFade1: metres over which daylight reaches in from the -Z / +Z face (big for an open garage door, .12 for a wall).
+    public static void AddRoom(Vector3 min, Vector3 max, float ambient, float zFade0 = .12f, float zFade1 = .12f, float xFade = .12f)
+    {
+        if (rN >= 12) { Debug.LogWarning("too many rooms"); return; } rMin[rN] = new Vector4(min.x, min.y - .5f, min.z, ambient); rMax[rN] = max; rFade[rN] = new Vector4(xFade, .12f, zFade0, zFade1); rN++;
+        Shader.SetGlobalVectorArray("_RoomMin", rMin); Shader.SetGlobalVectorArray("_RoomMax", rMax); Shader.SetGlobalVectorArray("_RoomFade", rFade); Shader.SetGlobalFloat("_RoomN", rN);
+    }
+    public static bool Inside(Vector3 p) { for (int i = 0; i < rN; i++) if (p.x > rMin[i].x && p.y > rMin[i].y && p.z > rMin[i].z && p.x < rMax[i].x && p.y < rMax[i].y && p.z < rMax[i].z) return true; return false; }
+    /// Warmer evenings, cooler rain.
+    public static void Mood(float temperature, float saturation, float exposure) { if (!vol) return; grade.temperature.Override(temperature); grade.saturation.Override(saturation); grade.postExposure.Override(exposure + (Brightness - 1) * 1.5f); }
+    static readonly List<ReflectionProbe> probes = new List<ReflectionProbe>(); static int next;
+    /// Box-projected reflections for a room, or a whole area. Re-rendered now and then as the day passes (one at a time).
+    public static ReflectionProbe Probe(Vector3 centre, Vector3 size, int resolution = 128, bool box = true, int importance = 1)
+    {
+        var p = new GameObject("Probe").AddComponent<ReflectionProbe>(); p.transform.position = centre; p.size = size; p.boxProjection = box; p.importance = importance; p.mode = ReflectionProbeMode.Realtime; p.refreshMode = ReflectionProbeRefreshMode.ViaScripting; p.resolution = resolution; p.cullingMask = 1; p.nearClipPlane = .1f; p.farClipPlane = box ? 60 : 350; p.hdr = true; p.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces; p.shadowDistance = box ? 20 : 60; p.blendDistance = box ? .5f : 0; probes.Add(p); return p;
+    }
+    public static void ClearProbes() { probes.Clear(); }
+    public static void RefreshProbes(bool all = false) { probes.RemoveAll(p => !p); if (all) { foreach (var p in probes) p.RenderProbe(); return; } if (probes.Count > 0) probes[next++ % probes.Count].RenderProbe(); }
+
+    /// A real mirror picture: small camera rendered on demand. Call Render only while it can be seen.
+    public static Camera MirrorCam(string name, int w, int h, float fov, out RenderTexture rt)
+    {
+        rt = new RenderTexture(w, h, 16, RenderTextureFormat.DefaultHDR) { name = name, useMipMap = false }; var c = new GameObject(name).AddComponent<Camera>(); c.enabled = false; c.targetTexture = rt; c.fieldOfView = fov; c.nearClipPlane = .05f; c.farClipPlane = 220; c.renderingPath = RenderingPath.Forward; c.allowMSAA = false; c.allowHDR = true; c.useOcclusionCulling = false; return c;
+    }
+}

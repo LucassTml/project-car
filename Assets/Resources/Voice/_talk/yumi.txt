@@ -1,0 +1,66 @@
+%hi n*: Oi. Completa? Ou só quer conversar? Conversar é mais barato.
+%hi think*: Ah, é você. Pensei que era serviço.
+%bye n*: Tchau. Eu acenaria, mas é longe até o fim do braço.
+%idle n: Estou descansando do descanso. É outro descanso.
+%idle think: Não, eu sou a Yumi. A Yuki é a que se preocupa.
+%gift3 surprised*: Um travesseiro que se VESTE? ...Hana. Você me entende num nível profundo.
+%gift2 happy: Legal. Posso comer deitada? Legal.
+%gift1 n: Valeu. Põe ali. Mais perto. Isso.
+
+@yumi_s1!
+n: Oi. Tenho um pedido. É simples. Eu preciso dormir em pé.
+? Isso existe? {+1}
+  think: Cavalo faz. Eu tenho um diploma. Deveria conseguir.
+? Você precisa é de uma cama {+1}
+  n: A cama não cabe do lado da bomba. Eu medi. Fui até lá, medi, cansei.
+-
+happy: Existe um travesseiro de pescoço. Eu vi num sonho e depois na internet. Se você achar um, eu te devo uma.
+
+@yumi_s2!
+surprised: Chegou.
+nar: Yumi veste o travesseiro. Dorme por nove segundos exatos. Acorda descansadíssima.
+laugh*: Hana. Eu vi o futuro. Lá também tem fila.
+= item:cafe, add:g_travesseiro=-1
+happy: Toma, um café especial. Eu ganhei num sorteio. Eu não tomo. Atrapalha.
+
+@yumi_01
+think: Trinta e sete litros e meio a cinco e vinte e nove. Cento e noventa e oito e trinta e oito.
+? Você fez isso de cabeça?! {+1}
+  n: É mais rápido que levantar o braço para ver no visor.
+? Por que não trabalha com números? {+2}
+  shy*: Porque aí me dariam mais números. Assim me dão silêncio e cheiro de gasolina.
+
+@yumi_02
+n: Regra do posto: etanol no tanque da gasolina, tudo bem, o carro reclama. Diesel, não. Diesel ele chora.
+? Já aconteceu? {+1}
+  laugh: Terça. Eu avisei o moço. Com os olhos.
+? E o moço? {+1}
+  n: Olhou para mim. Eu olhei para ele. Era diesel. Foi um momento.
+
+@yumi_03 [h>=1]
+think: A Yuki acha que eu sou preguiçosa. Eu fico acordada até ela chegar em casa. Todo dia.
+? Ela sabe? {+2}
+  shy: Não. Eu finjo que estou dormindo quando ela abre a porta. Aí ela anda na ponta do pé. É fofo.
+? Vocês são muito fofas {+1}
+  n: Eu sei. Cansa.
+
+@yumi_04 [h>=1, moto]
+surprised: Você está de moto. Moto não tem banco reclinável. Você é corajosa.
+? Tem vento {+1}
+  happy: Vento é tipo um ventilador que não precisa ligar. Ok. Entendi o charme.
+? Quer uma carona? {+2}
+  think: Se eu puder ir deitada... Não pode? Então vou imaginar daqui.
+
+@yumi_05 [h>=2]
+think: Descobri uma coisa. Se eu trabalho direitinho por dez minutos, o chefe some por três horas.
+? Isso se chama reputação {+1}
+  laugh*: Isso se chama investimento.
+? Trabalha direitinho o dia inteiro {+0}
+  n: Hana. Eu estou te contando um segredo e você me responde com violência.
+
+@yumi_06 [h>=3]
+shy: Vou te contar porque você não conta para ninguém. Passei num concurso. De matemática. Nacional.
+? YUMI! {+2}
+  happy*: Shh. Tem prêmio. Vou comprar o forno novo da Yuki. Ela acha que foi sorteio.
+? E agora? {+2}
+  think: Agora eu vou tirar uma soneca. Depois, talvez, mudar o mundo. Nessa ordem.

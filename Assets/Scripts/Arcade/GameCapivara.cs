@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// "Capivara Espacial": vertical shooter. Waves of alien pigeons, dengue mosquitoes and flying coxinhas; a giant mosquito every five waves.
+public class GameCapivara : MiniGame
+{
+    public override string Id { get { return "capivara"; } } public override string Title { get { return "Capivara Espacial"; } } public override string Keys { get { return "[WASD] Voar (atira sozinha)   [Espaço] Bomba de laranja"; } } public override bool Portrait { get { return true; } } public override int TicketScale { get { return 420; } }
+    class En { public float x, y, vx, vy, t, hp, max, fire, x0, flash; public int k; public Spr a, b; } class Bul { public float x, y, vx, vy; public int k; } class Boom { public float x, y, t, s; } class Pw { public float x, y; public int k; }
+    readonly List<En> en = new List<En>(); readonly List<Bul> my = new List<Bul>(), foe = new List<Bul>(); readonly List<Boom> booms = new List<Boom>(); readonly List<Pw> pw = new List<Pw>(); float x, y, fire, inv, waveT, bombT, chainT, dead, shake; int lives, bombs, pow, wave, chain, shield, left; readonly float[] sx = new float[60], sy = new float[60];
+    public override void Begin() { en.Clear(); my.Clear(); foe.Clear(); booms.Clear(); pw.Clear(); pops.Clear(); x = 120; y = 270; lives = 3; bombs = 2; pow = 1; wave = 0; chain = 0; shield = 0; inv = 2; waveT = 1; dead = 0; bombT = 0; for (int i = 0; i < 60; i++) { sx[i] = R(0, 240); sy[i] = R(0, 320); } }
+    void Add(int k, float ex, float ey, float hp, float vx = 0, float vy = 0, float delay = 0) { var e = new En { k = k, x = ex, x0 = ex, y = ey, hp = hp, max = hp, vx = vx, vy = vy, t = -delay, fire = R(1, 3) }; string n = k == 0 ? "e_pombo" : k == 1 ? "e_mosq" : k == 2 ? "e_cox" : "boss"; e.a = Px.S(n + "0"); e.b = Px.S(n + "1"); en.Add(e); }
+    void Wave()
+    {
+        wave++; float hp = 1 + wave / 6; if (wave % 5 == 0) { Add(3, 120, -50, 70 + wave * 14); Pop_("ATENÇÃO: MOSQUITÃO!", 120, 120, Red); S("level"); return; } int f = (wave + Ri(0, 2)) % 4, n = 5 + Mathf.Min(6, wave / 2); Pop_("ONDA " + wave, 120, 110, White);
+        if (f == 0) for (int i = 0; i < n; i++) Add(0, 40 + i % 5 * 40, -20 - i / 5 * 30, hp, 0, 34 + wave, i * .15f); if (f == 1) for (int i = 0; i < n; i++) Add(1, i % 2 == 0 ? 20 : 220, -20, hp, 0, 60, i * .5f); if (f == 2) { for (int i = 0; i < 2 + wave / 4; i++) Add(2, 50 + i * 60 % 180, -24 - i * 20, hp * 4 + 2, (i % 2 * 2 - 1) * 34, 22); for (int i = 0; i < n / 2; i++) Add(0, 30 + i * 45, -90, hp, 0, 38, 1 + i * .2f); }
+        if (f == 3) for (int i = 0; i < n; i++) { Add(0, -20 - i * 26, 60 + i % 2 * 24, hp, 62 + wave * 2, 5, 0); if (i % 3 == 0) Add(1, 120, -30, hp, 0, 60, 1.5f + i * .4f); }
+    }
+    void Fire(float bx, float by, float ang, float sp, int k = 0) { foe.Add(new Bul { x = bx, y = by, vx = Mathf.Cos(ang) * sp, vy = Mathf.Sin(ang) * sp, k = k }); }
+    float Aim(float ex, float ey) { return Mathf.Atan2(y - ey, x - ex); }
+    void Kill(En e) { booms.Add(new Boom { x = e.x, y = e.y, s = e.k == 3 ? 3 : 1 }); S("boom", .7f); chain++; chainT = 2.2f; int m = Mathf.Min(8, 1 + chain / 6), v = new[] { 50, 80, 180, 3000 }[e.k] * m; score += v; if (e.k >= 2 || chain % 6 == 0) Pop_(v + (m > 1 ? " x" + m : ""), e.x, e.y, Yellow); if (e.k == 3) { for (int i = 0; i < 9; i++) booms.Add(new Boom { x = e.x + R(-40, 40), y = e.y + R(-30, 30), t = -i * .08f, s = 1.6f }); shake = .8f; foe.Clear(); pw.Add(new Pw { x = e.x, y = e.y, k = 3 }); pw.Add(new Pw { x = e.x + 24, y = e.y, k = 0 }); S("crash"); } else if (Ri(0, 100) < (e.k == 2 ? 45 : 8)) pw.Add(new Pw { x = e.x, y = e.y, k = Ri(0, 10) < 5 ? 0 : Ri(0, 2) + 1 }); }
+    public override void Step(float dt, Inp i)
+    {
+        for (int k = 0; k < 60; k++) { sy[k] += dt * (20 + k % 4 * 34); if (sy[k] > 320) { sy[k] = 0; sx[k] = R(0, 240); } } Pops(dt); shake -= dt; chainT -= dt; if (chainT <= 0) chain = 0; for (int k = 0; k < booms.Count; k++) { booms[k].t += dt; if (booms[k].t > .4f) booms.RemoveAt(k--); }
+        if (dead > 0) { dead -= dt; if (dead <= 0) { if (lives <= 0) { over = true; return; } x = 120; y = 285; inv = 2.4f; pow = Mathf.Max(1, pow - 1); } } else
+        {
+            float sp = 142; var v = new Vector2((i.r ? 1 : 0) - (i.l ? 1 : 0), (i.d ? 1 : 0) - (i.u ? 1 : 0)); if (v.sqrMagnitude > 1) v.Normalize(); x = Mathf.Clamp(x + v.x * sp * dt, 12, 228); y = Mathf.Clamp(y + v.y * sp * dt, 40, 300); inv -= dt; fire -= dt; if (fire <= 0 && en.Count > 0) { fire = .13f; S("shot", .35f); my.Add(new Bul { x = x - (pow > 1 ? 4 : 0), y = y - 18, vy = -330 }); if (pow > 1) my.Add(new Bul { x = x + 4, y = y - 18, vy = -330 }); if (pow > 2) { my.Add(new Bul { x = x - 9, y = y - 10, vx = -60, vy = -320, k = 1 }); my.Add(new Bul { x = x + 9, y = y - 10, vx = 60, vy = -320, k = 1 }); } if (pow > 3) { my.Add(new Bul { x = x - 12, y = y, vx = -130, vy = -290, k = 1 }); my.Add(new Bul { x = x + 12, y = y, vx = 130, vy = -290, k = 1 }); } }
+            if (i.aD && bombs > 0) { bombs--; bombT = .7f; foe.Clear(); shake = .5f; S("crash"); foreach (var e in en.ToArray()) { e.hp -= 14; if (e.hp <= 0) { en.Remove(e); Kill(e); } } }
+        }
+        bombT -= dt; if (en.Count == 0) { waveT -= dt; if (waveT <= 0) { Wave(); waveT = 1.1f; } }
+        for (int k = 0; k < en.Count; k++)
+        {
+            var e = en[k]; e.t += dt; if (e.t < 0) continue; e.flash -= dt; e.fire -= dt; float lv = Mathf.Min(1, wave / 20f);
+            if (e.k == 0) { e.y += e.vy * dt; e.x += e.vx * dt + (e.vx == 0 ? Mathf.Cos(e.t * 2.4f) * 50 * dt : 0); if (e.fire < 0 && e.y > 0 && e.y < 200) { e.fire = R(2.2f, 5) * (1.3f - lv * .6f); Fire(e.x, e.y + 8, Aim(e.x, e.y), 85 + lv * 60); } }
+            else if (e.k == 1) { if (e.t < 1.1f) { e.y += 70 * dt; e.x += Mathf.Sin(e.t * 9) * 60 * dt; } else { if (e.t - dt < 1.1f) { float a = Aim(e.x, e.y); e.vx = Mathf.Cos(a) * (130 + lv * 70); e.vy = Mathf.Sin(a) * (130 + lv * 70); } e.x += e.vx * dt; e.y += e.vy * dt; } }
+            else if (e.k == 2) { if (e.y < 60 + e.x0 % 40) e.y += e.vy * dt * 2; e.x += e.vx * dt; if (e.x < 20 || e.x > 220) e.vx = -e.vx; e.x = Mathf.Clamp(e.x, 20, 220); if (e.fire < 0) { e.fire = 2.3f - lv; for (int q = -1; q < 2; q++) Fire(e.x, e.y + 8, Aim(e.x, e.y) + q * .28f, 90 + lv * 50); } if (e.t > 16) e.y += 60 * dt; }
+            else { if (e.y < 66) e.y += 40 * dt; e.x = 120 + Mathf.Sin(e.t * .8f) * 62; if (e.fire < 0 && e.y > 50) { bool rage = e.hp < e.max * .45f; int m = (int)(e.t / 4) % 3; if (m == 0) { e.fire = rage ? .5f : .8f; for (int q = 0; q < 9; q++) Fire(e.x, e.y + 24, .35f + q * .305f, 82, 1); } else if (m == 1) { e.fire = .16f; Fire(e.x, e.y + 24, 1.57f + Mathf.Sin(e.t * 3.2f) * 1.1f, 118); } else { e.fire = rage ? .7f : 1.1f; for (int q = -2; q < 3; q++) Fire(e.x + q * 14, e.y + 20, Aim(e.x, e.y) + q * .12f, 120); } } }
+            if (e.y > 350 || e.x < -300 || e.x > 290 && e.vx > 0) { en.RemoveAt(k--); continue; } float w = e.k == 3 ? 30 : 11; if (dead <= 0 && inv <= 0 && Mathf.Abs(e.x - x) < w + 5 && Mathf.Abs(e.y - y) < w + 7) { Hurt(); if (e.k < 3) { en.RemoveAt(k--); Kill(e); } }
+        }
+        for (int k = 0; k < my.Count; k++) { var b = my[k]; b.x += b.vx * dt; b.y += b.vy * dt; if (b.y < -10) { my.RemoveAt(k--); continue; } for (int q = 0; q < en.Count; q++) { var e = en[q]; if (e.t < 0) continue; float w = e.k == 3 ? 24 : 11; if (Mathf.Abs(e.x - b.x) < w && Mathf.Abs(e.y - b.y) < w) { e.hp -= b.k == 0 ? 1 : .7f; e.flash = .05f; my.RemoveAt(k--); if (e.hp <= 0) { en.RemoveAt(q); Kill(e); } break; } } }
+        for (int k = 0; k < foe.Count; k++) { var b = foe[k]; b.x += b.vx * dt; b.y += b.vy * dt; if (b.y > 330 || b.y < -20 || b.x < -10 || b.x > 250) { foe.RemoveAt(k--); continue; } if (dead <= 0 && inv <= 0 && (b.x - x) * (b.x - x) + (b.y - y) * (b.y - y) < 42) { foe.RemoveAt(k--); Hurt(); } }
+        for (int k = 0; k < pw.Count; k++) { var q = pw[k]; q.y += 46 * dt; if (Mathf.Abs(q.x - x) < 18 && Mathf.Abs(q.y - y) < 22 && dead <= 0) { S("power"); if (q.k == 0) { pow = Mathf.Min(4, pow + 1); Pop_("PODER!", x, y - 24, Red); } else if (q.k == 1) { shield = 1; Pop_("ESCUDO!", x, y - 24, Cyan); } else if (q.k == 2) { bombs = Mathf.Min(5, bombs + 1); Pop_("+BOMBA", x, y - 24, Yellow); } else { lives++; Pop_("+VIDA", x, y - 24, Green); } score += 100; pw.RemoveAt(k--); } else if (q.y > 330) pw.RemoveAt(k--); }
+    }
+    void Hurt() { if (shield > 0) { shield = 0; inv = 1.2f; S("hit"); shake = .2f; return; } lives--; dead = 1.1f; shake = .5f; chain = 0; S("die"); booms.Add(new Boom { x = x, y = y, s = 2 }); }
+    static readonly Spr s0 = Px.S("ship0"), s1 = Px.S("ship1"); static readonly Spr[] bm = { Px.S("boom0"), Px.S("boom1"), Px.S("boom2"), Px.S("boom3"), Px.S("boom4") }, pi = { Px.S("u_p"), Px.S("u_s"), Px.S("u_b"), Px.S("u_1") };
+    public override void Render()
+    {
+        p.Grad(0, p.H, Px.C("0a0620"), wave / 5 % 2 == 0 ? Px.C("2a1458") : Px.C("0c3048")); for (int i = 0; i < 60; i++) p.Rect((int)sx[i], (int)sy[i], 1, 1 + i % 4, i % 7 == 0 ? Px.C("ffb0e0") : new Color32(200, 220, 255, (byte)(90 + i % 4 * 50))); p.Disc(196, 60 + Mathf.Repeat(t * 2, 400), 26, Px.C("4a2a7a")); p.Disc(190, 54 + Mathf.Repeat(t * 2, 400), 20, Px.C("6a3a9a")); int jx = shake > 0 ? Ri(-3, 4) : 0;
+        foreach (var q in pw) p.Mid(pi[q.k], q.x, q.y + Mathf.Sin(t * 6) * 2); foreach (var b in my) { if (b.k == 0) { p.Rect((int)b.x - 1 + jx, (int)b.y - 5, 3, 10, Yellow); p.Rect((int)b.x + jx, (int)b.y - 4, 1, 8, White); } else p.Rect((int)b.x - 1 + jx, (int)b.y - 3, 2, 6, Cyan); }
+        foreach (var e in en) if (e.t >= 0) { p.Mid(Mathf.Repeat(e.t * 9, 1) < .5f ? e.a : e.b, e.x + jx, e.y, false, e.flash > 0 ? White : (Color32?)null); if (e.k == 3) { p.Rect(30, 24, 180, 6, Dark); p.Rect(31, 25, (int)(178 * e.hp / e.max), 4, Red); } }
+        if (dead <= 0 && !(inv > 0 && Mathf.Repeat(t * 10, 1) < .4f)) { p.Mid(Mathf.Repeat(t * 12, 1) < .5f ? s0 : s1, x + jx, y); if (shield > 0) p.Ring(x, y, 23, 2, Cyan); } foreach (var b in foe) { p.Disc(b.x + jx, b.y, b.k == 1 ? 4 : 3, Red); p.Disc(b.x + jx, b.y, b.k == 1 ? 2 : 1, White); }
+        foreach (var b in booms) if (b.t >= 0) { var s = bm[Mathf.Min(4, (int)(b.t / .08f))]; p.Rot(s, b.x + jx, b.y, b.x, b.s); } if (bombT > 0) { p.Ring(x, y, (1 - bombT / .7f) * 260, 10, Px.C("ff9a2e")); if (bombT > .5f) p.Rect(0, 0, p.W, p.H, new Color32(255, 230, 180, 110)); }
+        p.Rect(0, 0, p.W, 20, new Color32(10, 4, 24, 170)); p.Text(score + "", 6, 3, Yellow); if (chain > 5) p.Text("x" + Mathf.Min(8, 1 + chain / 6), 120, 3, Cyan, 0, 1); for (int i = 0; i < lives; i++) p.Draw("i_heart", 226 - i * 13, 4); for (int i = 0; i < bombs; i++) p.Disc(10 + i * 11, 310, 4, Px.C("ff9a2e")); DrawPops();
+    }
+    public override Inp Bot()
+    {
+        float best = -1e9f, bx = x, by = y; for (int k = 0; k < 9; k++) { float nx = Mathf.Clamp(x + (k % 3 - 1) * 26, 14, 226), ny = Mathf.Clamp(y + (k / 3 - 1) * 22, 150, 298); float s = -Mathf.Abs(ny - 275) * .02f; foreach (var b in foe) { float d = (b.x + b.vx * .22f - nx) * (b.x + b.vx * .22f - nx) + (b.y + b.vy * .22f - ny) * (b.y + b.vy * .22f - ny); if (d < 1000) s -= (1000 - d) * .02f; } float close = 999; foreach (var e in en) { if (e.t < 0) continue; float d = Mathf.Abs(e.x - nx); if (e.y < ny && d < close) close = d; float q = d * d + (e.y - ny) * (e.y - ny); if (q < 1800) s -= 30; } s -= close * .05f; foreach (var q in pw) s -= Mathf.Min(60, Mathf.Abs(q.x - nx) + Mathf.Abs(q.y - ny)) * .06f; if (s > best) { best = s; bx = nx; by = ny; } } return new Inp { l = bx < x - 2, r = bx > x + 2, u = by < y - 2, d = by > y + 2, aD = foe.Count > 24 };
+    }
+}

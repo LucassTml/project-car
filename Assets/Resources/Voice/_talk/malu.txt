@@ -1,0 +1,135 @@
+%hi fun*: Player 2 entrou no jogo! E aí, Hana!
+%hi happy*: Bem-vinda ao fliperama! Aqui dentro são sempre três da tarde!
+%hi fun*: Que tal uma ficha? A primeira é por conta da casa. A segunda é por conta da sua teimosia.
+%bye fun*: Salva o progresso antes de sair, hein!
+%bye happy: Até o próximo continue!
+%idle fun: Estou trocando o botão da máquina quatro. Alguém apertou com emoção demais.
+%idle think: Se a vida tivesse tela de pausa, metade dos problemas virava lanche.
+%gift3 surprised*: Um cartucho de dezesseis bits?! LACRADO?! Eu preciso sentar. Eu estou sentada. Preciso sentar mais!
+%gift2 happy: Item raro adquirido! Vai direto para a vitrine!
+%gift1 fun: Mais um para o inventário! Valeu, player 2!
+
+@malu_s1!
+surprised*: HANA! Não posso soltar o controle! Fase noventa e oito! Seis horas! Preciso de um pastel ou eu desmaio em pixel!
+? Pausa o jogo {+0}
+  sad: Ele é de 1986! Pausa não tinha sido inventada!
+? Qual sabor? {+1}
+  happy*: Queijo! O especial da Yuki! Vai, vai, vai, eu tenho três vidas e uma delas é a minha!
+-
+fun: E corre! O chefão tem um chapéu e eu não confio em chapéu!
+
+@malu_s2!
+surprised*: Eu sinto o cheiro! Põe na minha boca! Do lado esquerdo, o direito está mirando!
+nar: Você alimenta uma adulta com pastel enquanto ela derrota um dragão. Um dia normal.
+laugh*: FASE NOVENTA E NOVE! Fui eu, o pastel e você! Trabalho em equipe!
+? Que lindo e que nojento {+1}
+  laugh: É a definição de fliperama!
+? E a fase cem? {+1}
+  sad: Não tem fase cem. Aparece "OBRIGADO" escrito errado. Eu chorei mesmo assim.
+-
+happy: Toma, fichas douradas. Só cinco pessoas têm. Duas são o Caramelo.
+
+@malu_s3!
+think: Vem cá, olha a máquina do fundo. Era do meu pai. A primeira do salão.
+nar: Na tela de recordes, desde 1987, a primeira linha diz: TNK. 41.200.
+? TNK... Tanaka?! {+2}
+  surprised*: O quê?! O recordista misterioso é o SEU AVÔ?! Eu tentei bater esse homem a vida inteira!
+? Quem é TNK? {+1}
+  think: Ninguém sabe! Meu pai só dizia: "um japonês de mão firme que nunca pediu troco". ...Espera. Tanaka. TNK!
+-
+fun: Você PRECISA colocar o seu nome aí embaixo. Faz mais de mil pontos em qualquer máquina e volta aqui.
+
+@malu_s4!
+happy*: Eu vi! Eu vi na tela! Você fez pontos! Muitos! Alguns de propósito!
+? Agora são dois Tanaka na tela {+2}
+  sad: Meu pai ia adorar isso. Ele dizia que máquina de fliperama é um álbum de família com botão.
+? Ainda vou bater o Vovô {+2}
+  laugh*: Fala isso para ele! Aposto que ele larga o mar e volta correndo só para defender o título!
+
+@malu_01
+fun: Pergunta séria: velocidade ou pulo duplo?
+? Velocidade {+1}
+  happy: Clássica! Impulsiva! Boa em reta, péssima em plataforma!
+? Pulo duplo {+1}
+  happy*: Estrategista! Eu sabia! Dá para ver pelo jeito que você organiza as chaves!
+? Vida extra {+2}
+  surprised: Ninguém escolhe vida extra! Isso é tão... maduro!
+
+@malu_02
+think: Cada máquina aqui tem uma mania. A sete só liga se você der bom dia.
+? E você dá? {+1}
+  laugh*: Todo dia! Uma vez esqueci e ela deu tela azul. Ela nem TEM tela azul!
+? Isso é mau contato {+1}
+  fun: Claro que é. Mas eu dou bom dia para o mau contato. É educação.
+
+@malu_03 [day>=2]
+fun: Qual foi o seu primeiro jogo?
+? De corrida, óbvio {+1}
+  laugh: Óbvio! Aposto que você parava no box para olhar o motor!
+? Quebra-cabeça {+1}
+  happy: Peças e encaixes. Você já era mecânica e não sabia!
+? Eu brincava de desmontar rádio {+2}
+  happy*: Modo hardcore. Sem salvar, sem tutorial, com choque elétrico de verdade!
+
+@malu_04 [h>=1]
+sad: O fliperama era do meu pai. Ele passava pano nas telas cantando. Eu achava que ele era dono do futuro.
+? Você cuida bem dele {+2, set:malu_pai}
+  sad*: Quando ele se foi, queriam vender tudo para sucata. Eu fechei a porta e joguei a noite inteira. De manhã eu abri.
+? Ele deixou um recorde? {+1, set:malu_pai}
+  happy: Em todas. PAI. Três letras certinhas. Eu nunca apago.
+
+@malu_05 [h>=1]
+think: Já pensou se as pessoas tivessem barra de vida em cima da cabeça?
+? Eu ia viver no vermelho {+1}
+  surprised: Hana! Come alguma coisa! Toma, um pirulito. Mais dez de energia.
+? Eu ia ajudar quem estivesse baixo {+2}
+  shy*: ...Classe curandeira. Você é uma curandeira com chave de boca. É a melhor classe.
+
+@malu_06 [h>=1, arcades>=2]
+fun: Eu vi você jogando. Você inclina o corpo inteiro na curva!
+? Ajuda! {+2}
+  laugh*: Ajuda MUITO! Quem não inclina não tem alma!
+? Não inclino nada {+0}
+  fun: Tem gravação da câmera de segurança. Eu assisto quando estou triste.
+
+@malu_07 [h>=2]
+think: Um cara veio aqui oferecer dinheiro para eu trocar tudo por máquina de aposta.
+? E você? {+1}
+  angry*: Eu pus uma ficha na mão dele e disse: "joga uma partida". Ele perdeu na primeira fase. Foi embora entendendo.
+? Era o Kenji? {+1}
+  laugh: O Kenji? Não! O Kenji vem às quintas jogar corrida! De óculos escuros! Achando que eu não reconheço!
+
+@malu_08 [h>=2]
+happy: Consegui uma peça para a máquina três. Só existiam duas no mundo. A outra está num museu.
+? E o museu? {+1}
+  laugh*: O museu não sabe jogar. Eu ganho por atividade.
+? Precisa de solda? {+2}
+  happy: Você solda?! Player 2, você acabou de desbloquear o porão!
+
+@malu_09 [h>=2, night]
+fun: À noite, depois que fecha, eu desligo a luz e deixo só as telas. Parece aquário.
+? Posso ver? {+2}
+  happy*: Senta aqui no chão. Escuta. Dezesseis musiquinhas ao mesmo tempo. É a minha orquestra.
+? Conta de luz alta, hein {+1}
+  sad: O verdadeiro chefão final.
+
+@malu_10 [h>=3]
+shy: Eu estou fazendo um jogo. Escondida. Faz quatro anos.
+? Sobre o quê?! {+2, set:malu_jogo}
+  shy*: Uma menina que conserta coisas numa cidade pequena. Eu comecei antes de você chegar, juro!
+? Me deixa testar {+2, set:malu_jogo}
+  happy*: Você vai achar quarenta erros. Vai ser a melhor tarde da minha vida.
+
+@malu_11 [h>=3, malu_jogo]
+think: No meu jogo tem um cachorro caramelo que ajuda a protagonista. Mas ele é muito forte.
+? Tira os poderes dele {+1}
+  sad: Tentei. Ele voltou sozinho. Eu nem programei isso.
+? Deixa. É realista {+2}
+  laugh*: É, né? Cachorro caramelo é código divino.
+
+@malu_12 [h>=4]
+happy*: Coloquei uma máquina nova no salão. Só tem um jogo. O meu.
+? VOCÊ TERMINOU?! {+3}
+  sad*: A primeira ficha eu guardei para o meu pai. A segunda é sua. Joga?
+? Qual o nome? {+2}
+  shy*: "Oficina". Só isso. A tela de título tem uma porta de correr. E uma luz acesa.

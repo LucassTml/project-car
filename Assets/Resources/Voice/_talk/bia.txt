@@ -1,0 +1,52 @@
+%hi happy*: Fala, camisa dez! Vai ter jogo hoje?
+%hi fun*: Hana! Passa a bola! Quer dizer, oi!
+%bye happy*: Falou, craque! Joga bonito!
+%idle fun: Estou contando embaixadinha. Oitocentas e... ah, você me desconcentrou!
+%idle think: O juiz errou ontem. Eu era o juiz. Mas errou.
+%gift3 surprised*: Cadarço cromado?! Agora o pênalti não entra, ele DESFILA!
+%gift2 happy: Olha o passe açucarado! Obrigada!
+%gift1 happy: Valeu, artilheira do carinho!
+
+@bia_01
+fun: Hana, treino rápido! Pênalti decisivo. Canto direito, esquerdo ou cavadinha?
+? Canto direito {+1}
+  think: O goleiro pulou... pro outro lado! GOOOL! Frieza de mecânica!
+? Canto esquerdo {+1}
+  sad: Bateu na trave! E entrou! Ai, meu coração! GOOOL!
+? Cavadinha {+2}
+  surprised*: Cavadinha numa FINAL?! Você é louca! Está convocada!
+
+@bia_02
+think: Time bom é igual motor: se um cilindro não corre, os outros três se matam.
+? E quem é a vela do time? {+1}
+  laugh*: A Neide! Baixinha, quente, e quando falha todo mundo treme!
+? Você daria uma ótima mecânica {+2}
+  happy: Só se tiver torcida! Troca de óleo com torcida!
+
+@bia_03 [h>=1, job_s02]
+happy: O carro do time anda tão bem que agora a gente chega antes do adversário! Ficamos sem graça, esperando!
+? Leva um baralho {+1}
+  laugh: Levamos! A Neide rouba no truco! Já temos rivalidade interna!
+? Chegar cedo também intimida {+1}
+  happy: Boa! Vou mandar aquecer com cara de brava!
+
+@bia_04 [h>=1]
+sad: Eu fiz teste num time grande, sabia? Com dezessete anos. Não passei.
+? Eles perderam {+2}
+  shy: Chorei uma semana. Depois montei o meu time. Hoje tem vinte e duas meninas. Ninguém faz teste. Entra quem quer.
+? E você tentou de novo? {+1}
+  think: Tentei outra coisa. Montei um time onde ninguém é cortada. Ganhamos menos. Rimos mais.
+
+@bia_05 [h>=2]
+happy: Uma das minhas meninas foi chamada pra base da capital! Chamada! Com carta e tudo!
+? Você deve estar orgulhosa {+2}
+  sad*: Eu dei a minha chuteira da sorte pra ela. Ficou grande. Ela disse que cresce até lá.
+? Já imaginou ela na televisão? {+1}
+  happy: Já! E eu gritando para a tela, corrigindo a cobrança de lateral!
+
+@bia_06 [h>=3, golruns]
+fun: Ideia: o Gol vira o carro oficial do time! GOL, Hana! O nome já é a torcida pronta!
+? Fechado! {+2}
+  laugh*: Eu sabia! Toda vez que alguém perguntar qual o carro a gente grita! GOOOOL!
+? Só se eu puder jogar {+2}
+  happy: Você entra no segundo tempo! Quando o ônibus quebrar!

@@ -1,0 +1,140 @@
+%hi n*: Srta. Tanaka. Pontual como um motor carburado.
+%hi think*: Cuidado com a pintura. Encerei hoje. [!done=c3b]
+%hi happy*: Hana. Que bom te ver. Não, eu não ensaiei isso. [done=c3b]
+%bye n*: Passar bem. E leve um guarda-chuva, meu relógio diz que vai chover.
+%bye happy: Até sexta. Eu levo o pão. [done=c3b]
+%idle n: Estou esperando um cliente. Ele está três minutos atrasado. Eu estou calmo. Muito calmo.
+%idle think: Já reparou que todo buraco desta rua tem exatamente o tamanho da minha roda?
+%gift3 surprised*: Este disco... Meu pai tinha um igual. Não diga nada. Só... obrigado.
+%gift2 shy: Para mim? Não é meu aniversário. É? Não. Bem. Aceito.
+%gift1 n: Agradeço. Vou declarar no imposto.
+
+@kenji_q1!
+n*: Hana Tanaka. Kenji Yamada, da Yamada Performance. Bela porta. Pena que está caindo.
+hana: Ela não está caindo, ela é de correr.
+think: Vou ser direto: quero comprar o terreno. Oitenta mil reais. Vai virar um centro automotivo com ar-condicionado e máquina de cappuccino.
+? Não está à venda {+1}
+  n*: Todos dizem isso na primeira vez. Eu respeito a tradição.
+? O cappuccino é bom? {+1}
+  surprised: É... é ótimo, na verdade. Você está mudando de assunto. Isso é uma técnica?
+? Oitenta mil? Só a poeira vale isso {+1}
+  laugh*: Rá! ...Não anote que eu ri.
+-
+n: Há um detalhe. O imóvel deve quinze mil de IPTU. Se não for pago, vai a leilão, e em leilão eu sou muito bom.
+think: Não me leve a mal. Seu avô e a minha família têm uma história antiga. Digamos que este terreno me deve uma resposta.
+
+@kenji_q2!
+n: Você está séria. Veio aceitar a proposta?
+hana: Vim te mostrar uma fita. É do meu avô. É sobre o seu pai, e 1989.
+sad*: Meu pai disse que o seu tocou no carro dele na última volta. Que foi por inveja. Ele repetiu isso a vida inteira.
+nar: Kenji escuta a fita inteira, em pé, sem piscar. O barulho da rua parece mais baixo.
+sad*: Ele parou. Ele estava ganhando... e parou. As mãos dele...
+? Ele não quis que seu pai passasse vergonha {+3, set:kenji_pai}
+  sad*: Trinta anos com raiva do homem que tirou meu pai do fogo. E ele deixou. Ele deixou a gente ter raiva.
+? Eu também não sabia. Descobri hoje {+3, set:kenji_pai}
+  sad: Então somos dois netos e filhos de homens teimosos demais para conversar.
+? Quer um café? Coado {+3, set:kenji_pai, set:kenji_cafe}
+  shy: ...Quero. Sem máquina. Com açúcar. Muito.
+-
+n*: Eu retiro a proposta. A oficina fica onde está. E, Hana... quando ele voltar, eu preciso falar com ele.
+
+@kenji_q3!
+happy: Soube que você vai correr com o Gol. Ele tem noventa e seis cavalos. O meu tem duzentos e oitenta e seis.
+? O meu tem história {+2}
+  laugh*: O meu tem ar-condicionado. Vai ser uma corrida justa.
+? Está com medo? {+2}
+  think: Pavor. A Aya disse que você freia tarde. Ninguém freia tarde com aquele carro. Ninguém normal.
+? Torce por mim? {+2}
+  shy*: Oficialmente, não. Extraoficialmente, eu mandei fazer uma faixa.
+-
+n*: Vença, Hana. Meu pai ia gostar de ver um Tanaka cruzar aquela linha. Agora eu sei disso.
+
+@kenji_01
+n: Você conserta carros de cinco mil reais. Não acha um desperdício?
+? O dono não acha {+1}
+  think: ...Touché. Detesto quando a resposta é curta.
+? E você vende roda de dez mil {+1}
+  n: Vendo sonho com aro dezoito. É diferente. Um pouco.
+? Todo carro merece {+1}
+  n: Frase de caneca. Mas uma caneca bonita, admito.
+
+@kenji_02
+think: Meu M3 tem dois mil itens de manutenção. Eu sei todos. Em ordem alfabética.
+? Qual é o primeiro? {+1}
+  happy*: Abraçadeira. Ninguém nunca perguntou. Obrigado.
+? Isso é preocupante {+0}
+  n: Isso é um hobby. Preocupante é quem não confere o nível do óleo.
+
+@kenji_03 [day>=3]
+n: Passei em frente à sua oficina ontem à noite. A luz estava acesa às duas da manhã.
+? Estava me espionando? {+0}
+  think: Eu estava voltando de uma reunião. De negócios. Num karaokê.
+? Tinha um motor me esperando {+1}
+  think: Eu conheço essa hora. É quando o motor finalmente fala a verdade.
+? Karaokê? {+1, set:kenji_canta}
+  shy: Eu não disse karaokê. Você ouviu karaokê. Esqueça karaokê.
+
+@kenji_04 [day>=4]
+fun: Meus sócios querem trocar o nome da loja para "KY Motorsport Experience".
+? Horrível {+1}
+  laugh*: Obrigado! Eu precisava que alguém dissesse em voz alta!
+? E você quer o quê? {+1}
+  think: Oficina Yamada. Simples. Como era a do meu pai.
+-
+n: Não conte que eu disse isso. Eles me pagam para gostar de inglês.
+
+@kenji_05 [h>=1]
+think: Quando eu era criança, desenhava carros na aula da Dona Tereza. Ela nunca tomou o caderno.
+? Você ainda desenha? {+2}
+  sad: Agora eu assino. É parecido, só que sem cor.
+? Desenha um para mim {+2, set:kenji_desenho}
+  shy*: Está bem. Mas é só um rascunho. Não emoldure. ...Se quiser, a moldura preta combina.
+
+@kenji_06 [h>=1, job_s19]
+n: Você apertou as minhas rodas com cento e dez newton-metro. Exatos. Eu conferi.
+? Eu também conferi {+2}
+  happy*: Duas pessoas que conferem. Quase um clube.
+? Você desconfia de todo mundo? {+1}
+  think: Desconfio de parafusos. As pessoas eu deixo para depois.
+
+@kenji_07 [h>=2]
+sad: Meu pai nunca riu falando de corrida. Nem uma vez. Eu achava que correr era triste.
+? E por que você corre? {+2, set:kenji_pai}
+  think: Para ver se era. Não é. Então eu não entendo a cara dele. Nunca entendi.
+? E o que ele dizia? {+1, set:kenji_pai}
+  sad: "Nunca confie num Tanaka." Olha a ironia: eu confio o meu M3 a você.
+
+@kenji_08 [h>=2, night]
+shy*: Hana. Você tem café? De verdade? Coado?
+? Tenho. Mas e a sua máquina? {+2, set:kenji_cafe}
+  sad: Ela faz um barulho de avião e um café de escritório. Eu fujo. Meus sócios acham que eu medito.
+? Entra aí, sem gravata {+2, set:kenji_cafe}
+  happy*: Sem gravata eu fico estranho. ...Está bem. Fico estranho.
+
+@kenji_09 [h>=2, done=c3b]
+think: Eu fui falar com o meu pai. Mostrei a fita.
+? E ele? {+2}
+  sad*: Ficou calado uma hora. Depois disse: "ele me tirou pelo cinto, e o cinto estava pegando fogo". E chorou. Eu nunca tinha visto.
+? Você está bem? {+3}
+  sad: Estou mais leve. É esquisito. Achei que raiva era uma coluna. Era só uma mochila.
+
+@kenji_10 [done=c3b, h>=2]
+happy: Mudei os planos do centro automotivo. Vai ser do outro lado da avenida. E vai ter uma escola.
+? Escola de quê? {+2}
+  happy*: De mecânica. Gratuita. A Íris já se inscreveu. Três vezes, para garantir.
+? Com cappuccino? {+1}
+  laugh*: Com café coado. Aprendi a lição.
+
+@kenji_11 [h>=3, done=c3b]
+think: Preciso de uma professora aos sábados. Alguém que explique torque sem dar sono.
+? Eu?! {+2, set:kenji_escola}
+  happy*: Você. Paga mal, o ar-condicionado funciona, e a primeira fila é da Dona Tereza. Ela já avisou.
+? Chama a Akemi também {+3, set:kenji_escola}
+  surprised: Ela me dá medo. ...Por isso mesmo. Ótima ideia.
+
+@kenji_12 [h>=4, done=c3b]
+shy*: Você perguntou uma vez do karaokê.
+? Eu sabia! {+2}
+  laugh*: Sexta-feira. Bar do Osmar. Eu canto "Evidências". Ninguém sai ileso.
+? A gente vai em turma {+3}
+  happy: Em turma. Certo. Eu nunca fui a lugar nenhum "em turma". Tem que confirmar por e-mail?

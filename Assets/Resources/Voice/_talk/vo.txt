@@ -1,0 +1,89 @@
+@vo_carta1!
+n*: Hana. Se você está lendo isto, é porque achou a chave embaixo do vaso. Eu sabia que você ia olhar embaixo do vaso.
+n*: Fui ver o mar. Não se preocupe, eu levei casaco.
+happy*: A oficina é sua. O Gol também, só que ele está um pouco desmontado. Não conserte com pressa. Pressa é a mãe do parafuso que sobra.
+n*: A vizinhança é boa. Deixe que ela te ensine o resto. Com amor, e um pouco de graxa, Vovô.
+hana: Um POUCO desmontado, Vovô?
+= diary:carta1
+
+@vo_fita1!
+nar: Clique. Um chiado. Uma chaleira ao fundo. Depois, a voz dele.
+n*: Alô? Está gravando? A luzinha acendeu. Bom. Oi, Hana.
+happy*: Se a Rafa achou esta fita, é porque ela finalmente limpou a borracharia. Dê um pastel para ela.
+think*: Motor é conversa, minha neta. A gente pergunta, ele responde. Quem só fala, quebra a peça.
+n*: Tem uma coisa que eu nunca te contei. Antes de consertar, eu corria. De verdade. Num Opala amarelo. Número vinte e sete.
+fun*: Pergunte ao Tião. Ele guarda tudo. Até o que devia esquecer.
+hana: O Vovô... corria?!
+= diary:fita1
+
+@vo_fita2!
+n*: Fita dois. A chaleira queimou, então hoje é água.
+happy*: Copa da Serra, 1989. Eu, o Tião no box, e a Sakura fazendo a conta do que a gente não tinha.
+n*: O carro era feio e honesto. Na última volta a gente estava em primeiro.
+sad*: Eu não terminei aquela corrida. Todo mundo quis saber por quê. Eu disse que foi o carro. Foi a única vez que eu menti sobre um motor.
+hana: Então por que ele parou?
+= diary:fita2, diary:foto89
+
+@vo_fita3!
+n*: Esta é difícil de gravar. Já apaguei três vezes.
+sad*: As minhas mãos tremem, Hana. Faz tempo. Começou pequeno. Eu escondia no bolso, você deve ter reparado.
+sad*: Um dia eu não consegui segurar o torquímetro. Fiquei olhando para ele no chão. E pensei: se ela me vir assim, vai ficar aqui por pena.
+n*: Eu não queria a sua pena. Eu queria a sua vontade. Então eu fui embora, para você poder escolher.
+sad*: Talvez eu tenha errado. Velho também espana rosca.
+hana: ...Vovô bobo.
+= diary:fita3
+
+@vo_fita4!
+n*: Última fita. Senta, menina.
+n*: Última volta. Eu na frente, o Takeshi Yamada atrás de mim. Meu amigo. Meu melhor amigo. Ele errou a curva da caixa d'água.
+sad*: Pegou fogo. O pessoal estava longe. Eu olhei para a bandeira, olhei para o retrovisor... e pisei no freio.
+n*: Puxei ele pelo cinto. A corrida acabou sem mim, e tudo bem. Fogo não espera bandeira.
+sad*: Depois ele contou outra história, e eu deixei. O homem já tinha perdido o carro. Não precisava perder o orgulho também.
+happy*: Se o filho dele aparecer, trate bem. Ele desenha bonito.
+= diary:fita4
+
+@vo_fone1!
+n*: Alô? Hana? É o Vovô. A Tereza me ligou aos gritos. Eu pus o telefone longe do ouvido e ainda ouvi.
+hana: Vovô! O Gol! Ele pegou!
+? Escuta só! {+0}
+  nar: Você encosta o telefone no motor. Do outro lado, um silêncio comprido, com barulho de onda.
+? Por que você foi embora desse jeito? {+0}
+  sad*: Porque eu sou bom com motor e ruim com despedida. Desculpa, minha neta.
+? Volta para casa {+0}
+  sad*: Ainda não. Deixa eu merecer o caminho. Mas agora eu tenho para onde voltar.
+-
+happy*: O segundo cilindro está um tiquinho atrasado. ...Está perfeito, Hana. Está perfeito.
+nar: Ele desligou rápido demais. Você sabe por quê.
+= diary:fone1
+
+@vo_fone2!
+happy*: Alô, campeã! A Sakura me contou. A Tereza me contou. O Kenji me contou. O Caramelo só não contou porque não tem telefone.
+hana: Vovô! Que barulho é esse?
+fun*: É um motor de popa. Um pescador trouxe ontem. Eu disse que estava aposentado. Aí ele disse que era "só uma coisinha".
+? Vovô, vem ver a taça {+0}
+  sad*: Eu vou. As mãos tremem do mesmo jeito aqui e aí. Pelo menos aí tem quem segure o parafuso.
+? O Kenji quer falar com você {+0}
+  sad*: Eu sei. Ele ligou. Ficamos os dois calados uns dez minutos. Foi uma ótima conversa.
+-
+n*: Tem um carro amarelo que eu queria ouvir mais uma vez. A Sakura sabe onde está. Você faz isso por mim?
+? Só se você vier buscar {+0}
+  laugh*: Negociando com o próprio avô! Combinado. Ponha café no fogo, menina.
+? Faço. E você vem buscar {+0}
+  happy*: Então está combinado. Ponha café no fogo. Do bom, o de trás da lata de óleo.
+
+@vo_fim1!
+nar: Ele está menor do que na sua lembrança. O chapéu é o mesmo. As mãos estão no bolso.
+happy*: Com licença, moça. Meu carro está fazendo um barulho estranho. Será que tem alguém bom aqui?
+? Vovô... {+0}
+  sad*: Oi, minha neta. Desculpa a demora. Tinha trânsito. Uns dois anos de trânsito.
+? A dona é ótima, mas cobra caro {+0}
+  laugh*: Puxou à Sakura! Eu pago em café e em história. Tenho muita das duas coisas.
+? Você está atrasado {+0}
+  sad*: Estou. É o defeito mais velho que eu tenho. Não achei peça.
+-
+nar: Ele tira as mãos do bolso. Elas tremem. Você põe o torquímetro nelas e segura junto.
+n*: O Opala, o Gol, o Azulão da Tereza... Você consertou a rua inteira, Hana.
+hana: Foi a rua que me consertou, Vovô.
+sad*: Eu achei que estava te deixando uma oficina. Você é que me devolveu uma casa.
+happy*: Bom. Chega de choro, que lágrima enferruja. Quem é o próximo cliente?
+= diary:fim, set:vo_home

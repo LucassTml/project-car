@@ -1,0 +1,170 @@
+%hi happy*: Bom dia, minha filha! Já tomou café? Não minta, eu fui professora. [morning]
+%hi happy*: Hana, querida! O Azulão mandou lembranças.
+%hi fun*: Olha ela! A doutora dos motores! [jobs>=6]
+%bye happy*: Vai com Deus e com o cinto de segurança!
+%bye happy: Leva um bolinho. Leva dois. Você está magrinha.
+%idle fun: Estou só olhando a rua. É a minha novela, e o elenco é ótimo.
+%idle think: Hoje o joelho disse que vai chover. O joelho erra menos que o jornal.
+%idle happy: Ensinei a tabuada para metade dessa cidade. A outra metade usa calculadora.
+%gift3 surprised*: Girassóis! Ai, minha filha... Fazia tempo que eu não ganhava flor de alguém vivo.
+%gift2 happy: Que delicadeza! Vou dividir com as visitas. Mentira, vou esconder.
+%gift1 fun: Obrigada, meu bem! Presente é como nota: o que vale é o esforço.
+%tut_lid think*: Isso, a tampa é atrás! O motor do Fusca fica atrás. Todo mundo procura na frente.
+%tut_book happy*: Ah, o livro do seu avô! Ele dizia: quem lê, desmonta uma vez só.
+%tut_old surprised*: Nossa, está pretinha! Até eu, que não entendo, entendo que isso não está bom.
+%tut_new happy*: Essa é novinha! Encaixa no mesmo lugar, minha filha. Vai brilhar onde é.
+%tut_fit fun*: Agora aperta. Mas com carinho! Parafuso é que nem aluno: se apertar demais, espana.
+%tut_tight happy*: Que mãozinhas firmes! Agora vai lá, dá a partida!
+%tut_ran laugh*: Pegou! Pegou! Ouviu isso? É a voz dele! Ai, que saudade!
+
+@tereza_tut1!
+happy*: Hana! Minha filha, que bom que alguém abriu esta porta de novo!
+sad*: Olha, o meu Fusca não quer pegar. Ele gira, gira, gira... e nada. Desde ontem.
+? Pode deixar comigo, Dona Tereza {+1}
+  happy*: Seu avô falava igualzinho. Igualzinho!
+? É a minha primeira cliente. Estou nervosa {+2}
+  happy*: Nervoso é bom, sinal de capricho. Na minha primeira aula eu escrevi meu próprio nome errado.
+? Ele é lindo! Qual o nome dele? {+2}
+  laugh*: Azulão! Setenta e cinco, igual ao ano. Nós casamos no mesmo dia. Com pessoas diferentes.
+-
+think*: Se ele gira forte, a bateria está boa. Então falta a faísca. A caixinha nova já veio, está ali no chão.
+happy*: Abre a tampa do motor, lá atrás. E qualquer dúvida, o manual do seu avô está na letra B do seu teclado. Que moderno!
+
+@tereza_tuthelp!
+happy*: Com calma, minha filha. Olha o que está escrito no cantinho da tela, à esquerda. Uma coisa de cada vez.
+think: A bobina é aquela latinha do lado do motor. Queimou, acabou a faísca. Tira a velha, põe a nova, aperta e liga.
+
+@tereza_tut2!
+laugh*: Eu ouvi! A rua inteira ouviu! Ai, Hana, você é a cara dele quando dá certo.
+? Foi a bobina. Sem ela não tem faísca {+1}
+  happy*: E ainda explica! Já dá para dar aula.
+? A senhora ajudou muito {+2}
+  happy*: Eu? Eu só falei. Falar é o que eu faço de melhor.
+-
+happy*: Toma, o combinado e mais um pouquinho. E escuta: vou contar para todo mundo que a oficina abriu. Prepare-se.
+
+@tereza_q2!
+think: Você está com cara de boletim. O que foi?
+hana: Um tal de Kenji disse que a oficina deve quinze mil de IPTU. É verdade?
+sad*: É, minha filha. Seu avô escondia as cartas da prefeitura dentro do forno. Do forno! Eu mesma achei uma, assada.
+? Por que ele não me contou? {+1}
+  sad: Vergonha. Homem daquela idade prefere consertar um motor no escuro a dizer que está difícil.
+? Eu vou pagar. Tudo {+2}
+  happy*: Assim que se fala! Dívida é igual lição de casa: um pouco por dia e ninguém chora no domingo.
+? E esse Kenji? É confiável? {+1}
+  think: Foi meu aluno. Quieto. Desenhava carro no caderno inteiro. Não é mau menino. Só esqueceu disso.
+-
+n: Paga a primeira parcela no banco do seu computador. Mil reais. O resto vem com o tempo e com os clientes.
+
+@tereza_q3!
+laugh*: Eu ouvi! Eu estava com o café na mão e joguei para cima! Era o Gol! Eu conheço aquele ronco!
+? Doze anos, Dona Tereza {+2}
+  sad*: Doze anos que essa rua dormia sem ele. Você não sabe a falta que faz um barulho bom.
+? A senhora derramou o café? {+1}
+  laugh: No tapete! No tapete da minha sogra! Dois motivos para comemorar!
+? Eu queria que ele tivesse ouvido {+2}
+  happy: E quem disse que não vai? Telefone existe, minha filha. E eu tenho o número.
+-
+happy*: Vou fazer um bolo. Dos grandes. Hoje ninguém nesta calçada vai dormir cedo.
+
+@tereza_s1!
+fun: Uma foto? Do Azulão? No pôr do sol? Ele não tem roupa para isso.
+? Ele já nasceu pronto {+2}
+  laugh*: É verdade! O azul dele foi escolhido por mim, no catálogo. Meu marido queria bege.
+? Prometo dirigir com cuidado {+1}
+  think: Primeira marcha com carinho, freio com antecedência. E não ouse arranhar o para-choque. Ele é original.
+-
+happy: Está ali na rua. A Nina pode postar, mas eu quero uma cópia. Grande.
+
+@tereza_01
+happy: Sabe o que eu ensinava? Matemática. Trinta e oito anos. Já reprovei um vereador.
+? Ele mereceu? {+1}
+  laugh*: Mereceu tanto que me agradeceu no discurso! Achou que era homenagem.
+? Eu era ruim em matemática {+1, set:tereza_aula}
+  think: Ninguém é ruim. Tem gente que ainda não achou para que serve. Torque é matemática, minha filha. Oito e meio para você.
+? A senhora sente falta? {+2}
+  sad: Do barulho do recreio. O silêncio de aposentada é muito arrumado.
+
+@tereza_02 [day>=2]
+think: O Caramelo não tem dono, sabia? Ele tem funcionários. Eu sou a do almoço.
+? Eu sou a do carinho {+1}
+  happy: Cargo importante! Tem plano de carreira.
+? E quem é a do banho? {+1}
+  laugh*: A Carol. Coitada. É a única que ele pediria demissão.
+
+@tereza_03
+fun: Seu avô me consertava o Fusca e eu pagava com bolo de fubá. Era um bom sistema econômico.
+? Aceito bolo também {+2, item:bolo}
+  happy*: Menina esperta! Toma, já estava embrulhado. Eu contava com isso.
+? Hoje em dia o banco não aceita bolo {+1}
+  think: Por isso que o país está desse jeito.
+
+@tereza_04 [h>=1]
+sad: Esse Fusca foi presente de casamento. Do meu Osvaldo. Ele pintou um coração embaixo do tapete.
+? Que lindo {+2, set:tereza_amor}
+  sad*: Está lá até hoje. Meio apagado. Eu também estou meio apagada, e ele não ia ligar.
+? Cadê o seu Osvaldo? {+1, set:tereza_amor}
+  sad: Foi antes de mim, faz nove anos. Era distraído. Aposto que está me esperando na fila errada.
+-
+happy: Quando o motor pega, é como se ele dissesse bom dia. Então, obrigada pelo bom dia.
+
+@tereza_05 [h>=1, jobs>=4]
+think: Você já almoçou hoje? E não vale pastel.
+? Pastel é comida! {+0}
+  think: Pastel é um abraço frito. Comida é outra coisa.
+? Ainda não... {+1}
+  happy: Eu sabia! Tem marmita. Arroz, feijão, bife e um ovo, porque você está crescendo.
+  = set:marmita
+? Almocei. Salada {+1}
+  laugh*: Mentira! Tem catupiry no seu macacão!
+
+@tereza_06 [h>=1]
+fun: Ontem vieram me vender um carro elétrico. O moço falou, falou, falou.
+? E a senhora? {+1}
+  laugh: Pedi para ele abrir a tampa de trás. Não tinha motor lá. Eu disse: "meu filho, roubaram".
+? Elétrico é o futuro {+1}
+  think: Pode ser. Mas o futuro não faz tof-tof-tof de manhã.
+
+@tereza_07 [h>=2]
+think: Você tem namorado? Namorada? Planta?
+? Tenho um Gol desmontado {+2}
+  laugh*: Relacionamento sério! Esses são os que dão mais trabalho e valem mais.
+? Tenho muito serviço {+1}
+  think: Serviço não segura a mão da gente no cinema. Mas também não ronca. É, tem vantagens.
+? Uma planta, sim {+1}
+  happy: Ótimo começo! Se ela passar de seis meses, você está pronta para um peixe.
+
+@tereza_08 [h>=2, done=c1b]
+sad: O pai do Kenji também foi meu vizinho. Seu avô e ele eram unha e carne. Até 89.
+? O que aconteceu? {+1, set:tereza_89}
+  think: Eu só sei o que os vizinhos sabem: um dia eles não se falaram mais. Quem sabe mesmo é o Tião. E a moça do cassino.
+? O Vovô nunca me falou disso {+1, set:tereza_89}
+  sad: Tem gente que conta vantagem e tem gente que conta silêncio. Seu avô era do segundo tipo.
+
+@tereza_09 [h>=2, rep>=15]
+happy*: Sabe o que estão falando de você na padaria?
+? Coisa boa? {+1}
+  happy: Que a neta do Tanaka é teimosa, honesta e cobra direito. Eu acrescentei "e bonita".
+? Prefiro nem saber {+1}
+  laugh: Bobagem! Falam bem. Se falassem mal, eu já tinha dado zero para eles.
+
+@tereza_10 [h>=3]
+think: Vou te contar um segredo. Eu sei trocar pneu. Finjo que não sei.
+? Por quê?! {+1}
+  laugh*: Porque aí alguém para, a gente conversa, e eu ganho a tarde. Pneu furado é o melhor chá da cidade.
+? Dona Tereza! {+2}
+  happy: Não espalhe! Tenho uma reputação de velhinha indefesa a zelar.
+
+@tereza_11 [h>=3, golruns]
+fun: Agora que o Gol anda, eu proponho uma corrida. Azulão contra Gol. Até a padaria.
+? Valendo o quê? {+2}
+  laugh*: Pão na chapa! E eu saio na frente, porque sou idosa.
+? A senhora ganharia {+1}
+  happy: Ganharia nada! Mas obrigada pela mentira, ela veio bem passada.
+
+@tereza_12 [h>=4]
+sad: Hana, eu pus uma coisa no papel. Quando eu não puder mais dirigir, o Azulão fica com você.
+? Não fala isso! {+2}
+  happy*: Falo, porque sou professora de matemática e sei contar. Mas falta muito, viu? Tenho planos.
+? Eu cuido dele para sempre {+3}
+  sad*: Eu sei, minha filha. Foi por isso que escolhi você. Agora vem cá, me dá um abraço, com graxa e tudo.

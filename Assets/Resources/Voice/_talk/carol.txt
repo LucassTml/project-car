@@ -1,0 +1,64 @@
+%hi happy*: Oi, Hana! Fala baixinho, tem um coelho dormindo na minha bolsa.
+%hi happy*: Hana! Que bom! Você não está machucada, né? Nem o seu carro?
+%bye happy*: Tchau! Faz carinho no Caramelo por mim!
+%idle think: O papagaio do seu Osmar aprendeu a latir. Eu não sei em que ficha eu ponho.
+%idle fun: Não tenho paciente favorito. É o Caramelo. Esquece que eu disse.
+%gift3 surprised*: Uma CAPIVARA! Olha essa carinha de paz! Ela vai atender comigo!
+%gift2 happy: Que gentileza! Vou pôr na recepção, longe da cabra.
+%gift1 happy: Obrigada! Hoje eu ganhei uma lambida e um presente. Dia bom!
+
+@carol_s1!
+sad*: Hana, você viu o Caramelo? Hoje era dia de banho e vacina. Ele leu a minha agenda, eu tenho certeza!
+? Cachorro não lê, Carol {+1}
+  think: Ele sumiu cinco minutos depois de eu escrever "BANHO" em letra maiúscula. Explica!
+? Eu procuro por ele {+2}
+  happy: Obrigada! Ele sempre deixa pistas. Acho que é de propósito. Começa pela padaria!
+
+@carol_s2!
+laugh*: Embaixo do cassino?! Comendo torresmo?! Ele tem uma vida social melhor que a minha!
+? Ele está ótimo. E fedido {+1}
+  happy: Então remarcamos o banho. Eu vou escrever em código. "Reunião com espuma".
+? Acho que ele queria companhia {+2}
+  sad: Ele foi deixado na estrada, sabia? Pequenininho. Por isso ele fica onde tem gente. Todo mundo é a casa dele.
+
+@carol_01
+fun: Bicho e carro são parecidos. Nenhum dos dois diz onde dói. A gente tem que escutar.
+? Mas bicho morde {+1}
+  laugh*: E bateria dá choque! Empate!
+? Qual o paciente mais difícil? {+1}
+  think: Uma tartaruga ansiosa. Levei quarenta minutos para perceber que era ansiedade.
+
+@carol_02
+happy: Hoje nasceram cinco gatinhos na clínica! Dei nome de peça, em sua homenagem!
+? Quais? {+2}
+  happy*: Biela, Bobina, Arruela, Pistão e Osvaldo. O Osvaldo foi a Dona Tereza que escolheu.
+? Posso ficar com um? {+1}
+  think: O Pistão já escolheu a sua oficina. Ele só não te avisou.
+
+@carol_03 [h>=1]
+sad: Às vezes não dá para salvar. Eu não sou boa nessa parte.
+? Ninguém é {+2}
+  sad: Eu planto uma flor para cada um. O jardim da clínica está lindo. É triste e lindo.
+? Você fica até o fim com eles {+3}
+  sad*: Fico. Eles merecem alguém dizendo que foram bons meninos. Todos foram.
+
+@carol_04 [h>=1, dogsit]
+surprised*: Você ensinou o Caramelo a SENTAR?! Eu tento há três anos! Ele me olha como se eu falasse grego!
+? Eu só pedi {+1}
+  laugh: "Eu só pedi." Vou rasgar o meu diploma!
+? Usei pão de queijo {+2}
+  happy: Medicina baseada em evidências! Anotado!
+
+@carol_05 [h>=2, job_s13]
+happy: O Carburador, o gatinho do Fusca, já está vacinado. Ele ronrona exatamente na lenta do Azulão.
+? Mil rotações? {+1}
+  laugh*: Oitocentas! Eu medi com o estetoscópio!
+? Ele dorme no motor ainda? {+1}
+  happy: Só depois do almoço da Dona Tereza! Ela bate no capô antes de ligar, por educação!
+
+@carol_06 [h>=3]
+shy: Hana, eu fiz uma plaquinha para a coleira do Caramelo. Precisa de um endereço.
+? Põe o da oficina {+3}
+  happy*: Eu esperava que você dissesse isso. Já estava gravado.
+? Põe "a rua inteira" {+3}
+  sad*: ...É. É isso. Rua principal, sem número. Tratar com todo mundo.

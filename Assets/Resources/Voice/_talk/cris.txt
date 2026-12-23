@@ -1,0 +1,69 @@
+%hi n*: Boa tarde, cidadã. Farol, seta e consciência em dia?
+%hi happy*: Hana! Circulando, circulando. Brincadeira. Fica.
+%bye n*: Dirija com prudência. E mande notícia do Opala.
+%idle think: Multei um carrinho de rolimã hoje. Com sirene. A menina chorou de rir.
+%idle n: Estou contando quem dá seta. Hoje: quatro. É recorde.
+%gift3 surprised*: Um vinil! Isto se configura como suborno... do melhor tipo. Aceito fora do expediente.
+%gift2 happy: Muito gentil. Vou registrar na ocorrência do coração.
+%gift1 n: Agradeço. Estacionamento liberado por cinco minutos.
+
+@cris_s1!
+angry*: Um carro parado no meio da faixa! O dono foi "ali rapidinho" faz duas horas! E o guincho está almoçando!
+? Eu empurro {+2}
+  happy*: Cidadania! Isso é que é cidadania! Eu paro o trânsito com a minha presença!
+? Não posso só ligar ele? {+1}
+  sad: Sem bateria, sem chave e sem vergonha. É no braço mesmo.
+-
+n: Vá para trás dele e segure firme. É até o meio-fio, depois do cassino. Devagar e sempre.
+
+@cris_s2!
+happy*: Via liberada! Fluxo normal! Os motoristas aplaudiram! Um buzinou, mas foi de emoção!
+? Meus braços pedem demissão {+1}
+  laugh: Indeferido. Mas aqui está uma multa simbólica: por excesso de simpatia. Valor: um pastel.
+? O dono apareceu? {+1}
+  angry: Apareceu. Com um sorvete. Eu multei o sorvete.
+
+@cris_01
+think: Sabe quantas multas eu já dei para Opala? Zero. Eu olho a placa, olho o carro... e esqueço a caneta.
+? Isso é corrupção sentimental {+1}
+  laugh*: É a única que eu pratico.
+? Você tem um Opala, né? {+2}
+  shy*: Tenho. Chama Autoridade. Ele me desobedece todo dia.
+
+@cris_02
+n: Pergunta de prova. Sinal amarelo: acelera ou freia?
+? Freia {+1}
+  happy: Aprovada. Você e mais duas pessoas nesta cidade.
+? Acelera {-1}
+  angry: Eu vou fingir que o vento estava forte.
+? Depende da distância {+2}
+  happy*: Resposta de quem já freou de verdade. Aprovada com louvor.
+
+@cris_03 [h>=1]
+sad: Eu quis ser guarda porque um dia ajudaram a minha avó a atravessar. Só por isso. Achei bonito.
+? É um ótimo motivo {+2}
+  shy: Atravesso umas trinta avós por dia. Uma me chama de "moço". Eu nunca corrigi.
+? Por que não corrigiu? {+1}
+  laugh: Porque ela sempre me dá uma bala depois. Não se discute com quem dá bala.
+
+@cris_04 [h>=1, races>=1]
+think: Eu soube que você corre no autódromo. Lá pode. Aqui fora, oitenta por hora eu já ouço daqui.
+? Prometo guardar o pé para a pista {+2}
+  happy*: É para isso que ela existe. Eu fui na inauguração. Gritei. Fora do expediente.
+? Foi só um pouquinho rápido {+0}
+  angry: "Um pouquinho" tem formulário próprio, Hana.
+
+@cris_05 [h>=2]
+shy: Posso confessar? À noite eu ligo o Autoridade só para ouvir. Não saio da garagem.
+? Eu entendo {+2}
+  happy: Seis cilindros na lenta. É melhor que chuva no telhado.
+? Vamos dar uma volta {+2}
+  surprised: Uma volta? Sem destino? Sem multar ninguém? ...Vou pedir folga.
+
+@cris_06 [h>=3]
+happy*: Pintaram a faixa de pedestre em frente à sua oficina. Fui eu que pedi. Três vezes, em três vias.
+? Você é a melhor autoridade {+3}
+  sad*: Não conta para o Opala. Ele acha que é ele.
+? Três vias? Que romântico {+2}
+  laugh: Carimbadas. O amor também precisa de protocolo.
+

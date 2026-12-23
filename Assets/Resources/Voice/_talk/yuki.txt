@@ -1,0 +1,123 @@
+%hi shy*: O-oi, Hana! Quer pão? Está quentinho. Desculpa. [morning]
+%hi happy*: Hana! Eu estava pensando em você! Quer dizer, no seu carro! No carro!
+%hi shy*: Oi... Já vou fechar. Mas para você eu abro de novo. [night]
+%bye shy*: T-tchau! Cuidado com o degrau! Eu sempre tropeço nele.
+%bye happy: Volta amanhã! Se quiser! Sem pressão!
+%idle fun: A massa está descansando. Eu queria ser a massa.
+%idle shy: Eu contei os pães. Duas vezes. Tem um a mais. Quer?
+%idle think: Hoje o forno fez um barulho novo. Você entende de forno?
+%gift3 surprised*: Um livro de poesia?! Eu... eu vou ler para os pães. Eles crescem mais.
+%gift2 happy: Para mim? Mesmo? Não foi engano? Obrigada!
+%gift1 shy: Ah, obrigada! Vou pôr do lado do açúcar, para ver todo dia.
+
+@yuki_s1!
+shy: Hana, desculpa, é uma emergência. De açúcar.
+sad*: Fiz um bolo de três andares para o cassino e a Yumi dormiu com a chave da Kombi no bolso. Achei a chave. Mas eu... eu não freio direito.
+? Eu levo! É só dirigir devagar {+1}
+  happy*: Você é um anjo! Um anjo com carteira de motorista!
+? E se cair? {+1}
+  sad: Aí eu faço outro. E choro um pouco dentro. Fica bom também, meio salgadinho.
+-
+think: Freia cedo, faz a curva com carinho e passa a lombada como se fosse um bebê dormindo. Boa sorte!
+
+@yuki_s2!
+happy: Um pastel especial para a Malu? Ela ligou gritando. Deu para ouvir a musiquinha do jogo.
+? O que tem de especial? {+1}
+  shy*: Queijo, orégano e... torcida. Eu torço por quem come. Baixinho.
+? Capricha! {+1}
+  happy: Pus o dobro de queijo. Não conta para o caixa. O caixa sou eu.
+-
+= set:tem_pastel
+happy: Pronto! Corre, mas não corre muito, que ele é frágil. Como eu.
+
+@yuki_01
+shy: Eu acordo às quatro da manhã. O mundo é muito educado às quatro da manhã.
+? Você não fica com sono? {+1}
+  happy: Fico! Mas o cheiro do pão me segura em pé. Literalmente. Eu me encosto no forno.
+? Eu ainda estou acordada às quatro {+1}
+  surprised: Então a gente quase se encontra! Você indo dormir, eu indo assar. Tipo sol e lua.
+? Quatro da manhã não existe {+1}
+  laugh*: Existe! Eu tenho fotos!
+
+@yuki_02
+think: Sabia que cada pão de queijo sai diferente? Eu dou nome para alguns.
+? Qual o nome desse aqui? {+2}
+  shy*: Esse é o Gilberto. Ele... ele cresceu torto. É o meu favorito.
+? Isso torna difícil comer {+1}
+  sad: Eu sei! Por isso eu conto o nome depois.
+
+@yuki_03 [job_s01]
+happy: O carrinho está respirando tão bem! Ontem entreguei tudo antes das sete.
+? Troca o filtro a cada seis meses, tá? {+2}
+  happy: Anotei na lousa, embaixo de "farinha" e em cima de "coragem".
+? Farinha entra em tudo {+1}
+  laugh: Achei farinha dentro do meu guarda-chuva. Fechado.
+
+@yuki_04 [h>=1]
+shy: Posso te contar uma coisa boba? Eu canto. Quando estou sozinha com o forno.
+? Canta para mim? {+1}
+  surprised*: A-agora?! Não! Talvez! Outro dia! De costas!
+? O forno tem sorte {+2, set:yuki_canta}
+  shy*: Ele nunca reclamou. Uma vez queimou um bolo. Acho que era emoção.
+? Eu canto no chuveiro {+1, set:yuki_canta}
+  happy: Então nós somos uma dupla! Separadas pela parede!
+
+@yuki_05 [h>=1]
+think: A Yumi é minha gêmea, mas ela nasceu onze minutos depois. Disseram que ela estava dormindo.
+? Vocês são bem diferentes {+1}
+  fun: Eu me preocupo por duas, ela descansa por duas. Na média, somos normais.
+? Quem é a mais velha manda? {+1}
+  laugh: Eu tentei mandar uma vez. Ela disse "tá" e não fez. Foi muito eficiente.
+
+@yuki_06 [h>=1, day>=4]
+sad: Hoje um cliente disse que o pão estava "ok". Ok, Hana. OK.
+? Ele não entende nada {+1}
+  sad: E se ele entender muito?
+? Para mim é o melhor da cidade {+2}
+  happy*: Mesmo mesmo? Posso escrever isso na lousa? Com seu nome?
+? "Ok" às vezes é elogio de quem é tímido {+2}
+  think: ...Eu também digo "ok" quando gosto muito. Nossa. Coitado, ele adorou!
+
+@yuki_07 [h>=2]
+shy: Eu queria ser corajosa que nem você. Você fala "não" para as pessoas.
+? Vamos treinar? Diz não {+2}
+  surprised: N... n... talvez? Não! Eu disse! Eu disse não!
+  happy*: Foi ótimo! Desculpa! Não, desculpa não! Isso!
+? Eu tenho medo o tempo todo {+2}
+  think: Você? Com medo? Então dá para ter medo e apertar parafuso junto. Que alívio.
+
+@yuki_08 [h>=2, night]
+think: À noite a padaria fica grande. As cadeiras em cima das mesas parecem uma floresta.
+? Você não tem medo? {+1}
+  shy: Um pouco. Aí eu ligo o rádio baixinho e finjo que é gente.
+? Me liga quando ficar assim {+2}
+  happy*: Posso? Então amanhã eu ligo. Só para dizer que a floresta está bem.
+
+@yuki_09 [h>=2]
+happy: Inventei um pão. Tem goiabada, queijo e um tiquinho de café. Chamei de "Oficina".
+? Eu virei um pão?! {+2}
+  laugh*: Virou! Vendeu tudo antes das nove! Um senhor comeu três e consertou a própria bicicleta!
+? Posso provar? {+1}
+  shy: Guardei um. Com o seu nome. Desde ontem. Não está duro, juro.
+  = set:pao_oficina
+
+@yuki_10 [h>=3]
+shy: O segredo do pão de queijo da minha avó... eu nunca contei para ninguém.
+? Não precisa contar {+2, set:yuki_receita}
+  happy*: Você não pediu, então eu quero contar. Antes de amassar, a gente pede licença. Para a massa. Em voz alta.
+? Conta, conta! {+1, set:yuki_receita}
+  shy*: A gente... pede licença para a massa. Antes de amassar. Só isso. Mas tem que ser de verdade.
+
+@yuki_11 [h>=3, golruns]
+happy: Eu ouvi o Gol passar! Todas as xícaras tremeram! Foi lindo!
+? Desculpa pelas xícaras {+1}
+  laugh: Só uma caiu! Eu nem gostava dela!
+? Quer dar uma volta? {+3}
+  surprised*: De carro? Eu? Com vento? Quero! Vou pegar um casaco e um lanche e outro lanche!
+
+@yuki_12 [h>=4]
+shy*: Hana... no sábado eu vou cantar. Na praça. Com gente. Olhando.
+? Eu vou estar na primeira fila {+3}
+  happy*: Se eu travar, faz barulho de motor? Baixinho? Aí eu finjo que é só o forno.
+? O que te fez mudar? {+2}
+  happy: Você. Consertou uma coisa que todo mundo dizia que não tinha jeito. Eu pensei: então eu também dou jeito em mim.

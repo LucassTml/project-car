@@ -1,0 +1,96 @@
+%hi n*: Ô, menina. Cuidado onde pisa. Tudo aqui corta ou tem história.
+%hi happy*: Olha só, a neta do homem. Entra, entra.
+%bye n*: Vai com Deus. E leva um parafuso, que sempre falta um.
+%idle think: Esse para-lama aí é de 1968. Já esteve em casamento, enterro e carnaval.
+%idle n: Não é bagunça. É um arquivo.
+%gift3 surprised*: Chá do Japão... Menina, faz trinta anos que ninguém me dá isso.
+%gift2 happy: Vou pôr no fogareiro agora mesmo. Senta aí nesse banco de Kombi.
+%gift1 n: Aqui nada se joga fora. Muito menos presente.
+
+@tiao_q1!
+think*: Opala amarelo? Vinte e sete? ...Quem te contou esse número?
+hana: O Vovô. Numa fita.
+sad*: Então ele resolveu falar. Demorou, o velho. Demorou.
+? O senhor estava lá? {+1}
+  n: Eu era o mecânico de box. Magro, com cabelo. Outra pessoa, praticamente.
+? O carro está aqui? {+1}
+  n: O carro, não. Um pedaço dele, sim. Eu guardei porque ninguém mandou jogar.
+-
+n: Tem uma porta amarela ali atrás, no meio da sucata. Acha ela primeiro. Quem procura com a mão, lembra melhor.
+
+@tiao_q2!
+sad*: É essa. A porta esquerda. Fui eu que pintei esse número. De noite, com um pincel de parede.
+? Por que só sobrou a porta? {+1}
+  think: Ele arrancou para sair mais depressa do carro. Naquele dia. O resto está bem guardado, mas não é comigo.
+? O que aconteceu naquele dia? {+1}
+  n: Eu prometi que não contava. Mas ele também me deu uma fita, para o dia em que você perguntasse do jeito certo.
+-
+n*: Mandei levar para a sua bancada. Escuta com calma, menina.
+
+@tiao_q3!
+think: Quem mais estava lá? Eu, a Sakura, seu avô... e o Takeshi. O pai desse moço do terno.
+? O pai do Kenji?! {+1}
+  sad*: Eram irmãos de graxa. Dividiam ferramenta, marmita e aluguel. Depois daquele dia, nunca mais dividiram nem calçada.
+? E ninguém contou a verdade? {+1}
+  sad: Seu avô pediu. A gente obedeceu. Amizade às vezes é ficar quieto. Às vezes é erro.
+-
+n: Tem a última fita. Está na hora. Já deixei na sua bancada. E depois de ouvir... leve para o rapaz.
+
+@tiao_s1!
+think: Ô, menina. Lembrei. Seu avô emprestou umas peças do Gol para o Zé do boteco, em 2010. O Zé esqueceu. Eu não.
+? E onde elas estão? {+1}
+  happy: Aqui, ué. O Zé trocou comigo por um freezer. Estão na lata de biscoito, limpinhas.
+? Quanto o senhor quer? {+1}
+  think: Dinheiro enferruja. Traz um café especial, daqueles da serra, e estamos quites.
+
+@tiao_s2!
+happy*: Hmm. Sente esse cheiro. Isso sim é moeda forte.
+= add:g_cafe=-1, give:rodbearing.ap, give:oilfilter.uni
+n: Aqui estão: bronzinas de biela e um filtro. Novos, na graxa ainda. A Duda leva para você.
+? Muito obrigada, Seu Tião! {+2}
+  n: Agradece montando direito. Bronzina é que nem palavra: põe no lugar errado e não tem volta.
+? Tem mais alguma coisa na lata? {+1}
+  laugh*: Biscoito. De 2010. Esse eu não recomendo.
+
+@tiao_01
+n: Sabe o que mata um carro? Não é ferrugem. É dono que desiste.
+? Eu não desisto {+2}
+  happy*: Eu sei. Teimosia é de família. É o melhor óleo que existe.
+? E o que salva? {+1}
+  think: Alguém que diga "vamos dar mais uma olhada".
+
+@tiao_02
+fun: Já achei de tudo dentro de carro velho. Dentadura, carta de amor, uma galinha.
+? Viva?! {+1}
+  laugh*: Vivíssima! Chamava Marlene. Botou ovo no banco de trás durante dois anos.
+? E a carta de amor? {+2}
+  sad: Entreguei. Demorou, mas entreguei. Casaram com setenta anos.
+
+@tiao_03 [h>=1]
+think: Seu avô vinha aqui aos domingos. Não comprava nada. Sentava nesse banco e a gente ouvia o jogo.
+? Posso vir aos domingos? {+3}
+  happy*: O banco está aí. O rádio também. Só o time é que piorou.
+? Ele sente falta {+2}
+  sad: Ele me liga. Diz que é engano. Fica conversando uma hora no engano.
+
+@tiao_04 [h>=1]
+n: Tem quem diga que isto aqui é um cemitério. Eu digo que é um banco de órgãos.
+? Gostei {+1}
+  happy: Metade dos carros dessa cidade anda com um pedacinho daqui. É bonito, se você pensar.
+? E de onde vem a peça que ninguém quer? {+1}
+  laugh: Essa vira cinzeiro. Todo mundo tem o seu lugar.
+
+@tiao_05 [h>=2]
+think: Eu nunca aprendi a ler direito. Seu avô lia os manuais em voz alta para mim. Todo dia, depois do almoço.
+? Quer que eu leia? {+3}
+  sad*: ...O do Opala. Página trinta. A gente parou lá em 2011.
+? O senhor sabe tudo mesmo assim {+2}
+  happy: A mão lê, menina. Mas a voz faz companhia.
+
+@tiao_06 [h>=3, done=c3b]
+happy*: O Takeshi veio aqui ontem. O pai do rapaz. Trinta e tantos anos. Ele trouxe a minha chave treze.
+? Ele tinha guardado? {+2}
+  laugh*: Ele tinha ROUBADO! E pediu desculpa! Chorei que nem criança em cima do ferro!
+? O Vovô precisa saber disso {+2}
+  happy: Já sabe. Eu liguei. Ele disse: "treze? eu achei que era a doze".
+

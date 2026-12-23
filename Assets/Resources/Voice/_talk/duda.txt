@@ -1,0 +1,66 @@
+%hi fun*: Bibiii! Encomenda! Brincadeira, é só oi mesmo!
+%hi happy*: E aí, Hana! Assina aqui. Zoeira!
+%bye fun*: Fui! Tenho seis entregas e quatro minutos!
+%idle think: O buraco da Rua das Acácias cresceu. Já tem vista para o Japão.
+%idle fun: Regra do capacete: nunca buzine para cachorro. Ele guarda a placa.
+%gift3 surprised*: Café da serra?! Você quer que eu entregue até as encomendas de AMANHÃ?!
+%gift2 happy: Uma entrega para MIM? Isso nunca aconteceu! Onde eu assino?
+%gift1 happy: Valeu! Vai no baú, no cantinho da sorte!
+
+@duda_s1!
+sad*: Ai, ai, ai. Torci o pé descendo da calçada. Doze mil quilômetros de moto e eu caio da CALÇADA.
+? Deixa eu ver. Está inchado {+1}
+  sad: A Carol disse repouso. A Carol é veterinária. Ela me deu um biscoito.
+? Quem vai fazer as entregas? {+1}
+  think: Então... eu estava olhando para você com carinho faz uns dez minutos.
+-
+happy: São seis caixas. A minha moto está ali na rua. Segue os círculos cor-de-rosa. E Hana: ela puxa um pouquinho para a esquerda. Que nem eu.
+
+@duda_s2!
+surprised*: SEIS caixas nesse tempo?! Você cortou caminho pelo além?!
+? A sua moto é maravilhosa {+2}
+  sad: Né?! Todo mundo olha para a entrega. Ninguém olha para ela. Você olhou.
+? Nunca mais reclamo do frete {+2}
+  laugh*: ISSO! Vou mandar fazer uma camiseta com essa frase!
+
+@duda_01
+fun: Sabe quantas peças eu já trouxe para você? Eu conto. Eu conto tudo.
+? Muitas? {+1}
+  happy: O suficiente para montar dois carros e meio. O "meio" eu acho que está na sua orelha.
+? Obrigada por cada uma {+2}
+  shy*: ...Pô. Ninguém agradece motoboy. Agora eu vou ter que correr mais.
+
+@duda_02
+think: Eu dou nome para os buracos. O da frente da padaria é o Cláudio.
+? Por que Cláudio? {+1}
+  laugh*: Porque ele sempre aparece quando eu estou feliz.
+? Ele merecia ser tapado {+1}
+  sad: Tentaram. Ele voltou. Mais fundo e mais magoado.
+
+@duda_03 [h>=1, job_s05]
+happy: Minha companheira está um relógio! Subi a serra ontem com ela. Só para ver.
+? Ver o quê? {+2}
+  sad: A cidade de cima. De lá não tem entrega, não tem pressa. Só luzinha. Eu levo você um dia.
+? Vou na garupa, então {+2}
+  happy: Combinado! Eu levo pastel, você leva a chave de vela!
+
+@duda_04 [h>=1]
+fun: Entreguei uma aliança hoje. Dentro de um pastel. O moço me explicou três vezes para NÃO deixar ela morder forte.
+? E ela? {+1}
+  laugh: Mordeu forte. Disse "sim" segurando o queixo. Foi lindo!
+? Você é um cupido de moto {+2}
+  shy: Cupido com taxa de entrega! Mas essa eu fiz de graça.
+
+@duda_05 [h>=2]
+think: Estou juntando para ter a minha própria empresa. "Duda Entrega". Simples. Com capacete rosa.
+? Eu sou a primeira cliente {+2}
+  happy*: Contrato vitalício! Aceito pagamento em troca de óleo!
+? Contrata a Yumi {+1}
+  laugh: A encomenda ia chegar. Com o tempo. Bem descansada.
+
+@duda_06 [h>=3]
+happy: Hana, consegui! Aluguei uma salinha! Tem uma mesa, um telefone e uma goteira!
+? A goteira tem nome? {+2}
+  laugh*: Cláudia!
+? Estou muito orgulhosa {+3}
+  sad*: Para, que com capacete não dá para enxugar o olho!

@@ -1,0 +1,71 @@
+%hi fun*: Eaí, Torquímetro! Cronômetro parado para você!
+%hi n*: Box três na escuta! Fala rápido, que carro parado enferruja!
+%bye fun*: Vai lá! E lembra: roda apertada, cabeça fria!
+%idle think: Quatro rodas em dois vírgula nove segundos. Com a esquerda. Ninguém viu. Droga.
+%idle fun: Apelido novo da Rafa: Lençol. Pergunta para ele.
+%gift3 surprised*: Vela de OURO?! Isso vai para o muro do box! Do lado do vinte e sete!
+%gift2 happy: Boa! Vai para a caixa de ferramentas VIP!
+%gift1 fun: Valeu! Você sabe agradar uma equipe!
+
+@jo_q1!
+fun*: Você terminou! Sabe quantos estreantes terminam? Metade! Sabe quantos sorrindo? Você!
+? Eu cheguei {lastpos}ª {+1}
+  happy: Chegou! É essa a palavra! O resto é ajuste fino!
+? O carro aguentou {+2}
+  happy*: Quem fala do carro antes de falar de si é piloto de verdade. Vai para a minha lista.
+-
+n: Olha aquele muro ali. Vinte e sete, meio apagado. A cada temporada mandam pintar por cima. A cada temporada a tinta "acaba".
+fun: Toma o prêmio de participação. E volta! A Liga da Vila precisa de gente que conserta o próprio estrago!
+
+@jo_s1!
+happy: Encomenda da Akemi?! Me dá, me dá! Grau térmico... certo. Folga... certa. Certa. CERTA. Aquela mulher!
+? Você conferiu três vezes {+1}
+  laugh: Tradição! Ela sempre dizia: "confere, que eu também erro". Nunca errou.
+? Vocês se conhecem? {+1}
+  sad*: Ela era os números da equipe. A gente ganhava corrida no lápis. Aí ela foi para a tal da montadora e... enfim.
+-
+n: Diz para ela que ela ainda acerta sem medir. Ela vai fingir que não ligou. Repara na orelha: fica vermelha.
+
+@jo_01
+fun: Todo mundo ganha apelido no meu box. Você é Torquímetro. A Aya é Geladeira. O Kenji é Cappuccino.
+? Ele sabe? {+1}
+  laugh*: Está bordado no macacão dele. Ele acha que é patrocínio.
+? E o seu? {+2}
+  shy: ...Ninguém nunca me deu um. Pensa aí. Sem pressa. Dois segundos.
+
+@jo_02
+think: Parada de box é dança. Todo mundo tem um passo só, e tem que ser perfeito.
+? Qual é o seu passo? {+1}
+  happy: Eu grito "JÁ". Parece pouco. Tenta gritar "já" na hora errada para você ver.
+? Posso tentar? {+2}
+  laugh: JÁ? Não, eu que perguntei "já?". Ah, meu Deus. Foi. Contou como parada.
+
+@jo_03 [h>=1]
+sad: Eu quis ser piloto. Não cabia no cockpit. Um metro e oitenta e dois de sonho num banco de um e setenta.
+? Azar do banco {+2}
+  laugh*: Pois é! Aí eu descobri que quem manda no carro é quem segura a pistola pneumática!
+? Dava para tirar o teto {+1}
+  happy: Eu sugeri! Eles não gostaram! Disseram "aerodinâmica", eu disse "preconceito"!
+
+@jo_04 [h>=1, akemi_jo]
+think: A Akemi mandou um bilhete junto com as peças. Só números. Uma estratégia inteira de pneu.
+? E funcionou? {+2}
+  happy*: Ganhamos quatro segundos! Eu mandei de volta um desenho de uma orelha vermelha!
+? E a orelha dela? {+1}
+  laugh: Eu não vi, mas eu SEI. Deve estar vermelha até agora!
+
+@jo_05 [h>=2]
+fun: Teste de reflexo! O que você faz se a roda cair a cem por hora?
+? Freio de leve, em linha reta {+2}
+  happy: Isso! E depois procura a roda. Ela sempre vai mais longe que você.
+? Grito {+1}
+  laugh*: Também conta! Grito ajuda! Eu já ganhei prova no grito!
+
+@jo_06 [h>=3, wins>=1]
+happy: Mandei pintar uma coisa no muro. Do lado do vinte e sete.
+nar: É um coração cor-de-rosa com uma chave de boca. Embaixo, o seu nome.
+? Jô... {+3}
+  sad*: A tinta não acabou dessa vez, Torquímetro. Que coisa, né?
+? Está torto {+1}
+  laugh: Coração reto não existe, Torquímetro! Pergunta para a Carol!
+

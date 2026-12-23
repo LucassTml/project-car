@@ -1,0 +1,64 @@
+%hi happy*: Olha a manga! Ô, Hana, flor do meu dia!
+%hi happy*: Chega mais, freguesa! Hoje a melancia está cantando!
+%bye happy*: Vai com Deus, flor! Leva uma banana pro caminho!
+%idle fun: Para saber se a melancia está boa, você bate. Se ela responder, leva.
+%idle think: Acordei às três. O galo me perguntou se eu estava bem.
+%gift3 surprised*: Bolo de rolo! É da minha terra! Ô, meu Deus, agora eu choro na farinha!
+%gift2 happy: Mas que mimo! Leva um maço de couve em troca, não discute!
+%gift1 happy: Obrigada, flor! Quem dá recebe, e quem recebe ganha chuchu!
+
+@lara_s1!
+sad*: Flor, é a Lara! Tive que voltar de carona. A Kombi ficou lá na avenida de trás, na feira. Esquentou de novo e eu me assustei.
+? Eu busco ela {+2}
+  happy*: Deus te pague em fruta! Vai de mansinho, sem subir giro! Se o ponteiro crescer, tira o pé!
+? Ela está sozinha lá? {+1}
+  sad: Está. Eu deixei o rádio ligado para ela não ficar com medo.
+
+@lara_s2!
+laugh*: Ela chegou! E chegou fresquinha! Você conversou com ela no caminho?
+? Conversei o tempo todo {+2}
+  happy*: Eu sabia! Ela só obedece a quem conversa! Minha mãe fazia igual!
+? Fui a vinte por hora {+1}
+  happy: E não tem nada de errado nisso. Quem corre derruba tomate.
+
+@lara_01
+happy: Prova essa manga. Prova. Fecha o olho.
+? Que delícia! {+1}
+  laugh*: É de um pé que tem a minha idade! A gente cresceu junto, mas ela ficou mais doce!
+? Já comi três {+1}
+  happy: Então a quarta é por conta da casa e a dor de barriga é por sua!
+
+@lara_02
+think: Carregar caixa não cansa. O que cansa é gente que aperta o pêssego e não leva.
+? Que absurdo! {+1}
+  angry*: Aperta com o DEDÃO, Hana! Com o dedão!
+? Eu já fiz isso {+0}
+  surprised: Você?! ...Não. Eu te perdoo. Mas o pêssego, eu não sei.
+
+@lara_03 [h>=1]
+sad: Eu vim do interior com essa Kombi, minha mãe e duzentas laranjas. Vendemos todas no primeiro sinal.
+? Que coragem {+2}
+  happy: Coragem nada, era fome! Mas depois virou coragem. Dá para trocar uma pela outra.
+? E a primeira fruta de vocês aqui? {+1}
+  laugh: Uma laranja, para um guarda. Ele chupou, chorou de azeda e comprou doze!
+
+@lara_04 [h>=1, job_s06]
+fun: O freio está tão bom que agora as frutas chegam na frente antes de mim!
+? Amarra as caixas {+1}
+  laugh: Amarrei! Com cinto de segurança! O mamão vai de copiloto!
+? Freia com carinho, Lara {+1}
+  happy: Eu freio! Mas ela agora para com vontade! Parece que viu promoção!
+
+@lara_05 [h>=2]
+happy: Sexta eu canto na feira. Forró. A Kombi é o palco e o abacaxi é o microfone.
+? Eu vou dançar {+2}
+  laugh*: Vai é nada! Você vai consertar a caixa de som que eu sei! Mas dança depois!
+? A Rafa toca pandeiro {+1}
+  surprised: Toca? Ou bate? Porque tem diferença, flor!
+
+@lara_06 [h>=3, job_s29]
+sad*: Achei uma coisa embaixo do banco da Kombi. O caderninho da minha mãe. As contas da primeira semana.
+? Quanto vocês ganharam? {+2}
+  sad: Quarenta e dois cruzeiros e um filhote de gato. Ela anotou o gato como lucro.
+? Vamos emoldurar {+2}
+  happy*: Vamos! Vai ficar no painel, do lado do São Cristóvão. Ele vai gostar da companhia.

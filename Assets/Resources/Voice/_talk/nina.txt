@@ -1,0 +1,85 @@
+%hi happy*: Oiii! Gente, olha quem apareceu! A HANA!
+%hi fun*: Oi, oi! Calma, deixa eu achar a sua luz boa. Achei!
+%bye happy*: Tchau! Deixa o like na vida!
+%idle fun: Estou gravando um vídeo de "cinco coisas azuis nesta rua". Achei três e um cachorro.
+%idle think: Doze mil pessoas acham que eu sou extrovertida. Doze mil!
+%gift3 surprised*: ADESIVOS! Vai ter unboxing! Vai ter lágrima!
+%gift2 happy: Ai, que fofo! Esse eu não vou filmar. Esse é meu.
+%gift1 happy: Obrigada! Vai aparecer no fundo de todo vídeo!
+
+@nina_s1!
+surprised*: Hana, socorro! Meu carro morreu AO VIVO! Eu estou sorrindo, mas por dentro é só sirene!
+? Onde você está? {+1}
+  sad: No fim da rua, lá para o oeste! O capô está aberto! Eu abri para parecer que eu sei alguma coisa!
+? O que o chat acha? {+1}
+  laugh: O chat acha que é fantasma! Quarenta por cento acha que é a bateria!
+-
+happy: Traz um carro com o motor ligado, para do meu lado e usa os cabos! Eu já aprendi a palavra: CHUPETA! Que nome!
+
+@nina_s2!
+happy*: PEGOU! Hana, você salvou a live! Teve gente aplaudindo no ônibus!
+? Dirige meia hora para carregar {+1}
+  happy: Meia hora ao vivo cantando! O chat já está pedindo música!
+? Você podia ter desligado a câmera {+2}
+  shy*: Podia. Mas aí eu ia estar sozinha com um carro morto. Com eles eu fico menos com medo.
+
+@nina_s3!
+fun: Tive uma ideia. Luz de cinco da tarde. Rua vazia. O Fusca azul da Dona Tereza. Ele é tão fotogênico que me dá raiva.
+? Ela não empresta fácil {+1}
+  think: Por isso é você que vai pedir! Você tem cara de quem devolve!
+? Eu dirijo, você fotografa {+1}
+  happy: Fechado! O tripé eu deixo montado lá no fim da rua, a oeste. É só parar o carro na frente e clicar.
+-
+happy: Entre quatro e meia e seis e meia! Depois disso a luz fica triste.
+
+@nina_s4!
+surprised*: Hana... Hana! Essa foto! Parece que ele está lembrando de alguma coisa!
+? Era o carro do casamento dela {+2}
+  sad: Eu não vou pôr música. Não vou pôr nada. Só a foto. Tem coisa que não precisa de legenda.
+? Postou? {+1}
+  happy: Postei! Trinta mil corações em uma hora! E uma senhora comentou: "é o Fusca da minha professora".
+
+@nina_01
+fun: Me ajuda a escolher o título! "Mecânica REVELA segredo" ou "Ela consertou e eu CHOREI"?
+? O primeiro {+1}
+  think: O segredo é trocar o óleo, né? Meio decepcionante. Vai bombar.
+? O segundo {+1}
+  laugh*: Mas eu chorei mesmo! Foi a fumaça! E a emoção! E a fumaça!
+? Que tal só "Oi"? {+2}
+  shy: ...Sabe que eu nunca tentei? Só "oi"?
+
+@nina_02 [h>=1]
+think: Um comentário me chamou de falsa. Um. Em doze mil. Adivinha em qual eu pensei a noite inteira?
+? Um não é doze mil {+2}
+  sad: Eu sei fazer a conta. O coração é que é ruim de matemática.
+? Você é você {+2, set:nina_real}
+  shy*: Quer saber? Com a câmera desligada eu falo baixinho assim. Quase ninguém sabe.
+
+@nina_03 [h>=1, races>=1]
+happy: Eu filmei a sua corrida! Tem um momento em que você faz uma careta IN-CRÍ-VEL!
+? Apaga isso! {+1}
+  laugh*: Tarde demais! Virou figurinha! A Rafa mandou em todos os grupos!
+? Ficou boa? {+2}
+  happy: Você parece alguém fazendo exatamente o que nasceu para fazer. Com a língua para fora.
+
+@nina_04 [h>=2]
+shy: Hoje eu desliguei o celular por três horas. Fui na padaria. Comi um pão. Ninguém soube.
+? E como foi? {+2}
+  happy: O pão estava melhor. Acho que porque eu olhei para ele.
+? O chat sentiu falta? {+1}
+  laugh: Três pessoas acharam que eu tinha sido abduzida! Duas ficaram com inveja!
+
+@nina_05 [h>=2]
+think: E se eu fizer um vídeo sem falar nada? Só o som da oficina?
+? Eu assistiria {+2}
+  happy*: Chave, rádio, chuva no telhado de zinco... Vai se chamar "Uma hora com a Hana".
+? O Vovô ia gostar {+3}
+  sad: Então eu mando o link para ele primeiro. Ele vê vídeo? A Dona Tereza ensina.
+
+@nina_06 [h>=3]
+happy*: Hana! Chegamos a cem mil! E sabe qual é o vídeo mais visto? O do silêncio!
+? Eu sabia! {+2}
+  sad: Tem gente que dorme com ele. Uma moça escreveu que era o som da oficina do pai. Eu respondi baixinho.
+? Cem mil! Vamos comemorar {+2}
+  happy: Vamos! Sem gravar! ...Só uma fotinho. Uma!
+

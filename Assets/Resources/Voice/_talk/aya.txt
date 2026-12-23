@@ -1,0 +1,129 @@
+%hi n*: Hana. Chegou no tempo.
+%hi n*: Você freou cedo na última curva. Eu ouvi daqui. [races>=1]
+%hi happy*: Ei, rival. [aya_rival]
+%bye n*: Tchau. Olhos longe, mãos leves.
+%bye n: Até a próxima volta.
+%idle n: Estou andando a pista a pé. Se o pé não conhece a curva, o carro também não.
+%idle think: Pneu frio mente. Lembre disso.
+%idle n: O silêncio antes da largada é a melhor parte. Shh.
+%gift3 surprised*: Uma vela dourada. ...Isso vai no painel do Supra. Do lado do meu nome.
+%gift2 happy: Útil e bonito. Raro. Obrigada.
+%gift1 n: Leve. Bom. Peso é inimigo.
+
+@aya_q1!
+n*: Você é a neta do vinte e sete.
+hana: Você conhece o vinte e sete?
+n: Todo mundo aqui conhece. Está pintado no muro do box, meio apagado. Ninguém tem coragem de pintar por cima.
+? Eu queria correr também {+1}
+  think*: Querer é a largada. Depois vem o resto da pista.
+? Você é a Aya? A que não sorri? {+1}
+  n: Eu sorrio. Por dentro. A trezentos por hora economiza músculo.
+? Vim ver se é tão rápido assim {+1}
+  n*: É. Fica atrás da faixa amarela.
+-
+n: Faça uma corrida. Qualquer carro. Chegar em último ensina mais do que chegar em décimo.
+
+@aya_q2!
+n*: Quatro mulheres, um terno e um Gol. Essa é a grade da final.
+hana: O Gol sou eu?
+? Eu não estou pronta {+1}
+  n: Ninguém está. O semáforo apaga do mesmo jeito.
+? Vou te passar por fora {+2, set:aya_rival}
+  happy*: Por fora. Na curva três. ...Eu ia adorar ver isso.
+? E se ele quebrar? {+1}
+  n: Aí você conserta. É a única piloto daqui que pode dizer isso.
+-
+n: Seu avô treinava antes do sol. Pista vazia, só o barulho dele. Corra uma vez com o Gol, sem pressa. Deixe a pista te reconhecer.
+
+@aya_01
+n: Pergunta. Curva fechada depois de reta longa. O que você faz primeiro?
+? Freio em linha reta {+2}
+  happy*: Certo. Depois solta e vira. A maioria faz os dois juntos e visita a grama.
+? Viro e rezo {+0}
+  n: A grama aceita visitas. Traga lanche.
+? Acelero {+1}
+  think: Coragem sem freio é só barulho. Mas gostei da coragem.
+
+@aya_02
+think: As pessoas acham que correr é apertar o acelerador. É soltar.
+? Soltar? {+1}
+  n: Soltar o freio na hora certa. Soltar o volante um grau. Soltar o medo, mas não todo.
+? Consertar também é assim {+2}
+  n*: ...É. Aperta demais, espana. Você entende.
+
+@aya_03 [races>=1]
+n: Vi a sua corrida. Você chegou em {lastpos}º.
+? E aí, o que achou? {+1}
+  n: Você olha para o carro da frente. Olhe para onde ele vai estar.
+? Foi vergonhoso {+1}
+  think: Vergonha é não largar. O resto é treino.
+? Me ensina? {+2, set:aya_aula}
+  happy*: Sábado. Seis da manhã. Traga café e nenhum orgulho.
+
+@aya_04 [h>=1]
+n: O Supra tem nome. Ninguém sabe.
+? Me conta? {+1}
+  think: Ainda não. Você precisa de mais três corações.
+? Fantasma? Neve? Leite? {+2}
+  laugh*: Leite. Pff. Leite. ...Não. Mas agora eu vou pensar nisso na largada.
+
+@aya_05 [h>=1]
+sad: Eu não venho de família de corrida. Minha mãe vendia guarda-chuva. Meu primeiro kart foi trocado por oitenta deles.
+? Ela te vê correr? {+2}
+  n: Toda corrida. Com um guarda-chuva aberto, mesmo com sol. É assim que eu acho ela na arquibancada.
+? Oitenta! {+1}
+  happy: Estampados. O moço do kart ainda usa um. De girassol.
+
+@aya_06 [h>=1]
+think: Você já ficou com raiva de um carro?
+? Todo dia {+1}
+  n*: Ótimo. Sinal de que você escuta.
+? Raiva não. Decepção {+2}
+  laugh: "Não estou brava, Miata, estou decepcionada." Vou usar.
+
+@aya_07 [h>=2]
+sad: Se eu te contar uma coisa, você não conta na equipe?
+? Prometo {+2, set:aya_medo}
+  sad*: Eu tenho medo de chuva. A filha da moça dos guarda-chuvas. Pode rir.
+  hana: Não vou rir. Medo de chuva em pista é inteligência.
+? Depende {+0}
+  n: Honesto. Então fica para outro dia.
+? Eu também tenho os meus {+2, set:aya_medo}
+  sad: Chuva. O meu é chuva. O carro fica leve e o mundo fica longe.
+
+@aya_08 [h>=2, aya_medo]
+n*: Choveu ontem. Eu fui para a pista. Sozinha. Devagar.
+? E como foi? {+2}
+  n: Horrível. Voltei hoje e fiz de novo. Um pouco menos horrível.
+? Você devia ter me chamado {+3}
+  shy*: ...Da próxima eu chamo. Traz o guarda-chuva de girassol.
+
+@aya_09 [h>=2, wins>=1]
+n*: Você ganhou. Eu estava lá.
+? Sorte {+1}
+  n: Não ofenda o seu próprio trabalho.
+? Aprendi com você {+2, set:aya_rival}
+  happy*: Então agora eu tenho um problema. Oficialmente: rival.
+
+@aya_10 [h>=3]
+think: A Jô quer que eu dê entrevista. Eu disse duas palavras. Ela disse que uma já era palavrão.
+? Quer treinar comigo? {+2}
+  n: "Aya, qual o segredo da vitória?" "Frear." ...Ficou bom, não ficou?
+? Manda a Mika no seu lugar {+2}
+  laugh*: Ela ganharia o campeonato só no grito.
+
+@aya_11 [h>=3, golruns]
+n: Vi o Gol passar no portão. Deixa eu ouvir de perto.
+nar: Aya encosta a mão no capô e fecha os olhos por quatro segundos inteiros.
+happy*: Ele é honesto. Não promete nada que não tem. Prefiro ele a metade da grade.
+? Quer dirigir? {+3}
+  surprised*: ...Você deixaria? Ninguém deixa. Todo mundo acha que eu só sei correr. Eu também sei passear.
+? Cuidado, ele fica convencido {+1}
+  happy: Bom. Ele merece.
+
+@aya_12 [h>=4]
+shy*: O nome dele é Amigo.
+? O Supra? {+2}
+  shy: Amigo. Eu era criança, não tinha muitos. Aí juntei dinheiro e fiz um. De ferro.
+? É um nome perfeito {+3}
+  happy*: Agora tenho dois. Um deles tem graxa no nariz. Sim, estou falando de você.
