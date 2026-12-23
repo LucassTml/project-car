@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,6 +28,11 @@ public partial class Car
     }
     bool wasBl, turned;
     void Needles(float s, float r, float t, float f, float dt) { float k = 1 - Mathf.Exp(-dt * 9); needleS = Mathf.Lerp(needleS, s, k); needleR = Mathf.Lerp(needleR, r, k); needleT = Mathf.Lerp(needleT, t, k * .4f); needleF = Mathf.Lerp(needleF, f, k * .4f); body.Needle("speed", needleS, 135, -135); body.Needle("rpm", needleR, 135, -135); body.Needle("temp", needleT, 60, -60); body.Needle("fuel", needleF, 60, -60); }
+    public void RadioOff() { if (Moto) return; radio = -1; if (radioSrc) radioSrc.Stop(); Sfx.Play("tick"); Game.I.Say("Rádio desligado."); }
+    /// Angle the driver gave each mirror (left, inside, right): x = sideways, y = up, in degrees of the view.
+    public readonly Vector2[] mirrorAim = new Vector2[3]; readonly Quaternion[] mirrorRest = new Quaternion[3];
+    public void TurnMirror(int i, Vector2 by) { var a = mirrorAim[i] + by; mirrorAim[i] = new Vector2(Mathf.Clamp(a.x, -24, 24), Mathf.Clamp(a.y, -16, 16)); var r = body.mirrors[i]; if (!r) return; if (mirrorRest[i].w == 0 && mirrorRest[i].x == 0 && mirrorRest[i].y == 0) mirrorRest[i] = r.transform.localRotation; r.transform.localRotation = mirrorRest[i] * Quaternion.Euler(-mirrorAim[i].y * .22f, mirrorAim[i].x * .22f, 0); }
+    public string MirrorText { get { if (!mirrorAim.Any(m => m != Vector2.zero)) return null; return string.Join(";", mirrorAim.Select(m => m.x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + "," + m.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture))); } set { if (string.IsNullOrEmpty(value)) return; var q = value.Split(';'); for (int i = 0; i < 3 && i < q.Length; i++) { var k = q[i].Split(','); mirrorAim[i] = new Vector2(float.Parse(k[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(k[1], System.Globalization.CultureInfo.InvariantCulture)); TurnMirror(i, Vector2.zero); } } }
     public void NextTune()
     {
         if (Moto) { Game.I.Say("Moto não tem rádio. Cante você mesma."); return; } radio = radio >= Tunes.Length - 1 ? -1 : radio + 1; if (!radioSrc) { radioSrc = Sfx.Loop(Tunes[0], transform, new Vector3(0, 1, .4f), 0, 35); radioSrc.spatialBlend = .6f; } if (radio < 0) { radioSrc.Stop(); Game.I.Say("Rádio desligado."); return; } radioSrc.clip = Sfx.Clip(Tunes[radio]); radioSrc.Play(); Game.I.Say(TuneNames[radio]);
@@ -67,11 +73,12 @@ public class CarMirrors : MonoBehaviour
         var p = Game.I ? Game.I.player : null; if (!p || Game.I.title) return; if ((scan -= Time.deltaTime) < 0 || p.car != cur && p.car) { scan = .4f; Car want = null; if (Gfx.Mirrors) { if (p.car) { if (!p.third) want = p.car; } else { float best = 3.2f; foreach (var c in Car.All) if (c && c.gameObject.activeInHierarchy) { float d = Vector3.Distance(c.transform.position + c.transform.up * .8f + c.transform.forward * c.def.prof[5], p.transform.position); if (d < best) { best = d; want = c; } } } } if (want != cur) { Show(cur, false); cur = want; Show(cur, true); } }
         if (!cur) return; bool odd = (Time.frameCount & 1) == 1; if (odd && Try(1, p)) return; next = next == 0 ? 2 : 0; if (!Try(next, p)) if (!Try(2 - next, p) && !odd) Try(1, p);
     }
+    public static RenderTexture Picture(int i) { return rt[i]; }
     bool Try(int i, Player p) { var r = cur.body.mirrors[i]; if (!r || !r.isVisible) return false; Draw(i, r, p); return true; }
     static void Show(Car c, bool on) { if (!c || c.body == null) return; for (int i = 0; i < 3; i++) { var r = c.body.mirrors[i]; if (!r) continue; if (!cam[i]) { cam[i] = Gfx.MirrorCam("mirror" + i, i == 1 ? 768 : 320, i == 1 ? 192 : 200, i == 1 ? 14 : 24, out rt[i]); cam[i].farClipPlane = 180; cam[i].layerCullDistances = Game.I.player.cam.layerCullDistances; cam[i].layerCullSpherical = true; } if (on) { var b = r.localBounds.size; cam[i].aspect = b.y > .01f ? Mathf.Clamp(b.x / b.y, .8f, 5) : 1.6f; } mpb.Clear(); mpb.SetTexture(Tex, rt[i]); mpb.SetFloat(On, on ? 1 : 0); r.SetPropertyBlock(on ? mpb : null); } }
     void Draw(int i, Renderer r, Player p)
     {
-        var c = cur.transform; Vector3 pos = r.transform.position, dir; bool drv = p.car == cur; float near = .05f; if (drv) { dir = -c.forward + c.right * (i == 1 ? 0 : i == 0 ? -.13f : .13f) - c.up * (i == 1 ? .035f : .05f); if (i == 1 && !cur.Moto) near = c.InverseTransformPoint(pos).z + cur.def.len / 2 + .12f; /* true place of the mirror; the near plane cuts away the own seats, heads and rear pillars */ } else dir = Vector3.Reflect(pos - p.cam.transform.position, -c.forward);
+        var c = cur.transform; Vector3 pos = r.transform.position, dir; bool drv = p.car == cur; float near = .05f; if (drv) { dir = -c.forward + c.right * (i == 1 ? 0 : i == 0 ? -.13f : .13f) - c.up * (i == 1 ? .035f : .05f); var aim = cur.mirrorAim[i]; if (aim != Vector2.zero) dir = Quaternion.AngleAxis(-aim.x, c.up) * Quaternion.AngleAxis(aim.y, c.right) * dir; if (i == 1 && !cur.Moto) near = c.InverseTransformPoint(pos).z + cur.def.len / 2 + .12f; /* true place of the mirror; the near plane cuts away the own seats, heads and rear pillars */ } else dir = Vector3.Reflect(pos - p.cam.transform.position, -c.forward);
         cam[i].transform.SetPositionAndRotation(pos + dir.normalized * .06f, Quaternion.LookRotation(dir, c.up)); cam[i].nearClipPlane = near; float sd = QualitySettings.shadowDistance; QualitySettings.shadowDistance = 0; cam[i].Render(); QualitySettings.shadowDistance = sd;
     }
 }

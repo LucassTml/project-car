@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// Building blocks shared by the mountain, the beach and the centre: rocks, forest trees, stands, parked cars, lamps, blocks of flats.
@@ -7,7 +8,7 @@ public static class Bits
 {
     public static Material M(string h, float s = .15f, float m = 0) { return Buildings.M(h, s, m); }
     public static GameObject Bx(Transform p, float x0, float x1, float y0, float y1, float z0, float z1, Material m, bool col = false) { return Buildings.Bx(p, x0, x1, y0, y1, z0, z1, m, col); }
-    static readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>(); static Mesh Get(string k, Func<Mesh> f) { Mesh m; if (meshes.TryGetValue(k, out m) && m) return m; return meshes[k] = f(); }
+    static readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>(); static Mesh Get(string k, Func<Mesh> f) { Mesh m; if (meshes.TryGetValue(k, out m) && m) return m; m = f(); m.name = k; return meshes[k] = m; }
     public static Transform N(Transform p, float x, float z, float yaw, string name = "node") { return Kit.Node(p, Land.P(x, z), name, new Vector3(0, yaw, 0)).transform; }
 
     // ---------- nature ----------
@@ -48,10 +49,13 @@ public static class Bits
     /// A parked vehicle nobody drives (body, wheels, one collider). Merged with the rest of the area.
     public static Transform ParkedCar(Transform p, string id, string col, Vector3 at, float yaw, float dirt = .15f, float rust = 0)
     {
-        var d = PartDB.Car(id); var g = Kit.Node(p, at, "carro_" + id, new Vector3(0, yaw, 0)).transform; var b = new CarBody(d, d.wr); b.Build(g, Kit.Hex(col)); b.Wear(dirt, rust); b.Lamps(0, 0, 0, 0, 0, 0, 0); foreach (var l in g.GetComponentsInChildren<LODGroup>()) UnityEngine.Object.Destroy(l); bool moto = d.kind == Kind.Moto; var m = b.model;
+        var d = PartDB.Car(id); var g = Kit.Node(p, at, "carro_" + id, new Vector3(0, yaw, 0)).transform; var b = new CarBody(d, d.wr); b.Build(g, Kit.Hex(col)); b.Wear(dirt, rust); b.Lamps(0, 0, 0, 0, 0, 0, 0); var low = new HashSet<Renderer>(); { var ls = b.lod.GetLODs(); if (ls.Length > 1) foreach (var q in ls[1].renderers) if (q) low.Add(q); } foreach (var l in g.GetComponentsInChildren<LODGroup>()) UnityEngine.Object.DestroyImmediate(l); bool moto = d.kind == Kind.Moto; var m = b.model;
         for (int i = 0; i < (moto ? 2 : 4); i++) { bool front = moto ? i == 0 : i < 2, left = i % 2 == 0; var w = m.Find("wheel" + (moto && !front ? "R" : ""), "trim"); if (w) Kit.MeshObj(g, w, b.trim, new Vector3(moto ? 0 : (left ? -1 : 1) * (d.wid / 2 - .115f), d.wr, (front ? 1 : -1) * d.wb / 2 + d.ax), new Vector3(0, !moto && left ? 180 : 0, 0), null, "roda"); }
         if (moto) foreach (var q in new[] { "paint", "trim" }) { var tm = m.Find("tank", q); if (tm) Kit.MeshObj(g, tm, q == "paint" ? b.paint : b.trim, m.pivot["tank"]); }
-        foreach (var r in g.GetComponentsInChildren<Renderer>(true)) if (r) if (!r.enabled || !r.gameObject.activeInHierarchy) UnityEngine.Object.DestroyImmediate(r.gameObject); var c = g.gameObject.AddComponent<BoxCollider>(); c.center = new Vector3(0, d.hgt / 2, 0); c.size = new Vector3(moto ? .5f : d.wid, d.hgt - .2f, d.len); return g;
+        foreach (var r in g.GetComponentsInChildren<Renderer>(true)) if (r) if (!r.enabled || !r.gameObject.activeInHierarchy) UnityEngine.Object.DestroyImmediate(r.gameObject); var c = g.gameObject.AddComponent<BoxCollider>(); c.center = new Vector3(0, d.hgt / 2, 0); c.size = new Vector3(moto ? .5f : d.wid, d.hgt - .2f, d.len); 
+        // two versions of the car with the shared meshes (merging copied 100.000 triangles and cost up to 90 ms): the full one up close, the simple one from about 35 m, nothing beyond 200 m
+        var hi = Kit.Node(g, Vector3.zero, "perto").transform; var lo = Kit.Node(g, Vector3.zero, "longe").transform; foreach (var r in g.GetComponentsInChildren<MeshRenderer>()) if (r) r.transform.SetParent(low.Contains(r) ? lo : hi, true); if (low.Count == 0) lo = hi;
+        var A = hi.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray(); var B = lo.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray(); if (lo != hi) foreach (var r in B) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; var lg = g.gameObject.AddComponent<LODGroup>(); lg.SetLODs(lo != hi ? new[] { new LOD(.11f, A), new LOD(.02f, B) } : new[] { new LOD(.02f, A) }); lg.size = Mathf.Max(2, d.len); lg.localReferencePoint = new Vector3(0, d.hgt / 2, 0); g.gameObject.AddComponent<Apart>(); return g;
     }
     /// Street lamp with a real light at night.
     public static void Post(Region.Area a, Vector3 at, float yaw, bool light = true, string col = "ffca86")
@@ -97,3 +101,5 @@ public static class Bits
         var g = Kit.Node(n, at, "Bomba_" + fuel); var t = g.transform; bool et = fuel == "etanol"; Material w = M("f6f4ee", .5f), c = M(et ? "2f9f5a" : "d8342c", .5f), K = M("1b1b20", .4f); Bx(t, -.28f, .28f, 0, 1.25f, -.42f, .42f, w); Bx(t, -.3f, .3f, .08f, .5f, -.44f, .44f, c); Bx(t, -.24f, .24f, 1.25f, 1.5f, -.38f, .38f, K); Bx(t, -.3f, .3f, 1.5f, 1.85f, -.44f, .44f, c); var bc = g.AddComponent<BoxCollider>(); bc.center = new Vector3(0, .93f, 0); bc.size = new Vector3(.62f, 1.86f, .9f); foreach (int s in new[] { -1, 1 }) { var e = new Vector3(0, s * -90, 0); Bx(t, s * .285f, s * .3f, .72f, 1.15f, -.3f, .3f, K); Kit.Text(t, new Vector3(s * .325f, 1.0f, 0), Game.Brl(price), .1f, Color.white, e); Kit.Text(t, new Vector3(s * .32f, 1.675f, 0), et ? "ETANOL" : "GASOLINA", .13f, Color.white, e); Kit.Pipe(t, new[] { new Vector3(s * .33f, .65f, -.38f), new Vector3(s * .42f, .25f, -.3f), new Vector3(s * .36f, .6f, .3f), new Vector3(s * .3f, 1.3f, .36f) }, .018f, K, 6); } var fp = g.AddComponent<FuelPump>(); fp.fuel = fuel; fp.price = price;
     }
 }
+/// Already merged with its own distances: Town.Merge leaves everything below alone.
+public class Apart : MonoBehaviour { }

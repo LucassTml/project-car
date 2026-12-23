@@ -32,7 +32,7 @@ public class GrassField : MonoBehaviour
 {
     const float Cell = 6; const int Base = 40, Near = 118; public static float Reach = 46; static float NearReach = 17; public static GrassField I;
     class Plot { public Matrix4x4[] m, f; public int b; public Bounds box; } // m[0..b) base layer, the rest only close by; f flowers
-    readonly Dictionary<long, Plot> plots = new Dictionary<long, Plot>(); readonly Matrix4x4[] far = new Matrix4x4[1023], close = new Matrix4x4[1023], flo = new Matrix4x4[1023]; int nf, nc, nl; Mesh wide, tuft, flower; Material mf, mc, ml; readonly Plane[] fr = new Plane[6]; readonly RaycastHit[] hit = new RaycastHit[1]; static readonly int PushId = Shader.PropertyToID("_Push"); Camera cam; readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
+    readonly Dictionary<long, Plot> plots = new Dictionary<long, Plot>(); readonly Matrix4x4[] far = new Matrix4x4[1023], close = new Matrix4x4[1023], flo = new Matrix4x4[1023]; int nf, nc, nl; Mesh wide, tuft, flower; Material mf, mc, ml; readonly Plane[] fr = new Plane[6]; RaycastHit hit; static readonly int PushId = Shader.PropertyToID("_Push"); Camera cam; readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
     public static void Make(Transform p) { I = Kit.Node(p, Vector3.zero, "GrassField").AddComponent<GrassField>(); SelfTest.Do["nograss"] = () => I.enabled = false; SelfTest.Do["grass"] = () => I.enabled = true; }
     void Awake() { wide = Blades(3, 9, 3, .030f, .36f); tuft = Blades(8, 15, 3, .017f, .28f); flower = Flowers(); mf = Mat(Reach * .72f, Reach); mc = Mat(NearReach * .55f, NearReach); ml = Mat(22, 34); }
     static Material Mat(float a, float b) { var m = new Material(Kit.Sh("Grass")) { enableInstancing = true }; m.SetVector("_Fade", new Vector4(a, b, 0, 0)); return m; }
@@ -66,11 +66,12 @@ public class GrassField : MonoBehaviour
         }
         if (l.Count == 0) return p; if (p.b == 0) p.b = Mathf.Min(l.Count, Base); p.m = l.ToArray(); p.f = fl.ToArray(); p.box = new Bounds(new Vector3((ci + .5f) * Cell, (lo + hi) / 2 + .2f, (cj + .5f) * Cell), new Vector3(Cell + 1, hi - lo + 1, Cell + 1)); return p;
     }
+    public bool Grows(float x, float z) { float y; return Ok(x, z, 1, out y) || Ok(x, z, 0, out y); }
     bool Ok(float x, float z, float keep, out float y)
     {
         y = Land.Y(x, z); float gm = GroundMask.Grow(x, z); if (x > 200 || gm >= 0 && gm < .25f + keep * .7f || y < 1.7f && z < -240) return false; if (gm < 0) { if (Land.RoadDist(x, z) < 8.6f + keep * 1.6f || Land.Slope(x, z) > .75f || Land.StreamDist(x, z) < 5 && x < -330) return false; foreach (var w in Land.Worn) if (new Vector2(x - w.x, z - w.y).sqrMagnitude < w.z * w.z * .8f) return false; }
-        // nothing may stand on it: floors, walls, pavements, parked things
-        if (Physics.RaycastNonAlloc(new Vector3(x, y + 9, z), Vector3.down, hit, 9.4f, 1, QueryTriggerInteraction.Ignore) > 0 && !hit[0].rigidbody && hit[0].collider.name != "terra" && hit[0].collider.name != "groundCollider") return false; var m = new Vector2(x + 530, z - 222); return m.sqrMagnitude > 200; /* the paved lookout is part of the ground mesh */
+        // nearest hit only (RaycastNonAlloc gives any hit, which put grass on shop floors). Nothing may stand on it: floors, walls, pavements, parked things
+        if (Physics.Raycast(new Vector3(x, y + 9, z), Vector3.down, out hit, 9.4f, 1, QueryTriggerInteraction.Ignore) && !hit.rigidbody && hit.collider.name != "terra" && hit.collider.name != "groundCollider") return false; var m = new Vector2(x + 530, z - 222); return m.sqrMagnitude > 200; /* the paved lookout is part of the ground mesh */
     }
     void LateUpdate()
     {

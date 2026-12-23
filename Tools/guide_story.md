@@ -1,0 +1,1286 @@
+# Oficina Kawaii: a história e todas as missões
+
+> Aviso: este guia conta a história inteira, até o fim.
+
+## A história
+
+**Prólogo.** Hana tem 22 anos e acaba de herdar a oficina do avô, o Vovô Tanaka. Ele foi "ver o mar" e deixou uma carta, uma chave e um Gol desmontado. A primeira cliente é a vizinha, a Dona Tereza, com um Fusca que não pega.
+
+**Parte um: a oficina.** A cada cliente, Hana aprende uma parte do carro e consegue remontar mais um pedaço do Gol. Um homem de terno, Kenji Yamada, traz a má notícia: a oficina deve quinze mil reais de IPTU, e ele quer comprar o terreno. No meio de um pneu aparece um gravador com fitas do Vovô. Elas contam, aos poucos, o que aconteceu na Copa da Serra de 1989. O carro 27 do Vovô liderava na última volta quando o rival e melhor amigo dele, Takeshi Yamada, saiu da pista e o carro pegou fogo. O Vovô freou, tirou o amigo do fogo e perdeu a corrida. Takeshi contou outra versão, e o Vovô deixou, para o amigo não perder também o orgulho. Takeshi é o pai do Kenji. Na terceira fita, o Vovô confessa por que foi embora: as mãos dele tremem, e ele não queria que Hana ficasse por pena.
+
+Quando Kenji ouve a verdade, retira a proposta. O Gol volta a funcionar depois de doze anos, Hana vence a Liga da Vila com ele, conserta o Opala da fotografia, e uma manhã o Vovô está na porta da oficina.
+
+**Parte dois: a Subida.** No fundo da mala do Vovô há um cronômetro parado em quatro minutos e onze: a Subida da Serra que ele nunca terminou. O Grupo Estrela comprou o autódromo e quer fechar a estrada da serra. Só uma Subida oficial até o fim do verão mantém a estrada pública. Hana monta a nova Equipe 27 com Helena, Rin, Jade, Clara, Mel, Zoe e o próprio Kenji, prepara um carro e enfrenta a tricampeã Kaori. O cronômetro para em três minutos e cinquenta e oito.
+
+**A vila em volta.** Enquanto isso, o Centro, a igreja e o comércio têm a sua própria história: a promessa que o Vovô fez no dia em que Hana nasceu, o jornal de 1989 com uma foto cortada, o lado B da fita, o jantar do Kenji com o pai, os girassóis para a Vovó Glória, a quermesse, a carta do Grupo Estrela para comprar a rua inteira, a bênção do carro e, no fim, uma mesa torta onde cabe todo mundo.
+
+## Onde estão as pessoas
+
+- **Lojas do Centro:** Farmácia, Turbo & Cia (Caio), Cantina (Nonna Ivete), Banco (Renata), Móveis Bom Gosto (Rogério), Floricultura (Flora), Eletrônica Faísca (Seu Faísca), Karaokê (Felipe), Academia (Brigite) e Livraria (Lígia).
+- **Na vila:** Padaria (Yuki), Bar do Zé (Seu Zé), AutoPeças (Akemi), Borracharia (Rafa), Posto Ipê (Yumi), igreja (Padre Anselmo) e banca (Nelson).
+- **Os vizinhos passeiam:** Akemi almoça na cantina, Bia e Rafa treinam no fim da tarde, a missa é às 18h (domingo, às 9h30). Se uma missão precisa de alguém, essa pessoa está no lugar dela a qualquer hora.
+- **Encontro de carros:** todo dia, das 19h às 4h, no estacionamento do Centro. De dia, a placa na entrada deixa você esperar até as 19h. Dani explica turbo e intercooler; Bel, pneus e suspensão; Theo, escape, admissão e ponto; Otávio, blower; Nanda, peso, gaiola e freios; Guga, tudo o que quebra; Kiko, óleo e temperatura.
+
+## O que cada loja faz por você
+
+| Loja | Serviço |
+|---|---|
+| Farmácia | Energético (R$ 12, tira o sono) e vitamina (R$ 25, você cansa pela metade no dia) |
+| Cantina | Prato do dia (R$ 26): zera a fome e dá disposição |
+| Bar do Zé | Caldo (R$ 14) e a fofoca: aponta uma missão disponível |
+| Banca | Jornal (R$ 4): também aponta uma missão |
+| Banco | Empréstimo de R$ 3.000 (devolva R$ 3.300 em 10 dias) e poupança (0,5% por dia) |
+| Turbo & Cia | O Caio mede o seu carro e sugere o próximo kit |
+| Livraria | Manual usado (R$ 60): uma lição nova no caderno. Livro de poesia (R$ 18) |
+| Floricultura | Girassóis (R$ 20) e uma flor para a capelinha (+1 de reputação por dia) |
+| Eletrônica | Carga na bateria (R$ 30) e cartucho usado (R$ 36) |
+| Academia | Treino (R$ 15): cansa pela metade no dia; com cinco treinos, cansa menos sempre |
+| Karaokê | Cantar (R$ 10); com 80 pontos, prêmio de R$ 40 por dia |
+| Móveis | Coisas para a casa e a oficina |
+| Igreja | Uma vela (R$ 5): +1 de reputação por dia e um pouco de descanso |
+
+## Missões principais, em ordem
+
+Cada capítulo começa sozinho quando a condição é cumprida. O objetivo aparece na tela e no mapa. Os "serviços da campanha" são os consertos que chegam por e-mail ou pela porta (lista no fim).
+
+### TUTORIAL. O Fusca que não quer pegar
+**Quem:** Dona Tereza (Calçada da oficina). **Quando:** desde o começo.
+
+*A primeira cliente da oficina reaberta: Dona Tereza e o seu Fusca azul.*
+
+1. Fale com a Dona Tereza, aceite o serviço e abra o capô do Fusca.
+2. Consulte o livro na página da bobina, pegue a chave e solte a bobina.
+3. Abra a caixa, ponha a bobina nova e aperte no torque.
+4. Entre no carro, ligue o motor, desligue e devolva a chave para ela.
+
+**Recompensa:** pagamento do conserto e a lição "ignição".
+
+### C1A. A oficina reabriu
+**Quem:** Akemi (Balcão da AutoPeças, vizinha da oficina). **Quando:** depois de "O Fusca que não quer pegar".
+
+*O Vovô foi ver o mar e deixou uma carta, um Gol em pedaços e a chave. A vizinhança já está sabendo.*
+
+1. Leia a carta que o Vovô deixou no balcão.
+2. Apresente-se à Akemi, na loja de peças ao lado.
+3. Aceite o serviço da Yuki no e-mail do computador e conserte o carro.
+4. Conserte o carro do time da Bia.
+
+**Recompensa:** dois serviços pagos.
+
+### GOL. O Gol do Vovô
+**Quando:** depois de "A oficina reabriu".
+
+*Ele desmontou o motor em 2009 para trocar uma junta. A cada cliente você entende mais uma parte. Um dia, tudo volta para o lugar.*
+
+1. Motor no suporte da oficina, parte de baixo: bronzinas, virabrequim e pistões.
+2. Bomba de óleo, cárter, junta 1.8 e cabeçote.
+3. Comando, polias, correia dentada no ponto e correia V.
+4. Volante, embreagem, câmbio e velas frias (o motor é a etanol).
+5. Use a girafa para pôr o motor no Gol.
+6. Termine o que a lista na tela pedir, ponha óleo, água e etanol, e dê a primeira partida.
+
+**Recompensa:** +10 de reputação, o Gol do Vovô funcionando.
+
+### C1B. O homem de terno
+**Quem:** Kenji (Na M3, por aí). **Quando:** depois de "A oficina reabriu"; 4 serviços da campanha feitos.
+
+*Um M3 estacionou na frente da oficina. O dono dele trouxe uma proposta, e uma dívida que você não conhecia.*
+
+1. Um tal de Kenji Yamada quer falar com você.
+2. Pergunte à Dona Tereza se a dívida é verdade.
+3. Pague a primeira parcela do IPTU (R$ 1.000) no Banco, pelo computador.
+
+**Recompensa:** a história continua.
+
+### C2A. Fita nº 1
+**Quem:** Rafa (Borracharia / rua). **Quando:** depois de "O homem de terno"; 7 serviços da campanha feitos.
+
+*A Rafa achou um gravador no fundo de um pneu. Na etiqueta: 'Para a Hana, quando ela tiver graxa na unha'.*
+
+1. A Rafa achou alguma coisa do seu avô.
+2. Escute a fita no gravador, em cima da bancada.
+
+**Recompensa:** a história continua.
+
+### C2B. O número 27
+**Quem:** Seu Tião (Ferro-velho, avenida de trás). **Quando:** depois de "Fita nº 1"; 10 serviços da campanha feitos.
+
+*Na fita, o Vovô fala de um carro de corrida. O Seu Tião guarda tudo. Talvez guarde isso também.*
+
+1. Procure o Seu Tião no ferro-velho, na avenida de trás.
+2. Ache a porta com o número 27 no meio da sucata.
+3. Mostre a porta para o Seu Tião.
+4. Escute a fita nº 2 na bancada.
+
+**Recompensa:** a história continua.
+
+### C2C. Asfalto de verdade
+**Quem:** Aya (Autódromo). **Quando:** depois de "O número 27"; 12 serviços da campanha feitos.
+
+*A Liga da Vila corre no autódromo novo, depois do posto. Dizem que tem uma piloto que não sorri.*
+
+1. Vá ao autódromo e conheça a Aya. Fica a leste, pela estrada depois do posto.
+2. Complete uma corrida no autódromo. Chegar em último também conta.
+3. Fale com a Jô, a chefe de box.
+
+**Recompensa:** R$ 300.
+
+### C3A. A moça da fotografia
+**Quem:** Sakura (Cassino da Sakura). **Quando:** depois de "Asfalto de verdade"; 15 serviços da campanha feitos.
+
+*Numa foto de 1989 tem o Vovô, um Opala amarelo, e uma moça de leque que você já viu em algum lugar.*
+
+1. Mostre a foto para a Sakura, no cassino.
+2. Escute a fita nº 3 na bancada.
+
+**Recompensa:** a história continua.
+
+### C3B. O que aconteceu em 89
+**Quem:** Kenji (Na M3, por aí). **Quando:** depois de "A moça da fotografia"; 18 serviços da campanha feitos.
+
+*O Kenji cresceu ouvindo uma história sobre o seu avô. Você tem a outra metade dela numa fita.*
+
+1. Pergunte ao Seu Tião quem mais estava lá.
+2. Escute a fita nº 4 na bancada.
+3. Conte ao Kenji o que está na fita.
+
+**Recompensa:** a história continua.
+
+### FESTA. O primeiro ronco
+**Quem:** Dona Tereza (Calçada da oficina). **Quando:** depois de "O Gol do Vovô"; o Gol já deu a primeira partida.
+
+*O Gol pegou. Doze anos de silêncio, e agora a rua inteira ouviu.*
+
+1. A Dona Tereza ouviu o motor lá da calçada.
+2. Conte para a Akemi. Ela vai fingir que não se importa.
+3. Vovô Tanaka vai ligar. [C] atende o celular.
+
+**Recompensa:** +5 de reputação.
+
+### C5A. A Liga da Vila
+**Quem:** Aya (Autódromo). **Quando:** depois de "O que aconteceu em 89"; depois de "O primeiro ronco"; 20 serviços da campanha feitos.
+
+*Sua oficina tem carro, tem equipe e tem rival. Falta a taça.*
+
+1. A Aya tem um lugar na grade para você.
+2. Corra com o Gol do Vovô no autódromo.
+3. O Kenji quer conversar antes da final.
+4. Vença uma corrida da Liga da Vila.
+
+**Recompensa:** R$ 3.000.
+
+### C6. O caminho do mar
+**Quem:** Vovô Tanaka (Em algum lugar do litoral). **Quando:** depois de "A Liga da Vila"; 24 serviços da campanha feitos.
+
+*O telefone toca mais cedo que o normal. Do outro lado tem barulho de onda.*
+
+1. Vovô Tanaka vai ligar. [C] atende o celular.
+2. Faça o Opala da fotografia cantar de novo. A Sakura vai trazer.
+3. Volte para casa e durma. Amanhã é um dia grande.
+4. Tem alguém na porta da oficina.
+5. ...
+
+**Recompensa:** o Opala amarelo da Equipe 27.
+
+### C7A. Quatro minutos e onze
+**Quem:** Vovô Tanaka (Em algum lugar do litoral). **Quando:** depois de "O caminho do mar".
+
+*O Vovô achou um cronômetro parado no fundo da mala. Falta terminar uma corrida de 1989.*
+
+1. O Vovô quer mostrar uma coisa.
+2. Procure a Helena, na Estrela Motors, no Centro.
+3. Ouça o clássico da Helena e ache o capricho dele.
+4. Fale com a Helena.
+
+**Recompensa:** R$ 2.000.
+
+### C7B. A rainha da pista
+**Quem:** Kaori (Autódromo). **Quando:** depois de "Quatro minutos e onze"; 26 serviços da campanha feitos.
+
+*Tem um carro branco no autódromo que não faz barulho de esforço. A dona dele também não.*
+
+1. Conheça a Kaori, no autódromo.
+2. Termine uma corrida no pódio, entre os três primeiros.
+3. A Valentina pediu para você passar na Estrela Motors. Sozinha.
+4. Leve o contrato para o Kenji.
+
+**Recompensa:** a história continua.
+
+### C8A. O número na mureta
+**Quem:** Rin (Estacionamento do Encontro). **Quando:** depois de "A rainha da pista".
+
+*Uma piloto calada desce a Serra da Capivara toda noite. Ela sabe de alguma coisa.*
+
+1. Fale com a Rin, perto do autódromo.
+2. Suba até o mirante da serra, de noite (depois das 18h).
+3. Volte e conte à Rin o que você viu.
+
+**Recompensa:** a história continua.
+
+### C8B. Equipe 27
+**Quem:** Jade (Encontro / paredão). **Quando:** depois de "O número na mureta".
+
+*Piloto, turbo, doutora, chapéu. Falta som, falta apoio, falta melancia.*
+
+1. A Jade quer entrar na equipe. Ela não vai aceitar um não.
+2. Conserte a elétrica do carro de som da Jade.
+3. Ouça o som da Jade.
+4. Chame a Clara, na Praia do Sossego, para o carro de apoio.
+
+**Recompensa:** +2 de amizade.
+
+### C9. A Subida
+**Quem:** Kaori (Autódromo). **Quando:** depois de "Equipe 27"; 28 serviços da campanha feitos.
+
+*O regulamento é claro: carro preparado, inteiro, e uma equipe local. O resto é estrada.*
+
+1. Prepare um carro seu com kit turbo, freios maiores e suspensão esportiva, e motor inteiro.
+2. Vença uma corrida da Liga com esse carro.
+3. Leve o mesmo carro até o Mirante da Capivara.
+4. Fale com a Kaori, no autódromo.
+5. Fale com o Vovô, na oficina.
+
+**Recompensa:** R$ 40.000, +15 de reputação.
+
+## Capítulos do Centro, da igreja e do comércio (principais, novos)
+
+Eles correm ao lado da história, um de cada vez. Num jogo salvo antigo, começam do primeiro e não travam nada.
+
+### V1. Promessa é dívida
+**Quem:** Padre Anselmo (Igreja da praça, na vila). **Quando:** depois de "A oficina reabriu"; 2 serviços da campanha feitos.
+
+*O padre Anselmo tem um caderno de promessas. Uma delas é do Vovô, e fala da Kombi da igreja.*
+
+1. O Padre Anselmo quer falar com você, na igreja da praça.
+2. A Kombi da igreja está na frente da oficina. A bateria morreu: compre uma nova e troque.
+3. Leve a Kombi até a frente da igreja. Entre no carro consertado, na frente da oficina.
+4. Entregue a chave ao Padre Anselmo.
+
+**Recompensa:** R$ 220, +3 de reputação, +3 de amizade.
+
+### V2. O jornal de 1989
+**Quem:** Renata (Banco, no Centro). **Quando:** depois de "O homem de terno"; 5 serviços da campanha feitos; depois de "Promessa é dívida".
+
+*A dívida da oficina tem uma data estranha. A gerente do banco notou. A livreira guarda jornais.*
+
+1. A Renata achou uma coisa estranha nos papéis. Vá ao Banco da Vila, no Centro.
+2. Procure o jornal de 1989 com a Lígia, na Livraria & Sebo Traça.
+3. Ache a pasta de 1989 na livraria.
+4. Mostre a página para a Lígia.
+5. Leve a cópia do jornal para a Renata, no banco.
+
+**Recompensa:** +3 de reputação, +3 de amizade, R$ 500 a menos na dívida.
+
+### V3. O lado B
+**Quem:** Seu Faísca (Eletrônica Faísca, no Centro). **Quando:** depois de "Fita nº 1"; 8 serviços da campanha feitos; depois de "O jornal de 1989".
+
+*O gravador do Vovô começou a mastigar fita. E a fita nº 1 tem um lado B que ninguém ouviu.*
+
+1. Leve o gravador ao Seu Faísca, na Eletrônica Faísca, no Centro.
+2. Ele precisa de uma correia pequenininha. A Akemi tem.
+3. Volte à eletrônica com a correia.
+4. Escute o lado B, no balcão da eletrônica.
+
+**Recompensa:** +4 de amizade.
+
+### V4. Nhoque para dois
+**Quem:** Nonna Ivete (Cantina, no Centro). **Quando:** depois de "Asfalto de verdade"; 13 serviços da campanha feitos; depois de "O lado B".
+
+*O Kenji reservou uma mesa para dois na cantina e desmarcou três vezes. A Nonna Ivete perdeu a paciência.*
+
+1. A Nonna Ivete chamou você na Cantina, no Centro.
+2. O furgão da cantina está na frente da oficina. As rodas sambam: aperte os parafusos no torque certo.
+3. Leve o furgão até a porta da cantina. Entre no carro consertado, na frente da oficina.
+4. O Kenji está na cantina, na mesa para dois. Sozinho.
+5. Conte para a Nonna.
+
+**Recompensa:** R$ 280, +3 de reputação, +4 de amizade.
+
+### V5. Girassóis para Glória
+**Quem:** Flora (Floricultura Bem-me-quer, no Centro). **Quando:** depois de "O que aconteceu em 89"; 18 serviços da campanha feitos; depois de "Nhoque para dois".
+
+*Todo ano, no mesmo dia, o Vovô encomendava girassóis. Este ano a encomenda chegou pelo correio.*
+
+1. A Flora recebeu uma encomenda do seu avô. Vá à Floricultura Bem-me-quer, no Centro.
+2. Pare na porta da floricultura para carregar as flores. → Leve os girassóis até a igreja. Com carinho! (carga frágil: Girassóis; dirija macio) Pegue um carro seu e pare na porta da floricultura.
+3. Entregue os girassóis ao Padre Anselmo.
+4. Coloque as flores embaixo da plaquinha da Vovó.
+5. A Dona Tereza conheceu a Glória. Pergunte a ela.
+
+**Recompensa:** +4 de reputação, +5 de amizade.
+
+### V6. Quermesse
+**Quem:** Padre Anselmo (Igreja da praça, na vila). **Quando:** depois de "O primeiro ronco"; 20 serviços da campanha feitos; depois de "Girassóis para Glória".
+
+*O telhado da igreja pinga na pia batismal. Solução brasileira: quermesse.*
+
+1. O Padre Anselmo está organizando uma quermesse.
+2. Peça cadeiras emprestadas ao Rogério, na Móveis Bom Gosto.
+3. Encoste na loja de móveis para carregar. → Leve as cadeiras até a igreja. (carga frágil: Cadeiras do Rogério; dirija macio) Pegue um carro de carga seu, ou o furgão emprestado na porta da loja de móveis.
+4. Convença a Nonna Ivete a cozinhar para a vila inteira.
+5. Falta o som. Chame a Jade.
+6. Conte ao padre que está tudo pronto.
+
+**Recompensa:** +6 de reputação, +5 de amizade, R$ 600 a menos na dívida.
+
+### V7. Vende-se a rua inteira
+**Quem:** Caio (Rua do Comércio). **Quando:** depois de "Quatro minutos e onze"; 26 serviços da campanha feitos; depois de "Quermesse".
+
+*Todas as lojas do Centro receberam a mesma carta, no mesmo dia, com a mesma estrelinha dourada no canto.*
+
+1. O Caio recebeu uma carta do Grupo Estrela. Passe na Turbo & Cia.
+2. Peça a assinatura da Lígia, na livraria.
+3. Peça a assinatura do Seu Faísca.
+4. Peça a assinatura da Brigite, na academia.
+5. Leve o abaixo-assinado à Renata, no banco.
+6. Mostre as assinaturas para a Valentina, na Estrela Motors.
+
+**Recompensa:** R$ 500, +6 de reputação, +4 de amizade.
+
+### V8. Treino de subida
+**Quem:** Brigite (Academia Ferro Velho, no Centro). **Quando:** depois de "A rainha da pista"; depois de "Vende-se a rua inteira".
+
+*Carro preparado, piloto despreparada. A Brigite não aceita desequilíbrio.*
+
+1. A Brigite quer treinar você para a Subida. Vá à academia.
+2. Vá até a esquina da praça. → Corra! → Última! (tempo: 75 segundos)
+3. Passe na farmácia: vitamina, água e bronca.
+4. Alinhe com um carro seu na entrada da Serra. → Suba até o mirante! (tempo: 75 segundos)
+5. Mostre o tempo para a Brigite.
+
+**Recompensa:** R$ 600, +5 de amizade.
+
+### V9. A bênção do 27
+**Quem:** Padre Anselmo (Igreja da praça, na vila). **Quando:** depois de "Equipe 27"; depois de "Treino de subida".
+
+*Antes de 1989 o carro 27 foi benzido. Naquele dia, não deu tempo. O padre lembra disso.*
+
+1. A Flora separou uma coisa para o seu carro.
+2. Pare o seu carro na frente da igreja. Vá com o carro que vai subir a serra.
+3. Peça a bênção ao Padre Anselmo.
+4. Conte para o Vovô.
+
+**Recompensa:** +3 de reputação, +4 de amizade.
+
+### V10. Mesa para a vila inteira
+**Quem:** Nonna Ivete (Cantina, no Centro). **Quando:** depois de "A Subida"; depois de "A bênção do 27".
+
+*A Nonna Ivete juntou todas as mesas da cantina numa só. Ficou torta. Ninguém liga.*
+
+1. A Nonna Ivete tem uma surpresa, na cantina.
+2. Convide o Padre Anselmo.
+3. Convide a Lígia.
+4. Convide o Seu Zé. Ele nunca fecha o bar.
+5. Busque a Dona Tereza em casa. → Leve a Dona Tereza até a cantina. (ela vai com você; dirija macio) Pegue um carro seu, com lugar para passageira.
+6. Entre. Estão todos esperando.
+
+**Recompensa:** R$ 1.500, +8 de reputação, +6 de amizade.
+
+## Histórias dos vizinhos
+
+Também começam sozinhas, no máximo três ao mesmo tempo.
+
+### DIVIDA. Dívida é dívida
+**Quando:** depois de "O homem de terno"; 9 serviços da campanha feitos.
+
+*O IPTU atrasado da oficina: quinze mil reais. Dá para pagar aos poucos, no banco do computador.*
+
+1. Pague os R$ 15.000 do IPTU no banco do computador, aos poucos. Algumas missões abatem parte.
+
+**Recompensa:** +6 de reputação.
+
+### ZOE0. Doutora do Motor
+**Quem:** Zoe (Onde o carro parou). **Quando:** 3 serviços da campanha feitos.
+
+*Uma moça de jaleco está ouvindo os carros da rua. Um por um.*
+
+1. Converse com a Zoe, na calçada perto da padaria.
+
+**Recompensa:** +2 de amizade.
+
+### MEL0. Turbo não é brinquedo
+**Quem:** Mel (Galpão do turbo). **Quando:** depois do serviço u02 ("TURBO TURBO TURBO").
+
+*A Mel põe turbo em tudo. Agora ela quer ver um no SEU carro.*
+
+1. Fale com a Mel, em frente à oficina.
+2. Instale um kit turbo em um carro seu (Peças, Preparação).
+3. Mostre o turbo para a Mel.
+
+**Recompensa:** +3 de amizade.
+
+### BOLO. Bolo não gosta de freada
+**Quem:** Yuki (Padaria Estrela). **Quando:** depois do serviço s01 ("desculpa incomodar (carro da padaria)"); 3 serviços da campanha feitos.
+
+*Um bolo de três andares, uma Kombi emprestada e muitas lombadas.*
+
+1. Fale com a Yuki na padaria.
+2. Leve o bolo até o cassino com a Kombi emprestada, sem freada brusca. Se cair, volte à padaria e pegue outro.
+3. Entregue o bolo para a Sakura.
+
+**Recompensa:** R$ 150, +4 de amizade.
+
+### CARAMELO. Procura-se: Caramelo
+**Quem:** Carol (Clínica / praça). **Quando:** 5 serviços da campanha feitos.
+
+*O cachorro mais famoso da rua sumiu bem no dia do banho.*
+
+1. A Carol está preocupada com o Caramelo.
+2. Siga a pista do Caramelo. (3 vezes)
+3. Achou! Chegue perto do Caramelo.
+4. Conte para a Carol que o fugitivo foi localizado.
+
+**Recompensa:** R$ 60, +4 de amizade.
+
+### PASTEL. Emergência de pastel
+**Quem:** Malu (Fliperama). **Quando:** 6 serviços da campanha feitos.
+
+*A Malu está há seis horas na mesma partida e não pode largar o controle.*
+
+1. A Malu está gritando do fliperama. É fome.
+2. Peça o pastel especial na Padaria Estrela.
+3. Leve o pastel para a Malu antes que esfrie.
+
+**Recompensa:** +3 de amizade.
+
+### CHUPETA. Chupeta na avenida
+**Quem:** Nina (Na rua, filmando). **Quando:** depois do serviço s11 ("GENTE meu carro chora rosa"); 9 serviços da campanha feitos; já ter comprado um carro.
+
+*A bateria da Nina morreu ao vivo, com doze mil pessoas assistindo.*
+
+1. Nina vai ligar. [C] atende o celular.
+2. Pare um carro seu, ligado, do lado do carro da Nina. Depois use os cabos.
+3. Nina vai ligar. [C] atende o celular.
+
+**Recompensa:** +3 de reputação, +4 de amizade.
+
+### EMPURRA. Empurra que pega
+**Quem:** Cris (Esquina da rua principal). **Quando:** depois do serviço s10 ("Viatura particular batendo pino"); 11 serviços da campanha feitos.
+
+*Um carro parado no meio da faixa. A lei é clara: alguém tem que empurrar.*
+
+1. A Cris está apitando sem parar.
+2. Vá para trás do carro e segure [E] para empurrar até o meio-fio.
+3. Avise a Cris que a via está livre.
+
+**Recompensa:** +4 de amizade.
+
+### FOTO. Luz de cinco da tarde
+**Quem:** Nina (Na rua, filmando). **Quando:** 8 serviços da campanha feitos; depois do serviço s11 ("GENTE meu carro chora rosa").
+
+*A Nina quer uma foto do Fusca azul no pôr do sol. O Fusca da Dona Tereza nunca foi modelo.*
+
+1. A Nina teve uma ideia. Isso costuma dar trabalho.
+2. Peça o Fusca emprestado para a Dona Tereza.
+3. Leve o Fusca até o fim da rua, a oeste, e tire a foto entre 16h30 e 18h30.
+4. Mostre a foto para a Nina.
+
+**Recompensa:** R$ 200, +3 de reputação, +3 de amizade.
+
+### ENTREGAS. Um dia de Duda
+**Quem:** Duda (De moto, na sua porta). **Quando:** 10 serviços da campanha feitos.
+
+*A Duda torceu o pé. As encomendas não torceram.*
+
+1. Fale com a Duda.
+2. Entregue as seis caixas com a moto dela, em até 170 segundos.
+3. Conte para ela como foi.
+
+**Recompensa:** R$ 260, +5 de amizade.
+
+### RECORDE. Três letras na tela
+**Quem:** Malu (Fliperama). **Quando:** depois de "Emergência de pastel"; 9 serviços da campanha feitos.
+
+*O recorde da máquina do fundo é de um tal de 'TNK'. Desde 1987.*
+
+1. A Malu quer te mostrar uma tela de recordes.
+2. Jogue no fliperama e faça mais de 1.000 pontos em qualquer máquina.
+3. Mostre a pontuação para a Malu.
+
+**Recompensa:** +4 de amizade.
+
+### VERSO. Páginas soltas
+**Quem:** Luna (Mesa de blackjack). **Quando:** 8 serviços da campanha feitos.
+
+*O caderno de poemas da Luna perdeu três páginas. O vento gosta de ler.*
+
+1. A Luna está olhando para o chão da rua, procurando.
+2. Uma página solta: recolha do chão. (3 vezes)
+3. Devolva as páginas para a Luna.
+
+**Recompensa:** +5 de amizade.
+
+### TEMPO. Volta no quarteirão
+**Quem:** Rafa (Borracharia / rua). **Quando:** depois do serviço s14 ("bebe mais que meu tio"); 13 serviços da campanha feitos.
+
+*A Rafa jura que ninguém dá a volta no quarteirão em um minuto e trinta e cinco.*
+
+1. Fale com a Rafa.
+2. Dê a volta no quarteirão com o Chevette dela, passando pelos pontos, em até 95 segundos.
+3. Devolva o carro.
+
+**Recompensa:** R$ 200, +5 de amizade.
+
+### FEIRA. A Kombi que dormiu na feira
+**Quem:** Lara (Feira / Kombi). **Quando:** depois do serviço s16 ("Kombi cozinhando a fruta"); 14 serviços da campanha feitos.
+
+*A Lara voltou de carona e a Kombi ficou. Ela esquenta. Alguém precisa trazer com jeitinho.*
+
+1. Atenda a ligação da Lara.
+2. Busque a Kombi na avenida de trás e traga até a oficina devagar, sem deixar ferver (olhe a temperatura na tela).
+3. Avise a Lara.
+
+**Recompensa:** R$ 180, +5 de amizade.
+
+### PANFLETO. Panfletos ao vento
+**Quem:** Mika (Bar do cassino). **Quando:** 7 serviços da campanha feitos.
+
+*Mil panfletos, um ventilador e uma Mika.*
+
+1. A Mika está correndo atrás de papel.
+2. Panfleto rosa: recolha do chão. (3 vezes)
+3. Devolva os panfletos para a Mika.
+
+**Recompensa:** +4 de amizade.
+
+### ENCOMENDA. Encomenda para o box 3
+**Quem:** Akemi (Balcão da AutoPeças, vizinha da oficina). **Quando:** depois de "Asfalto de verdade"; 13 serviços da campanha feitos.
+
+*A Akemi não sai do balcão. Mas a peça precisa sair.*
+
+1. A Akemi tem uma encomenda urgente.
+2. Leve a caixa para a Jô, no autódromo.
+3. Conte para a Akemi o que a Jô disse.
+
+**Recompensa:** R$ 120, +5 de amizade.
+
+### SONECA. Turno da soneca
+**Quem:** Yumi (Posto de gasolina). **Quando:** depois do serviço s07 ("carro assobiando. não é urgente. nada é."); 8 serviços da campanha feitos.
+
+*A Yumi não dorme há vinte minutos.*
+
+1. A Yumi do posto quer pedir um favor. Quando acordar.
+2. Compre um travesseiro de pescoço (loja on-line, em Presentes).
+3. Leve o travesseiro para a Yumi.
+
+**Recompensa:** +5 de amizade.
+
+### EMPRESTADO. O que o Zé não devolveu
+**Quem:** Seu Tião (Ferro-velho, avenida de trás). **Quando:** depois de "O número 27"; 11 serviços da campanha feitos.
+
+*O Vovô emprestou peças do Gol em 2010. O Seu Tião sabe onde foram parar.*
+
+1. O Seu Tião lembrou de umas peças do Gol.
+2. Compre um café especial (loja on-line, em Presentes).
+3. Troque o café pelas peças com o Seu Tião.
+
+**Recompensa:** +4 de amizade.
+
+## Missões secundárias
+
+Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no caderno [J] e no quadro da oficina. Se falhar, dá para tentar de novo.
+
+### História e pistas do Vovô
+
+#### H_BANCO. Reunião com a gerente
+**Quem:** Renata (no Banco da Vila, no Centro). **Quando:** depois de "O homem de terno"; ter um carro seu que já funcionou.
+
+*O banco quer conversar sobre o IPTU. Leve os papéis certos e a cabeça fria.*
+
+1. Converse com Renata.
+2. Pegue o recibo antigo do Vovô no balcão da oficina.
+3. Dona Tereza guardou uma cópia da escritura.
+4. Leve os papéis para a Renata, no banco.
+
+**Recompensa:** +4 de reputação, +4 de amizade, R$ 2.000 a menos na dívida.
+
+#### H_ALUGUEL. O boleto do elevador
+**Quem:** Renata (no Banco da Vila, no Centro). **Quando:** depois de "Reunião com a gerente"; a partir do dia 6.
+
+*O elevador da oficina foi comprado em 48 vezes. Faltam três. Adivinha quem herdou.*
+
+1. Converse com Renata.
+2. Junte R$ 900 e volte ao banco para quitar o elevador.
+3. Falta dinheiro na conta: o banco debita os R$ 900 assim que você tiver.
+
+**Recompensa:** +3 de reputação, +2 de amizade.
+
+#### H_KENJI. Café com o Kenji
+**Quem:** Kenji (na calçada, perto da oficina). **Quando:** depois de "O homem de terno"; ter um carro seu que já funcionou; 6 serviços da campanha feitos.
+
+*Ele quer falar de negócios num lugar com vista. Suspeito. O café é por conta dele.*
+
+1. Converse com Kenji.
+2. Suba até o Mirante da Capivara.
+3. O Kenji está no terraço, perto das mesas. Fale com ele.
+
+**Recompensa:** +5 de amizade.
+
+#### H_LEILAO. Dou-lhe três
+**Quem:** Marcelão (no Pátio de Leilões, no Centro). **Quando:** depois de "A oficina reabriu"; 6 serviços da campanha feitos.
+
+*Um Voyage esquecido vai a leilão. Precisa de conserto e de alguém teimoso. Você tem os dois.*
+
+1. Converse com Marcelão.
+2. Junte R$ 4.000 para poder dar lances. Você tem R$ 3.200,00.
+3. Suba no pátio e dê o seu lance.
+4. Acerte a papelada com o Marcelão.
+
+**Recompensa:** +2 de reputação, +3 de amizade, um VW Voyage (o lance sai do seu bolso).
+
+#### H_PISTA1. Iniciais na madeira
+**Quem:** Seu Batista (na ponta do píer). **Quando:** depois de "Fita nº 1".
+
+*Seu Batista conhece um senhor que pesca mal, ri alto e conserta motor de barco de graça.*
+
+1. Converse com Seu Batista.
+2. Procure as iniciais no corrimão do píer.
+3. Conte ao Seu Batista o que você achou.
+
+**Recompensa:** +4 de amizade.
+
+#### H_PISTA2. A capivara de 1989
+**Quem:** Tainá (no Mirante da Capivara). **Quando:** depois de "Iniciais na madeira"; ter um carro seu que já funcionou.
+
+*A placa da estátua diz 'obra do povo da vila, 1989'. O nome do escultor está raspado.*
+
+1. Converse com Tainá.
+2. Examine a estátua.
+3. Use a luneta para ver aonde a capivara está olhando.
+4. Conte para a Tainá.
+
+**Recompensa:** +4 de amizade.
+
+#### H_PISTA3. A casinha azul
+**Quem:** Marina (no quiosque da praia). **Quando:** depois de "A capivara de 1989"; ter um carro seu que já funcionou.
+
+*Um senhor mora sozinho no fim da avenida. Paga em histórias e deixa gorjeta em parafuso.*
+
+1. Converse com Marina.
+2. Vá até a casinha azul, no fim da avenida.
+3. Bata na porta.
+4. Leia o bilhete preso na porta.
+5. Volte ao quiosque da Marina.
+
+**Recompensa:** +4 de reputação, +5 de amizade.
+
+### Entregas e caronas
+
+#### E_DOCE. Doce de leite não capota
+**Quem:** Dona Neide (no Sítio da Lara). **Quando:** ter um carro seu que já funcionou.
+
+*Doze potes de vidro, uma serra cheia de curvas e uma mãe de olho no relógio.*
+
+1. Converse com Dona Neide.
+2. Encoste no portão do sítio para carregar os potes. → Leve os doces ao quiosque da praia, sem freada nem buraco. (carga frágil: Doce de leite; dirija macio) Pegue um carro seu e encoste no portão do sítio.
+3. Entregue os doces para a Marina.
+
+**Recompensa:** R$ 220, +2 de reputação, +4 de amizade.
+
+#### E_REMEDIO. A receita da Dona Tereza
+**Quem:** Dona Tereza (na calçada dela). **Quando:** ter um carro seu que já funcionou; 2 serviços da campanha feitos.
+
+*O remédio da pressão acabou. Ela diz que não tem pressa. A pressa é toda da vizinhança.*
+
+1. Converse com Dona Tereza.
+2. Saia da rua principal com um carro seu. → Corra até a Farmácia Vida Longa, no Centro. (tempo: 105 segundos)
+3. Peça o remédio na farmácia.
+4. Leve o remédio para a Dona Tereza.
+5. Entregue o remédio.
+
+**Recompensa:** R$ 120, +3 de reputação, +5 de amizade.
+
+#### E_PASSEIO. Dona Tereza quer ver o mar
+**Quem:** Dona Tereza (na calçada dela). **Quando:** depois de "A receita da Dona Tereza"; ter um carro seu que já funcionou.
+
+*Faz dez anos que ela não vê o mar. O Azulão está na revisão, então o táxi é você.*
+
+1. Converse com Dona Tereza.
+2. Busque a Dona Tereza. → Leve a Dona Tereza até a praia. Dirija com carinho. (ela vai com você; dirija macio) Pegue um carro seu (moto não!) e pare na frente da casa da Dona Tereza.
+3. Fique um pouco com ela, na areia.
+
+**Recompensa:** R$ 90, +2 de reputação, +6 de amizade.
+
+#### E_MUDANCA. A mudança da Nina
+**Quem:** Nina (na rua, filmando). **Quando:** ter um carro seu que já funcionou; 8 serviços da campanha feitos.
+
+*Um sofá, uma estante, um ring light e uma planta chamada Cleiton.*
+
+1. Converse com Nina.
+2. Encoste na casa da Nina, na rua principal. → Pare na loja de móveis: falta o sofá. → Leve tudo para o prédio novo, no Centro. (carga frágil: Móveis da Nina; dirija macio) Isso pede picape, furgão ou Kombi. Sem uma? O Depósito Entrega Já, no Centro, empresta o Fiorino.
+3. Suba as caixas.
+4. Conte para a Nina que o Cleiton chegou bem.
+
+**Recompensa:** R$ 380, +3 de reputação, +5 de amizade.
+
+#### E_IRIS. O último ônibus
+**Quem:** Íris (perto da oficina, com o caderno). **Quando:** ter um carro seu que já funcionou; 5 serviços da campanha feitos.
+
+*A Íris foi desenhar a cachoeira e perdeu o ônibus. O celular dela tem 2% e um meme.*
+
+1. Converse com Íris.
+2. Busque a Íris no recuo da cachoeira, na Serra. → Traga a Íris até a oficina. (ela vai com você; dirija macio) Pegue um carro seu, com lugar para passageira.
+3. Fale com a Íris.
+
+**Recompensa:** R$ 80, +2 de reputação, +5 de amizade.
+
+#### E_PEIXE. Peixe não espera
+**Quem:** Seu Batista (na ponta do píer). **Quando:** ter um carro seu que já funcionou; depois de "Paciência, isca e papo".
+
+*Dez quilos de robalo, um isopor rachado e um restaurante no outro lado do mapa.*
+
+1. Converse com Seu Batista.
+2. Encoste na entrada do píer para carregar o isopor. → Voe até a Cantina da Nonna Ivete, no Centro, antes que o gelo derreta! (tempo: 150 segundos)
+3. Entregue o isopor na cantina.
+
+**Recompensa:** R$ 260, +3 de reputação, +4 de amizade.
+
+#### L_MOLHO. O molho não espera
+**Quem:** Nonna Ivete (na Cantina da Nonna Ivete, no Centro). **Quando:** ter um carro seu que já funcionou; 3 serviços da campanha feitos.
+
+*Três marmitas, três endereços e uma Nonna com o rolo de macarrão na mão.*
+
+1. Converse com Nonna Ivete.
+2. Encoste na cantina para carregar as marmitas. → Marmita do Felipe, no karaokê! → Marmita da Paula, no depósito! → Marmita da Renata, no banco! (tempo: 150 segundos)
+3. Volte e conte para a Nonna.
+
+**Recompensa:** R$ 240, +2 de reputação, +4 de amizade.
+
+#### L_SOFA. O sofá que não passa na porta
+**Quem:** Rogério (na Móveis Bom Gosto, no Centro). **Quando:** 5 serviços da campanha feitos; ter um carro seu que já funcionou.
+
+*Três lugares, dois metros e dez, e uma cliente que mora numa casa com porta de um metro.*
+
+1. Converse com Rogério.
+2. Encoste na loja para carregar o sofá. → Leve o sofá até a casa da Dona Tereza. (carga frágil: Sofá de três lugares; dirija macio) Pegue um carro de carga seu, ou o furgão emprestado na porta da loja.
+3. Entregue o sofá para a Dona Tereza.
+4. Dê a notícia ao Rogério.
+
+**Recompensa:** R$ 340, +3 de reputação, +4 de amizade.
+
+#### L_NOIVA. Buquê para a praia
+**Quem:** Flora (na Floricultura Bem-me-quer, no Centro). **Quando:** 7 serviços da campanha feitos; ter um carro seu que já funcionou.
+
+*Um casamento na areia, um buquê de rosas e uma noiva que não atende o telefone.*
+
+1. Converse com Flora.
+2. Pare na floricultura para pegar o buquê. → Leve o buquê até a praia antes do casamento! (tempo: 210 segundos) (carga frágil: Buquê da noiva; dirija macio)
+3. Entregue o buquê no altar da areia.
+4. Conte para a Flora como foi.
+
+**Recompensa:** R$ 300, +3 de reputação, +4 de amizade.
+
+#### L_PLANTAO. Plantão da madrugada
+**Quem:** Vick (na Farmácia Vida Longa, no Centro). **Quando:** 6 serviços da campanha feitos; ter um carro seu que já funcionou; depois de "A receita da Dona Tereza".
+
+*De noite a cidade tosse. A farmacêutica precisa de rodas, e discretas.*
+
+1. Converse com Vick.
+2. De noite, pare na porta da farmácia. → Xarope para a rua de trás! → Pastilhas para a padaria. A Yuki acorda às quatro! → Colírio para o último endereço! (tempo: 190 segundos) (só depois das 19h)
+3. Volte à farmácia.
+
+**Recompensa:** R$ 320, +4 de reputação, +4 de amizade.
+
+#### L_JORNAL. Extra! Extra!
+**Quem:** Nelson (na banca de jornal). **Quando:** 3 serviços da campanha feitos; depois de "A oficina reabriu".
+
+*O entregador do Nelson fugiu com o circo. Não é figura de linguagem.*
+
+1. Converse com Nelson.
+2. Padaria! → Bar do Zé! → Fliperama! → Cassino! → Posto! → Volte à banca! (tempo: 170 segundos) Suba numa moto. A do Nelson está perto da banca.
+3. Devolva a moto ao Nelson.
+
+**Recompensa:** R$ 230, +2 de reputação, +4 de amizade.
+
+#### L_CARONA. Halteres e galinhas
+**Quem:** Brigite (na Academia Ferro Velho, no Centro). **Quando:** 7 serviços da campanha feitos; ter um carro seu que já funcionou.
+
+*A Brigite vai dar aula de ginástica no sítio. As alunas têm penas.*
+
+1. Converse com Brigite.
+2. Busque a Brigite na porta da academia. → Leve a Brigite até o sítio, sem sacudir. (ela vai com você; dirija macio) Pegue um carro seu, com lugar para passageira.
+3. Fale com a Brigite.
+
+**Recompensa:** R$ 200, +2 de reputação, +5 de amizade.
+
+#### M_OLEO. Dois litros de urgência
+**Quem:** Kiko (no Encontro (de dia, no trailer)). **Quando:** depois de conversar com Kiko no Encontro (conversa nº 1); ter um carro seu que já funcionou.
+
+*A Ninja do Kiko bebeu o próprio óleo. Ele não quer dar partida. Desta vez, ele aprendeu.*
+
+1. Converse com Kiko.
+2. Busque o óleo no Posto Ipê, na vila. → Leve o óleo até o Encontro! (tempo: 170 segundos)
+3. Entregue o óleo ao Kiko.
+
+**Recompensa:** R$ 210, +2 de reputação, +4 de amizade.
+
+### Corridas e perseguições
+
+#### R_RAFA. Sem mapa, sem medo, com farol
+**Quem:** Rafa (na borracharia). **Quando:** ter um carro seu que já funcionou; 9 serviços da campanha feitos.
+
+*Depois das sete da noite, a Serra é da Rafa. Ela quer companhia. E adversária.*
+
+1. Converse com Rafa.
+2. Alinhe com um carro seu na entrada da Serra. → Suba até o mirante antes da Rafa! (corrida contra um Chevette) (só depois das 19h)
+3. Fale com a Rafa.
+
+**Recompensa:** R$ 300, +3 de reputação, +5 de amizade.
+
+#### R_TEMPO. O recorde da Serra
+**Quem:** Tainá (no Mirante da Capivara). **Quando:** ter um carro seu que já funcionou; 7 serviços da campanha feitos.
+
+*Tem uma lista de nomes pregada na guarita. O primeiro da lista é 'T. Tanaka, 1979'.*
+
+1. Converse com Tainá.
+2. Alinhe com um carro seu na entrada da Serra. → Serra inteira, até a praia! (tempo: 118 segundos)
+3. Mostre o seu tempo para a Tainá.
+
+**Recompensa:** R$ 350, +4 de reputação, +4 de amizade.
+
+#### R_SEGUE. Siga aquele Santana
+**Quem:** Cris (na esquina da rua principal). **Quando:** ter um carro seu que já funcionou; 6 serviços da campanha feitos.
+
+*Um Santana cinza passa toda tarde, devagar, com o vidro fechado. A Cris tem teorias.*
+
+1. Converse com Cris.
+2. Siga o Santana cinza.
+3. Ele entrou na confeitaria da praça! Espie.
+4. Invente alguma coisa para a Cris.
+
+**Recompensa:** R$ 180, +3 de reputação, +5 de amizade.
+
+#### M_CURVA. A descida da Bel
+**Quem:** Bel (no Encontro, das 19h às 4h). **Quando:** depois de conversar com Bel no Encontro (conversa nº 2); ter um carro seu que já funcionou; 8 serviços da campanha feitos.
+
+*A Bel desce a serra num Miata cor-de-rosa e nunca olha o velocímetro. Olha a curva.*
+
+1. Converse com Bel.
+2. Contra a Bel, sem pneu macio não dá. Instale num carro seu.
+3. Alinhe ao lado da Bel, no mirante. → Desça até a praia na frente da Bel! (corrida contra um Miata) Entre no seu carro com pneus macios.
+4. Fale com a Bel, no Encontro.
+
+**Recompensa:** R$ 650, +4 de reputação, +5 de amizade.
+
+### Carro preparado ou para consertar
+
+#### C_CHALEIRA. Antes que a chaleira ferva
+**Quem:** Dona Tereza (na calçada dela). **Quando:** depois de "A receita da Dona Tereza"; 10 serviços da campanha feitos.
+
+*Aposta de vizinhas: a chaleira da Tereza ferve em um minuto. O mirante fica a seiscentos metros de subida.*
+
+1. Converse com Dona Tereza.
+2. Para ganhar essa, só com turbo. Compre o kit no computador e instale num carro seu.
+3. Alinhe na entrada da Serra, com o carro do turbo. → Chegue ao mirante antes da chaleira ferver! (tempo: 52 segundos) Entre num carro seu com turbo.
+4. Conte para a Dona Tereza quem ganhou.
+
+**Recompensa:** R$ 420, +3 de reputação, +5 de amizade.
+
+#### C_M3. Subida contra o M3
+**Quem:** Kenji (na calçada, perto da oficina). **Quando:** depois de "Café com o Kenji"; 14 serviços da campanha feitos.
+
+*O Kenji subiu a Serra em cinquenta e poucos segundos. Ele contou isso três vezes.*
+
+1. Converse com Kenji.
+2. Contra um M3, só com turbo. Instale um kit num carro seu.
+3. Alinhe ao lado do M3 na entrada da Serra. → Chegue ao mirante antes do Kenji! (corrida contra um M3) Entre num carro seu com turbo.
+4. Fale com o Kenji.
+
+**Recompensa:** R$ 900, +6 de reputação, +6 de amizade.
+
+#### C_RONCO. Ronco de respeito
+**Quem:** Lucas (no Encontro, à noite). **Quando:** 7 serviços da campanha feitos.
+
+*No Encontro ninguém pergunta o seu nome. Perguntam o seu ronco.*
+
+1. Converse com Lucas.
+2. Instale um escape esportivo num carro seu.
+3. Leve o carro ao Encontro, à noite, e mostre o ronco.
+4. Fale com o Lucas.
+
+**Recompensa:** R$ 260, +4 de reputação, +5 de amizade.
+
+#### C_OVOS. Cinco dúzias e uma estrada velha
+**Quem:** Dona Neide (no Sítio da Lara). **Quando:** depois de "Doce de leite não capota"; 8 serviços da campanha feitos.
+
+*A Estrada Velha tem mais buraco que história. Ovo não gosta de nenhum dos dois.*
+
+1. Converse com Dona Neide.
+2. Com a suspensão de fábrica, vira omelete. Instale a esportiva num carro seu.
+3. Encoste no portão do sítio para carregar os ovos. → Siga pela Estrada Velha até o Centro. → Entregue na Cantina da Nonna Ivete. (carga frágil: Ovos caipiras; dirija macio) Entre num carro seu com suspensão esportiva.
+4. Deixe os ovos na cantina.
+
+**Recompensa:** R$ 320, +2 de reputação, +5 de amizade.
+
+#### C_LEVE. Dieta de ferro
+**Quem:** Duda (na porta da oficina). **Quando:** 9 serviços da campanha feitos.
+
+*A Duda diz que o seu carro é gordinho. Ela disse com carinho. E com um cronômetro.*
+
+1. Converse com Duda.
+2. Faça o alívio de peso num carro seu.
+3. Alinhe na entrada do Centro, na Avenida Central. → Acelera! → Vire à esquerda! → Reta final! (tempo: 36 segundos) Entre num carro seu com alívio de peso.
+4. Fale com a Duda.
+
+**Recompensa:** R$ 280, +3 de reputação, +4 de amizade.
+
+#### C_VERMELHO. Precisa ser vermelho
+**Quem:** Nina (na rua, filmando). **Quando:** depois de "A mudança da Nina"; ter um carro seu que já funcionou.
+
+*O clipe da Nina tem mar, vento, um chapéu e um carro vermelho. Ela já tem o chapéu.*
+
+1. Converse com Nina.
+2. Leve o carro vermelho até a Avenida Beira-Mar. Você precisa de um carro VERMELHO. Pinte um no computador ou na oficina.
+3. Tire as fotos do clipe.
+4. Leve as fotos para a Nina.
+
+**Recompensa:** R$ 340, +3 de reputação, +5 de amizade.
+
+#### C_ADESIVO. Fliperama sobre rodas
+**Quem:** Malu (no fliperama). **Quando:** 8 serviços da campanha feitos; ter um carro seu que já funcionou.
+
+*A Malu quer propaganda ambulante: um carro com adesivo de personagem dando a volta na cidade.*
+
+1. Converse com Malu.
+2. Passe na frente do fliperama. → Desfile pela Rua do Comércio. → Desfile pela Beira-Mar. → Volte ao fliperama. Coloque um adesivo de personagem num carro seu (loja do computador, aba do carro).
+3. Fale com a Malu.
+
+**Recompensa:** R$ 300, +3 de reputação, +4 de amizade.
+
+#### C_MOTO. O jornal das cinco
+**Quem:** Duda (na porta da oficina). **Quando:** 6 serviços da campanha feitos; depois de "A oficina reabriu".
+
+*Dez jornais, duas rodas e nenhum guidão a perder.*
+
+1. Converse com Duda.
+2. Comece na frente da oficina. → Jornal da padaria! → Rua de trás! → Avenida! → Entrada do Centro! → Praça! → Rua do Comércio! → Volte pela avenida! → Ferro-velho, última! (tempo: 200 segundos) Suba numa moto. A da Duda está na porta da oficina.
+3. Devolva a moto e o troco.
+
+**Recompensa:** R$ 240, +2 de reputação, +4 de amizade.
+
+#### C_FREIO. Quem freia por último
+**Quem:** Caio (na Turbo & Cia, no Centro). **Quando:** ter um carro seu que já funcionou; 11 serviços da campanha feitos.
+
+*O Caio vende pressão, mas dorme pensando em freio. Ele quer um teste de verdade: a descida inteira.*
+
+1. Converse com Caio.
+2. Instale os freios maiores num carro seu.
+3. Comece no mirante. → Desça até a praia sem derramar o café! (tempo: 76 segundos) (carga frágil: Copo de café do Caio; dirija macio) Entre num carro seu com freios maiores.
+4. Volte à Turbo & Cia.
+
+**Recompensa:** R$ 380, +3 de reputação, +4 de amizade, chaveiro de pistão.
+
+#### L_RADIO. O Chevette que só pega de manhã
+**Quem:** Seu Faísca (na Eletrônica Faísca, no Centro). **Quando:** 4 serviços da campanha feitos.
+
+*O Seu Faísca conserta qualquer coisa que tenha tomada. O carro dele não tem.*
+
+1. Converse com Seu Faísca.
+2. O Chevette do Seu Faísca está na oficina. A bateria não carrega: troque o alternador.
+3. Leve o Chevette até a porta da eletrônica. Entre no carro consertado, na frente da oficina.
+4. Entregue a chave ao Seu Faísca.
+
+**Recompensa:** R$ 420, +3 de reputação, +4 de amizade.
+
+#### L_CARRETO. O carreto do Seu Zé
+**Quem:** Seu Zé (no Bar do Zé). **Quando:** 5 serviços da campanha feitos.
+
+*A picape do bar chora água na frente dos clientes. O Zé diz que é emoção.*
+
+1. Converse com Seu Zé.
+2. A C-20 do Seu Zé está na oficina, pingando água. Troque a mangueira do radiador e complete a água.
+3. Leve a C-20 até o Bar do Zé. Entre no carro consertado, na frente da oficina.
+4. Entregue a chave ao Seu Zé.
+
+**Recompensa:** R$ 390, +3 de reputação, +4 de amizade.
+
+#### L_BATISMO. Freio de fé
+**Quem:** Padre Anselmo (na igreja da praça). **Quando:** 6 serviços da campanha feitos; depois de "Promessa é dívida".
+
+*O Fusca do padre só para quando Deus quer. Ultimamente Deus anda ocupado.*
+
+1. Converse com Padre Anselmo.
+2. O Fusca do padre está na oficina. As pastilhas da frente acabaram: troque.
+3. Leve o Fusca até a igreja. Agora ele para! Entre no carro consertado, na frente da oficina.
+4. Entregue a chave ao Padre Anselmo.
+
+**Recompensa:** R$ 360, +4 de reputação, +4 de amizade.
+
+#### M_GELO. Ar gelado para a Dani
+**Quem:** Dani (no Encontro, das 19h às 4h). **Quando:** depois de conversar com Dani no Encontro (conversa nº 3); 6 serviços da campanha feitos.
+
+*O Supra reserva da Dani tem turbo e não tem intercooler. Ela não dorme pensando nisso.*
+
+1. Converse com Dani.
+2. O Supra da Dani está na oficina. Compre o intercooler (Peças, Preparação) e instale nele.
+3. Leve o Supra até o Encontro. Sinta a pressão! Entre no carro consertado, na frente da oficina.
+4. Entregue a chave para a Dani, no Encontro.
+
+**Recompensa:** R$ 2.300, +4 de reputação, +5 de amizade.
+
+#### M_MEDIDA. Puxada medida
+**Quem:** Theo (no Encontro, das 19h às 4h). **Quando:** depois de conversar com Theo no Encontro (conversa nº 2); ter um carro seu que já funcionou.
+
+*O Theo diz que doze por cento a mais se ouve. A Dani diz que se mede. Falta uma cobaia.*
+
+1. Converse com Theo.
+2. Instale o kit de admissão e acerto num carro seu (Peças, Preparação).
+3. Alinhe na entrada do Centro, na Avenida Central. → Pé no fundo! → Até o fim da avenida! (tempo: 34 segundos) Entre no seu carro com o kit de admissão.
+4. Leve o número ao Theo.
+
+**Recompensa:** R$ 380, +3 de reputação, +4 de amizade.
+
+#### M_JUNTA. O Guga fez de novo
+**Quem:** Guga (no Encontro, das 19h às 4h). **Quando:** depois de conversar com Guga no Encontro (conversa nº 2); 10 serviços da campanha feitos.
+
+*Era para ser só uma troca de óleo. Agora sai fumaça branca e o Guga está sentado no meio-fio.*
+
+1. Converse com Guga.
+2. O Chevette do Guga está na oficina, com fumaça branca. A junta do cabeçote queimou: troque, e aperte o cabeçote no torque.
+3. Leve o Chevette até o Encontro. Entre no carro consertado, na frente da oficina.
+4. Devolva o Chevette ao Guga.
+
+**Recompensa:** R$ 1.150, +5 de reputação, +5 de amizade.
+
+### A pé e curiosas
+
+#### A_PESCA. Paciência, isca e papo
+**Quem:** Seu Batista (na ponta do píer). **Quando:** depois de "O Fusca que não quer pegar".
+
+*Seu Batista empresta a vara. A paciência é por sua conta.*
+
+1. Converse com Seu Batista.
+2. Pesque dois peixes na ponta do píer. (0/2)
+3. Mostre os peixes para o Seu Batista.
+
+**Recompensa:** R$ 40, +4 de amizade, a vara de pescar fica com você.
+
+#### A_FOTOS. Cartões-postais da Vila
+**Quem:** Nina (na rua, filmando). **Quando:** ter um carro seu que já funcionou; depois de "A oficina reabriu".
+
+*A prefeitura quer cartões-postais. A Nina quer cachê. Você tem uma câmera e um carro.*
+
+1. Converse com Nina.
+2. Fotografe os cartões-postais.
+3. Entregue as fotos para a Nina.
+
+**Recompensa:** R$ 260, +3 de reputação, +4 de amizade.
+
+#### A_FILHOTES. Pai é quem acha
+**Quem:** Carol (na clínica, no Pet Shop). **Quando:** depois de "Procura-se: Caramelo".
+
+*Uma cadela da praia teve cinco filhotes cor de caramelo. O Caramelo está olhando para o outro lado.*
+
+1. Converse com Carol.
+2. Ache os filhotes fujões.
+3. Leve os cinco para a Carol.
+
+**Recompensa:** R$ 120, +3 de reputação, +6 de amizade.
+
+#### A_KARAOKE. Noite dos desafinados
+**Quem:** Felipe (no karaokê, no Centro). **Quando:** depois de "A oficina reabriu".
+
+*O Felipe garante: ninguém sai do karaokê com a mesma voz com que entrou.*
+
+1. Converse com Felipe.
+2. Suba no palco e cante (faça 60 pontos).
+3. Fale com o Felipe.
+
+**Recompensa:** R$ 150, +2 de reputação, +4 de amizade.
+
+#### A_QUIZ. Quiz da Rádio Vila
+**Quem:** Malu (no fliperama). **Quando:** 4 serviços da campanha feitos.
+
+*A Rádio Vila liga para uma ouvinte por semana. A Malu inscreveu você sem perguntar.*
+
+1. Converse com Malu.
+2. Responda às perguntas da rádio.
+
+**Recompensa:** +3 de amizade, R$ 60 por resposta certa.
+
+#### A_CHURRASCO. Lista do churrasco
+**Quem:** Bia (na rua, perto do cassino). **Quando:** depois de "A oficina reabriu".
+
+*Domingo tem jogo. A Bia fez a lista. A lista tem três itens e onze exclamações.*
+
+1. Converse com Bia.
+2. Separe R$ 90 para as compras.
+3. Carvão: no Posto Ipê.
+4. Pão de alho: na Padaria Estrela.
+5. Linguiça: no Mercadinho Dois Irmãos.
+6. Leve tudo para a Bia.
+
+**Recompensa:** R$ 60, +2 de reputação, +5 de amizade.
+
+#### A_PENALTI. Pênalti não é loteria
+**Quem:** Bia (na rua, perto do cassino). **Quando:** depois de "Lista do churrasco".
+
+*Cinco cobranças contra a Bia, a melhor goleira que nunca quis ser goleira.*
+
+1. Converse com Bia.
+2. Vá ao campinho e bata os pênaltis (faça 3 gols).
+3. Fale com a Bia.
+
+**Recompensa:** R$ 80, +1 de reputação, +5 de amizade.
+
+#### A_DETECTOR. O tesouro da maré baixa
+**Quem:** Marina (no quiosque da praia). **Quando:** depois de "O Fusca que não quer pegar".
+
+*A Marina perdeu a aliança da avó na areia. O detector apita para tudo, menos para aliança.*
+
+1. Converse com Marina.
+2. Varra a areia com o detector.
+3. Devolva a aliança para a Marina.
+
+**Recompensa:** R$ 110, +5 de amizade.
+
+#### A_SEGREDOS. O que o mapa não mostra
+**Quem:** Tainá (no Mirante da Capivara). **Quando:** depois de "O Fusca que não quer pegar".
+
+*Seis lugares que ninguém colocou no mapa. A Tainá só dá pistas, e ri.*
+
+1. Converse com Tainá.
+2. Ache os lugares secretos.
+3. Conte tudo para a Tainá.
+
+**Recompensa:** R$ 300, +3 de reputação, +5 de amizade.
+
+#### L_FEIRA. Segredo do nhoque
+**Quem:** Nonna Ivete (na Cantina da Nonna Ivete, no Centro). **Quando:** depois de "O molho não espera"; ter um carro seu que já funcionou.
+
+*A receita tem quatro ingredientes. Três estão em falta. O quarto é segredo.*
+
+1. Converse com Nonna Ivete.
+2. Farinha: na Padaria Estrela.
+3. Batatas: no Mercadinho Dois Irmãos.
+4. Ovos: no portão do Sítio da Lara.
+5. Leve tudo para a Nonna.
+
+**Recompensa:** R$ 160, +2 de reputação, +4 de amizade.
+
+#### L_GATO. Tem um gato no mostruário
+**Quem:** Rogério (na Móveis Bom Gosto, no Centro). **Quando:** 6 serviços da campanha feitos.
+
+*Alguém dorme nos sofás à noite, deixa pelo e some. O Rogério suspeita de um fantasma peludo.*
+
+1. Converse com Rogério.
+2. Siga as pistas do gato.
+3. Conte para a Brigite, na academia.
+4. Conte para o Rogério.
+
+**Recompensa:** R$ 120, +1 de reputação, +4 de amizade.
+
+#### L_LIVROS. Livros que fogem
+**Quem:** Lígia (na Livraria & Sebo Traça, no Centro). **Quando:** depois de "A oficina reabriu".
+
+*A Lígia deixa livros nos bancos para as pessoas acharem. Desta vez, um deles não era para deixar.*
+
+1. Converse com Lígia.
+2. Recolha os livros.
+3. Devolva os livros para a Lígia.
+
+**Recompensa:** R$ 140, +2 de reputação, +4 de amizade, livro de poesia.
+
+#### L_VERSO. Carta de amor por encomenda
+**Quem:** Lígia (na Livraria & Sebo Traça, no Centro). **Quando:** depois de "Livros que fogem".
+
+*Um rapaz tímido pediu ajuda à livreira. A livreira pediu ajuda à mecânica. É assim que começam as tragédias.*
+
+1. Converse com Lígia.
+2. Peça um verso para a Luna. Escolha bem.
+3. Leve a carta ao Theo, no Encontro. É ele o rapaz.
+4. Entregue a carta para a Flora, na floricultura.
+
+**Recompensa:** R$ 90, +1 de reputação, +5 de amizade.
+
+#### L_VOLTA. Três voltas e um pastel
+**Quem:** Brigite (na Academia Ferro Velho, no Centro). **Quando:** depois de "Halteres e galinhas".
+
+*Sem carro desta vez. A Brigite garante que as suas pernas também têm torque.*
+
+1. Converse com Brigite.
+2. Vá até a esquina da praça. → Corra! → Chegada! (tempo: 60 segundos)
+3. Respire. Depois fale com a Brigite.
+
+**Recompensa:** R$ 110, +1 de reputação, +4 de amizade, vale um treino: você cansa pela metade no dia.
+
+### Bicos (podem ser repetidos)
+
+#### BICO_ENTREGA. Entrega do dia
+**Quando:** desde o começo.
+
+*Pegue no quadro do Depósito Entrega Já ou no quadro da oficina. Paga por distância e por pressa.*
+
+1. Pegue a encomenda no Depósito Entrega Já. → Bico: levar três vasos de samambaia até Bar do Zé. (carga frágil: Três vasos de samambaia; dirija macio)
+
+**Recompensa:** a história continua.
+
+#### BICO_TAXI. Corrida de passageiro
+**Quando:** desde o começo.
+
+*Quem dirige macio ganha gorjeta.*
+
+1. Busque o passageiro (de Bar do Zé até ferro-velho do Tião). → Leve o passageiro: de Bar do Zé até ferro-velho do Tião. (ela vai com você; dirija macio) Pegue um carro seu, com banco para o passageiro.
+
+**Recompensa:** a história continua.
+
+## Serviços da campanha
+
+Chegam por e-mail no computador da oficina. Aceite, espere o carro, converse, conserte, ligue o motor e devolva a chave. O valor é a mão de obra; as peças entram na conta do cliente.
+
+| Nº | Cliente | Assunto | O que é | Mão de obra | Quando |
+|---|---|---|---|---|---|
+| s01 | Yuki | desculpa incomodar (carro da padaria) | filtro de ar sujo: troque | R$ 130 | na ordem |
+| s02 | Bia | carro treme igual eu em pênalti | velas gastas: troque todas | R$ 170 | na ordem |
+| s03 | Dona Tereza | Óleo, minha filha | óleo velho: troque óleo e filtro | R$ 150 | na ordem |
+| s04 | Rafa | ELE GRITA | correia V frouxa ou gasta: troque e regule a tensão | R$ 160 | na ordem |
+| s05 | Duda | minha bichinha tossindo | uma vela ruim: troque | R$ 120 | na ordem |
+| s06 | Lara | Kombi da feira, freio nenhum | pastilhas da frente gastas | R$ 260 | na ordem |
+| s07 | Yumi | carro assobiando. não é urgente. nada é. | uma goiaba no escapamento: tire | R$ 130 | na ordem |
+| s08 | Carol | ambulância de bicho desgovernada | rodas soltas: aperte no torque; amortecedores da frente gastos | R$ 330 | na ordem |
+| s09 | Íris | experimento malsucedido | cabos de vela fora de ordem: siga a ordem de ignição | R$ 230 | na ordem |
+| s10 | Cris | Viatura particular batendo pino | ponto de ignição errado: acerte pelo manual | R$ 250 | na ordem |
+| s11 | Nina | GENTE meu carro chora rosa | mangueira do radiador furada: troque e complete a água | R$ 240 | na ordem |
+| s12 | Malu | GAME OVER na garagem | bateria morta: troque | R$ 170 | na ordem |
+| s13 | Dona Tereza | O Fusca está miando | um gato no cofre: abra e olhe | R$ 90 | na ordem |
+| s14 | Rafa | bebe mais que meu tio | mistura rica demais: regule; filtro de combustível entupido | R$ 330 | na ordem |
+| s15 | Mika | farol romântico demais!!! | alternador fraco: troque | R$ 380 | na ordem |
+| s16 | Lara | Kombi cozinhando a fruta | falta a chapa ou defletor da ventilação; amortecedores de trás gastos | R$ 640 | na ordem |
+| s17 | Luna | raios azuis às três da manhã | motor de partida fraco; cabos de vela velhos: troque | R$ 520 | na ordem |
+| s18 | Yuki | desculpa de novo (agora ele ferve) | válvula termostática presa: troque | R$ 260 | na ordem |
+| s19 | Kenji | Avaliação técnica | óleo da viscosidade errada: troque; rodas soltas: aperte no torque | R$ 900 | depois de "O homem de terno" |
+| s20 | Jô | Carro reserva patinando | disco de embreagem gasto | R$ 780 | depois de "O homem de terno" |
+| s21 | Aya | Força de hamster | correia dentada fora do ponto: alinhe as marcas | R$ 620 | 12 serviços da campanha feitos |
+| s22 | Seu Tião | Do ferro-velho para a vida | bomba de combustível fraca; freio traseiro gasto | R$ 520 | na ordem |
+| s23 | Bia | carro do time cozinhou :( | cabeçote empenado e junta queimada | R$ 950 | 14 serviços da campanha feitos |
+| s24 | Nina | live: MEU CARRO VS. HANA parte 2 | bobina múltipla fraca: troque; correia V frouxa ou gasta: troque e regule a tensão | R$ 520 | na ordem |
+| s25 | Sakura | Um pedido discreto | bomba d'água gasta: troque; correia dentada velha: troque e ponha no ponto | R$ 1900 | 16 serviços da campanha feitos |
+| s26 | Cris | Fumaça branca, cheiro doce | junta do cabeçote queimada | R$ 980 | 15 serviços da campanha feitos |
+| s27 | Carol | paciente no motor | uma perereca no motor: tire com carinho; entrada falsa de ar no coletor: aperte ou troque | R$ 330 | na ordem |
+| s28 | Rafa | a segunda só entra na conversa | câmbio gasto | R$ 1500 | 17 serviços da campanha feitos |
+| s29 | Lara | Trovão debaixo da Kombi | bronzinas de mancal gastas | R$ 1700 | 18 serviços da campanha feitos |
+| s30 | Dona Tereza | O fumacê sou eu | pistão e anéis gastos; tampa de válvulas vazando: junta nova | R$ 1850 | 19 serviços da campanha feitos |
+| s31 | Íris | Tese prática: toc-toc-toc | bronzina de biela batendo | R$ 1700 | 20 serviços da campanha feitos |
+| s32 | Aya | O Supra | junta do cabeçote queimada; bobina múltipla fraca: troque | R$ 2600 | 21 serviços da campanha feitos; ter vencido uma corrida |
+| s33 | Mika | tlim tlim tlim TLIM | uma moeda na roda: tire | R$ 110 | 11 serviços da campanha feitos |
+| s34 | Duda | revisão da guerreira | óleo velho: troque óleo e filtro; pastilhas da frente gastas | R$ 340 | 9 serviços da campanha feitos |
+| s35 | Malu | BOSS FIGHT: O Superaquecimento | radiador entupido; ventoinha queimada | R$ 720 | 13 serviços da campanha feitos |
+| s36 | Sakura | O carro da fotografia | pistão e anéis gastos; giclês do carburador sujos ou errados | R$ 2900 | depois de "O que aconteceu em 89"; 22 serviços da campanha feitos |
+| u01 | Rafa | quero que ele FALE | instalar escape esportivo | R$ 340 | 11 serviços da campanha feitos |
+| u02 | Mel | TURBO TURBO TURBO | instalar kit turbo; filtro de ar sujo: troque | R$ 1350 | 13 serviços da campanha feitos |
+| u03 | Jade | o som morre no refrão | alternador fraco: troque; bateria morta: troque | R$ 640 | 15 serviços da campanha feitos |
+| u04 | Bia | carro do time, versão campeã | instalar suspensão esportiva; amortecedores da frente gastos | R$ 720 | 16 serviços da campanha feitos |
+| u05 | Duda | upgrade da guerreira | instalar escape esportivo; instalar freios maiores | R$ 520 | 17 serviços da campanha feitos |
+| u06 | Clara | a Kombi da praia não pega | bobina fraca: troque; instalar pneus macios | R$ 560 | 18 serviços da campanha feitos |
+| u07 | Rin | serra. curva 9. | instalar suspensão esportiva; instalar freios maiores; rodas soltas: aperte no torque | R$ 1250 | 20 serviços da campanha feitos |
+| u08 | Helena | Um capricho inglês | distribuidor com defeito; entrada falsa de ar no coletor: aperte ou troque | R$ 1600 | depois de "O caminho do mar" |
+| u09 | Valentina | Carro da vitrine, com pressa | instalar kit de admissão e acerto; velas gastas: troque todas | R$ 1500 | depois de "O caminho do mar"; 26 serviços da campanha feitos |
+| u10 | Malu | PLAYER 2, quero um power-up | instalar nitro; correia V frouxa ou gasta: troque e regule a tensão | R$ 980 | 21 serviços da campanha feitos |
+| u11 | Aya | Pressão | instalar kit turbo; instalar intercooler; junta do cabeçote queimada | R$ 4200 | depois de "A Liga da Vila"; 24 serviços da campanha feitos |
+| u12 | Kaori | Rolamento cansado, disse a doutora | bomba d'água gasta: troque; bronzinas de mancal gastas | R$ 5200 | depois de "A Subida" |
+| u13 | Dona Tereza | Não ria, minha filha | instalar escape esportivo | R$ 300 | 19 serviços da campanha feitos |
+| u14 | Kenji | Preparação. Discreta. | instalar kit de admissão e acerto; instalar freios maiores | R$ 2400 | depois de "O que aconteceu em 89"; 23 serviços da campanha feitos |
+| s37 | Zoe | médica também adoece | sensor de rotação ou injeção com defeito; filtro de ar sujo: troque | R$ 480 | 9 serviços da campanha feitos |
+| s38 | Helena | O alemão está com febre | radiador de óleo sujo ou vazando; tampa de válvulas vazando: junta nova | R$ 1900 | depois de "Quatro minutos e onze"; 27 serviços da campanha feitos |
+| s39 | Jade | grita mas não anda (igual meu ex) | escapamento furado; disco de embreagem gasto | R$ 1100 | 24 serviços da campanha feitos |
+| s40 | Rin | antes da subida | correia dentada fora do ponto: alinhe as marcas; bobina fraca: troque | R$ 1700 | depois de "O número na mureta"; 28 serviços da campanha feitos |

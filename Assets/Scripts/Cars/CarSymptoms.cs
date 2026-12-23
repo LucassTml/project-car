@@ -24,7 +24,7 @@ public partial class Car
             Noise("tappet", run ? Mathf.Clamp01(Mathf.Max(Max(Fl("camshaft"), Fl("pushrods"), Fl("timingbelt")), Max(Fl("campulley"), Fl("timingchain"))) + (m.oilP < .9f ? .5f : 0) + (m["tensioner"] != null ? Ls("tensioner") * .7f : 0)) * .45f : 0, .55f + x * 1.5f);
             Noise("ping", run ? Mathf.Clamp01(m.Det - .12f) * throttle * .7f : 0, .85f + x * .5f);
             Noise("exhaust_leak", run ? Mathf.Clamp01(Ls("exmanifold") * (m.Has("exmanifold") ? .8f : 1) + Mathf.Max(Fl("exhaust"), Fl("exmanifold")) * .7f) * (.25f + throttle * .5f) : 0, .6f + x * 1.1f);
-            Noise("boil", m && m.spec.water && m.temp > 106 && m.coolant > .1f ? Mathf.Clamp01((m.temp - 104) / 14) * .6f : 0);
+            Noise("boil", m && m.spec.water && m.temp > 107 && m.coolant > .1f ? Mathf.Clamp01((m.temp - 104) / 16) * .5f : 0);
             Noise("fuel_pump", m && m.spec.efi && on && this["fuelpump"] != null && Has("fuelpump") ? .07f + Fl("fuelpump") * .5f : 0, 1 + Fl("fuelpump") * .25f, new Vector3(.3f, .3f, -def.wb / 2));
             float bc = this["brakesF"] != null && Has("brakesF") ? this["brakesF"].part.cond : 1; float bi = driver ? driver.brakeIn : 0; Noise("brake_squeal", v > 1.5f && bc < .36f && bc >= .13f ? bi * .5f * Mathf.InverseLerp(.4f, .15f, bc) : 0, .9f + v * .01f, new Vector3(0, .3f, def.wb / 2)); Noise("brake_grind", v > 1 && bc < .13f ? .12f + bi * .7f : 0, .7f + v * .02f, new Vector3(0, .3f, def.wb / 2));
             Noise("gear_whine", v > 2 && gear != 0 ? Fl("gearbox") * .45f : 0, .6f + v * .045f, new Vector3(0, .3f, 0)); Noise("wheel_hum", v > 4 ? (1 - Mathf.Min(K("wheelFL"), K("wheelRL")) ) * .35f : 0, .5f + v * .03f, new Vector3(0, .25f, 0));

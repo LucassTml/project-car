@@ -68,8 +68,8 @@ public class Game : MonoBehaviour
             if (hunger < ateAt - 6) Voice.React("hana", "eat"); ateAt = hunger = Mathf.Min(100, hunger + Time.deltaTime * .035f); fatigue = Mathf.Min(100, fatigue + Time.deltaTime * .03f);
             if (hour >= 24) { hour -= 24; NextDay(); }
         }
-        if (Input.GetKeyDown(KeyCode.Escape) && !title) { if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
-        bool free = Busy; Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; Cursor.visible = free;
+        if (Input.GetKeyDown(KeyCode.Escape) && !title) { if (WorldMap.Over != null && !paused) WorldMap.Over = null; else if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
+        bool free = Busy || WorldMap.Over != null || WorldMap.Point; Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; Cursor.visible = free;
         Time.timeScale = paused ? 0 : 1;
         if (fade > 0) fade = Mathf.Max(0, fade - Time.unscaledDeltaTime * .8f);
     }
@@ -77,7 +77,7 @@ public class Game : MonoBehaviour
     public void Sleep()
     {
         float target = 7; if (hour < target && hour > 3) hour = target; else { if (hour >= target) { hour = target; NextDay(); } else hour = target; }
-        fatigue = 0; hunger = Mathf.Min(100, hunger + 22); fade = 1; SaveGame.SaveTo(0); Say("Dormiu bem! Jogo salvo.", Kit.Hex("a8ffb0"));
+        fatigue = 0; hunger = Mathf.Min(100, hunger + 22); fade = 1; SaveGame.SaveTo(0); Resources.UnloadUnusedAssets(); Say("Dormiu bem! Jogo salvo.", Kit.Hex("a8ffb0"));
     }
 
     void OnGUI()

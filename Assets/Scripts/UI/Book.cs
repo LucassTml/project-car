@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 /// Vovô's workshop manual: an open book with tabs, notes in the margin and moving pictures. Explains; never gives a step-by-step checklist.
-public class BookPanel : IPanel
+public class BookPanel : IPanel, IEscape
 {
     class Page { public int tab; public string sec, title, fam, text, note, stage, sub; }
     static List<Page> pages; static int page = -1, tab; static string eng = "ap", search = ""; static float flipT = -9; static int flipDir = 1; static Vector2 scr; static float opened; static readonly List<int> back = new List<int>();
@@ -44,12 +44,34 @@ public class BookPanel : IPanel
     public BookPanel() { opened = Time.unscaledTime; if (pages == null) Make(); }
     /// Open at a part family ("piston"), an engine sheet ("#ap") or a page title.
     public static void GoTo(string fam) { if (pages == null) Make(); int i = pages.FindIndex(p => p.fam == fam || p.title == fam); if (i >= 0) { page = i; tab = pages[i].tab; scr = Vector2.zero; } }
-    public void OnClose() { BookStage.Hide(); }
+    public void OnClose() { grid = false; BookStage.Hide(); }
     static void Turn(int to, int newTab) { if (page != to) back.Add(page * 10 + tab); flipDir = to > page || newTab > tab ? 1 : -1; page = to; tab = newTab; flipT = Time.unscaledTime; scr = Vector2.zero; Sfx.Play("card", .8f, .9f); }
     static readonly Rect L = new Rect(150, 64, 800, 950), R = new Rect(950, 64, 800, 950);
 
+    // ---------- which car the manual talks about
+    static bool grid; static string gridFam, carId = "gol"; static float gridT; static Vector2 gridS;
+    static CarDef BookCar { get { var c = PartDB.Cars.FirstOrDefault(x => x.id == carId); if (c == null || c.engine != eng) { c = PartDB.Cars.FirstOrDefault(x => x.engine == eng) ?? PartDB.Cars[0]; carId = c.id; } return c; } }
+    static string Short(CarDef c) { return c.name.Split('"')[0].Trim(); }
+    static bool Uses(CarDef c, string fam) { return PartDB.Engines[c.engine].slots.Any(s => s.fam == fam) || PartDB.CarSlots(c).Any(s => s.fam == fam); }
+    static readonly Dictionary<string, bool> uses = new Dictionary<string, bool>();
+    /// All cars at once, with pictures. The cars you own come first.
+    public static void TestGrid(string fam) { grid = true; gridFam = fam; gridT = Time.unscaledTime; }
+    void Grid()
+    {
+        float k = UI.Pop(gridT, .25f); var W = new Rect(150, 60 + (1 - k) * 40, 1620, 960); UI.CreamPanel(W); UI.T(new Rect(W.x + 50, W.y + 26, 900, 56), "Escolha o carro", UI.PaperH, 40); UI.T(new Rect(W.x + 420, W.y + 42, 900, 34), "O manual mostra a peça, o aperto e o lugar certos para ele. Os seus vêm primeiro.", UI.PaperS, 20); if (UI.Close(W)) { grid = false; return; }
+        var mine = new HashSet<string>(Car.All.Where(c => c && (c.owned || c.job != null)).Select(c => c.def.id)); var l = PartDB.Cars.OrderBy(c => mine.Contains(c.id) ? 0 : 1).ToList(); var v = new Rect(W.x + 40, W.y + 104, W.width - 80, W.height - 140); int rows = (l.Count + 5) / 6; gridS = GUI.BeginScrollView(v, gridS, new Rect(0, 0, v.width - 24, rows * 204));
+        for (int i = 0; i < l.Count; i++)
+        {
+            var c = l[i]; var r = new Rect(i % 6 * 252, i / 6 * 204, 242, 194); if (r.yMax < gridS.y || r.y > gridS.y + v.height) continue; bool u; string key = c.id + gridFam; if (!uses.TryGetValue(key, out u)) uses[key] = u = gridFam == null || Uses(c, gridFam); bool on = c.id == carId; float h = UI.Hover(r); UI.Chip(r, on ? Kit.Hex("ffd3e4") : Color.Lerp(Kit.Hex("f3e6cd"), Kit.Hex("fff7e6"), h), 10); if (on) UI.Rect(new Rect(r.x, r.yMax - 5, r.width, 5), UI.Pink); var t = Creative.Pic(c); var old = GUI.color; GUI.color = new Color(1, 1, 1, u ? 1 : .35f); if (t) UI.Img(new Rect(r.x + 12, r.y + 4 - h * 3, 218, 128), t, null, ScaleMode.ScaleToFit); else UI.Icon(new Rect(r.x, r.y + 14, r.width, 100), "hourglass_empty", new Color(.3f, .15f, .2f, .3f), 40);
+            UI.T(new Rect(r.x + 8, r.y + 128, 226, 30), Short(c), UI.PaperH, 21, TextAnchor.MiddleCenter); UI.T(new Rect(r.x + 8, r.y + 156, 226, 26), u ? PartDB.Engines[c.engine].title.Split('(')[0].Trim() : "não usa essa peça", UI.PaperS, 15, TextAnchor.MiddleCenter); GUI.color = old; if (mine.Contains(c.id)) UI.Icon(new Rect(r.x + 8, r.y + 6, 26, 26), "favorite", UI.Pink, 22); if (UI.Hit(r)) { carId = c.id; eng = c.engine; grid = false; BookStage.Hide(); BookStage.Car_ = c; }
+        }
+        GUI.EndScrollView();
+    }
+    public bool OnEscape() { if (!grid) return false; grid = false; return true; }
+
     public void Draw()
     {
+        if (grid) { UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.1f, .04f, .1f, .7f)); Grid(); return; }
         float o = UI.Pop(opened, .35f); UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.1f, .04f, .1f, .55f * o)); var m = GUI.matrix; GUI.matrix = m * Matrix4x4.Translate(new Vector3(0, (1 - o) * 260, 0)); var ev = Event.current;
         // tabs behind the cover
         for (int i = 0; i < Tabs.Length; i++) { bool on = i == tab; var r = new Rect(1716, 108 + i * 118, on ? 168 : 146, 98); float h = UI.Hover(new Rect(1764, r.y, 120, r.height)); r.width += h * 8; UI.Chip(new Rect(r.x, r.y + 6, r.width, r.height), new Color(0, 0, 0, .3f), 18); UI.Chip(r, Kit.Hex(TabCol[i]) * (on ? 1 : .86f), 18); UI.Icon(new Rect(1762, r.y + 10, r.xMax - 1762, 44), TabIc[i], Color.white, 36); UI.T(new Rect(1762, r.y + 56, r.xMax - 1762, 28), Tabs[i], UI.Bold, 17, TextAnchor.MiddleCenter, Color.white); if (UI.Hit(new Rect(1764, r.y, 120, r.height), false) && !(on && page < 0)) Turn(-1, i); }
@@ -74,18 +96,18 @@ public class BookPanel : IPanel
     void FamPage(Family f)
     {
         Title(f.title, f.pt != f.title ? f.pt : f.cat); Torque(f); float y = L.y + 250; y = Block(L.x + 58, y, 684, "O que é", "help", f.what); y = Block(L.x + 58, y, 684, "Como funciona", "settings", f.how); y = Block(L.x + 58, y, 684, "Onde mora", "place", f.where); Photo(new Rect(R.x + 70, R.y + 58, 640, 430), "part:" + f.id + ":" + eng); NoteStyle.fontSize = 24; float h = UI.Height(f.fail, NoteStyle, 580) + 88; Note(new Rect(R.x + 76, R.y + 588, 634, Mathf.Min(h, 270)), f.fail, "Quando dá problema");
-        var es = PartDB.Engines.Keys.ToList(); int i = es.IndexOf(eng); if (UI.Button(new Rect(R.x + 60, R.yMax - 74, 250, 46), "Motor: " + eng.ToUpper(), false, true, "autorenew", 17)) eng = es[(i + 1) % es.Count];
+        var bc = BookCar; if (UI.Button(new Rect(R.x + 60, R.yMax - 78, 330, 52), "Carro: " + Short(bc), false, true, "grid_view", 18)) { grid = true; gridFam = f.id; gridT = Time.unscaledTime; Sfx.Play("card"); }
     }
     /// The numbers that matter for this part on the chosen engine: torque, bolts, what goes before it.
     void Torque(Family f)
     {
-        var e = PartDB.Engines[eng]; var d = e.slots.FirstOrDefault(q => q.fam == f.id); if (d == null) { var car = PartDB.Cars.FirstOrDefault(c => c.engine == eng); if (car != null) d = PartDB.CarSlots(car).FirstOrDefault(q => q.fam == f.id); } float x = L.x + 58, y = L.y + 192; if (d == null) { UI.T(new Rect(x, y, 680, 34), "O motor " + eng.ToUpper() + " não usa essa peça.", UI.Hand, 24); return; } string t = d.nm > 0 ? "Aperto: " + d.nm.ToString("F0") + " N·m" : "Sem parafuso: só encaixa"; float w = UI.Width(t, UI.Bold) + 64; UI.Chip(new Rect(x, y, w, 40), UI.Pink, 20); UI.Icon(new Rect(x + 8, y, 38, 40), d.nm > 0 ? "build" : "touch_app", Color.white, 25); UI.T(new Rect(x + 48, y, w, 39), t, UI.Bold, 21, TextAnchor.MiddleLeft, Color.white); x += w + 10; if (d.nm > 0) { t = d.bolts + (d.bolts > 1 ? " parafusos" : " parafuso"); w = UI.Width(t, UI.Bold) + 34; UI.Chip(new Rect(x, y, w, 40), UI.Plum, 20); UI.T(new Rect(x, y, w, 39), t, UI.Bold, 20, TextAnchor.MiddleCenter, Color.white); x += w + 10; } if (AdjustPanel.Has(f.id) || f.id == "wires") { w = 190; if (UI.Button(new Rect(x, y - 1, w, 42), "Como regular", false, true, "tune", 17)) { int i = pages.FindIndex(p => p.title == (f.id == "wires" ? "Ligar os cabos de vela" : f.id == "distributor" ? "Regular o ponto da ignição" : f.id == "carb" ? "Regular a mistura" : f.id == "vbelt" ? "Esticar a correia" : "Acertar o ponto do comando")); if (i >= 0) Turn(i, pages[i].tab); } }
+        var e = PartDB.Engines[eng]; var d = e.slots.FirstOrDefault(q => q.fam == f.id); if (d == null) { var car = BookCar; if (car != null) d = PartDB.CarSlots(car).FirstOrDefault(q => q.fam == f.id); } float x = L.x + 58, y = L.y + 192; if (d == null) { UI.T(new Rect(x, y, 680, 34), "O " + Short(BookCar) + " não usa essa peça.", UI.Hand, 24); return; } string t = d.nm > 0 ? "Aperto: " + d.nm.ToString("F0") + " N·m" : "Sem parafuso: só encaixa"; float w = UI.Width(t, UI.Bold) + 64; UI.Chip(new Rect(x, y, w, 40), UI.Pink, 20); UI.Icon(new Rect(x + 8, y, 38, 40), d.nm > 0 ? "build" : "touch_app", Color.white, 25); UI.T(new Rect(x + 48, y, w, 39), t, UI.Bold, 21, TextAnchor.MiddleLeft, Color.white); x += w + 10; if (d.nm > 0) { t = d.bolts + (d.bolts > 1 ? " parafusos" : " parafuso"); w = UI.Width(t, UI.Bold) + 34; UI.Chip(new Rect(x, y, w, 40), UI.Plum, 20); UI.T(new Rect(x, y, w, 39), t, UI.Bold, 20, TextAnchor.MiddleCenter, Color.white); x += w + 10; } if (AdjustPanel.Has(f.id) || f.id == "wires") { w = 190; if (UI.Button(new Rect(x, y - 1, w, 42), "Como regular", false, true, "tune", 17)) { int i = pages.FindIndex(p => p.title == (f.id == "wires" ? "Ligar os cabos de vela" : f.id == "distributor" ? "Regular o ponto da ignição" : f.id == "carb" ? "Regular a mistura" : f.id == "vbelt" ? "Esticar a correia" : "Acertar o ponto do comando")); if (i >= 0) Turn(i, pages[i].tab); } }
         if (d.needs.Length > 0) { var names = d.needs.Select(q => { var z = e.slots.FirstOrDefault(v => v.id == q); return z != null ? PartDB.Fam[z.fam].title.ToLower() : null; }).Where(q => q != null).Distinct().Take(3).ToArray(); if (names.Length > 0) UI.T(new Rect(R.x + 76, R.y + 540, 640, 30), "Vai depois de: " + string.Join(", ", names), UI.Hand, 23); }
     }
     static readonly string[] SheetN = { "Cilindrada", "Potência", "Corte de giro", "Combustível", "Ordem de ignição", "Avanço da ignição", "Parafuso da mistura", "Óleo", "Água", "Velas", "Correia do alternador" };
     void Sheet(EngineSpec e)
     {
-        eng = e.id; Title(e.title, "Ficha técnica"); string[] v = { e.disp.ToString("F1") + " L,  " + e.n + (e.n > 1 ? " cilindros " : " cilindro ") + (e.arch == "B" ? "(boxer, a ar)" : "(em linha)"), e.hp + " cv", e.redline.ToString("F0") + " rpm", e.fuel, string.Join(" - ", e.firing), e.efi ? "a injeção cuida" : e.ign + "° antes do ponto morto", e.efi ? "a injeção cuida" : e.mix + " voltas para fora", e.oil + ",  " + e.oilCap + " L", e.water ? e.coolCap + " L" : "não tem", e.fuel == "etanol" ? "grau frio" : "grau quente", "firme, cedendo um pouquinho" }; float y = L.y + 206;
+        if (eng != e.id) { eng = e.id; } Title(e.title, "Ficha técnica"); string[] v = { e.disp.ToString("F1") + " L,  " + e.n + (e.n > 1 ? " cilindros " : " cilindro ") + (e.arch == "B" ? "(boxer, a ar)" : "(em linha)"), e.hp + " cv", e.redline.ToString("F0") + " rpm", e.fuel, string.Join(" - ", e.firing), e.efi ? "a injeção cuida" : e.ign + "° antes do ponto morto", e.efi ? "a injeção cuida" : e.mix + " voltas para fora", e.oil + ",  " + e.oilCap + " L", e.water ? e.coolCap + " L" : "não tem", e.fuel == "etanol" ? "grau frio" : "grau quente", "firme, cedendo um pouquinho" }; float y = L.y + 206;
         for (int i = 0; i < v.Length; i++) { if (i % 2 == 0) UI.Chip(new Rect(L.x + 50, y - 3, 700, 50), new Color(.9f, .5f, .55f, .13f), 10); UI.T(new Rect(L.x + 66, y, 320, 44), SheetN[i], UI.Paper, 21, TextAnchor.MiddleLeft); UI.T(new Rect(L.x + 340, y, 400, 44), v[i], UI.HandB, 24, TextAnchor.MiddleLeft); y += 52; }
         UI.T(new Rect(R.x + 60, R.y + 50, 680, 50), "Torques de aperto (N·m)", UI.PaperH, 34, TextAnchor.MiddleLeft, Kit.Hex("b0304f")); if (tq == null || tqE != e.id) { tqE = e.id; var car = PartDB.Cars.FirstOrDefault(c => c.engine == e.id); tq = e.slots.Concat(car != null ? PartDB.CarSlots(car) : new List<SlotDef>()).Where(q => q.nm > 0).GroupBy(q => q.fam).Select(g => new KeyValuePair<string, string>(PartDB.Fam[g.Key].title, g.First().nm.ToString("F0"))).ToList(); }
         int rows = Mathf.CeilToInt(tq.Count / 2f); float rh = Mathf.Min(44, 740f / rows); for (int i = 0; i < tq.Count; i++) { float x = R.x + 60 + i / rows * 348, yy = R.y + 116 + i % rows * rh; if (i % rows % 2 == 0) UI.Chip(new Rect(x - 8, yy, 336, rh), new Color(.9f, .5f, .55f, .13f), 8); UI.T(new Rect(x, yy, 260, rh), tq[i].Key, UI.Paper, 18, TextAnchor.MiddleLeft); UI.T(new Rect(x + 230, yy, 90, rh), tq[i].Value, UI.HandB, 24, TextAnchor.MiddleRight); }

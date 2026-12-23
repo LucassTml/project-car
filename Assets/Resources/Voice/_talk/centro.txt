@@ -1,0 +1,745 @@
+# Shopkeepers: pools and small talks. Then the conversations of the v5 missions (ShopMissions.cs).
+
+@ivete_1
+happy: Entra, entra! Fecha a porta que o cheiro foge. Você é a neta do Tanaka! Está magra. Todo mundo que eu conheço está magro.
+? Já almocei, obrigada
+  angry: Almoçou ONDE? Com QUEM? Senta.
+? O que tem hoje? {+1}
+  love: Nhoque! Hoje, ontem e amanhã. A vida muda, o nhoque fica.
+-
+n: Prato do dia enche a barriga e dá sustança até de noite. É ciência. Italiana.
+@ivete_2 [seen=ivete_1, h>=1]
+think: Sabe por que se chama Nonna, se eu não tenho neto?
+? Por quê? {+1}
+  sad: Porque a minha tinha esse nome na porta, em Bento Gonçalves. Eu trouxe a porta. O resto eu fiz em volta.
+? Marketing?
+  laugh: Espertinha! Também.
+-
+%hi happy: Hana! Lava essa mão. Graxa não é tempero.
+%hi angry: Dois dias sem aparecer! Eu contei no calendário!
+%idle fun: O segredo do molho é tempo. O do motor também, não é?
+%idle n: O Kenji come aqui toda terça. Sozinho, com o guardanapo no colo. Educação ele tem.
+%bye love: Vai com Deus e leva um pão!
+
+@rogerio_1
+think: Hã? Oi! Eu estava testando. O sofá. É parte do trabalho.
+? Há quanto tempo o senhor testa? {+1}
+  laugh: Desde as nove. Aprovado. Muito aprovado.
+? Tem coisa para oficina também?
+  happy: Tem! Para casa, para oficina, para cachorro. O que couber na porta eu entrego.
+-
+@rogerio_2 [seen=rogerio_1, day>=3]
+think: Cliente vem, senta, suspira e vai embora. Eu não vendo móvel. Eu alugo cinco minutos de paz.
+? Isso é bonito, Rogério {+1}
+  shy: Obrigado. Ninguém nunca parcelou essa frase.
+? E como o senhor paga a luz?
+  sad: Com o abajur. Vende bem.
+-
+%hi happy: Bem-vinda! Pode sentar. Em qualquer um. É para isso.
+%idle n: Sofá bom é aquele em que você esquece o nome do filme.
+%idle fun: Aquele ali é retrátil. Eu descobri hoje. Dormindo.
+%bye n: Volte sempre. Devagar, que o chão está encerado.
+
+@flora_1
+happy: Oi! Fala baixinho, as violetas estão dormindo. Mentira. Mas elas gostam.
+? Qual flor combina com graxa? {+1}
+  love: Girassol. Ele olha para o sol, não para a sua mão.
+? Vocês vendem vela? Está na placa
+  laugh: Velas de cera, não de ignição! Já veio um moço pedir quatro para um Gol.
+-
+@flora_2 [seen=flora_1, h>=1]
+think: Eu separo as flores por tamanho de culpa. Rosa vermelha é briga séria. Margarida é "esqueci o aniversário".
+? E girassol?
+  happy: Girassol não pede desculpa. Girassol agradece.
+? E cacto? {+1}
+  laugh: Cacto é "eu te amo, mas vai com calma".
+-
+%hi happy: Hana! Cheira esta aqui. Não? Está com nariz de gasolina, né?
+%idle n: Planta é que nem carro: água demais também mata.
+%idle shy: Tem um rapaz que passa aqui todo dia e compra UMA flor. Nunca diz para quem é.
+%bye love: Tchau! A samambaia mandou um beijo.
+
+@faisca_1
+fun: Aperta a mão! ... Não deu choque? Então hoje estou descarregado.
+? O senhor leva muito choque? {+1}
+  laugh: Levei tanto que o relógio de pulso anda sozinho.
+? Conserta coisa de carro?
+  n: Rádio, bateria, painel. Traz o carro até a porta que eu dou uma carga completa.
+-
+@faisca_2 [seen=faisca_1]
+think: Bateria não morre do nada. Ou é velha, ou o alternador não carrega, ou alguém dormiu com o farol aceso.
+? Como eu sei qual é? {+1}
+  happy: Dá uma carga. Se no outro dia morreu e nada ficou ligado, é ela. Se o farol enfraquece andando, é o alternador.
+? Eu nunca esqueci o farol aceso
+  laugh: Todo mundo diz isso. Com o farol aceso.
+-
+%hi fun: Hana! Cuidado com o fio. E com esse outro. E comigo.
+%idle n: Primeira lei da eletrônica: está ligado na tomada?
+%idle laugh: Vendi uma TV que só pega novela. A cliente nem reclamou.
+%bye n: Tchau, menina! Desliga a luz ao sair. Não essa! ESSA.
+
+@brigite_1
+happy: HANA! Que braço! Isso é de chave de roda, eu reconheço! O outro está com ciúme. Vamos equilibrar!
+? Eu só vim olhar {+1}
+  laugh: Olhar já queima duas calorias! Sobe a mão para apontar: três!
+? Treinar ajuda na oficina?
+  n: Ajuda! Dia de treino você cansa pela metade. Com cinco treinos no corpo, cansa menos TODO dia.
+-
+@brigite_2 [seen=brigite_1]
+think: Aqui tudo já foi carro. Aquele peso é volante de motor de Opala. A barra é de um Corcel. Honestíssima.
+? Por isso "Ferro Velho"? {+1}
+  love: E porque o Seu Tião me deu desconto! Ele treina às terças. De boina.
+? Não é perigoso?
+  fun: Perigoso é erguer motor com as costas. Joelho, Hana! Joelho!
+-
+%hi happy: BOM DIA! É noite? BOA NOITE! Agacha!
+%idle fun: Descansar também é treino! Mas não agora!
+%idle n: Água, sono e pão de queijo. A tríade.
+%bye happy: Vai pela escada! Não tem escada? Vai de avanço!
+
+@ligia_1
+n: Shh. ... Pronto, acabei o parágrafo. Boa tarde. Procura um livro ou um livro procura você?
+? Algum de mecânica? {+1}
+  happy: Prateleira do fundo. Manuais usados, com anotação de quem errou antes. São as melhores páginas.
+? Algum com final feliz?
+  think: Tenho três. Um deles mente.
+-
+@ligia_2 [seen=ligia_1]
+think: Guardo todos os jornais da vila desde 1951. Chamam de mania. Eu chamo de memória com cupim.
+? Meu avô aparece? {+1}
+  n: Aparece. Sorrindo em quase todos. Em um, não. Um dia você vai querer ver esse.
+? Eu tenho medo de cupim
+  laugh: Eles têm medo de mim.
+-
+%hi n: Hana. Limpou os pés? Limpou as mãos? Então pode tocar.
+%idle think: A mecânica e a poesia têm o mesmo problema: sempre sobra uma peça.
+%idle n: Empresto livro a quem devolve. A lista é curta. Você está nela.
+%bye fun: Boa leitura. O mordomo é inocente.
+
+@ze_1
+happy: Ô, Hana! Seu avô sentava nesse banco aí. Esse mesmo que está bambo. Ele dizia que ia consertar.
+? Eu conserto {+2}
+  laugh: Não! Aí perde a história. E o motivo de ele voltar.
+? Faz quanto tempo que está bambo?
+  think: Que presidente era? ... Bastante.
+-
+@ze_2 [seen=ze_1]
+n: Balcão de bar é diário de cidade. Tudo passa por aqui: quem casa, quem briga, quem precisa de mecânica.
+? Alguém precisa de mecânica? {+1}
+  fun: Todo dia. Pergunta da fofoca que eu conto de quem é.
+? E o fiado?
+  angry: O fiado morreu. Eu fui ao enterro. Paguei à vista.
+-
+%hi happy: Chegou a dona da oficina! Caldinho?
+%idle n: Dominó às quatro. O Seu Osvaldo rouba. Todo mundo sabe. Ele também.
+%idle think: Cliente bom é o que chora no ombro e lava o copo.
+%bye n: Vai com calma, que a rua não foge.
+
+@padre_1
+happy: Hana! Entre, minha filha. Aqui também se faz revisão. A cada domingo ou dez mil pecados.
+? O senhor já foi mecânico mesmo? {+1}
+  fun: De kart! Troquei a graxa pelo óleo santo. Às vezes confundo os dois. Domingo passado, por exemplo.
+? Faz tempo que eu não venho
+  n: Eu sei. A porta não tem calendário.
+-
+@padre_2 [seen=padre_1]
+think: Me pedem para benzer carro toda semana. Eu benzo. Depois pergunto: e a revisão, está em dia?
+? E está? {+1}
+  laugh: Nunca! São Cristóvão protege, mas não troca pastilha.
+? Benze o meu elevador?
+  happy: Benzo. E olho o parafuso da base.
+-
+%hi happy: A paz, Hana! E o carburador, em paz também?
+%idle n: Missa às seis da tarde. Domingo, às nove e meia. O pastel é depois.
+%idle fun: O sino está desafinado em meio tom. A Jade disse que é "conceito".
+%bye n: Vá com Deus. E com o cinto.
+
+@nelson_1
+fun: Extra, extra! "Neta do Tanaka reabre oficina." Página cinco, do lado do horóscopo.
+? O que diz o meu horóscopo? {+1}
+  happy: "Evite água no óleo." Eles acertam cada uma!
+? Página CINCO?
+  laugh: A quatro era de uma abóbora de noventa quilos. Notícia é notícia.
+-
+@nelson_2 [seen=nelson_1]
+n: Internet dá a notícia rápido. Eu dou com opinião e trocado.
+? E qual é a sua opinião? {+1}
+  think: Sobre tudo? Senta. ... Resumindo: faltam bancos na praça e sobra buzina na rua.
+? Tem figurinha?
+  happy: Tem! Falta a 27. Todo mundo procura a 27.
+-
+%hi fun: Hana! Quer a notícia boa ou a de hoje?
+%idle n: Jornal molhado serve para banana verde e para-brisa. Reciclagem.
+%idle laugh: O horóscopo sou eu que escrevo. Não espalha.
+%bye n: Até! Amanhã tem mais mundo.
+
+# ------------------------------------------------ main story
+
+@padre_v1!
+n: Hana, eu guardo um caderno. As pessoas prometem coisas na hora do aperto, e eu anoto. Não para cobrar. Para lembrar.
+surprised: Esta aqui é do seu avô: "Prometo cuidar da Kombi da igreja enquanto eu tiver mão."
+? Então agora é comigo {+2}
+  love: Eu não disse isso. Mas a página seguinte está em branco. Só dizendo.
+? Ele prometeu mais alguma coisa?
+  laugh: Parar de falar palavrão. Essa eu risquei.
+-
+n: Ela não dá partida. Um rapaz empurrou até a sua porta. Eu desconfio da bateria. Fé, ela tem.
+@padre_v2!
+happy: Eu ouvi daqui! O sino e a Kombi ao mesmo tempo. Quase me emocionei. Quase nada. Muito.
+hana: Era a bateria. Estava velha.
+n: Quando a gente vira a página do caderno, tem uma data. Olhe.
+nar: É o dia em que você nasceu.
+shy: Ele veio aqui naquela madrugada, de macacão, sem dormir. E prometeu a Kombi em troca de você nascer bem. Achei que você devia saber.
+
+@renata_v1!
+think: Hana, feche a porta. Olhei a sua dívida linha por linha. Tem uma multa no meio do IPTU. De 1989. Isso não é imposto.
+? Multa de quê? {+1}
+  n: "Óleo na pista. Competição não autorizada." Um dia depois de uma corrida. E não tem assinatura de fiscal.
+? 1989? Eu nem existia
+  laugh: Nem eu, no banco. Mas os juros existiam.
+-
+n: Se eu tivesse um documento da época, podia contestar. A Lígia, da livraria, guarda jornal velho como quem guarda ouro.
+@ligia_v1!
+n: 1989. ... Esperei muito tempo que alguém pedisse esse ano.
+? Por quê? {+1}
+  think: Porque é a única página que alguém já recortou da minha coleção. Com tesoura de costura. Com cuidado.
+? É só para o banco
+  n: Nada é só para o banco.
+-
+n: A pasta está no fundo da loja. Procure o mês de agosto. Mãos limpas, Hana.
+@ligia_v2!
+surprised: A foto cortada. Eu tinha esquecido. O seu avô, o carro 27... e, à direita, um braço. De paletó.
+? De quem é o braço? {+1}
+  think: Quem usa paletó numa corrida de serra? Guarde essa pergunta. Ela tem dono.
+? O Vovô está sério na foto
+  sad: É essa a foto em que ele não sorri.
+-
+n: Fiz uma cópia para o banco. A original fica. Volte quando souber do paletó.
+@renata_v2!
+happy: Perfeito! O jornal diz que a pista foi liberada pela própria prefeitura. Então a multa não vale nada.
+n: Cancelo a multa hoje. Quinhentos reais a menos. E os juros dela vão junto, com muito gosto.
+? Você é a melhor gerente do mundo {+2}
+  shy: Sou a única da vila. Mas aceito.
+? Quem mandou aplicar a multa?
+  think: O pedido veio de uma empresa. O nome está borrado. Tem uma estrelinha no canto do papel.
+-
+
+@faisca_v1!
+surprised: Um gravador Tanakafone! Quer dizer, é um gravador comum, mas foi o seu avô que montou. Olha a solda. Parece um brigadeiro.
+hana: Ele está mastigando a fita.
+n: Correia ressecada. É uma borrachinha, desse tamanho. Eu não tenho. A Akemi tem de tudo que é redondo e de borracha.
+? Vou buscar {+1}
+  happy: Vai! E eu vou ouvindo o que der.
+? Não dá para usar elástico de dinheiro?
+  laugh: Dá. O seu avô usou. Durou de 1991 até ontem.
+-
+@akemi_v1!
+n: Correia de gravador. Diâmetro interno, quarenta e dois. Tenho.
+surprised: Isso é do seu avô. Eu ouvi essa máquina uma vez. Ele gravava o barulho dos motores para comparar.
+? Quanto é? {+1}
+  n: Nada. Quero a gravação do seis cilindros, se achar. É... para estudo.
+? Você está emocionada?
+  angry: É poeira. De borracha.
+-
+@faisca_v2!
+happy: Encaixou! Escuta esse silêncio. É o som de uma coisa funcionando.
+fun: Agora presta atenção: a fita nº 1 tem dois lados. Você virou?
+hana: ... Não.
+laugh: Ninguém vira! Está ali no balcão. Aperta o play. Eu vou lá atrás fazer barulho com umas coisas.
+@vo_v1!
+nar: Chiado. Uma cadeira. Uma caneca pousada devagar.
+happy: Você virou a fita! Eu apostei um pastel com o Tião que você virava.
+n: Hana, tem uma coisa que eu não pus no lado A porque o lado A é para quem está com pressa.
+think: Em 89 eu perdi uma corrida e um amigo contou a história torta. Eu deixei. Nunca mais nos falamos. Eu devia ter atravessado a rua.
+sad: Se um dia você magoar alguém, atravessa a rua no mesmo dia. É mais fácil que trocar embreagem. E olha que eu detesto trocar embreagem.
+happy: Pronto. Agora é só rádio de pescaria até o fim. O robalo está ótimo em maio.
+
+@ivete_v1!
+angry: Hana! Aquele menino de paletó! Reservou mesa para dois na terça. Desmarcou. Na outra terça, desmarcou! O nhoque chorou!
+? O Kenji? Para dois? {+1}
+  think: Para ele e o pai. Os dois não comem juntos há anos. Isso não é fofoca. É informação de cozinha.
+? Vou falar com ele
+  happy: Depois! Primeiro o meu furgão.
+-
+n: As rodas do furgão estão sambando. Deixei ele na sua porta. Me devolve firme, que o Kenji hoje vem. Hoje ele VEM.
+@kenji_v1!
+n: Srta. Tanaka. ... A mesa é para dois. Eu cheguei cedo. Ou ele não vem. Uma das duas.
+? Posso sentar até ele chegar? {+2}
+  shy: Pode. ... Obrigado.
+? Talvez ele esteja esperando você ligar {+1}
+  think: Ele tem telefone. Eu também. É constrangedor quanta tecnologia existe entre nós.
+-
+think: Ele me contava do seu avô com raiva. Outro dia contou de novo, e no meio parou e riu. Eu nunca tinha ouvido a parte engraçada.
+surprised: ... Tem um senhor na porta. De paletó. Ele odeia paletó. Com licença, Hana.
+@ivete_v2!
+love: Eu vi pela janelinha da cozinha! Vieram os dois! Comeram em silêncio até o segundo prato. No terceiro, brigaram por causa de futebol.
+? Isso é bom? {+1}
+  laugh: É ótimo! Quem briga por futebol já fez as pazes do resto.
+? O senhor de paletó... como ele é?
+  think: Come devagar. E dobra o guardanapo em forma de estrela. Mania esquisita.
+-
+happy: Toma, pelo furgão. E leva nhoque!
+
+@flora_v1!
+love: Chegou! Todo ano, na mesma semana, o seu avô manda: vinte e sete girassóis. "Para a Glória, na igreja."
+hana: Para a Vovó...
+? Eu levo {+2}
+  happy: Eu sabia! Mas devagar. Girassol é forte por fora e fresco por dentro. Que nem gente.
+? Por que vinte e sete?
+  think: Sempre achei que era o número do carro. Ele disse que não: o carro é que tinha o número dela. Era o dia em que se conheceram.
+-
+@padre_v3!
+happy: Ah, os girassóis. Já deixei a plaquinha limpa. Fica perto do banco da ponta. Era o lugar dela.
+? O banco da ponta? {+1}
+  n: "Para ver todo mundo", ela dizia. E para sair antes do sermão. Eu fingia que não via.
+? Ela vinha sempre?
+  laugh: Quando o seu avô terminava um motor. Ela vinha agradecer. Pelo motor e pela paciência.
+-
+@tereza_v1!
+shy: A Glória? Ô, minha filha. Eu ensinei português na escola. Ela ensinou a rua inteira a ouvir.
+hana: Ela mexia com carro?
+laugh: Nunca! Segurava a lanterna. O Tanaka dizia "não tem nada aqui", e ela dizia "olha de novo". E tinha.
+? Eu faço isso também. Olho de novo {+2}
+  love: Eu sei. Eu já vi. Por isso eu trago o Fusca aqui.
+? Sinto falta dela e nem lembro dela
+  sad: Isso também é lembrar.
+-
+
+@padre_v4!
+sad: Hana, a pia batismal está enchendo sozinha. Não é milagre. É goteira.
+fun: Então vamos fazer uma quermesse! Preciso de três coisas: cadeira, comida e música. E de alguém com carro.
+? Pode contar comigo {+1}
+  happy: O Rogério tem cadeiras. A Nonna tem fogão. A Jade tem... volume.
+? Quermesse em qual dia?
+  laugh: No dia em que as cadeiras chegarem. Planejamento é isso.
+-
+@rogerio_v1!
+think: Cadeira emprestada? As pessoas vão SENTAR nelas?
+? É a função da cadeira, Rogério {+1}
+  shy: Eu sei. É que eu me apego.
+? É por uma boa causa
+  happy: Então leva trinta! Já estou vendo a plaquinha: "Assentos por Móveis Bom Gosto."
+-
+n: Se o seu carro for pequeno, leva o furgão da loja. Está ali fora. Ele também gosta de passear.
+@ivete_v3!
+angry: Cozinhar para a vila INTEIRA? Em um DIA? Com um FOGÃO?
+? Se for muito, eu peço para outra pessoa
+  angry: OUTRA?! Me dá esse avental!
+? Só a senhora consegue, Nonna {+2}
+  love: É verdade. Que bom que alguém disse.
+-
+happy: Duzentos pastéis e um panelão de molho. Manda o padre benzer o gás.
+@jade_v1!
+happy: Quermesse?! Hana, eu esperei a vida toda por uma quermesse. Tenho um remix de "Ave Maria" que...
+? Jade. Não {+1}
+  laugh: Tá! Forró, bolero e nada que derrube reboco. Prometo.
+? Bem baixinho, tá?
+  fun: Baixinho eu não tenho no equipamento. Mas eu fico longe do botão.
+-
+@padre_v5!
+surprised: Trinta cadeiras, duzentos pastéis e a Jade. A pia batismal vai ficar com saudade da chuva.
+nar: A quermesse dura até tarde. O Seu Zé dança. A Akemi ganha um urso no tiro ao alvo e o esconde atrás do balcão.
+love: Pagamos o telhado, Hana. E sobrou. Votamos: a sobra vai para a sua oficina. O Kenji votou a favor. Duas vezes. Tive que anular um voto.
+
+@caio_v1!
+angry: Hana, olha isso! Carta chique. "O Grupo Estrela tem interesse em adquirir o seu imóvel." Meu IMÓVEL! Eu nem sabia que tinha um!
+? Todo mundo recebeu? {+1}
+  think: Todo mundo da rua! No mesmo dia! Isso não é interesse, é pressão. E de pressão eu entendo.
+? Você vai vender?
+  surprised: Vender? E eu vou espirrar ONDE?
+-
+n: Precisamos de assinaturas. Papel eu tenho: o verso de um catálogo de turbina. A Lígia assina primeiro. Todo mundo copia dela.
+@ligia_v3!
+n: "Nós, comerciantes do Centro..." Quem escreveu isto? Tem três erros e uma mancha de óleo.
+? O Caio {+1}
+  laugh: Assino assim mesmo. Corrigido. ... Pronto. Agora é um documento.
+? Você recebeu a carta?
+  think: Recebi. Usei de marcador de página. Num livro sobre impérios que caem.
+-
+@faisca_v3!
+fun: Assinar? Com prazer. Essa estrelinha aqui no canto... eu já vi.
+? Onde? {+1}
+  think: No adesivo de um paletó. Um senhor trouxe um rádio, há muitos anos. Rádio de carro de corrida. Pagou e nunca buscou.
+? Numa árvore de Natal?
+  laugh: Também!
+-
+n: Ainda tenho o rádio. Embaixo está riscado: Yamada. O Grupo Estrela pagava a gasolina dele, em 89.
+@brigite_v1!
+happy: ASSINAR! Com a direita E com a esquerda! Vale por duas!
+? Não sei se pode {+1}
+  laugh: Então uma. Com muita força. ... Ops. Rasgou um pouquinho.
+? O que você faria com o dinheiro deles?
+  think: Compraria outra academia. No mesmo lugar. Então para quê?
+-
+@renata_v3!
+surprised: Trinta e uma assinaturas. E uma pata de gato. Isso é juridicamente... encantador.
+n: Com isto o banco recusa a compra em bloco. Cada loja decide por si. E todas decidiram, pelo que vejo.
+? Isso segura o Grupo Estrela? {+1}
+  think: Segura papel. Pessoa segura pessoa. A vendedora deles, a Valentina, também recebe ordens. Mostre a ela.
+? Obrigada, Renata
+  happy: Não agradeça. Eu também compro pão nesta rua.
+-
+@valentina_v1!
+n: Um abaixo-assinado. Num catálogo de turbina. Com molho.
+think: Me mandaram trazer trinta e um contratos. Você me trouxe trinta e uma assinaturas. Contra.
+? Você está do lado de quem? {+1}
+  sad: Do lado de quem paga o meu aluguel. ... Era uma resposta melhor na minha cabeça.
+? Fica com uma cópia. Lê os nomes {+2}
+  shy: Eu conheço todos os nomes. É esse o problema.
+-
+n: Vou dizer ao Grupo que a rua não está à venda. Eu escolho bem a ordem das verdades. Esta vem primeiro.
+
+@brigite_v2!
+angry: Hana! Me contaram da Subida! Carro preparado, freio preparado... e a PILOTO? Subiu uma escada e ficou vermelha!
+? Eu estava carregando um cabeçote! {+1}
+  laugh: Desculpa boa! Peso bom! Mesmo assim: praça, agora!
+? Piloto não corre, piloto dirige
+  fun: Três minutos de serra são três minutos de prancha. Com volante.
+-
+happy: Uma volta na praça, a pé. Eu cronometro. O pombo é o adversário.
+@farmacia_v1!
+n: Deixa eu adivinhar: Brigite. ... Água, vitamina e protetor solar. O protetor é para a vaidade.
+? Tem alguma coisa para nervoso? {+1}
+  think: Tem. Chama-se dormir. É de graça e quase ninguém leva.
+? Vou ficar bem?
+  happy: Batimento ótimo. Mais regular que o do seu carro.
+-
+@brigite_v3!
+surprised: Esse tempo é seu?! ... Eu estou chorando. É suor. É suor dos olhos!
+n: Agora escuta: no dia, respira na reta e solta o ombro na curva. O carro sente. Ele é o seu maior músculo.
+? Obrigada, treinadora {+2}
+  love: TREINADORA! Ela disse! Alguém gravou?!
+? Posso sentar agora?
+  laugh: Pode. Em posição de agachamento.
+-
+
+@flora_v2!
+shy: Fiquei sabendo da serra. Guardei uma flor da encomenda da sua avó. Uma só. Prendi de um jeito que não voa.
+? Vou pôr no painel {+2}
+  love: Do lado do passageiro. Para ela ir junto.
+? E se cair na curva?
+  happy: Aí ela desce para ver mais de perto.
+-
+n: Passa na igreja com o carro. O padre está há três dias ensaiando.
+@padre_v6!
+n: Em 1989 eu era novo aqui. O seu avô passou com o 27 na véspera e eu disse: "volte amanhã cedo, eu benzo". Ele voltou. Eu perdi a hora.
+sad: Durante anos pensei: se eu tivesse benzido, ninguém batia. Bobagem, eu sei. Mas eu perdi a hora.
+? Hoje o senhor chegou na hora {+2}
+  love: Cheguei às cinco da manhã. Por garantia.
+? A culpa não foi sua, padre
+  n: Eu digo isso aos outros todo dia. É bom ouvir uma vez.
+-
+happy: Que este carro suba, que este carro desça, e que alguém tenha conferido os freios. Amém.
+@vo_v2!
+surprised: Ele benzeu? Com água? Na pintura?!
+hana: Eu sequei depois.
+laugh: Boa menina. ... O padre acha que foi culpa dele até hoje, né? Eu devia ter atravessado a praça.
+? Ainda dá tempo {+2}
+  love: Dá. Hoje mesmo. Me empresta o braço.
+? Foi há muito tempo
+  think: Coisa velha não some, Hana. Fica esperando no quintal, igual peça do Tião.
+-
+
+@ivete_v4!
+love: Hana! Todo mundo na mesma mesa, HOJE. Eu juntei nove mesas! Está torta! É a mesa mais bonita que eu já fiz!
+? O que falta? {+1}
+  n: Gente! O padre, a Lígia, o Zé. Esses três não vêm se ninguém for buscar pela orelha.
+? O que estamos comemorando?
+  surprised: Você ainda pergunta?! ... Tudo, menina. Tudo.
+-
+@padre_v7!
+happy: Jantar? Eu levo o vinho. O de mesa, não o de trabalho.
+? Tem gente que não se fala há anos nessa lista {+1}
+  n: Por isso mesmo a Nonna fez uma mesa só.
+? Não se atrase!
+  laugh: Nunca mais, Hana. Nunca mais.
+-
+@ligia_v4!
+think: Um jantar com trinta e quatro pessoas falando ao mesmo tempo. Parece um pesadelo.
+? Eu guardo o lugar mais quieto para você {+2}
+  shy: ... Então eu vou. Levo a foto de 1989. Achei a metade que faltava, dentro de um livro de receitas.
+? Pode levar um livro
+  happy: Vou levar dois.
+-
+@ze_v1!
+n: Fechar o bar? Hoje? Hana, este bar não fecha desde 1998.
+? Leva o bar com você. Leva o caldo {+1}
+  laugh: O caldo eu levo! E o Seu Osvaldo, que está dormindo na mesa dois.
+? É pelo Vovô
+  love: Aí é covardia. Me dá cinco minutos. Nem sei onde fica a chave da porta.
+-
+@ivete_v5!
+nar: Nove mesas, trinta e quatro cadeiras, um cachorro embaixo. A foto de 1989 está inteira no centro, colada com fita.
+n: À direita, de paletó, um rapaz sorrindo. "Takeshi", diz o verso. "Rival na pista, amigo fora dela."
+kenji.shy: ... É o meu pai.
+vo.happy: Era para ele estar no jantar de 89. Atrasou um pouco.
+? Então agora está todo mundo {+3}
+  love: Agora está. COMAM! Está esfriando!
+? Passa o molho?
+  love: Essa é a minha menina! COMAM!
+-
+
+# ------------------------------------------------ side missions
+
+@ivete_l1!
+angry: O motoboy fugiu com a minha térmica! Três marmitas, três famintos, e o molho perdendo a alma!
+? Eu levo. Quanto tempo eu tenho? {+1}
+  n: Até a colher parar em pé sozinha. Dois minutos e meio. Eu cronometrei em 1987.
+? Hoje não dá, Nonna {act:recusar}
+  sad: Então eles comem pão. Pão, Hana. PÃO.
+-
+@ivete_l2!
+happy: Ligaram os três! A Paula gemeu no telefone. A Renata disse que aprova o meu crédito!
+n: Você dirige como eu cozinho: rápido e sem medir. Toma.
+@ivete_l3!
+think: Hoje eu faço o nhoque DA MINHA NONNA. Faltam farinha, batata e ovo. O quarto ingrediente eu não digo.
+? Eu busco os três {+1}
+  love: Farinha da Yuki, batata dos irmãos do Mercadinho e ovo do sítio. Só esses!
+? Agora não posso {act:recusar}
+  n: O nhoque esperou cem anos. Espera mais um dia.
+-
+@ivete_l4!
+happy: Batata certa, farinha certa, ovo com terra ainda. Lindo!
+? E o quarto ingrediente? {+2}
+  shy: Chega aqui... É a raspa da panela de ontem. Se contar para a Yuki, eu nego.
+? Isso é muito bom!
+  love: Come! COME! Não fala, come!
+-
+
+@rogerio_l1!
+sad: Vendi o meu melhor sofá. Três anos juntos. A Dona Tereza vai cuidar bem dele, né?
+? Vai. Eu levo com cuidado {+1}
+  shy: Ele não gosta de freada. Nem de lombada. Nem de abacaxi, mas isso é outra história.
+? Hoje não consigo {act:recusar}
+  happy: Mais um dia com ele. Que bom!
+-
+n: Se o seu carro não couber, usa o furgão da loja.
+@tereza_l1!
+surprised: Que beleza de sofá! E como é que isso passa na porta?
+hana: Eu tirei os pés, virei de lado e pedi licença.
+laugh: Igualzinho à minha sogra. Obrigada, minha filha! Agora a visita não tem mais desculpa para ir embora cedo.
+@rogerio_l2!
+n: E ele... ficou perto da janela?
+? Ficou. Pegando sol {+1}
+  love: Ele sempre gostou de sol. Obrigado, Hana.
+? Rogério, é um sofá
+  sad: Eu sei. É o melhor deles.
+-
+@rogerio_l3!
+surprised: Hana, a loja é mal-assombrada. Toda manhã tem um afundadinho no sofá azul. E pelos. Fantasma tem pelo?
+? Isso é um gato, Rogério {+1}
+  think: Um gato FANTASMA?
+? Outro dia eu vejo isso {act:recusar}
+  n: Tudo bem. Eu e ele já nos cumprimentamos.
+-
+n: Ele sai pela praça de manhã. Se você achar, pergunta o que ele quer.
+@brigite_l1!
+surprised: O HALTER?! O Halter dorme na loja de móveis?!
+hana: O gato se chama Halter?
+happy: Seis quilos de puro músculo! Aqui ele não dorme, coitado. A culpa é da música. Diz ao Rogério que ele tem bom gosto. Os dois!
+@rogerio_l4!
+think: Halter. Então ele tem nome, tem casa e tem emprego de provador noturno.
+? Vai mandar ele embora?
+  surprised: Mandar embora? Ele é o meu melhor funcionário!
+? Põe um crachá nele {+2}
+  love: ... Já estou desenhando.
+-
+
+@flora_l1!
+surprised: Hana! O casamento é na praia, hoje, e o buquê está AQUI! A noiva não atende! Noiva nunca atende!
+? Me dá esse buquê {+1}
+  love: Segura assim. Não, assim! Rosa não perdoa curva fechada!
+? Não posso agora {act:recusar}
+  sad: Vou mandar uma foto do buquê. Não é a mesma coisa.
+-
+@flora_l2!
+happy: A foto chegou! A noiva jogou o buquê e quem pegou foi o pescador! O Seu Batista!
+? E ele? {+1}
+  laugh: Disse que nunca pescou nada tão bonito.
+? Missão cumprida
+  love: Cumprida e cheirosa.
+-
+
+@farmacia_l1!
+n: Você dirige bem e não faz perguntas. Gostei. Tenho três pacientes que tossem de madrugada e um motoboy que tem medo de escuro.
+? Eu levo. De noite, então {+1}
+  happy: Depois das sete. Pare na porta, eu entrego pela janelinha. Parece filme.
+? Hoje eu preciso dormir {act:recusar}
+  n: Resposta de paciente exemplar.
+-
+@farmacia_l2!
+surprised: Silêncio. Ouviu? Ninguém tossiu. Eu consegui terminar um chá quente. A última vez foi em março.
+n: Toma o pagamento. E um pirulito. Regra da casa.
+
+@ligia_l1!
+think: Eu deixo livros por aí, para acharem gente. Cinco voltam hoje. Quatro tanto faz. O quinto... não era para sair.
+? O que tem no quinto? {+1}
+  shy: Nada. Letras. Não leia.
+? Agora não dá {act:recusar}
+  n: Livro sabe esperar. Eu, menos.
+-
+@ligia_l2!
+n: Um, dois, três, quatro... e ele. Você leu.
+? Só a primeira frase {+1}
+  shy: "Hoje a rua cheirava a chuva e pão." É a melhor. O resto é lista de compras.
+? Não li nada!
+  laugh: Você mente como personagem de folhetim. Obrigada, Hana.
+-
+@ligia_l3!
+think: Um rapaz quer escrever para alguém e só consegue desenhar partitura. Eu sou de prosa. Isso pede verso.
+? A Luna escreve versos {+1}
+  happy: Foi o que eu pensei. Vá falar com ela. E escolha direito: amor é que nem vela, tem grau certo.
+? Não me meto nisso {act:recusar}
+  n: Sábio. Chato, mas sábio.
+-
+@luna_l1!
+think: Um verso para alguém que tem vergonha. ... Tenho três. Só um não estraga tudo. Escolhe, Hana.
+? "Tua ausência é um motor sem óleo" {set:verso=1}
+  laugh: Dramático. Vai ranger. Mas é sincero.
+? "Compro uma flor por dia para te ver" {+2, set:verso=2}
+  love: Esse. É simples e é verdade. As duas coisas quase nunca vêm juntas.
+? "Você é linda que nem um para-choque" {set:verso=3}
+  surprised: Isso não é meu. Isso é seu. Meu Deus. Leva.
+-
+@theo_l1!
+surprised: Você sabe?! Quem mais sabe? O Encontro inteiro sabe?!
+hana: Só a Lígia, a Luna, eu e provavelmente o Seu Zé.
+shy: É a Flora. Eu compro uma flor por dia. Tenho duzentas e onze flores secas em casa. Entrega para ela. Eu não consigo. Eu consigo tocar para mil pessoas, mas isso não.
+@flora_l3!
+surprised: Uma carta? Para mim? "De alguém que compra uma flor por dia..."
+shy: É ELE! O moço da margarida! E o verso é... "tua ausência é um motor sem óleo". Que coisa estranha e bonita. [verso=1]
+love: "Compro uma flor por dia para te ver." ... Hana, preciso sentar num vaso. [verso=2]
+laugh: "Você é linda que nem um para-choque." Eu... eu acho que é o melhor elogio que já me fizeram. [verso=3]
+happy: Diz a ele que amanhã a flor é por conta da casa. E que eu fecho às seis.
+
+@faisca_l1!
+sad: Menina, conserto satélite, mas esse Chevette me humilha. De manhã pega. De tarde, nada. O farol vai sumindo que nem vela de bolo.
+? Parece alternador {+1}
+  happy: Eu também acho! Mas alternador fica embaixo de um monte de coisa suja. Eu sou homem de tomada.
+? Hoje a oficina está cheia {act:recusar}
+  n: Eu vou de ônibus. Ele também é elétrico. Quase.
+-
+@faisca_l2!
+happy: Farol aceso, rádio ligado, limpador... e não morre! Hana, você tem mãos de fusível: finas e confiáveis!
+n: Toma o seu dinheiro. As peças estão incluídas. A admiração é à parte.
+
+@ze_l1!
+sad: A C-20 está chorando, Hana. Todo dia uma poça. Os clientes acham que é a cerveja.
+? É água do radiador. Mangueira {+1}
+  surprised: E eu enchendo de gelo do bar!
+? Esta semana não dá {act:recusar}
+  n: Ponho um balde. E uma plaquinha: "fonte dos desejos".
+-
+@ze_l2!
+happy: Seca que nem o meu humor! Amanhã tem carreto e tem caldo.
+? Troca a água por aditivo também, Zé {+1}
+  think: Aditivo. Tem de limão?
+? Cadê o caldo?
+  laugh: Sai um caldo para a doutora!
+-
+
+@padre_l1!
+surprised: Hana, ontem eu parei o Fusca na sacristia. DENTRO da sacristia. As pastilhas acabaram. Eu escutei o ferro.
+? Vou trocar. Sem fé, com pastilha {+1}
+  laugh: Com as duas, por favor.
+? Hoje estou cheia {act:recusar}
+  n: Então eu ando a pé. Os apóstolos andavam.
+-
+@padre_l2!
+happy: Freei em frente à Dona Neide e ela nem se benzeu! Um milagre mecânico.
+n: O pagamento é da caixinha das velas. Está em moedas. Perdão. É muita moeda.
+
+@nelson_l1!
+sad: O meu entregador fugiu com o circo. Eu achei que era ditado. Ele mandou foto. No trapézio.
+? Me dá a moto e a lista {+1}
+  happy: Padaria, bar, fliperama, cassino, posto! Joga na porta e grita "EXTRA"!
+? Hoje não {act:recusar}
+  n: Então a notícia de hoje é: "não houve jornal".
+-
+@nelson_l2!
+fun: Cinco entregas, cinco reclamações: "chegou cedo demais". É a primeira vez na história da banca!
+n: O circo passa aqui em agosto. Se você gostar de trapézio, eu entendo.
+
+@brigite_l2!
+happy: Hana! A Lara me contratou! Aula no sítio! As galinhas estão SEDENTÁRIAS!
+? Você vai treinar galinhas? {+1}
+  love: Agachamento elas já fazem. Falta perna. Ou coxa. Você entendeu!
+? Agora não consigo levar {act:recusar}
+  fun: Vou correndo! São oito quilômetros! Aquecimento!
+-
+@brigite_l3!
+happy: Cheguei inteira! E a sua direção: ombro solto, curva limpa. Nota oito. Com treino, dez!
+surprised: Aquela galinha está me encarando. Gostei dela. Vai ser a monitora.
+@brigite_l4!
+angry: Hana! Hoje SEM carro! As suas pernas têm torque e você não usa!
+? Uma volta na praça. Uma {+1}
+  happy: Em sessenta segundos! O pastel é prêmio, não é obstáculo!
+? Minhas pernas estão de folga {act:recusar}
+  sad: Elas te contaram isso? Elas mentem.
+-
+@brigite_l5!
+love: Cinquenta e poucos! Com bota de oficina! Hana, eu vou pôr a sua foto na parede. Do lado do volante de Opala.
+n: Hoje você cansa pela metade. E vale como treino. Toma o dinheiro do pastel.
+
+@dani_l1!
+think: Hana, me ajuda. Tenho outro Supra, o prata. Turbo sem intercooler. Toda subida ele esquenta e eu sofro. Em silêncio.
+? Trago ele gelado {+1}
+  happy: Compra o intercooler no computador, em Preparação. Leva a caixa até o carro e segura o E. Eu pago tudo na volta.
+? Agora estou sem tempo {act:recusar}
+  n: Tudo bem. Vou ventilar ele com uma revista.
+-
+@dani_l2!
+love: Escutou?! O "tchiu" ficou mais grave! E a temperatura nem se mexeu!
+? A força chega mais redonda também {+2}
+  happy: É o ar frio, denso, chegando feliz. Você já fala que nem uma de nós, Hana.
+? Vim no limite da lei. Juro
+  laugh: Claro. E eu sou a rainha da Inglaterra.
+-
+@theo_l2!
+think: Tenho uma aposta com a Dani. Ela diz que doze por cento não aparece no cronômetro. Eu digo que aparece, se a piloto tiver ouvido.
+? Eu tenho ouvido {+1}
+  happy: Kit de admissão e acerto, então. Depois, Avenida Central, da entrada até o fim. Troca de marcha quando a nota ficar aguda.
+? Aposta não é comigo {act:recusar}
+  n: Justo. Eu também perco sempre.
+-
+@theo_l3!
+happy: Trinta e poucos! Dani! DANI! Olha o papelzinho! ... Ela fingiu que não ouviu. Hoje é o melhor dia do ano.
+n: Metade da aposta é sua. A outra metade é uma palheta. Também é sua.
+@bel_l1!
+fun: Você, eu, a serra. Do mirante até a praia. Eu desço de olhos fechados. Quase.
+? Fechado. Que pneu você usa? {+1}
+  happy: Macio! Põe um também, senão é covardia. Minha.
+? Hoje não, Bel {act:recusar}
+  sad: A curva nove vai ficar com saudade.
+-
+@bel_l2!
+surprised: Eu não vi você passar! Eu vi a areia! Só isso! Foi na nove, né?!
+? Freei reto e virei depois {+2}
+  love: Eu DISSE isso para você! Eu criei um monstro! Um monstro lindo!
+? Foi sorte
+  laugh: Sorte não faz curva, Hana.
+-
+@guga_l1!
+sad: Oi, Hana. Lembra que eu disse que tinha aprendido? ... Fumaça branca. Cheiro doce. A água sumiu.
+? Junta do cabeçote {+1}
+  think: Eu sei! Eu até sei o torque! Só não confio nas minhas mãos. Elas têm histórico.
+? Não posso agora {act:recusar}
+  n: Eu entendo. Vou sentar aqui e refletir. Tenho prática.
+-
+@guga_l2!
+surprised: Sem fumaça. Sem cheiro doce. Hana... ele está rindo. O motor está rindo!
+? Olha a temperatura toda semana, tá? {+2}
+  happy: Toda semana. Vou tatuar. Vou anotar. Vou anotar primeiro.
+? Da próxima vez, chama antes
+  shy: Eu quase chamei. Aí eu vi um vídeo.
+-
+@kiko_l1!
+think: Olhei o visor do óleo e não vi nada. Nem óleo, nem esperança. Não dei partida. Está orgulhosa?
+? Muito! Vou buscar óleo {+1}
+  happy: No Posto Ipê, na vila! Corre, que a minha paciência é de dois tempos!
+? Agora não dá {act:recusar}
+  sad: Eu espero. Ela também. Estamos de mãos dadas.
+-
+@kiko_l2!
+love: Olha o visor. Cheinho, cor de mel. Ela ronronou! Hana, você salvou uma família.
+n: Óleo é barato. Repete comigo: óleo é barato. Toma, o troco é seu.

@@ -1,0 +1,247 @@
+# The owners at the car meet (19h-4h). What they say about upgrades is how the game works: see Cars/CarMods.cs and Cars/Motor.cs.
+
+@dani_1
+happy: Oi! Pode chegar perto, ele não morde. O capô está aberto de propósito: eu adoro exibir.
+fun: Está vendo o caracol? É o turbo. O gás do escape gira um lado, o outro lado empurra ar para dentro do motor. Mais ar, mais combustível, mais força.
+? E quanto dá a mais? {+1}
+  love: Quase metade! Uns 45% a mais. Mas só depois das 2.500 rotações. Antes disso ele está pensando na vida.
+? Parece uma panela de pressão
+  laugh: E é! Só que a panela sou eu que piloto.
+-
+n: O kit fica no computador, em Peças, na parte de Preparação. Chega numa caixa roxa: você leva até o carro e segura o E.
+
+@dani_2 [seen=dani_1]
+think: Este é o meu terceiro turbo. Quer saber o que houve com os outros dois?
+? Quero! {+1}
+  sad: O primeiro fui eu que pus num motor cansado. Junta velha, bronzina gasta. Ele andou lindo por uma semana. Depois soltou fumaça branca e se despediu.
+? Melhor não, dá azar
+  laugh: Azar é não saber. Escuta: motor cansado com turbo é junta e bronzina indo embora.
+-
+n: Pressão gasta junta do cabeçote, bronzina de biela e pistão. Por isso, primeiro você deixa o motor inteiro. Depois sopra.
+happy: Regra da Dani: conserta, freia, sopra. Nessa ordem.
+= diary:dica_turbo
+
+@dani_3 [seen=dani_2]
+fun: Essa grade prateada ali na frente? Intercooler. O turbo esquenta o ar, e ar quente ocupa espaço. Ela esfria.
+? Então dá mais força também?
+  happy: Uns 8% a mais. Mas o bom mesmo é outro: com ela o motor aquece e gasta só um quarto do que gastaria.
+? É tipo uma geladeira? {+1}
+  laugh: Uma geladeira sem o pudim. Isso.
+-
+n: Só tem um detalhe: o intercooler precisa do turbo. Sozinho ele é só uma grade cara.
+love: Você ouviu tudo sem bocejar. Toma, é um cupom da Akemi. Dez por cento, três dias. Gasta com juízo. Ou com turbo.
+= act:cupom
+
+%hi happy: Hana! Vem ver, limpei até o parafuso da válvula de alívio.
+%hi surprised: Espera. Isso que eu ouvi no seu {carro} é turbo?! Conta tudo! [mod_turbo]
+%hi think: Turbo sem intercooler? Seu motor está suando, menina. [mod_turbo, !mod_intercooler]
+%idle fun: Sabe quando você tira o pé e ele faz "tchiu"? Eu acelero só para poder tirar o pé.
+%idle n: Olho no ponteiro da temperatura quando segurar a pressão por muito tempo. Passou de 108, alivia.
+%idle think: Vela quente, ponto adiantado e pressão: a receita da batida de pino. Vela certa resolve metade.
+%bye happy: Volta com o carro! E sem pressa. Mentira, com pressa.
+
+@bel_1
+fun: Reta qualquer um faz. Reta é só esperar. Eu gosto é de curva.
+happy: O meu Miata tem suspensão esportiva: cinco centímetros mais baixo, mola uns 30% mais dura. Ele não deita mais, ele aponta.
+? Não fica duro demais? {+1}
+  laugh: Fica! Passei num quebra-molas e lembrei da minha infância inteira. Mas na curva...
+? E isso segura mesmo?
+  n: Uns 7% a mais de aderência. Parece pouco até você não bater no muro.
+-
+
+@bel_2 [seen=bel_1]
+n: Quer o melhor negócio desta rua inteira? Não é turbo. É pneu macio.
+surprised: Dezesseis por cento a mais de aderência. Em qualquer piso! E custa um quarto de um turbo.
+? Eu ia comprar o turbo primeiro...
+  laugh: Todo mundo ia. Aí a força chega no chão e o chão diz "não, obrigado".
+? Pneu ajuda a frear também? {+1}
+  happy: Tudo passa pelo pneu: andar, virar, parar. O resto do carro é decoração.
+-
+think: E olha: roda solta samba. Se o volante tremer, não é estilo, é parafuso. Aperta no torque.
+= diary:dica_curva, item:chaveiro
+
+@bel_3 [seen=bel_2, day>=4]
+shy: Posso contar uma vergonha? O aerofólio. Pus um enorme. Tamanho de mesa de jantar.
+think: Ajuda um pouquinho, uns 2%, só em alta velocidade. O resto é estilo.
+? Mas ficou bonito? {+2}
+  love: Ficou LINDO. Por isso está lá até hoje.
+? Então tira
+  angry: Hana. Nós somos amigas. Não fala isso perto dele.
+-
+
+%hi happy: Oi! Veio pela serra? Me diz que você veio pela serra.
+%hi fun: Olha a postura desse {carro}! Suspensão, né? Baixinho e educado. [mod_suspensao]
+%hi n: Pneu macio! Eu reconheço pelo barulho. É tipo passarinho, cada um tem o seu. [mod_pneus]
+%idle fun: Entra devagar, sai rápido. Serve para curva e para banho frio.
+%idle think: Freia antes da curva, com o volante reto. Depois solta e vira. O carro só sabe fazer uma coisa bem de cada vez.
+%idle laugh: Quem entra correndo na curva nove conhece a vaca do sítio pessoalmente.
+%bye happy: Tchau! Vai pela estrada mais torta!
+
+@theo_1
+n: Boa noite. Fecha os olhos e escuta. ... Isso é um dó sustenido. É o meu escape.
+? Você afinou o ESCAPE? {+1}
+  happy: Três meses. A minha banda acabou nesse período. Não me arrependo.
+? Para mim é só barulho
+  sad: Meu pai disse a mesma coisa. Do meu primeiro disco.
+-
+fun: O escape esportivo ronca bonito e solta uns 6% de potência. O motor respira: entra ar, sai ar. Se a saída está entupida, não adianta soprar na entrada.
+
+@theo_2 [seen=theo_1]
+think: Todo mundo aqui fala em turbo. Eu sou aspirado. Sem sopro. Só carinho.
+n: Kit de admissão e acerto: em carro antigo é uma dupla de Weber, em carro com injeção é remapeamento. Doze por cento, na faixa toda. Sem esperar o turbo acordar.
+? E tem algum risco? {+1}
+  n: Quase nenhum. Não cozinha a junta. Só pede acerto: ponto certo, mistura certa, filtro limpo.
+? Doze por cento não é pouco?
+  laugh: Com o escape já são dezoito. E eu durmo de noite. Pergunta para a Dani se ela dorme.
+-
+= diary:dica_aspirado, earn:60
+happy: Toma, é do couvert da banda. Você é a primeira que ouviu a música inteira.
+
+@theo_3 [seen=theo_2]
+think: Ponto de ignição é ritmo. Adiantou demais, a explosão bate antes do pistão chegar. É o "toc-toc" de pino batendo.
+? E se atrasar?
+  n: Aí ele canta atrasado. Fica mole, esquenta e bebe.
+? Como eu ouço isso no carro? {+1}
+  happy: Subida, marcha alta, pé no fundo. Se parecer bolinha de gude na lata, volta dois graus.
+-
+n: O manual de cada motor diz o número. O número é a partitura. Não improvisa.
+
+%hi fun: Boa noite, Hana. Seu {carro} está em que tom hoje?
+%hi happy: Escape esportivo! Isso é um lá bemol. Com um pouquinho de ferrugem. Lindo. [mod_escape]
+%idle n: Filtro de ar sujo é cantar com a mão na boca.
+%idle think: O carro mais rápido que eu conheço é o que pega na primeira.
+%bye n: Vai em paz. E em quarta marcha.
+
+@otavio_1
+n: Boa noite. ... Ele fala por mim.
+? O que é essa coisa furando o capô? {+1}
+  happy: Blower 6-71. Um compressor tocado pela correia do motor. Turbo espera o gás. Este não espera ninguém.
+? O senhor é dono de posto de gasolina?
+  laugh: Quase. O frentista me manda cartão de aniversário.
+-
+n: São 30% a mais de força, desde a marcha lenta. Sem buraco. Você pisa, a rua encolhe.
+
+@otavio_2 [seen=otavio_1]
+think: Um rapaz quis pôr blower num carro de quatro cilindros. Expliquei com calma. Blower é só para V8.
+? E blower com turbo junto?
+  surprised: Aí não fecha o capô. Nem a conta. É um ou outro.
+? E o seu, quebrou alguma vez? {+1}
+  sad: O câmbio reclamou. Com muita força, engate com respeito: tira o pé, embreagem até o fim. Embreagem gasta patina e queima.
+-
+n: Gosto de quem pergunta antes de comprar. Seu avô perguntava. Toma, para o caderno.
+= diary:dica_blower, +2
+
+%hi n: Hana. Boa noite.
+%hi surprised: Um blower. No seu. ... Pode puxar uma cadeira, colega. [mod_blower]
+%idle think: V8 aquece bonito e esfria devagar. Radiador limpo, ventoinha boa. O resto é prosa.
+%idle n: Faço quatro quilômetros por litro. Descendo.
+%bye n: Vai com calma. Ou não. Mas vai.
+
+@guga_1
+laugh: Ah, a mecânica! Prazer, Guga: professor de coisa errada. Se der para estragar, eu já estraguei. Pergunta qualquer uma.
+? Qual foi a pior? {+1}
+  sad: Turbo num motor de 1980 sem trocar nem a junta. Andei cento e doze quilômetros. Eu contei. Depois fumaça branca, água no óleo, tudo junto.
+? Qual foi a mais barata?
+  laugh: Esqueci o torque da biela. Ela saiu pela lateral do bloco para tomar ar. "Barata" é modo de dizer.
+-
+n: Moral da história: torquímetro. Aquele número do livro não é sugestão. É pedido de socorro do parafuso.
+
+@guga_2 [seen=guga_1]
+think: Teve a do combustível também. Motor a etanol, alta compressão... e eu pus gasolina porque estava com pressa.
+? Bateu pino? {+1}
+  surprised: Bateu até a porta. Taxa alta quer etanol. Gasolina explode antes da hora e martela o pistão.
+? Mas etanol não é ruim de pegar no frio?
+  n: É! De manhã ele demora. Paciência, não gasolina.
+-
+n: E vela: motor a etanol, vela fria. Vela quente demais vira brasa e acende a mistura sozinha.
+happy: Se um cliente seu disser "bate pino", olha nesta ordem: combustível, vela, ponto, temperatura. De nada!
+= diary:dica_pino, give:plug.uni.cold, give:plug.uni.cold, give:plug.uni.cold, give:plug.uni.cold
+
+@guga_3 [seen=guga_2]
+shy: Hoje o meu Chevette é outro. Consertei certo. Devagar. Troquei junta, bronzina, retífica... e nada de turbo por enquanto.
+? Você devia ter orgulho {+2}
+  love: Eu tenho. Ele também. Ontem pegou de primeira e eu chorei no posto.
+? E o turbo?
+  fun: Está na sala. Minha mãe usa de vaso.
+-
+
+%hi laugh: Hana! O que foi que eu fiz errado hoje? Ainda nada. São só vinte horas.
+%hi surprised: Turbo no {carro}! Você trocou a junta antes, né? Né?! [mod_turbo]
+%idle n: Tirou o filtro de ar para "respirar melhor"? O óleo suja três vezes mais rápido. Adivinha como eu sei.
+%idle think: Passou dos 128 graus, o cabeçote empena. Passou de 148, o pistão solda. Encosta ANTES. Encostar é de graça.
+%bye laugh: Tchau! Se for estragar alguma coisa, me liga antes. Eu indico a ordem.
+
+@nanda_1
+happy: Adivinha quanto pesa o meu Gol. Vai. Chuta. Eu sei até o peso do chaveiro.
+? Uma tonelada?
+  angry: UMA TONELADA?! Ele ouviu isso, Hana!
+? Menos do que saiu da fábrica {+1}
+  love: Doze por cento a menos! Forro, banco de trás, o estepe... e a dignidade nas lombadas.
+-
+fun: Alívio de peso é o kit mais barato da lista: seiscentos reais. E ajuda em TUDO. Acelera melhor, freia melhor, vira melhor.
+
+@nanda_2 [seen=nanda_1]
+n: Depois vem a gaiola. Tubo soldado de ponta a ponta. O carro para de torcer e segura uns 4% a mais na curva.
+? Mas ela não pesa? {+1}
+  happy: Pesa 2%. Boa pergunta! Eu tirei o banco de trás para compensar. Minha mãe vai em pé. Brincadeira. Ela vai de ônibus.
+? É para capotar melhor?
+  laugh: É para não precisar descobrir.
+-
+n: E freio. Freio maior, 40% a mais. Correr todo mundo quer. Parar é que separa gente de estatística.
+= diary:dica_peso, item:adesivo
+
+@nanda_3 [seen=nanda_2]
+fun: Perguntam muito de câmbio curto e diferencial. Aqui na vila ninguém vende relação pronta. Sabe o que dá para fazer de graça?
+? Trocar de marcha direito? {+1}
+  love: Isso! Perto do fim do giro, antes do corte. Trocar cedo demais mata a força. Tarde demais só faz barulho.
+? Rezar?
+  laugh: Também. O padre benze câmbio às quintas.
+-
+n: E deixa o giro cair antes de reduzir. Embreagem não é freio.
+
+%hi fun: Oi, oi! Tira os sapatos, estou pesando tudo hoje.
+%hi love: Esse {carro} está de dieta! Eu notei na suspensão. [mod_leve]
+%hi happy: GAIOLA! Agora somos praticamente irmãs. [mod_gaiola]
+%idle n: Banco concha segura você no lugar quando a curva não segura.
+%idle think: Cada quilo que sai é potência que você não precisou comprar.
+%bye happy: Tchau! Esvazia o porta-malas! O que tem lá dentro, tijolo?
+
+@kiko_1
+fun: Dez mil giros, Hana. Dez mil. O coração desse bicho bate mais rápido que o meu, e eu tomo sete cafés.
+? E aguenta? {+1}
+  n: Aguenta se tiver óleo. Motor de moto é pequeno: óleo velho ou baixo, trava. Sem aviso, sem drama. Só "tec".
+? Isso é medo ou amor?
+  love: É a mesma coisa, só que de capacete.
+-
+n: Em moto cabem escape, admissão, pneu macio, freio e alívio de peso. Turbo não. Eu perguntei. Duas vezes.
+
+@kiko_2 [seen=kiko_1]
+think: Todo mundo fala de força, ninguém fala de calor. Calor é o que sobra da força. E alguém tem que levar embora.
+? O radiador? {+1}
+  happy: O time todo! Bomba empurra, termostato abre lá pelos oitenta e poucos, radiador solta, ventoinha ajuda quando você para.
+? A água?
+  n: A água é só a carteira. Quem entrega é o time: bomba, termostato, radiador e ventoinha.
+-
+n: Ferve andando? Olha água, bomba e termostato. Ferve só parado? Ventoinha. Isso já resolve nove de dez.
+= diary:dica_calor
+
+%hi fun: E aí! Encosta. Mas não no escape, está quente.
+%hi happy: Você veio de moto! Eu sabia que você tinha juízo. Ou não tinha. [moto]
+%idle n: Troca de óleo é barata. Motor é caro. Pronto, faculdade inteira.
+%idle laugh: O capacete tem orelhinha porque o vento precisa de alguma coisa para fazer.
+%bye happy: Falou! Dois dedos na embreagem e um sorriso.
+
+@vick_1 [seen=dani_1]
+happy: Está gostando? Todo mundo aqui adora explicar. O difícil é fazer parar.
+n: Dica de organizador: a Dani sabe de turbo, a Bel de curva, o Theo de escape e carburador, o Otávio de V8, a Nanda de peso e freio, o Kiko de óleo e temperatura.
+? E o Guga?
+  laugh: O Guga sabe de tudo que explode. Ouça ele antes de gastar dinheiro.
+? E você, sabe de quê? {+1}
+  fun: De tomada, extensão e vizinho bravo.
+-
+
+%hi happy: Hana! Bem-vinda ao Encontro. Regra única: quem canta pneu lava a rua.
+%hi n: Agora está vazio, né? O pessoal chega às 19h e fica até as 4h. Todo dia. [!meet]
+%idle fun: Traz o seu carro! Eles olham o carro primeiro e a dona depois. É carinho.
+%idle n: Vazio assim até parece estacionamento. Às sete da noite isso vira outra coisa. [!meet]
+%bye happy: Volta sempre! Das sete às quatro.

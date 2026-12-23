@@ -24,7 +24,7 @@ static class QuestData
     static Quest Last { get { return Quests.Order[Quests.Order.Count - 1]; } }
     static Vector3? Gate() { return Layout.TrackGate + Vector3.up * 2; }
 
-    public static void Make() { Main(); Side(); MissionData.Make(); }
+    public static void Make() { Main(); Side(); MissionData.Make(); ShopMissions.Make(); }
 
     static void Main()
     {

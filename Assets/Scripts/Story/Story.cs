@@ -19,7 +19,7 @@ public static class Story
 
     public static void Build(Transform root)
     {
-        Root = root; Npc.EnsureCast(root); if (!StoryMind.I) new GameObject("StoryMind").AddComponent<StoryMind>(); Talk.Load(); Quests.Init(); StoryBus.OnEvent -= OnBus; StoryBus.OnEvent += OnBus; Missions.Init(); SaveGame.Register("story", ToJson, FromJson); StoryTests.Register(); MakeServices();
+        Root = root; Npc.EnsureCast(root); if (!StoryMind.I) new GameObject("StoryMind").AddComponent<StoryMind>(); Talk.Load(); Quests.Init(); StoryBus.OnEvent -= OnBus; StoryBus.OnEvent += OnBus; Missions.Init(); Folk.Init(); SaveGame.Register("story", ToJson, FromJson); StoryTests.Register(); MakeServices();
         SaveGame.Title = () => Quests.Done("tutorial") ? "Capítulo " + Chapter + ": " + ChapterName : "Prólogo: O Fusca que não quer pegar"; Dev.Extra["Pular objetivo"] = () => { var r = Quests.Focus; if (r != null) { var c = r.S != null ? r.S.convo : null; if (c != null) Seen(c); r.latch = true; } }; Dev.Extra["Terminar serviço"] = StoryTests.FixJob; Dev.Extra["+5 serviços da história"] = () => Add("storyjobs", 5); Dev.Extra["Amizades +10"] = () => { foreach (var id in Cast.Order) Love(id, 10); };
     }
     static void MakeServices()
@@ -65,7 +65,7 @@ public static class Story
         {
             case "h": return HeartLevel(npc); case "rep": return g.rep; case "day": return g.day; case "hour": return g.hour; case "money": return g.money; case "jobs": return g.jobsDone; case "ch": return Chapter; case "sj": return V("storyjobs"); case "night": return g.hour >= 18 || g.hour < 5.5f ? 1 : 0; case "morning": return g.hour >= 5.5f && g.hour < 12 ? 1 : 0; case "hungry": return g.hunger > 65 ? 1 : 0; case "tired": return g.fatigue > 70 ? 1 : 0; case "wheels": return Missions.Mine(null) ? 1 : 0; case "moto": { var d = PartDB.Cars.Find(c => c.id == LastCar); return d != null && d.kind == Kind.Moto ? 1 : 0; }
         }
-        return V(n);
+        if (n == "mods" || n == "car_here" || n.StartsWith("mod_")) return ShopWork.Val(n); if (n == "meet") return MeetNight.Open ? 1 : 0; return V(n);
     }
     /// "h>=2, !met_kenji, car=fusca, day>3"
     public static bool Ok(string need, string npc = "")
@@ -105,7 +105,7 @@ public static class Story
     public static void Note(string id) { if (!Diary.Contains(id)) { Diary.Add(id); Game.I.Say("Guardado no caderno [J]", UI.Yellow); } }
 
     /// Friends' help. 1 = normal price.
-    public static float PriceFactor(string part) { float f = 1; int a = HeartLevel("akemi"); f -= a >= 5 ? .15f : a >= 4 ? .1f : a >= 2 ? .05f : 0; if (part != null && part.StartsWith("wheel") && HeartLevel("rafa") >= 3) f -= .15f; if (part != null && part.StartsWith("oil") && HeartLevel("yumi") >= 3) f -= .1f; return f; }
+    public static float PriceFactor(string part) { float f = 1; int a = HeartLevel("akemi"); if (V("cupom") >= Game.I.day) f -= .10f; f -= a >= 5 ? .15f : a >= 4 ? .1f : a >= 2 ? .05f : 0; if (part != null && part.StartsWith("wheel") && HeartLevel("rafa") >= 3) f -= .15f; if (part != null && part.StartsWith("oil") && HeartLevel("yumi") >= 3) f -= .1f; return f; }
 
     static void OnBus(string e, float v)
     {

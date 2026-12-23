@@ -49,6 +49,13 @@ public static partial class Town
 
     // ---------- merging: one mesh per material and grid cell (true draw-call reduction, colliders stay) ----------
     struct Src { public Color32[] c; public Vector3[] v, n; public Vector2[] uv; public int[] t; }
+    /// Number of the shop in whose room this stands (furniture, things on the walls), or -1. Such things are only drawn from close by, like the goods: walls hide them anyway.
+    static int Inside(Renderer r, List<(Matrix4x4 m, Vector3 s, int i)> shops)
+    {
+        if (shops.Count == 0) return -1; var b = r.bounds; foreach (var q in shops) { var c = q.m.MultiplyPoint3x4(b.center); if (c.x < -q.s.x || c.x > q.s.x || c.z < .4f || c.z > q.s.y || c.y > 3.4f || c.y < .16f) continue; var e = q.m.MultiplyVector(b.extents); float ex = Mathf.Abs(e.x), ez = Mathf.Abs(e.z); if (c.x - ex > -q.s.x - .1f && c.x + ex < q.s.x + .1f && c.z - ez > .3f && c.z + ez < q.s.y + .05f) return q.i; }
+        return -1;
+    }
+    static float Big(Renderer r) { var b = r.bounds.size; return Mathf.Max(b.x, Mathf.Max(b.y, b.z)); }
     static Material flat; static readonly Dictionary<Material, bool> isFlat = new Dictionary<Material, bool>();
     /// Plain BR/Lit colours can share one material (colour goes into the vertices).
     static bool Flat(Material m) { bool b; if (isFlat.TryGetValue(m, out b)) return b; b = m != LampMat && m.shader.name == "BR/Lit" && !m.mainTexture && m.GetColor("_Emission").maxColorComponent < .001f && m.GetFloat("_Cull") > 1.5f && m.name != "skylight"; return isFlat[m] = b; }
@@ -58,11 +65,11 @@ public static partial class Town
     {
         if (!flat) flat = new Material(Kit.Sh("TintLit")) { name = "flat" };
         var cache = new Dictionary<Mesh, Src>(); var groups = new Dictionary<(Material, int, int), MB>(); var inv = root.worldToLocalMatrix;
-        foreach (var f in root.GetComponentsInChildren<MeshFilter>())
+        var apart = new HashSet<MeshFilter>(); foreach (var z in root.GetComponentsInChildren<Apart>()) foreach (var f in z.GetComponentsInChildren<MeshFilter>(true)) apart.Add(f); var goods = Goods.Mat; var shops = new List<(Matrix4x4, Vector3, int)>(); if (cell > 0) for (int i = 0; i < ShopTest.All.Count; i++) { var h = ShopTest.All[i]; if (h.n && h.n.IsChildOf(root)) shops.Add((h.n.worldToLocalMatrix, new Vector3(h.w / 2 - .12f, h.od - .02f, 0), i)); } foreach (var f in root.GetComponentsInChildren<MeshFilter>())
         {
-            if (!f) continue; var r = f.GetComponent<MeshRenderer>(); var mesh = f.sharedMesh; if (!r || !mesh || !r.sharedMaterial) continue;
+            if (!f || apart.Contains(f)) continue; var r = f.GetComponent<MeshRenderer>(); var mesh = f.sharedMesh; if (!r || !mesh || !r.sharedMaterial) continue;
             Src s; if (!cache.TryGetValue(mesh, out s)) { s = new Src { c = mesh.colors32, v = mesh.vertices, n = mesh.normals, uv = mesh.uv, t = mesh.triangles }; cache[mesh] = s; }
-            var c = f.transform.TransformPoint(mesh.bounds.center); bool fl = Flat(r.sharedMaterial); Color32 fc = r.sharedMaterial.HasProperty("_Color") ? (Color32)r.sharedMaterial.color : new Color32(255, 255, 255, 255); var sm = fl ? new Vector2(r.sharedMaterial.GetFloat("_Glossiness"), r.sharedMaterial.GetFloat("_Metallic")) : Vector2.zero; var key = (fl ? flat : r.sharedMaterial, cell > 0 ? Mathf.FloorToInt(c.x / cell) : 0, cell > 0 ? Mathf.FloorToInt(c.z / cell) : 0);
+            var c = f.transform.TransformPoint(mesh.bounds.center); bool fl = Flat(r.sharedMaterial); Color32 fc = r.sharedMaterial.HasProperty("_Color") ? (Color32)r.sharedMaterial.color : new Color32(255, 255, 255, 255); var sm = fl ? new Vector2(r.sharedMaterial.GetFloat("_Glossiness"), r.sharedMaterial.GetFloat("_Metallic")) : Vector2.zero; /* shelf goods: own small groups that are only drawn close by and cast no shadow */ int shop = cell > 0 ? Inside(r, shops) : -1; bool ware = r.sharedMaterial == goods && r.bounds.size.magnitude < .8f; var key = shop >= 0 ? (fl ? flat : r.sharedMaterial, 250000 + shop, 0) : ware ? (goods, 100000 + Mathf.FloorToInt(c.x / 9), 100000 + Mathf.FloorToInt(c.z / 9)) : !fl && cell > 0 && Big(r) < 1.5f ? (r.sharedMaterial, 300000 + Mathf.FloorToInt(c.x / 32), 300000 + Mathf.FloorToInt(c.z / 32)) : fl && cell > 0 && Big(r) < 1.5f ? (Big(r) < .3f ? (flat, 200000 + Mathf.FloorToInt(c.x / 12), 200000 + Mathf.FloorToInt(c.z / 12)) : (flat, 300000 + Mathf.FloorToInt(c.x / 32), 300000 + Mathf.FloorToInt(c.z / 32))) : (fl ? flat : r.sharedMaterial, cell > 0 ? Mathf.FloorToInt(c.x / cell) : 0, cell > 0 ? Mathf.FloorToInt(c.z / cell) : 0);
             MB b; if (!groups.TryGetValue(key, out b)) groups[key] = b = new MB();
             Matrix4x4 l2w = f.transform.localToWorldMatrix, m = inv * l2w, nm = m.inverse.transpose; float scale; bool planar = Planar.TryGetValue(r.sharedMaterial, out scale); int k = b.v.Count; bool flip = m.determinant < 0;
             for (int i = 0; i < s.v.Length; i++)
@@ -74,10 +81,10 @@ public static partial class Town
             }
             for (int i = 0; i < s.t.Length; i += 3) { b.t.Add(k + s.t[i]); b.t.Add(k + s.t[flip ? i + 2 : i + 1]); b.t.Add(k + s.t[flip ? i + 1 : i + 2]); }
             r.enabled = false;
-            if (f.transform.childCount == 0 && f.GetComponents<Component>().Length == 3) { f.transform.gameObject.SetActive(false); UnityEngine.Object.Destroy(f.gameObject); } else { UnityEngine.Object.Destroy(r); UnityEngine.Object.Destroy(f); }
+            if (f.transform.childCount == 0 && f.GetComponents<Component>().Length == (f.GetComponent<OwnMesh>() ? 4 : 3)) { f.transform.gameObject.SetActive(false); UnityEngine.Object.Destroy(f.gameObject); } else { UnityEngine.Object.Destroy(r); UnityEngine.Object.Destroy(f); }
             yield return 0;
         }
-        foreach (var g in groups) { var mesh = g.Value.Mesh(); if (g.Key.Item1.shader.name == "BR/Prop") mesh.RecalculateTangents(); Kit.MeshObj(root, mesh, g.Key.Item1, Vector3.zero, null, null, "merged"); yield return 1; }
+        foreach (var g in groups) { var mesh = g.Value.Mesh(); if (g.Key.Item1.shader.name == "BR/Prop" && g.Key.Item1.GetTexture("_BumpMap")) mesh.RecalculateTangents(); var made = Kit.MeshObj(root, mesh, g.Key.Item1, Vector3.zero, null, null, "merged"); OwnMesh.On(made, mesh); if (g.Key.Item2 >= 290000) made.layer = 13; /* Gfx: small things, 110 m */ else if (g.Key.Item2 >= 90000) { made.layer = 12; /* Gfx: tiny things, 32 m */ made.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } yield return 1; }
     }
 
     // ---------- free-space bookkeeping for trees and grass ----------

@@ -4,12 +4,12 @@ using System.Linq;
 using UnityEngine;
 
 /// One objective. It is finished when done() says so, when its event arrives, or when its conversation was held.
-public class Step { public string text, npc, convo, on; public Func<string> live; public Func<Vector3?> at; public Func<bool> done; public Func<float, bool> val; public Action start; }
-public class Quest { public string kind = "historia", giver, where; public bool offer, repeat; public int retry; public Action clean; public string id, title, desc, who, need = ""; public bool side; public int money, rep, love; public readonly List<Step> steps = new List<Step>(); public Action end; public string lesson, note; }
+public class Step { public string text, npc, convo, on; public Func<string> live; public Func<Vector3?> at; public Func<bool> done; public Func<float, bool> val; public Action start; public Func<Act> make; }
+public class Quest { public string kind = "historia", giver, where; public bool offer, repeat, chain; public int retry; public Action clean; public string id, title, desc, who, need = ""; public bool side; public int money, rep, love; public readonly List<Step> steps = new List<Step>(); public Action end; public string lesson, note; }
 
 public static class Quests
 {
-    public class Run { public Quest def; public int step; public bool latch; public Step S { get { return step < def.steps.Count ? def.steps[step] : null; } } public string Text { get { var s = S; return s == null ? null : s.live != null ? s.live() ?? s.text : s.text; } } public Vector3? Target { get { var s = S; if (s == null) return null; if (s.at != null) return s.at(); if (s.npc != null) { var n = Npc.Find(s.npc); if (n) return n.transform.position + Vector3.up * 1.75f; } return null; } } }
+    public class Run { public Quest def; public int step; public bool latch; public Step S { get { return step < def.steps.Count ? def.steps[step] : null; } } public string Text { get { var s = S; return s == null ? null : s.live != null ? s.live() ?? s.text : s.text; } } public Vector3? Target { get { var s = S; if (s == null) return null; if (s.at != null) return s.at(); if (s.npc != null) { var n = Missions.Where(s.npc); if (n != null) return n.Value + Vector3.up * 1.75f; } return null; } } }
     public static readonly List<Run> Active = new List<Run>(); static readonly Dictionary<string, Quest> defs = new Dictionary<string, Quest>(); public static readonly List<Quest> Order = new List<Quest>(); static string pinned;
     public static void Init() { defs.Clear(); Order.Clear(); QuestData.Make(); foreach (var q in Order) defs[q.id] = q; }
     public static Quest Def(string id) { Quest q; return defs.TryGetValue(id, out q) ? q : null; }
@@ -41,7 +41,7 @@ public static class Quests
     public static void Resume(string id, int step, bool latch) { var q = Def(id); if (q == null) return; var r = new Run { def = q, step = Mathf.Min(step, q.steps.Count - 1), latch = latch }; Active.Add(r); Missions.Current = id; if (r.S != null && r.S.start != null) r.S.start(); }
     public static void Pin(string id) { pinned = id; }
     /// The quest shown on screen.
-    public static string Pinned { get { return pinned; } } public static Run Focus { get { var a = avail.Find(q => q.id == pinned); if (a != null) { if (ghost == null || ghost.def != a) { ghost = new Run { def = new Quest { id = a.id, title = a.title, desc = a.desc, side = true, offer = true } }; var g = a; ghost.def.steps.Add(new Step { text = "Fale com " + Cast.Name(a.giver) + (a.where != null ? ", " + a.where : "") + ".", at = () => { var v = GiverAt(g); return v == null ? v : v.Value + Vector3.up * 1.75f; } }); } return ghost; } return Active.FirstOrDefault(r => r.def.id == pinned) ?? Active.FirstOrDefault(r => !r.def.side) ?? Active.FirstOrDefault(); } }
+    public static string Pinned { get { return pinned; } } public static Run Focus { get { var a = avail.Find(q => q.id == pinned); if (a != null) { if (ghost == null || ghost.def != a) { ghost = new Run { def = new Quest { id = a.id, title = a.title, desc = a.desc, side = true, offer = true } }; var g = a; ghost.def.steps.Add(new Step { text = "Fale com " + Cast.Name(a.giver) + (a.where != null ? ", " + Folk.Text(a.giver, a.where) : "") + ".", at = () => { var v = GiverAt(g); return v == null ? v : v.Value + Vector3.up * 1.75f; } }); } return ghost; } return Active.FirstOrDefault(r => r.def.id == pinned) ?? Active.FirstOrDefault(r => !r.def.side) ?? Active.FirstOrDefault(); } }
 
     static bool Finished(Run r) { var s = r.S; if (r.latch) return true; if (s.convo != null && Story.WasSeen(s.convo)) return true; return s.done != null && s.done(); }
     public static void Tick()
@@ -52,7 +52,7 @@ public static class Quests
             var r = Active[i]; int guard = 0; bool moved = false; while (r.S != null && Finished(r) && guard++ < 30) { r.step++; r.latch = false; moved = true; Missions.Current = r.def.id; if (r.S != null && r.S.start != null) r.S.start(); }
             if (r.S == null) { Active.RemoveAt(i--); Complete(r.def); } else if (moved) Sfx.Play("coin", .5f);
         }
-        Refresh(); foreach (var q in Order) if (!q.offer && q.need != "" && !Done(q.id) && !IsActive(q.id) && (!q.side || Active.Count(a => a.def.side && !a.def.offer) < 3) && Story.Ok(q.need)) { Begin(q.id); break; }
+        Refresh(); foreach (var q in Order) if (!q.offer && q.need != "" && !(q.chain && Active.Any(a => a.def.chain)) && !Done(q.id) && !IsActive(q.id) && (!q.side || Active.Count(a => a.def.side && !a.def.offer) < 3) && Story.Ok(q.need)) { Begin(q.id); break; }
         Campaign.Tick();
     }
     static void Complete(Quest q)

@@ -17,7 +17,7 @@ public static partial class Buildings
 
     public static void Init()
     {
-        ConcreteTex = Kit.Tex("concrete", 256, 256, (u, v) => { float l = .56f + Tn(u, v, 6) * .13f + (Town.Hash(Mathf.Floor(u * 256), Mathf.Floor(v * 256)) - .5f) * .06f; if (Mathf.Min(Mathf.Repeat(u * 2, 1), Mathf.Repeat(v * 2, 1)) < .018f) l *= .7f; if (Tn(u, v, 8, 30) > .68f) l *= .88f; return new Color(l * 1.02f, l, l * .93f); });
+        ShopTest.All.Clear(); ConcreteTex = Kit.Tex("concrete", 256, 256, (u, v) => { float l = .56f + Tn(u, v, 6) * .13f + (Town.Hash(Mathf.Floor(u * 256), Mathf.Floor(v * 256)) - .5f) * .06f; if (Mathf.Min(Mathf.Repeat(u * 2, 1), Mathf.Repeat(v * 2, 1)) < .018f) l *= .7f; if (Tn(u, v, 8, 30) > .68f) l *= .88f; return new Color(l * 1.02f, l, l * .93f); });
         Brick = Kit.Pbr("red_brick_03", 1.8f); RoofTile = Kit.Pbr("clay_roof_tiles_02", 2.2f, Kit.Hex("ffd2ba") * 1.2f);
         Caquinho = Pl(Kit.Tex("caquinho", 256, 256, (u, v) =>
         {
@@ -125,7 +125,7 @@ Vector3 along = (f - a); int N = Mathf.Max(4, Mathf.RoundToInt((X1 - X0) / .2f))
         Bx(n, -hw, hw, -.1f, .14f, 0, d, Floor, true); foreach (int s in new[] { -1, 1 }) { float a = s * hw, b = s * (hw - .2f); Bx(n, a, b, .14f, h, 0, od, W, true); Deco.Slab(n, new Vector3(Mathf.Min(b, b - s * .03f), .14f, .2f), new Vector3(Mathf.Max(b, b - s * .03f), h - .16f, od), In, false, room); Deco.Slab(n, new Vector3(Mathf.Min(b, b - s * .055f), .14f, .2f), new Vector3(Mathf.Max(b, b - s * .055f), 1.2f, od), B, false, room); Bx(n, b, b - s * .45f, .14f, 2.75f, .02f, .3f, W, true); Bx(n, a + s * .02f, b - s * .47f, .14f, 1.1f, -.02f, .32f, B); }
         Bx(n, -hw, hw, .14f, h, od, d, W, true); Deco.Slab(n, new Vector3(-hw + .2f, .14f, od - .03f), new Vector3(hw - .2f, h - .16f, od), In, false, room); Deco.Slab(n, new Vector3(-hw + .2f, .14f, od - .055f), new Vector3(hw - .2f, 1.2f, od), B, false, room); Bx(n, -hw + .2f, hw - .2f, h - .16f, h, .2f, od, F); Bx(n, -hw, hw, 2.75f, h + .75f, 0, .2f, W, true); Bx(n, -hw - .06f, hw + .06f, h + .75f, h + .85f, -.06f, .26f, F); Bx(n, -hw, hw, h, h + .12f, .2f, d, M("9d978c")); foreach (float s in new[] { -hw, hw - .15f }) Bx(n, s, s + .15f, h + .12f, h + .6f, .2f, d, W);
         Kit.Cyl(n, new Vector3(0, 2.72f, .16f), .15f, w - 1.35f, Zinc, new Vector3(0, 0, 90), false, 12); Sign(n, -hw + .35f, hw - .35f, 2.98f, h + .55f, 0, sign, bg, fg, sub); foreach (float s in new[] { -hw * .5f, hw * .5f }) { Deco.Put("tubelight", n, new Vector3(s, h - .32f, od * .5f), 0, .9f); Bx(n, s - .25f, s + .25f, h + .62f, h + .68f, -.4f, -.12f, Town.LampMat); }
-        if (awn != null) Awning(n, -hw + .1f, hw - .1f, 2.92f, 1.2f, awn, "f7f3e8"); Tank(n, new Vector3(hw - 1.4f, h + .12f, d - 1.4f)); return n;
+        if (awn != null) Awning(n, -hw + .1f, hw - .1f, 2.92f, 1.2f, awn, "f7f3e8"); Tank(n, new Vector3(hw - 1.4f, h + .12f, d - 1.4f)); Spots.Defaults(n, sign, w, od); ShopTest.All.Add(new ShopTest.Shop { n = n, name = sign, w = w, od = od }); return n;
     }
 
     // ---------- interactions and shared props ----------
@@ -146,18 +146,13 @@ Vector3 along = (f - a); int N = Mathf.Max(4, Mathf.RoundToInt((X1 - X0) / .2f))
         Kit.MeshObj(p, m, Deco.Atlas("w_boxes"), pos, new Vector3(0, Town.R(-5, 5), 0), new Vector3(w, h, d), "caixa");
     }
     static readonly string[] pack = { "e84b3c", "f5b921", "2f8fd0", "3aa655", "f2f0e6", "d454a0", "8a4fbf", "f07f2a" };
-    public static void Shelf(Transform p, float x, float z, float yaw, float w, float h, bool bottles = false)
-    {
-        var n = Kit.Node(p, new Vector3(x, .14f, z), "prateleira", new Vector3(0, yaw, 0)).transform; var m = M("d9d5ca", .3f); Bx(n, -w / 2, w / 2, 0, h, .17f, .2f, m); foreach (float s in new[] { -w / 2, w / 2 - .03f }) Bx(n, s, s + .03f, 0, h, -.18f, .17f, m); int L = Mathf.RoundToInt(h / .45f);
-        for (int l = 0; l < L; l++) { float y = .08f + l * h / L; Bx(n, -w / 2 + .03f, w / 2 - .03f, y, y + .025f, -.18f, .17f, m); var c = M(pack[(l * 3 + (int)(Mathf.Abs(x) * 7)) % 8], .4f); for (float bx = -w / 2 + .12f; bx < w / 2 - .08f; bx += .17f) { if (Town.R(0, 1) < .3f) c = M(Town.Pick(pack), .4f); float bh = Town.R(.16f, .27f); if (bottles) { Kit.Cyl(n, new Vector3(bx, y + .13f, -.05f), .04f, .2f, c, null, false, 8); Kit.Cyl(n, new Vector3(bx, y + .27f, -.05f), .015f, .09f, c, null, false, 6); } else BoxOf(n, new Vector3(bx, y + .025f, -.02f), .145f, bh, .2f, Town.Pick(groceries)); } }
-        var col = n.gameObject.AddComponent<BoxCollider>(); col.center = new Vector3(0, h / 2, 0); col.size = new Vector3(w, h, .4f);
-    }
+    public static void Shelf(Transform p, float x, float z, float yaw, float w, float h, bool bottles = false) { Goods.Shelf(p, x, z, yaw, w, h, bottles ? "bebida" : "mercado"); }
     public static void PlasticSet(Transform p, float x, float y, float z, float yaw, int chairs = 4, string c = "f6c915")
     {
         var n = Kit.Node(p, new Vector3(x, y, z), "mesa", new Vector3(0, yaw, 0)).transform; var m = M(c, .45f); var leg = M("e9e4d4", .4f); Bx(n, -.35f, .35f, .7f, .74f, -.35f, .35f, m, true); Kit.Text(n, new Vector3(0, .757f, 0), "Guaraná\nKawaii", .1f, Kit.Hex("c22a2a"), new Vector3(90, 0, 0));
         foreach (int s in new[] { -1, 1 }) foreach (int k in new[] { -1, 1 }) Kit.Box(n, new Vector3(s * .3f, .35f, 0), new Vector3(.035f, .8f, .035f), leg, false, new Vector3(k * 27, 0, 0));
         for (int i = 0; i < chairs; i++) { var q = Kit.Node(n, Quaternion.Euler(0, i * 90, 0) * new Vector3(0, 0, .72f + i % 2 * .1f), "cadeira", new Vector3(0, i * 90 + Town.R(-14, 14), 0)).transform; Bx(q, -.2f, .2f, .42f, .455f, -.2f, .2f, m); foreach (int s in new[] { -1, 1 }) { Kit.Box(q, new Vector3(s * .18f, .22f, 0), new Vector3(.03f, .5f, .03f), leg, false, new Vector3(28, 0, 0)); Kit.Box(q, new Vector3(s * .18f, .45f, .06f), new Vector3(.03f, .95f, .03f), leg, false, new Vector3(14, 0, 0)); } Kit.Box(q, new Vector3(0, .76f, .17f), new Vector3(.38f, .24f, .025f), m, false, new Vector3(14, 0, 0)); var c2 = q.gameObject.AddComponent<BoxCollider>(); c2.center = new Vector3(0, .3f, .05f); c2.size = new Vector3(.4f, .6f, .4f); }
-        if (chairs > 2) { Kit.Cyl(n, new Vector3(.12f, .87f, .08f), .035f, .24f, M("2f6b34", .8f), null, false, 10); Kit.Cyl(n, new Vector3(-.13f, .79f, -.05f), .03f, .1f, M("d9a441", .8f), null, false, 10); }
+        if (chairs > 2) { Goods.Put("garrafa_600", n, .24f, .742f, .22f, 30); Goods.Put("copo_cerveja", n, .02f, .742f, .26f); }
     }
     public static GameObject Fridge(Transform p, float x, float y, float z, float yaw, string brand, string col) { var g = Kit.Node(p, new Vector3(x, y, z), "geladeira", new Vector3(0, yaw, 0)); Deco.Put("drinks", g.transform, Vector3.zero); return g; }
     static void Poster(Transform p, string id, Vector3 pos, float h, float yaw, bool frame = true, int variant = 0)

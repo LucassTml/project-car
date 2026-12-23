@@ -17,7 +17,7 @@ public class Soundscape : MonoBehaviour
     {
         var g = Game.I; if (!g || !Boot.Ready) return; if (g.title || !g.player || !g.player.cam) { foreach (var b in beds) b.want = 0; Set("dia", .55f); return; }
         var p = g.player.cam.transform.position; float n = Night(g.hour), dry = 1 - .85f * Weather.Rain, sea = Sea(p), wood = Mathf.InverseLerp(90, 190, p.z) * Mathf.InverseLerp(-110, -210, p.x), high = Mathf.InverseLerp(25, 65, p.y), town = Mathf.Clamp01(1.5f - new Vector2(p.x, p.z).magnitude / 130) * (1 - sea), quiet = 1 - .75f * sea;
-        Set("dia", (1 - n) * dry * quiet * (.85f - .45f * wood)); Set("noite", n * dry * quiet * .8f); Set("vento", .10f + .7f * high + .22f * sea + .45f * Weather.Rain); Set("mar", sea * sea); Set("mata", wood * (1 - .55f * n) * dry * .9f); Set("cidade", town * Mathf.Lerp(.75f, .4f, n)); Set("torcida", Race.I && Race.I.Racing ? .7f : 0);
+        Set("dia", (1 - n) * dry * quiet * (.85f - .45f * wood)); Set("noite", n * dry * quiet * .6f); Set("vento", .10f + .7f * high + .22f * sea + .45f * Weather.Rain); Set("mar", sea * sea); Set("mata", wood * (1 - .55f * n) * dry * .9f); Set("cidade", town * Mathf.Lerp(.55f, .3f, n)); Set("torcida", Race.I && Race.I.Racing ? .7f : 0);
         Set("cassino", InCasino(p) ? .9f : 0); Set("oficina", InWorkshop(p) ? .6f : 0);
     }
     void Update()
@@ -44,7 +44,7 @@ public class Jukebox : MonoBehaviour
     class Mood { public string id; public string[] songs; public float vol, gap; public int at = -1; } class Deck { public AudioSource src; public AudioLowPassFilter lp; public float fade, to, vol = 1; }
     static readonly Mood[] moods = {
         new Mood { id = "race", songs = new[] { "eurobeat_turbo", "phonk_corrida" }, vol = .8f }, new Mood { id = "casino", songs = new[] { "jazz_cassino", "samba_lounge", "bossa_tarde" }, vol = .55f }, new Mood { id = "arcade", songs = new[] { "future_funk", "city_pop", "eurobeat_turbo" }, vol = .42f },
-        new Mood { id = "home", songs = new[] { "piano_noite", "lofi_oficina" }, vol = .42f, gap = 20 }, new Mood { id = "beach", songs = new[] { "praia_dub", "bossa_tarde" }, vol = .36f, gap = 45 }, new Mood { id = "day", songs = new[] { "bossa_tarde", "city_pop", "forro_radio" }, vol = .24f, gap = 110 }, new Mood { id = "night", songs = new[] { "piano_noite", "lofi_oficina" }, vol = .26f, gap = 90 } };
+        new Mood { id = "home", songs = new[] { "chuva_manha", "gatos", "piano_noite" }, vol = .36f, gap = 25 }, new Mood { id = "beach", songs = new[] { "mar_calmo", "praia_dub" }, vol = .30f, gap = 70 }, new Mood { id = "day", songs = new[] { "campo", "cha", "flores", "bossa_tarde", "planicie", "sidra" }, vol = .22f, gap = 120 }, new Mood { id = "night", songs = new[] { "agosto", "chuva_manha", "piano_noite" }, vol = .18f, gap = 140 } };
     readonly Deck[] deck = new Deck[2]; int cur; Mood mood; float think, wait, door; bool loading; public static Jukebox I;
     void Awake() { I = this; for (int i = 0; i < 2; i++) { var g = new GameObject("song" + i); g.transform.SetParent(transform, false); var d = deck[i] = new Deck(); d.src = g.AddComponent<AudioSource>(); d.lp = g.AddComponent<AudioLowPassFilter>(); d.lp.enabled = false; /* the filter needs a source first */ d.src.spatialBlend = 0; d.src.playOnAwake = false; d.src.volume = 0; d.src.priority = 10; } }
     static Mood Find(string id) { foreach (var m in moods) if (m.id == id) return m; return null; }

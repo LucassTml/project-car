@@ -3,6 +3,17 @@ using UnityEngine;
 /// Getting in and out of vehicles, driving input and the driving camera.
 public partial class Player
 {
+    /// For the self-test: look at a point from the seat, with a fixed zoom.
+    public float testFov; public void SeatLook(Vector3 w) { var t = car.transform; var d = Quaternion.Inverse(t.rotation) * (w - (car.Moto ? car.lean : t).TransformPoint(car.body.Eye)); lookYaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; lookPitch = -Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg - 3; }
+    float radioT, keepYaw, keepPitch, goBack; bool freeLook; int hand = -1; /// Outside or inside mirror under the crosshair, -1 = none.
+    public int aimMirror = -1; public bool MirrorHeld { get { return hand >= 0; } }
+    /// Look at a mirror from the seat, hold the left button and move the mouse: the glass turns. Middle button puts it back.
+    bool MirrorHand(float mx, float my)
+    {
+        if (third || car == null || car.body == null || !Gfx.Mirrors) { aimMirror = hand = -1; return false; } if (hand >= 0) { if (!In.GetMouseButton(0)) { hand = -1; return false; } car.TurnMirror(hand, new Vector2(mx, my) * .55f); return true; }
+        aimMirror = -1; float best = .1f; for (int i = 0; i < 3; i++) { var r = car.body.mirrors[i]; if (!r || !r.isVisible) continue; var c = r.bounds.center; var v = cam.WorldToViewportPoint(c); if (v.z < .05f) continue; float half = Mathf.Max(r.bounds.extents.magnitude * .8f, .05f) / (v.z * Mathf.Tan(cam.fieldOfView * .5f * Mathf.Deg2Rad) * 2); float d = new Vector2((v.x - .5f) * cam.aspect, v.y - .5f).magnitude; if (d < half && d < best + half) { best = d - half; aimMirror = i; } }
+        if (aimMirror < 0) return false; if (In.GetMouseButtonDown(2)) { car.mirrorAim[aimMirror] = Vector2.zero; car.TurnMirror(aimMirror, Vector2.zero); } if (In.GetMouseButtonDown(0)) { hand = aimMirror; Sfx.Play("tick", .5f); return true; } return false;
+    }
     float stallT, camYaw, camSway, camDip, hipY, exitT; Vector3 camVel;
     void DriveCam(Vector3 sh)
     {
@@ -16,7 +27,7 @@ public partial class Player
         {
             var eye = b.Eye + new Vector3(-camSway * .5f, -Mathf.Abs(camSway) * .15f, -camDip); var up = car.Moto ? car.lean : ct; cam.transform.position = up.TransformPoint(eye); cam.transform.rotation = ct.rotation * Quaternion.Euler(lookPitch + 3 + camDip * 14, lookYaw, car.Moto ? Mathf.DeltaAngle(0, car.lean.localEulerAngles.z) * .55f : camSway * 16);
         }
-        if (car.motor && car.motor.running) sh += Random.insideUnitSphere * (.015f + car.motor.missLevel * .15f + car.motor.knockLevel * .1f); cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, Zoom > .01f ? WantFov : (third ? 66 : Settings.SeatFov) + Mathf.Clamp(v * (third ? .5f : .22f), 0, third ? 16 : 8) + (car.nitroOn ? 9 : 0), dt * (Zoom > .01f ? 12 : 3.5f)); cam.transform.rotation *= Quaternion.Euler(sh);
+        if (car.motor && car.motor.running) sh += Random.insideUnitSphere * (.015f + car.motor.missLevel * .15f + car.motor.knockLevel * .1f); cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, Zoom > .01f ? WantFov : (third ? 66 : Settings.SeatFov) + Mathf.Clamp(v * (third ? .5f : .22f), 0, third ? 16 : 8) + (car.nitroOn ? 9 : 0), dt * (Zoom > .01f ? 12 : 3.5f)); cam.transform.rotation *= Quaternion.Euler(sh); if (testFov > 0) cam.fieldOfView = testFov;
     }
     // ------------- driving
     public void Enter(Car c)
@@ -33,11 +44,14 @@ public partial class Player
     void Drive(bool busy)
     {
         prompt = ""; if (testing) { throttleIn = tt; brakeIn = tb; steerIn = ts; handIn = thb; car.handOn = false; car.starterHeld = tst; return; } if (busy) { throttleIn = 0; brakeIn = .3f; steerIn = 0; car.starterHeld = false; return; }
-        var c = car; float dt = Time.deltaTime, v = In.GetAxisRaw("Vertical"); throttleIn = Mathf.MoveTowards(throttleIn, Mathf.Max(0, v), dt * 3.5f); brakeIn = Mathf.MoveTowards(brakeIn, Mathf.Max(0, -v), dt * 5); float h = In.GetAxisRaw("Horizontal"); steerIn = Mathf.MoveTowards(steerIn, h, dt * (h == 0 || h * steerIn < 0 ? 4.4f : 2.6f)); handIn = In.GetKey(KeyCode.Space); if (In.GetKeyDown(KeyCode.C) && !c.Moto && Phone.Ringing == null) c.Hand(!c.handOn); float wh = In.GetAxis("Mouse ScrollWheel"); if (Mathf.Abs(wh) > .001f) { if (third) orbit = Mathf.Clamp(orbit - wh * 6, 3.2f, 11); else Settings.SeatFov -= wh * 28; }
-        if (!c.Moto) { if (c.autoBox && c.gear >= 0 && v < 0 && Mathf.Abs(c.speed) < .6f && c.motor && c.motor.running) c.gear = -1; else if (c.autoBox && c.gear <= 0 && v > 0 && Mathf.Abs(c.speed) < .8f) c.gear = 1; if (c.autoBox && c.gear == -1) { var t = throttleIn; throttleIn = brakeIn; brakeIn = t; } } else { if (c.autoBox && c.gear == 0 && v > 0) c.gear = 1; if (v < 0 && Mathf.Abs(c.speed) < .3f && !c.rb.isKinematic) c.rb.AddForce(-c.transform.forward * 1.6f, ForceMode.Acceleration); }
-        if (In.GetKeyDown(KeyCode.I)) c.Key(!c.ignitionOn); c.starterHeld = In.GetKey(KeyCode.K); if (c.starterHeld && !c.ignitionOn) c.Key(true); if (In.GetKeyDown(KeyCode.R)) c.Shift(1); if (In.GetKeyDown(KeyCode.F)) c.Shift(-1); if (In.GetKeyDown(KeyCode.L)) { c.lights = !c.lights; Sfx.Play("tick"); } if (In.GetKeyDown(KeyCode.H)) Sfx.At("horn", c.transform.position, 1, c.Moto ? 1.4f : 1); if (In.GetKeyDown(KeyCode.M)) c.NextTune(); if (In.GetKeyDown(KeyCode.N)) { c.wipers = !c.wipers; Sfx.Play("tick"); }
+        var c = car; float dt = Time.deltaTime, v = In.GetAxisRaw("Vertical"); bool map = WorldMap.Over != null, autoCar = c.autoBox && !c.Moto;
+        // fully automatic: forwards with W, S brakes and then reverses, the handbrake comes off by itself
+        if (autoCar) { if (v < 0 && c.gear >= 0 && c.speed < .7f) c.gear = -1; else if (v > 0 && c.gear <= 0 && c.speed > -.9f) c.gear = 1; if (c.handOn && v != 0 && c.motor && c.motor.running) c.Hand(false); }
+        bool rev = autoCar && c.gear == -1; float gas = Mathf.Max(0, rev ? -v : v), brk = Mathf.Max(0, rev ? v : -v); throttleIn = Mathf.MoveTowards(throttleIn, gas * (rev ? .75f : 1), dt * 3.5f); brakeIn = Mathf.MoveTowards(brakeIn, brk, dt * 5); float h = In.GetAxisRaw("Horizontal"); steerIn = Mathf.MoveTowards(steerIn, h, dt * (h == 0 || h * steerIn < 0 ? 4.4f : 2.6f)); handIn = In.GetKey(KeyCode.Space); if (In.GetKeyDown(KeyCode.C) && !c.Moto && Phone.Ringing == null) c.Hand(!c.handOn); float wh = map ? 0 : In.GetAxis("Mouse ScrollWheel"); if (Mathf.Abs(wh) > .001f) { if (third) orbit = Mathf.Clamp(orbit - wh * 6, 3.2f, 11); else Settings.SeatFov -= wh * 28; }
+        if (c.Moto) { if (c.autoBox && c.gear == 0 && v > 0) c.gear = 1; if (v < 0 && Mathf.Abs(c.speed) < .3f && !c.rb.isKinematic) c.rb.AddForce(-c.transform.forward * 1.6f, ForceMode.Acceleration); }
+        if (In.GetKeyDown(KeyCode.I)) c.Key(!c.ignitionOn); c.starterHeld = In.GetKey(KeyCode.K); if (c.starterHeld && !c.ignitionOn) c.Key(true); if (In.GetKeyDown(KeyCode.R)) c.Shift(1); if (In.GetKeyDown(KeyCode.F)) c.Shift(-1); if (In.GetKeyDown(KeyCode.L)) { c.lights = !c.lights; Sfx.Play("tick"); } if (In.GetKeyDown(KeyCode.H)) Sfx.At("horn", c.transform.position, 1, c.Moto ? 1.4f : 1); if (In.GetKey(KeyCode.M)) { radioT += dt; if (radioT > .5f && radioT - dt <= .5f) c.RadioOff(); } else { if (radioT > 0 && radioT <= .5f) c.NextTune(); radioT = 0; } if (In.GetKeyDown(KeyCode.N)) { c.wipers = !c.wipers; Sfx.Play("tick"); }
         if (In.GetKeyDown(KeyCode.Z)) c.indicate = c.indicate == -1 ? 0 : -1; if (In.GetKeyDown(KeyCode.X)) c.indicate = c.indicate == 1 ? 0 : 1;
-        if (In.GetKeyDown(KeyCode.T)) { auto = c.autoBox = !c.autoBox; Game.I.Say(auto ? "Marchas automáticas." : "Marchas manuais: [R] sobe, [F] desce."); } if (In.GetKeyDown(KeyCode.E) && Mathf.Abs(c.speed) < 1.5f) { Leave(); return; } if (In.GetKeyDown(KeyCode.Backspace) && Vector3.Angle(c.transform.up, Vector3.up) > 40) { c.transform.position += Vector3.up; c.transform.rotation = Quaternion.Euler(0, c.transform.eulerAngles.y, 0); }
+        if (In.GetKeyDown(KeyCode.T)) { auto = c.autoBox = !c.autoBox; Settings.Save(); Game.I.Say(auto ? "Marchas automáticas." : "Marchas manuais: [R] sobe, [F] desce."); } if (In.GetKeyDown(KeyCode.E) && Mathf.Abs(c.speed) < 1.5f) { Leave(); return; } if (In.GetKeyDown(KeyCode.Backspace) && Vector3.Angle(c.transform.up, Vector3.up) > 40) { c.transform.position += Vector3.up; c.transform.rotation = Quaternion.Euler(0, c.transform.eulerAngles.y, 0); }
         // the key list at the side of the screen (Hud.DriveKeys) says the rest
         if (c.motor && c.motor.running) stallT = 0; else if (!c.ignitionOn || c.starterHeld) prompt = "";
     }

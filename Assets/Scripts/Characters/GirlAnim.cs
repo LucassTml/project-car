@@ -312,7 +312,7 @@ public partial class Girl
     }
     void Level()
     {
-        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; int n = d < 7 ? 0 : d < 15 ? 1 : d < 27 ? 2 : 3; if (n != lod) { if (n == 3 != (lod == 3)) Far(n == 3); lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
+        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; int n = d < 7 ? 0 : d < 15 ? 1 : d < 27 ? 2 : 3; if (cheap) n = d < 16 ? 2 : 3; if (n != lod) { if (n == 3 != (lod == 3)) Far(n == 3); lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
     }
     /// Far away: no outline pass and no shadow (both invisible there), saves two draws each.
     static readonly Dictionary<Material, Material> farMat = new Dictionary<Material, Material>(); static readonly Dictionary<Material, Material> nearMat = new Dictionary<Material, Material>();

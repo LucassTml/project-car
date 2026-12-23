@@ -1,0 +1,135 @@
+MOD	escape	Escape esportivo	780	0.06	0	0	True		Ronca bonito e solta uns 6% a mais de potência.
+MOD	weber	Kit de admissão e acerto	1450	0.12	0	0	True		Dupla de Weber ou remapeamento, conforme o motor. +12% de potência.
+MOD	turbo	Kit turbo	4200	0.45	0	0	False		+45% de potência acima de 2.500 rpm. Esquenta e cobra caro de motor cansado.
+MOD	intercooler	Intercooler	1600	0.08	0	0	False	turbo	Esfria o ar do turbo: +8% e o motor sofre bem menos.
+MOD	nitro	Garrafa de nitro	2300	0	0	0	False		Segure [Shift] ao volante: 5 segundos de empurrão. Recarrega sozinha, devagar.
+MOD	suspensao	Suspensão esportiva	1350	0	0.07	0	False		Mais baixa e firme. Inclina menos e segura mais na curva.
+MOD	pneus	Pneus macios	1100	0	0.16	0	True		+16% de aderência, em qualquer piso.
+MOD	freios	Freios maiores	950	0	0	0.4	True		Freia 40% mais forte.
+MOD	leve	Alívio de peso	600	0	0	0	True		Tira 12% do peso. Tchau, forro do porta-malas.
+MOD	aerofolio	Aerofólio	540	0	0.02	0	False		Segura a traseira em alta velocidade. E o estilo, claro.
+MOD	blower	Blower 6-71	6800	0.3	0	0	False		O compressor que fura o capô. Só em V8: +30% de força desde a marcha lenta.
+MOD	gaiola	Gaiola de proteção	1900	0	0.04	0	False		Tubos soldados de ponta a ponta. O carro torce menos e segura mais na curva.
+MOD	bancos	Bancos concha	980	0	0	0	False		Seguram você no lugar quando a curva não segura. Cinto de quatro pontos incluso.
+CAR	gol	VW Gol LS "quadrado"	1986	ap	96	900	FWD	9500	Car
+CAR	fusca	VW Fusca 1300	1975	vw	54	780	RWD	14000	Car
+CAR	opala	Chevrolet Opala SS	1976	gm6	140	1180	RWD	32000	Car
+CAR	chevette	Chevrolet Chevette	1984	gm4	73	880	RWD	8200	Car
+CAR	uno	Fiat Uno Mille	1994	fire	56	800	FWD	7800	Car
+CAR	kombi	VW Kombi	1997	vw	54	1150	RWD	21000	Van
+CAR	brasilia	VW Brasília	1978	vw	54	890	RWD	11500	Car
+CAR	miata	Mazda Miata NA	1992	b6	116	960	RWD	62000	Car
+CAR	m3	BMW M3 E36	1995	s50	286	1460	RWD	165000	Car
+CAR	supra	Toyota Supra MK4	1994	jz	330	1500	RWD	420000	Car
+CAR	voyage	VW Voyage LS	1987	ap	96	930	FWD	9900	Car
+CAR	parati	VW Parati GL	1989	ap	96	960	FWD	12500	Car
+CAR	saveiro	VW Saveiro CL	1990	ap	96	920	FWD	13800	Car
+CAR	corsa	Chevrolet Corsa Wind	1996	gmf1	60	870	FWD	13500	Car
+CAR	palio	Fiat Palio ELX	1998	fire	56	900	FWD	14800	Car
+CAR	strada	Fiat Strada Working	1999	fiasa	82	1000	FWD	18500	Car
+CAR	monza	Chevrolet Monza SL/E	1988	gmf2	110	1050	FWD	12800	Car
+CAR	escort	Ford Escort XR3	1986	cht	86	930	FWD	16500	Car
+CAR	santana	VW Santana GLS	1990	ap	96	1080	FWD	17500	Car
+CAR	delrey	Ford Del Rey Ghia	1985	cht	86	1030	FWD	10900	Car
+CAR	puma	Puma GTE	1974	vw	54	690	RWD	48000	Car
+CAR	civic	Honda Civic Si	1993	d16	125	1020	FWD	39000	Car
+CAR	c20	Chevrolet C-20	1992	gm6	140	1750	RWD	42000	Car
+CAR	furgao	VW Kombi Furgão	1995	vw	54	1080	RWD	18000	Van
+CAR	kombipk	VW Kombi Pick-up	1988	vw	54	1060	RWD	23000	Van
+CAR	fiorino	Fiat Fiorino Furgão	1995	fiasa	82	960	FWD	15500	Van
+CAR	besta	Kia Besta "convertida"	1994	vw	54	1130	RWD	26000	Van
+CAR	sprinter	Lotação Vila Kawaii	1998	vw	54	1180	RWD	34000	Van
+CAR	cg	Honda CG 125	1994	m125	12.5	104	RWD	5200	Moto
+CAR	biz	Honda Biz 100	2001	m100	9	92	RWD	4300	Moto
+CAR	xt	Yamaha XT 250	1990	m250	21	128	RWD	9800	Moto
+CAR	cb	Honda CB 400	1982	m400	42	172	RWD	13500	Moto
+CAR	ninja	Esportiva 600	1996	m600	98	185	RWD	36000	Moto
+CAR	maverick	Ford Maverick GT V8	1974	v302	199	1270	RWD	185000	Car
+CAR	charger	Dodge Charger R/T	1975	v318	215	1470	RWD	260000	Car
+CAR	etype	Jaguar E-Type 4.2	1966	xk	265	1240	RWD	650000	Car
+CAR	p911	Porsche 911 Carrera RS	1973	f27	210	960	RWD	640000	Car
+CAR	r34	Nissan Skyline GT-R R34	2001	rb26	332	1560	RWD	890000	Car
+CAR	rx7	Mazda RX-7 FD	1999	ls1	350	1310	RWD	380000	Car
+CAR	gt3	Porsche 911 GT3	2022	f40	510	1430	RWD	900000	Car
+CAR	m4	BMW M4 G82	2023	s58	510	1700	RWD	720000	Car
+ENG	ap	VW AP 1.8 (água)	4	96	150	6200	20W50	3.5	5.5	etanol	12	2.5	1-3-4-2	False	True
+ENG	vw	VW Boxer 1300/1600 (a ar)	4	54	105	4900	20W50	2.5	0	gasolina	7.5	2	1-4-3-2	False	False
+ENG	gm4	GM 1.4/1.6 (Chevette)	4	73	116	5900	20W50	3.5	6.5	gasolina	10	3	1-3-4-2	False	True
+ENG	gm6	GM 250 "4100" (Opala)	6	140	290	4900	20W50	4.5	9	gasolina	8	3.5	1-5-3-6-2-4	False	True
+ENG	fire	Fiat 1.0 (Uno)	4	56	81	6300	15W40	3	5	gasolina	0	0	1-3-4-2	True	True
+ENG	b6	Mazda B6 1.6 16V (Miata)	4	116	136	7200	5W30	3.6	6	gasolina	0	0	1-3-4-2	True	True
+ENG	s50	BMW S50 3.0 (M3)	6	286	320	7300	5W30	6.5	10	gasolina	0	0	1-5-3-6-2-4	True	True
+ENG	jz	Toyota 2JZ 3.0 (Supra)	6	330	440	6900	5W30	5.4	9.5	gasolina	0	0	1-5-3-6-2-4	True	True
+ENG	gmf1	GM 1.0 MPFI (Corsa)	4	60	82	6400	15W40	3.2	5.3	gasolina	0	0	1-3-4-2	True	True
+ENG	fiasa	Fiat Fiasa 1.5 (Fiorino, Strada)	4	82	125	5900	15W40	3.4	5.8	etanol	11	2.5	1-3-4-2	False	True
+ENG	gmf2	GM Família II 2.0 (Monza)	4	110	170	6000	20W50	3.8	7	etanol	10	2.75	1-3-4-2	False	True
+ENG	cht	Ford CHT 1.6 (Escort, Del Rey)	4	86	126	5900	20W50	3.3	5.6	etanol	12	2.25	1-3-4-2	False	True
+ENG	d16	Honda D16 1.6 16V (Civic)	4	125	142	7100	5W30	3.5	5.5	gasolina	0	0	1-3-4-2	True	True
+ENG	m100	Motinha 100 (Biz)	1	9	10	8500	20W50	0.8	0	gasolina	10	1.75	1	False	False
+ENG	m125	Moto 125 OHC (CG)	1	12.5	10.5	9000	20W50	1	0	gasolina	12	2	1	False	False
+ENG	m250	Trail 250 (XT)	1	21	23	8500	20W50	1.4	0	gasolina	12	2.25	1	False	False
+ENG	m400	Bicilíndrica 400 (CB)	2	42	35	9500	20W50	2.6	0	gasolina	14	2.25	1-2	False	False
+ENG	m600	Quatro em linha 600 (esportiva)	4	98	64	12500	5W30	3.4	0	gasolina	16	2.5	1-2-4-3	False	False
+ENG	v302	Ford 302 V8 (Maverick)	8	199	395	5200	20W50	4.7	12	gasolina	8	3.25	1-5-4-2-6-3-7-8	False	True
+ENG	v318	Dodge 318 V8 (Charger)	8	215	420	5000	20W50	4.7	15	gasolina	10	3.5	1-8-4-3-6-5-7-2	False	True
+ENG	ls1	GM LS1 5.7 V8 (RX-7 com transplante)	8	350	475	6300	5W30	5.7	11	gasolina	0	0	1-8-7-2-6-5-4-3	True	True
+ENG	xk	Jaguar XK 4.2 (E-Type)	6	265	384	5500	20W50	8.5	15	gasolina	10	3	1-5-3-6-2-4	False	True
+ENG	f27	Porsche 2.7 boxer 6 a ar (911 RS)	6	210	255	7300	20W50	10	0	gasolina	9	2.75	1-6-2-4-3-5	False	False
+ENG	f40	Porsche 4.0 boxer 6 (911 GT3)	6	510	470	9000	5W30	9	25	gasolina	0	0	1-6-2-4-3-5	True	True
+ENG	rb26	Nissan RB26DETT 2.6 biturbo (Skyline)	6	332	392	8000	5W30	5	9	gasolina	0	0	1-5-3-6-2-4	True	True
+ENG	s58	BMW S58 3.0 biturbo (M4)	6	510	650	7200	5W30	7	12	gasolina	0	0	1-5-3-6-2-4	True	True
+FAM	block	Bloco do motor	Parte de baixo	45	4		Uma biela saindo pela lateral ("biela na janela") acaba com ele. Bloco novo dói no bolso.
+FAM	mainbearing	Bronzinas de mancal	Parte de baixo	0	0	block	Sem elas é metal com metal: o motor ronca grosso, a pressão de óleo some e o virabrequim morre.
+FAM	crank	Virabrequim	Parte de baixo	65	10	block	Capa frouxa faz bater. Apertada demais, não gira solto.
+FAM	rodbearing	Bronzinas de biela	Parte de baixo	0	0	crank	O famoso "bateu biela": uma batida que acompanha o giro. Pare na hora ou compre um bloco.
+FAM	piston	Pistão com biela	Parte de baixo	45	2	crank	Anel gasto: fumaça azul e compressão fraca. Parafuso de biela frouxo: a biela sai para passear.
+FAM	oilpump	Bomba de óleo	Lubrificação	20	3	crank	Sem bomba, sem pressão. O motor soa normalzinho por uns trinta segundos.
+FAM	oilpan	Cárter	Lubrificação	20	14	block	Frouxo: poça no chão. Apertado demais: flange empenada... e poça no chão.
+FAM	oilfilter	Filtro de óleo	Lubrificação	15	1	block	Esquecido: chafariz de óleo. Velho: desgaste devagarinho em tudo.
+FAM	oilcooler	Radiador de óleo	Lubrificação				O motor cozinha na primeira subida.
+FAM	headgasket	Junta do cabeçote	Cabeçote	0	0	block	Fumaça branca e adocicada, óleo cor de café com leite, borbulha no radiador, fervura. Sem junta, o motor nem pega.
+FAM	head	Cabeçote	Cabeçote	90	10	block	Pouco torque queima a junta. Fervura empena. Ponto errado entorta as válvulas.
+FAM	camshaft	Comando de válvulas	Cabeçote	20	5	head	Sem ele nenhuma válvula abre, e o motor gira igual máquina de lavar vazia.
+FAM	pushrods	Varetas e balancins	Cabeçote				Frouxas, fazem tec-tec. Faltando, cilindro morto.
+FAM	valvecover	Tampa de válvulas	Cabeçote	10	8	head	Óleo para todo lado, fumaça no coletor de escape, vizinho bravo.
+FAM	crankpulley	Polia do virabrequim	Sincronismo	85	1	crank	Se afrouxar, o ponto do comando sai andando.
+FAM	campulley	Polia do comando	Sincronismo	80	1	camshaft	Frouxa: a marca foge e a válvula encontra o pistão.
+FAM	tensioner	Tensor da correia	Sincronismo	25	1	block	Correia frouxa bate, depois pula dente.
+FAM	timingbelt	Correia dentada	Sincronismo	0	0	crankpulley,campulley	Um dente fora: motor preguiçoso. Dois: mal funciona. Três ou mais: pistão e válvula se cumprimentam.
+FAM	timingchain	Corrente de comando	Sincronismo				O mesmo drama da correia fora do ponto.
+FAM	waterpump	Bomba d'água	Arrefecimento	20	4	block	Temperatura sobe no trânsito, pinga pelo eixo.
+FAM	thermostat	Válvula termostática	Arrefecimento	10	2	head	Travada fechada: ferve. Arrancada: alojamento vazando (sim, tem gente que tira; não, não pode).
+FAM	fanshroud	Ventoinha e capela	Arrefecimento				Sem ela, os 120 °C chegam antes da próxima esquina.
+FAM	radiator	Radiador	Arrefecimento	10	4		Entupido ou furado: vapor no primeiro semáforo.
+FAM	hoses	Mangueiras do radiador	Arrefecimento	5	4	radiator	Abraçadeira frouxa: poça colorida e cheirinho doce.
+FAM	fan	Eletroventilador	Arrefecimento	10	4	radiator	Na estrada vai bem, no congestionamento ferve.
+FAM	distributor	Distribuidor	Ignição	15	1	block	Adiantado: batida de pino e pistão furado. Atrasado: fraco, quente e beberrão.
+FAM	coil	Bobina de ignição	Ignição	10	2		O motor vira, vira e nunca pega.
+FAM	coilpack	Bobina múltipla	Ignição				Cilindros mortos aos pares.
+FAM	plug	Vela de ignição	Ignição	25	1	head	Quente demais: batida de pino. Fria demais: encharca e falha. Rosca espanada: choro.
+FAM	wires	Cabos de vela	Ignição	0	0	distributor,plug1,plug2,plug3,plug4	Cabo trocado: tosse, fogo pelo carburador, não pega.
+FAM	ecu	Módulo de injeção	Ignição				Sem módulo: sem faísca, sem combustível, sem graça.
+FAM	sensor	Sensor de rotação	Ignição				Vira bonito, mas nunca pega.
+FAM	battery	Bateria	Elétrica	10	2		Clec. Clec. Clec.
+FAM	alternator	Alternador	Elétrica	40	2	block	Luz vermelha da bateria, depois farol fraco, depois volta a pé.
+FAM	vbelt	Correia do alternador	Elétrica	0	0	crankpulley,alternator,waterpump	Frouxa: grita, não carrega e não refresca. Esticada demais: mata os rolamentos do alternador.
+FAM	starter	Motor de arranque	Elétrica	45	2	block	Um claque só, ou um zumbido que não gira nada.
+FAM	intake	Coletor de admissão	Alimentação	25	8	head	Frouxo: entrada de ar falsa, marcha lenta pobre e nervosa.
+FAM	carb	Carburador	Alimentação	15	4	intake	Rico: fumaça preta. Pobre: quente, estourando, fraco. Giclê errado não se conserta no parafuso.
+FAM	throttle	Corpo de borboleta	Alimentação				Marcha lenta oscilando.
+FAM	injectors	Bicos injetores	Alimentação				Entupidos: falha e sensação de carro chocho.
+FAM	airfilter	Filtro de ar	Alimentação	5	1	carb	Sem ele: ronco lindo, vida curta. Entupido: rico e lento.
+FAM	fuelpump	Bomba de combustível	Alimentação	20	2	block	Pega, funciona uns segundos, morre. Frouxa: você sente o cheiro. Não fume.
+FAM	fuelline	Mangueira de combustível	Alimentação	5	2	fueltank	Vazamento em cima de escapamento quente é churrasco.
+FAM	fueltank	Tanque de combustível	Alimentação	25	4		Ferrugem nele entope tudo o que vem depois.
+FAM	exmanifold	Coletor de escape	Escape	25	8	head	Barulho de trator e cheiro de queimado.
+FAM	exhaust	Escapamento	Escape	25	3		A cidade inteira sabe que você está chegando.
+FAM	flywheel	Volante do motor	Transmissão	75	6	crank	Volante solto a 4 mil giros é uma serra circular.
+FAM	clutch	Kit de embreagem	Transmissão	25	6	flywheel	O giro sobe e a velocidade não. Cheiro de cabelo queimado.
+FAM	gearbox	Câmbio	Transmissão	60	6	block	Chia, depois arranha, depois nada.
+FAM	shocksF	Amortecedores dianteiros	Suspensão e freios	60	4		Sensação de barco. Cada buraco vale por dois.
+FAM	shocksR	Amortecedores traseiros	Suspensão e freios	60	4		A traseira quica nas curvas.
+FAM	brakesF	Pastilhas de freio	Suspensão e freios	30	4		Grito de ferro com ferro, freada comprida.
+FAM	brakesR	Lonas de freio	Suspensão e freios	30	4		O freio de mão vira enfeite.
+FAM	wheel	Roda com pneu	Suspensão e freios	110	4		Balança, balança, e a sua própria roda te ultrapassa.
+FAM	chain	Corrente e coroa	Moto				Seca e frouxa: estala, pula dente e escapa na subida.

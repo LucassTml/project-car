@@ -16,7 +16,7 @@ Shader "BR/CarTrim" {
   float gr=n31(IN.op*260); float br=n31(IN.op*47); c*=1+cast*((gr-.5)*.5+(br-.5)*.28); sm*=1-cast*.35*gr;
   if(g<4){ half r=saturate(_Rust*1.25*(.35+.9*n31(IN.op*23))*(m>.2?1:.55)+RustMask(IN.op,IN.on,_Rust)*(m>.2?1:0)*.6); half3 rc=lerp(half3(.15,.055,.025),half3(.36,.16,.07),br); c=lerp(c,m>.2?rc:c*.6+half3(.05,.045,.04),r*.85); sm*=1-r*.75; m*=1-r*.8;
    half d=DirtMask(IN.op,normalize(IN.on)); c=lerp(c,DirtCol(IN.op),d); sm*=1-d*.85; m*=1-d; }
-  o.Albedo=c*lerp(.45,1,ao); o.Metallic=m; o.Smoothness=sm; o.Occlusion=ao*RoomOcc(IN.worldPos); half3 e=0;
+  o.Albedo=c*lerp(.45,1,ao); o.Metallic=m; o.Smoothness=min(sm,m>.5?.85:.93); /* flat chrome strips threw a white beam across the screen */ o.Occlusion=ao*RoomOcc(IN.worldPos); half3 e=0;
   if(g==4) e=c*(.06+_Dash*1.1); else if(g>4) e=c*_Lamp[min(g-5,11)]*3.2;
   o.Emission=e; if(g>4) o.Albedo*=.10; o.Alpha=1;
  }

@@ -34,7 +34,7 @@ public class Missions : MonoBehaviour
 
     // ---------- where people are, also before their part of the world is built ----------
     static readonly Dictionary<string, Vector3> homes = new Dictionary<string, Vector3> { { "neide", new Vector3(-209, 1.8f, 217) }, { "marina", new Vector3(-255, 2.2f, -280) }, { "batista", new Vector3(-297.6f, 2.8f, -346) }, { "renata", new Vector3(-127, 1.8f, 282) }, { "marcelo", new Vector3(-150, 2.2f, 382) }, { "paula", new Vector3(-31, 1.8f, 301) }, { "vick", new Vector3(-202, 1.8f, 312) }, { "taina", new Vector3(-538.6f, 72.3f, 230) }, { "caio", new Vector3(-128.3f, 1.8f, 261) }, { "felipe", new Vector3(-103, 1.8f, 301) }, { "jorge", new Vector3(-389.4f, 2.5f, -239) }, { "farmacia", new Vector3(-127.6f, 1.8f, 243.5f) } };
-    public static Vector3? Where(string npc) { var n = Npc.Find(npc); if (n) return n.transform.position; Vector3 v; return homes.TryGetValue(npc, out v) ? v : (Vector3?)null; }
+    public static Vector3? Where(string npc) { var n = Npc.Find(npc); if (n) return n.transform.position; var f = Folk.Where(npc); if (f != null) return f; Vector3 v; return homes.TryGetValue(npc, out v) ? v : (Vector3?)null; }
 
     // ---------- cars ----------
     /// A car of yours that runs (and fits), the closest first. Null filter = any.
@@ -42,7 +42,7 @@ public class Missions : MonoBehaviour
     public static bool Cargo(Car c) { return c.def.kind == Kind.Van || c.def.body == "pickup" || c.def.id == "fiorino" || c.def.id == "c20" || c.def.id == "kombipk"; }
     public static bool Red(Car c) { float h, s, v; Color.RGBToHSV(c.Paint, out h, out s, out v); return (h < .045f || h > .93f) && s > .5f && v > .3f; }
     // ---------- parts for the data ----------
-    public static Step Do(string text, Func<Act> make) { Act a = null; string id = Quests.Last.id; var s = Quests.S(text, () => { a = Of(id); return a != null && a.Done; }, () => { var x = Of(id); return x == null ? null : x.At; }, () => Run(make())); s.live = () => { var x = Of(id); return x == null || string.IsNullOrEmpty(x.Text) ? text : x.Text; }; return s; }
+    public static Step Do(string text, Func<Act> make) { Act a = null; string id = Quests.Last.id; var s = Quests.S(text, () => { a = Of(id); return a != null && a.Done; }, () => { var x = Of(id); return x == null ? null : x.At; }, () => Run(make())); s.live = () => { var x = Of(id); return x == null || string.IsNullOrEmpty(x.Text) ? text : x.Text; }; s.make = make; return s; }
     /// Needs an upgrade on one of your cars.
     public static Step Mod(string mod, string text) { return Quests.S(text, () => Car.All.Any(c => c && c.owned && c.Mod(mod)), () => Car.All.Any(c => c && c.owned && c.mods.Contains(mod)) ? (Vector3?)null : Layout.Workshop + new Vector3(5, 1.6f, 11)); }
     public static void Offer(string id, string kind, string title, string giver, string where, string need, string desc, int money, int love, int rep = 0) { var q = Quests.Q(id, title, giver, need, desc, true); q.offer = true; q.kind = kind; q.giver = giver; q.where = where; q.money = money; q.love = love; q.rep = rep; }

@@ -35,6 +35,21 @@ public static class Papers_
         P("foto_fusca", "O Azulão no pôr do sol", "A Dona Tereza pediu uma cópia grande. E outra. Disse que é para as irmãs. Ela é filha única.");
         P("tnk", "TNK", "O recorde da máquina do fundo, desde 1987, é do Vovô. TNK. Tanaka.\n\nAgora tem HNA logo embaixo.");
         P("poema", "O poema da Luna", "Há motores que dormem.\nNão é o mesmo que morrer.\nUma menina com graxa no rosto\nencosta o ouvido no ferro\ne espera,\ncomo quem escuta o mar.");
+        P("promessa", "Caderno de promessas", "Página 27, letra do Vovô:\n\n'Prometo cuidar da Kombi da igreja enquanto eu tiver mão. Se um dia eu não tiver, a minha neta tem.'\n\nA data é do dia em que eu nasci.");
+        P("jornal89", "A Gazeta da Vila, 1989", "EQUIPE 27 PERDE A SUBIDA NA ÚLTIMA CURVA\n\nA multa da prefeitura, a mesma que virou parte da dívida, é do dia seguinte: 'óleo na pista'.\n\nA foto está cortada no meio. Falta alguém do lado direito.");
+        P("ladob", "Lado B", "'Hana, se você virou a fita, você é curiosa. Ótimo. Mecânico sem curiosidade é só alguém com chave na mão.'\n\nDepois tem quarenta minutos de rádio de pescaria.");
+        P("gloria", "Quem segurava a lanterna", "Glória Tanaka nunca apertou um parafuso. Ela segurava a lanterna, e dizia: 'olha de novo'.\n\nO Vovô diz que ela consertou metade dos carros da vila assim.");
+        P("quermesse", "Contas da quermesse", "Pastel: 212. Cadeiras quebradas: 1. Telhas novas: 340.\n\nMúsicas que a Jade prometeu não tocar e tocou: 6.");
+        P("assinaturas", "Abaixo-assinado do Centro", "Trinta e uma assinaturas, uma pata de gato e uma mancha de molho.\n\nNo verso, a Valentina escreveu a lápis: 'Eu também assinaria.'");
+        P("bencao", "Uma pétala no painel", "O padre benzeu o carro, o capacete, a chave de roda e, por engano, o Caramelo.\n\nA pétala de girassol ficou presa no velocímetro.");
+        P("mesa", "Foto da mesa torta", "Nove mesas, trinta e quatro pessoas, um cachorro.\n\nA Nonna mandou emoldurar. Embaixo ela escreveu: 'Família é quem ajuda a lavar a louça.'");
+        P("dica_turbo", "Dica da Dani: turbo", "Conserta, freia, sopra. Nessa ordem.\n\nO turbo dá uns 45% a mais, acima de 2.500 rpm. Gasta junta do cabeçote, bronzina de biela e pistão, e esquenta. Com intercooler: mais 8% e só um quarto do desgaste e do calor.\n\nMotor cansado + turbo = fumaça branca.");
+        P("dica_curva", "Dica da Bel: curva", "Pneu macio: +16% de aderência, em qualquer piso. Suspensão esportiva: +7%, cinco centímetros mais baixo.\n\nFreie reto, depois vire. Volante tremendo é roda solta.");
+        P("dica_aspirado", "Dica do Theo: aspirado", "Escape: +6%. Admissão e acerto: +12%. Sem calor extra e sem espera.\n\nPonto adiantado demais bate pino. Atrasado demais fica mole, esquenta e bebe. O número está no manual do motor.");
+        P("dica_blower", "Dica do Otávio: blower", "Só em V8: +30% desde a marcha lenta. Não combina com turbo.\n\nMuita força pede embreagem boa e engate com respeito.");
+        P("dica_pino", "Dica do Guga: bate pino", "Olhe nesta ordem: combustível (motor a etanol não gosta de gasolina), vela (etanol pede vela fria), ponto adiantado, temperatura acima de 108 °C.\n\nE torquímetro na biela. Sempre.");
+        P("dica_peso", "Dica da Nanda: peso", "Alívio de peso: -12%, e melhora tudo. Gaiola: +4% na curva, pesa 2%. Freios maiores: +40%.\n\nTroque de marcha perto do fim do giro, antes do corte.");
+        P("dica_calor", "Dica do Kiko: temperatura", "Ferve andando: água, bomba, termostato, radiador. Ferve só parado: ventoinha.\n\nAcima de 108 °C o óleo envelhece rápido. 128 empena o cabeçote. 148 funde.");
         P("fim", "O bilhete do mar", "'Hana: fui comprar pão. Volto logo. Desta vez é verdade. — Vovô'");
     }
 }

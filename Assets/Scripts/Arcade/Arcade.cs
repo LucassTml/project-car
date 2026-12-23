@@ -16,7 +16,7 @@ public static class Arcade
     }
     static void Build_(Transform root)
     {
-        Cabinet.All.Clear(); Claw.All.Clear(); ArcadeSave.Reg(); Toy.Reg(); var n = Kit.Node(root, Layout.Arcade, "Arcade", new Vector3(0, 180, 0)).transform; Transform s = Kit.Node(n, Vector3.zero, "static").transform, d = Kit.Node(n, Vector3.zero, "moving").transform, f = Kit.Node(n, Vector3.zero, "front").transform; var near = Near.On(n.gameObject, Layout.Arcade + new Vector3(0, 0, 6), 45, d.gameObject); var close = Near.On(d.gameObject, Layout.Arcade + new Vector3(0, 0, 6), 11); Cabinet.SetNear(close);
+        Cabinet.All.Clear(); Claw.All.Clear(); ArcadeSave.Reg(); Toy.Reg(); var n = Kit.Node(root, Layout.Arcade, "Arcade", new Vector3(0, 180, 0)).transform; Transform s = Kit.Node(n, Vector3.zero, "static").transform, d = Kit.Node(n, Vector3.zero, "moving").transform, f = Kit.Node(n, Vector3.zero, "front").transform; var near = Near.On(n.gameObject, Layout.Arcade + new Vector3(0, 0, 6), 22, d.gameObject); var close = Near.On(d.gameObject, Layout.Arcade + new Vector3(0, 0, 6), 11); Cabinet.SetNear(close);
         Shell(s, f); Machines(s, d, close); Counter(s, d); Life(s, d); Lights(d);
         Town.Merge(s, 14); Gfx.AddRoom(Layout.Arcade + new Vector3(-6.9f, 0, .12f), Layout.Arcade + new Vector3(6.9f, 3.9f, 11.9f), .22f, 1.4f, .12f); var pb = Gfx.Probe(Layout.Arcade + new Vector3(0, 1.8f, 6), new Vector3(13.8f, 3.8f, 11.8f)); near.changed = on => { if (on) near.StartCoroutine(Casino.Reflect(pb)); };
         var u = d.gameObject.AddComponent<ArcadeFx>(); u.pads = pads; u.padT = padT;

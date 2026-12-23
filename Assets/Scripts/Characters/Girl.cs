@@ -14,7 +14,8 @@ public enum Pose
 {
     public string id, displayName; public Pose pose = Pose.Idle;
     public bool lookAtPlayer = true, isPlayer, crouch, working;
-    public bool seated;                      // legs sit while the arms do `pose` (Phone, Talk, Laugh...)
+    /// Drawn and moved the cheap way even close by (people inside traffic): no springs, no face, few updates.
+    public bool cheap; public bool seated;                      // legs sit while the arms do `pose` (Phone, Talk, Laugh...)
     public Transform lookAt;                 // look at this instead of the player
     public float speed; public Tool toolInHand;
     public AudioSource voice;                // when it plays, the mouth follows its loudness
@@ -26,7 +27,7 @@ public enum Pose
         { "helena", "Helena" }, { "rin", "Rin" }, { "mel", "Mel" }, { "valentina", "Valentina" }, { "kaori", "Kaori" }, { "jade", "Jade" }, { "zoe", "Zoe" }, { "clara", "Clara" },
         { "ped01", "Renata" }, { "ped02", "Lucas" }, { "ped03", "Dona Neide" }, { "ped04", "Jorge" }, { "ped05", "Marina" }, { "ped06", "Seu Osvaldo" }, { "ped07", "Felipe" }, { "ped08", "Tainá" }, { "ped09", "Caio" }, { "ped10", "Paula" }, { "ped11", "Vick" }, { "ped12", "Marcelo" } };
     /// People without recordings of their own borrow the voice that fits best (used by Voice.Clip).
-    public static readonly Dictionary<string, string> VoiceOf = new Dictionary<string, string> { { "helena", "sakura" }, { "rin", "duda" }, { "mel", "mika" }, { "valentina", "akemi" }, { "kaori", "aya" }, { "jade", "nina" }, { "zoe", "malu" }, { "clara", "bia" } };
+    public static readonly Dictionary<string, string> VoiceOf = new Dictionary<string, string> { { "helena", "sakura" }, { "rin", "duda" }, { "mel", "mika" }, { "valentina", "akemi" }, { "kaori", "aya" }, { "jade", "nina" }, { "zoe", "malu" }, { "clara", "bia" }, { "ivete", "tereza" }, { "flora", "yuki" }, { "brigite", "rafa" }, { "ligia", "luna" }, { "dani", "aya" }, { "bel", "nina" }, { "nanda", "bia" }, { "faisca", "tiao" }, { "padre", "tiao" }, { "ze", "tiao" }, { "rogerio", "kenji" }, { "otavio", "kenji" }, { "nelson", "kenji" }, { "theo", "kenji" }, { "guga", "kenji" }, { "kiko", "kenji" } };
     public static bool Exists(string id) { return Resources.Load<GameObject>("Girls/" + id); }
 
     public static Girl Spawn(string id, Transform parent, Vector3 pos, float yaw, Pose pose = Pose.Idle)

@@ -11,7 +11,7 @@ public class Motor : Assembly
     // live state
     public float rpm, temp = 28, oilP, power; public bool running, seized, onFire; public float fire; public float knockLevel, missLevel, smokeBlue, smokeWhite, smokeBlack, leak;
     public float[] comp, spark; public float fuelOK, eff; float evalT, catchT, vib, puddleT, bfT; public float lastBoom = -99; public string deathCause = "";
-    AudioSource aIdle, aKnock, aCrank, aFire, aHiss, aBelt; ParticleSystem steam, flames;
+    AudioSource aIdle, aKnock, aCrank, aFire, aBelt; ParticleSystem steam, flames;
     float fanAngle; readonly List<Transform> spinning = new List<Transform>();
 
     public static Motor Create(EngineSpec s, Transform parent, Vector3 pos)
@@ -174,9 +174,10 @@ public class Motor : Assembly
             if (coolant > 0 && cl > 0) { coolant = Mathf.Max(0, coolant - cl * dt * (temp > 80 ? 1 : .4f)); puddleT -= dt * Mathf.Min(1, cl * 12); if (puddleT <= 0) { puddleT = 1.3f; Puddle(Kit.Hex("8f3a63"), Random.Range(.12f, .3f)); } }
         }
         // temperature
-        float amb = 28, heat = running ? (Rn / 1000f) * (.55f + .8f * power * (car ? Mathf.Abs(car.throttle) : 0)) * (1 + lean * .25f + Mathf.Max(0, -adv) * .03f) * 1.25f : 0; float air = Mathf.Clamp01((car ? car.speed : 0) / 14f); float cool;
-        if (spec.water) { float wl = Mathf.Clamp01(coolant / (spec.coolCap * .7f)); float pumpOk = K("waterpump") * belt; float th = !Has("thermostat") ? 1 : this["thermostat"].Cond < .2f ? .1f : Mathf.Clamp01((temp - 80) / 12); float fan = car && car.Has("fan") && Volts > .1f && temp > 92 ? car.K("fan") * car.K("fan") : 0; cool = .004f + th * wl * pumpOk * (car ? car.K("radiator") * car["radiator"].part_q() : 0) * (.012f + .05f * Mathf.Max(air, fan)); }
-        else { float sh = H("fanshroud") ? K("fanshroud") * belt : 0; cool = .004f + sh * (.022f + Rn * .000008f) * (K("oilcooler") * .4f + .6f) + air * .006f; }
+        // Every healthy car is built to hold its own top speed all day: revs count relative to the engine's own red line, and radiator, pump and fan have about a third in reserve. Only a fault, no water or no air makes it boil.
+        float amb = 28, heat = running ? Mathf.Max(1.2f, rpm / spec.redline * 6) * (.55f + .8f * Mathf.Min(power, 1.15f) * (car ? Mathf.Abs(car.throttle) : 0)) * (1 + lean * .25f + Mathf.Max(0, -adv) * .03f) * 1.25f : 0; float air = Mathf.Clamp01((car ? Mathf.Abs(car.speed) : 0) / 13f); float cool;
+        if (spec.water) { float wl = Mathf.Clamp01(coolant / (spec.coolCap * .7f)); float pumpOk = K("waterpump") * belt; float th = !Has("thermostat") ? 1 : this["thermostat"].Cond < .2f ? .1f : Mathf.Clamp01((temp - 80) / 12); float fan = car && car.Has("fan") && Volts > .1f && temp > 92 ? car.K("fan") * car.K("fan") : 0; cool = .004f + th * wl * pumpOk * (car ? car.K("radiator") * car["radiator"].part_q() : 0) * (.007f + .135f * Mathf.Max(air, fan * .78f)); }
+        else { float sh = H("fanshroud") ? K("fanshroud") * belt : 0; cool = .004f + sh * Mathf.Clamp01((temp - 66) / 18) * (.05f + rpm / spec.redline * .07f) * (K("oilcooler") * .4f + .6f) + air * .005f; /* the flap in the shroud is the thermostat of an air-cooled engine */ }
         temp += (heat - (temp - amb) * cool * 1.6f) * dt * .9f; if (temp > 170) temp = 170;
     }
     void Wear(float dt, float throttle)
@@ -239,16 +240,16 @@ public class Motor : Assembly
 
     void Sounds(float dt, float throttle)
     {
-        if (!aIdle) { aIdle = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aHigh = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aIdle.clip = EngineTone.Get(spec, false); aHigh.clip = EngineTone.Get(spec, true); aIdle.Play(); aHigh.Play(); lpLow = aIdle.gameObject.AddComponent<AudioLowPassFilter>(); lpHigh = aHigh.gameObject.AddComponent<AudioLowPassFilter>(); aKnock = Sfx.Loop("knock", transform, Vector3.zero, 0, 40); aCrank = Sfx.Loop("crank", transform, Vector3.zero, 0, 30); aFire = Sfx.Loop("fire", transform, Vector3.zero, 0, 30); aHiss = Sfx.Loop("hiss", transform, Vector3.zero, 0, 15); aBelt = Sfx.Loop("skid", transform, Vector3.zero, 0, 25); }
+        if (!aIdle) { aIdle = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aHigh = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aIdle.clip = EngineTone.Get(spec, false); aHigh.clip = EngineTone.Get(spec, true); aIdle.Play(); aHigh.Play(); lpLow = aIdle.gameObject.AddComponent<AudioLowPassFilter>(); lpHigh = aHigh.gameObject.AddComponent<AudioLowPassFilter>(); aKnock = Sfx.Loop("knock", transform, Vector3.zero, 0, 40); aCrank = Sfx.Loop("crank", transform, Vector3.zero, 0, 30); aFire = Sfx.Loop("fire", transform, Vector3.zero, 0, 30); aBelt = Sfx.Loop("skid", transform, Vector3.zero, 0, 25); }
         float loud = car && car.Mod("escape") ? .62f : car && car.Has("exhaust") ? .42f + (1 - car.K("exhaust")) * .4f : 1; if (!H("exmanifold")) loud = 1; float miss = missLevel > .15f && Random.value < missLevel * .35f ? .25f : 1; load = Mathf.Lerp(load, throttle, dt * 9); float mix = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(EngineTone.Low * 1.5f, EngineTone.High * .8f, rpm * EngineTone.Scale(spec))), v = running ? loud * (.34f + .60f * load) * miss : 0; bool inside = car && car.driver && !car.driver.third && !car.Moto; if (!car || !car.driver) v *= Gfx.Inside(transform.position) == (Sfx.Street < .5f) ? 1 : .22f; v *= .72f * Settings.SfxVol; float cut = (inside ? 900 : 2200) + load * (inside ? 3600 : 9000) + (car && !car.Has("exhaust") ? 6000 : 0);
         aIdle.volume = Mathf.Lerp(aIdle.volume, v * Mathf.Sqrt(1 - mix), .4f); aHigh.volume = Mathf.Lerp(aHigh.volume, v * Mathf.Sqrt(mix) * .9f, .4f); float k = miss < 1 ? .94f : 1; aIdle.pitch = Mathf.Clamp(rpm * EngineTone.Scale(spec) / EngineTone.Low, .2f, 4) * k; aHigh.pitch = Mathf.Clamp(rpm * EngineTone.Scale(spec) / EngineTone.High, .2f, 3) * k; lpLow.cutoffFrequency = lpHigh.cutoffFrequency = Mathf.Lerp(lpLow.cutoffFrequency, Mathf.Clamp(cut, 500, 20000), .25f);
-        aKnock.volume = Mathf.Clamp01(knockLevel) * .45f * Settings.SfxVol; aKnock.pitch = Mathf.Clamp(rpm / 750f, .2f, 4); if (aFire) aFire.volume = onFire ? .55f * Settings.SfxVol : 0; aHiss.volume = temp > 108 && spec.water && coolant > 0 ? .35f : 0; aBelt.volume = running && Has("vbelt") && belt < .6f ? (.6f - belt) * .22f : 0; aBelt.pitch = 1.5f;
+        aKnock.volume = Mathf.Clamp01(knockLevel) * .45f * Settings.SfxVol; aKnock.pitch = Mathf.Clamp(rpm / 750f, .2f, 4); if (aFire) aFire.volume = onFire ? .55f * Settings.SfxVol : 0; aBelt.volume = running && Has("vbelt") && belt < .6f ? (.6f - belt) * .22f : 0; aBelt.pitch = 1.5f;
     }
     AudioSource aHigh; AudioLowPassFilter lpLow, lpHigh; float load;
-    void OnDisable() { if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = aHiss.volume = 0; }
+    void OnDisable() { if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = 0; }
     void Update()
     {
-        if (!car) { rpm = 0; running = false; if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = aHiss.volume = 0; Fire(Time.deltaTime); temp = Mathf.Lerp(temp, 28, Time.deltaTime * .01f); if (oil > 0 && (!Has("oilpan") || this["oilpan"].Loose > .3f)) Fluids(Time.deltaTime); }
+        if (!car) { rpm = 0; running = false; if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = 0; Fire(Time.deltaTime); temp = Mathf.Lerp(temp, 28, Time.deltaTime * .01f); if (oil > 0 && (!Has("oilpan") || this["oilpan"].Loose > .3f)) Fluids(Time.deltaTime); }
         if (Time.frameCount % 30 == 0) CheckRevive();
     }
     public void ForgetSpin(Transform t) { spinning.Remove(t); }

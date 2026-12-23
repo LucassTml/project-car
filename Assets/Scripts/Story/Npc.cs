@@ -11,7 +11,7 @@ public class Npc : MonoBehaviour
     public static Npc Place(string id, Transform parent, Vector3 pos, float yaw, Pose pose = Pose.Idle, string role = null)
     {
         var go = Kit.Node(parent, pos, "npc_" + (role ?? id), new Vector3(0, yaw, 0)); var n = go.AddComponent<Npc>(); n.id = role ?? id; n.model = id; var c = go.AddComponent<CapsuleCollider>(); c.height = 1.6f; c.radius = .27f; c.center = Vector3.up * .8f;
-        n.girl = Girl.Spawn(id, go.transform, Vector3.zero, 0, pose) ?? Girl.Spawn(Stand(id), go.transform, Vector3.zero, 0, pose); if (n.girl) n.girl.displayName = Cast.Name(n.id); n.simple = Simple.On(go, () => n.Hidden ? null : "[E] Conversar com " + Cast.Name(n.id) + (n.News ? "  <color=#ffd84d>!</color>" : ""), p => n.Speak(), 3); all.RemoveAll(x => !x); all.Add(n); return n;
+        n.girl = Girl.Spawn(id, go.transform, Vector3.zero, 0, pose) ?? Girl.Spawn(Stand(id), go.transform, Vector3.zero, 0, pose); if (n.girl) { n.girl.displayName = Cast.Name(n.id); int dye; if (Cast.Dye.TryGetValue(n.id, out dye) && n.girl.id == id && id.StartsWith("ped")) n.girl.Tint(Folk.Dyes[dye]); } n.simple = Simple.On(go, () => n.Hidden ? null : "[E] Conversar com " + Cast.Name(n.id) + (n.News ? "  <color=#ffd84d>!</color>" : ""), p => n.Speak(), 3); all.RemoveAll(x => !x); all.Add(n); return n;
     }
     /// Somebody to stand in while a model does not exist yet.
     static string Stand(string id) { return id == "tereza" || id == "carol" ? "akemi" : id == "kenji" || id == "tiao" || id == "vo" || id == "jo" ? "rafa" : id == "aya" ? "sakura" : id == "malu" || id == "iris" ? "luna" : id == "yumi" ? "yuki" : "bia"; }
@@ -29,7 +29,7 @@ public class Npc : MonoBehaviour
     public Convo Fresh() { return Fresh(id); }
     public static Convo Fresh(string id)
     {
-        List<Convo> l; Talk.Load(); if (!Talk.Of.TryGetValue(id, out l) || Story.V("td_" + id) == Game.I.day && Story.V("tn_" + id) >= 2) return null; foreach (var c in l) if (c.auto && !Story.WasSeen(c.id) && Story.Ok(c.need, id)) return c; return null;
+        List<Convo> l; Talk.Load(); if (!Talk.Of.TryGetValue(id, out l) || Story.V("td_" + id) == Game.I.day && Story.V("tn_" + id) >= (Cast.Dye.ContainsKey(id) || id == "vick" ? 6 : 2)) return null; foreach (var c in l) if (c.auto && !Story.WasSeen(c.id) && Story.Ok(c.need, id)) return c; return null;
     }
     public static void Chat(string id, Npc n, Girl g)
     {

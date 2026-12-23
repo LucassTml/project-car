@@ -7,5 +7,5 @@ P="$(cygpath -w "$PWD")"; D=""
 if [ ${#P} -gt 120 ]; then for x in U W Y R N O; do if subst.exe $x: "$P" >/dev/null 2>&1; then D="$x:"; P="$x:\\"; break; fi; done; fi  # own drive letter for every copy of the project
 python Tools/hidden.py 1500 "C:\\Program Files\\Unity 6000.3.12f1\\Editor\\Unity.exe" -batchmode -projectPath "$P" -executeMethod Builder.Build -logFile build.log "$@"; r=$?
 [ -n "$D" ] && MSYS2_ARG_CONV_EXCL='*' subst.exe $D /d
-if [ -z "$REBUILD" ] && grep -aq "no valid script\|referenced script.*missing" build.log; then echo "stale script references in the cache, building again"; rm -rf "$SLOT"; echo "// $(date +%s)" > /dev/null; f=Assets/Scripts/Characters/GirlRig.cs; if [ -z "$(tail -c1 $f)" ]; then truncate -s -1 $f; else echo >> $f; fi; REBUILD=1 exec ./build.sh "$@"; fi
+if [ -z "$REBUILD" ] && grep -aq "no valid script\|referenced script.*missing" build.log; then echo "stale script references in the cache, building again"; rm -rf "$SLOT"; f=Assets/Scripts/Characters/GirlRig.cs; sed -i '/^\/\/ cache key/d' $f; [ -n "$(tail -c1 $f)" ] && echo >> $f; echo "// cache key $(date +%s): a new text makes Unity import this script afresh" >> $f; export REBUILD=1; exec ./build.sh "$@"; fi
 grep -aE "error CS|\[build\]|\[bake\]|Shader error|Exception|Licens.*(fail|error)" build.log | sort -u | head -40; echo "exit $r"

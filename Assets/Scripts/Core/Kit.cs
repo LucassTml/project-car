@@ -59,6 +59,8 @@ public static class Kit
         m = new Material(Sh("Pbr")) { name = k, color = c }; var d = Resources.Load<Texture2D>("Tex/" + name + "_d"); if (!d) Debug.LogError("no texture " + name); m.mainTexture = d; m.SetTexture("_BumpMap", Resources.Load<Texture2D>("Tex/" + name + "_n")); m.SetTexture("_Arm", Resources.Load<Texture2D>("Tex/" + name + "_arm")); m.SetFloat("_Scale", scale); m.SetFloat("_Smooth", smooth); m.SetFloat("_Bump", bump); m.SetFloat("_Sat", sat); mats[k] = m; return m;
     }
     static readonly Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
+    /// Everything loaded so far by path (prefabs, textures of model materials, surfaces): used to make the list for loading ahead.
+    public static List<string> Paths() { var l = new List<string>(prefabs.Keys); foreach (var k in mats.Keys) if (k.StartsWith("mmT=")) { int e = k.IndexOf(';'); l.Add("tex Props/" + (e < 0 ? k.Substring(4) : k.Substring(4, e - 4))); } foreach (var m in mats) if (m.Key.StartsWith("pbr") && m.Value && m.Value.mainTexture) l.Add("tex Tex/" + m.Value.mainTexture.name.Replace("_d", "")); return l; }
     static GameObject Prefab(string path) { GameObject g; if (prefabs.TryGetValue(path, out g) && g) return g; g = Resources.Load<GameObject>(path); if (!g) Debug.LogError("no model " + path); prefabs[path] = g; return g; }
     /// Model from Resources/Models (made in Blender) or Resources/Props (Poly Haven). Origin = as exported (props: bottom centre). Materials come from the material names, see ModelMat.
     public static GameObject Model(string path, Transform parent, Vector3 pos, float yaw = 0, float scale = 1, bool collider = false)
@@ -112,7 +114,7 @@ public static class Kit
     {
         return MeshObj(parent, Frustum(1, r1 / Mathf.Max(r0, 1e-4f), sides), m, pos, euler, new Vector3(r0, height, r0), name);
     }
-    public static GameObject Ball(Transform parent, Vector3 pos, Vector3 size, Material m, Vector3? euler = null, string name = "ball") { return MeshObj(parent, SphereMesh(), m, pos, euler, size, name); }
+    public static GameObject Ball(Transform parent, Vector3 pos, Vector3 size, Material m, Vector3? euler = null, string name = "ball") { return MeshObj(parent, Mathf.Max(size.x, Mathf.Max(size.y, size.z)) < .2f ? BeadMesh() : SphereMesh(), m, pos, euler, size, name); }
     public static GameObject Torus(Transform parent, Vector3 pos, float R, float r, Material m, Vector3? euler = null, string name = "torus") { return MeshObj(parent, TorusMesh(R, r), m, pos, euler, null, name); }
     /// Flat card facing local -Z (like a Unity quad: visible when you look along +Z).
     public static GameObject Card(Transform parent, Vector3 pos, Vector2 size, Material m, Vector3? euler = null, string name = "card") { return MeshObj(parent, QuadMesh(), m, pos, euler, new Vector3(size.x, size.y, 1), name); }
@@ -156,6 +158,8 @@ public static class Kit
     }
     /// radius r0 at y=-.5 to r1 at y=+.5
     public static Mesh Frustum(float r0, float r1, int sides) { return Get("fr" + r0.ToString("F3") + "_" + r1.ToString("F3") + "_" + sides, () => LatheRaw(new[] { new Vector2(0, -.5f), new Vector2(r0, -.5f), new Vector2(r1, .5f), new Vector2(0, .5f) }, sides, false)); }
+    /// Sphere for small things: a quarter of the triangles.
+    public static Mesh BeadMesh() { return Get("bead", () => { var p = new Vector2[10]; for (int i = 0; i < 10; i++) { float a = Mathf.PI * i / 9 - Mathf.PI / 2; p[i] = new Vector2(Mathf.Max(0, Mathf.Cos(a)) * .5f, Mathf.Sin(a) * .5f); } return LatheRaw(p, 14, true); }); }
     public static Mesh SphereMesh()
     {
         return Get("sph", () => { var p = new Vector2[17]; for (int i = 0; i < 17; i++) { float a = Mathf.PI * i / 16 - Mathf.PI / 2; p[i] = new Vector2(Mathf.Max(0, Mathf.Cos(a)) * .5f, Mathf.Sin(a) * .5f); } return LatheRaw(p, 28, true); });

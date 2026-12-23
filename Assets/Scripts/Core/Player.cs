@@ -9,7 +9,7 @@ public partial class Player : MonoBehaviour
 {
     public Camera cam; public CharacterController cc; public Carryable held; public Tool tool; public Car car; public Girl body; [System.NonSerialized] public Photo photo; public Interactable target; [System.NonSerialized] public Hands hands; [System.NonSerialized] public float ratchDir; public Slot targetSlot, ghostSlot; public string prompt = "";
     public float throttleIn, brakeIn, steerIn; public bool handIn, third; public bool Driving { get { return car; } }
-    float yaw, pitch, vy, step, shake, lookYaw, lookPitch, hintT, orbit = 5.2f; Light torch; AudioSource ratchet, pour; float pourT; readonly RaycastHit[] hits = new RaycastHit[48]; public float wrenchNm; float bob; public bool auto, thirdCar; ParticleSystem foam;
+    float yaw, pitch, vy, step, shake, lookYaw, lookPitch, hintT, orbit = 5.2f; Light torch; AudioSource ratchet, pour; float pourT; readonly RaycastHit[] hits = new RaycastHit[48]; public float wrenchNm; float bob; public bool thirdCar; public bool auto { get { return Settings.AutoGear; } set { Settings.AutoGear = value; } } ParticleSystem foam;
     readonly List<Assembly> near = new List<Assembly>(); float scanT;
 
     public static Player Create(Vector3 pos, float yaw)
@@ -36,7 +36,7 @@ public partial class Player : MonoBehaviour
     void Update()
     {
         var gm = Game.I; if (gm.title) return; if (In.GetKeyDown(KeyCode.V) && !gm.Busy && Driving) { third = thirdCar = !third; ApplyView(); } // third person exists only at the wheel
-        bool busy = gm.Busy; bool zoomKey = !busy && !held && In.GetMouseButton(1) && !(tool == Tool.Wrench && targetSlot != null && !Driving); Zoom = Mathf.MoveTowards(Zoom, zoomKey ? 1 : 0, Time.deltaTime * 5.5f); if (!busy) Look(); if (Driving) Drive(busy); else { Walk(busy); if (!busy) { Tools(); Interact(); } else { prompt = ""; } }
+        bool busy = gm.Busy; bool zoomKey = !busy && WorldMap.Over == null && !WorldMap.Point && !held && In.GetMouseButton(1) && !(tool == Tool.Wrench && targetSlot != null && !Driving); Zoom = Mathf.MoveTowards(Zoom, zoomKey ? 1 : 0, Time.deltaTime * 5.5f); if (!busy) Look(); if (Driving) Drive(busy); else { Walk(busy); if (!busy) { Tools(); Interact(); } else { prompt = ""; } }
         if (pourT > 0) { pourT -= Time.deltaTime; if (!pour) pour = Sfx.Loop("hiss", transform, Vector3.up, 0); pour.pitch = .35f; } if (pour) pour.volume = pourT > 0 ? .5f : 0;
         if (In.GetKeyDown(KeyCode.B) && !gm.paused) { if (gm.panel is BookPanel) gm.Close(); else if (gm.panel == null) gm.Open(new BookPanel()); }
         if (In.GetKeyDown(KeyCode.P) && !gm.paused && gm.panel == null && !Hud.Hide) { photo = new Photo(); gm.Open(photo); }
@@ -44,7 +44,7 @@ public partial class Player : MonoBehaviour
     }
     void Look()
     {
-        float zs = Mathf.Lerp(1, .38f, Zoom), mx = In.GetAxisRaw("Mouse X") * 1.9f * Settings.Sens * zs, my = In.GetAxisRaw("Mouse Y") * 1.9f * Settings.Sens * zs * (Settings.InvertY ? -1 : 1); if (Driving) { lookYaw = Mathf.Clamp(lookYaw + mx, -150, 150); lookPitch = Mathf.Clamp(lookPitch - my, -40, 50); if (third) { if (Mathf.Abs(mx) + Mathf.Abs(my) < .01f && Mathf.Abs(car.speed) > 3) { lookYaw = Mathf.Lerp(lookYaw, 0, Time.deltaTime * 1.4f); lookPitch = Mathf.Lerp(lookPitch, 8, Time.deltaTime); } } }
+        float zs = Mathf.Lerp(1, .38f, Zoom), mx = In.GetAxisRaw("Mouse X") * 1.9f * Settings.Sens * zs, my = In.GetAxisRaw("Mouse Y") * 1.9f * Settings.Sens * zs * (Settings.InvertY ? -1 : 1); if (WorldMap.Over != null || WorldMap.Point) return; if (Driving) { if (MirrorHand(mx, my)) return; bool alt = In.GetKey(KeyCode.LeftAlt); if (alt && !freeLook) { keepYaw = lookYaw; keepPitch = lookPitch; } if (!alt && freeLook) goBack = .5f; freeLook = alt; if (goBack > 0 && !alt) { goBack -= Time.deltaTime; float bk = 1 - Mathf.Exp(-Time.deltaTime * 12); lookYaw = Mathf.Lerp(lookYaw, keepYaw, bk); lookPitch = Mathf.Lerp(lookPitch, keepPitch, bk); if (Mathf.Abs(mx) + Mathf.Abs(my) > .4f) goBack = 0; } float lim = third ? 720 : 165; lookYaw = Mathf.Clamp(lookYaw + mx, -lim, lim); lookPitch = Mathf.Clamp(lookPitch - my, alt ? -60 : -40, alt ? 70 : 50); if (third && !alt) { if (Mathf.Abs(lookYaw) > 190) lookYaw = Mathf.DeltaAngle(0, lookYaw); if (Mathf.Abs(mx) + Mathf.Abs(my) < .01f && Mathf.Abs(car.speed) > 3) { lookYaw = Mathf.Lerp(lookYaw, 0, Time.deltaTime * 1.4f); lookPitch = Mathf.Lerp(lookPitch, 8, Time.deltaTime); } } }
         else { yaw += mx; pitch = Mathf.Clamp(pitch - my, -85, 85); transform.rotation = Quaternion.Euler(0, yaw, 0); }
     }
     void Walk(bool busy)
