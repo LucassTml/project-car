@@ -7,9 +7,14 @@ public partial class Car : Assembly
 {
     public static readonly List<Car> All = new List<Car>();
     public CarDef def; public Motor motor; public CarBody body; public Rigidbody rb; public Job job; public bool owned;
-    public float fuel, tankCap = 45, charge = .9f, burnt, throttle, speed, brakeFluid = 1, odo; public string fuelType = "etanol"; public bool ignitionOn, hoodOpen, lifted, lights, starterHeld, autoBox; public int gear; public float steer; public string livery = "";
+    public float fuel, tankCap = 45, charge = .9f, burnt, throttle, speed, brakeFluid = 1, odo; public string fuelType = "etanol"; public bool ignitionOn, hoodOpen, lifted, lights, starterHeld, autoBox; public int gear; public float steer; /// Handbrake: handOn = left pulled, hand01 = lever position 0 down .. 1 up (animate the lever with it). keyPos: 0 off, 1 on, 2 start.
+    public bool handOn; public float hand01; public int KeyPos { get { return starterHeld ? 2 : ignitionOn ? 1 : 0; } } public string livery = "";
     public Player driver; WheelCollider[] wc = new WheelCollider[4]; Transform[] hub = new Transform[4]; static readonly string[] WN = { "wheelFL", "wheelFR", "wheelRL", "wheelRR" };
     float lidA, wheelW, clutch; ParticleSystem smoke; Light[] beams; AudioSource skid; public Transform bay; Color color; float liftY, baseY;
+    /// Pull or release the handbrake (ratchet up, clunk down).
+    public void Hand(bool on) { if (handOn == on || Moto) return; handOn = on; Sfx.At(on ? "hand_up" : "hand_down", transform.TransformPoint(new Vector3(0, .5f, body.seat.z)), .9f); StoryBus.Fire(on ? "hand_on" : "hand_off"); }
+    /// Turn the key: on lights the panel, off stops the engine.
+    public void Key(bool on) { if (ignitionOn == on) return; ignitionOn = on; Sfx.Play(on ? "key_on" : "key_off", .8f); if (!on && motor && motor.running) Sfx.At("engine_off", transform.position, .8f); if (!on) StoryBus.Fire("key_off"); }
     public static readonly float[] Ratios = { 3.6f, 2.05f, 1.38f, 1.03f, .82f };
     public float WheelR { get { return def.wr; } }
     /// Upgrades fitted to this car: turbo intercooler weber escape suspensao pneus freios nitro leve
@@ -24,7 +29,7 @@ public partial class Car : Assembly
     public static Car Create(CarDef d, Vector3 pos, float yaw, Color? col = null)
     {
         var g = new GameObject("car_" + d.id); g.SetActive(false); g.transform.position = pos; g.transform.rotation = Quaternion.Euler(0, yaw, 0); var c = g.AddComponent<Car>(); c.def = d; c.color = col ?? d.color; c.fuelType = PartDB.Engines[d.engine].fuel;
-        c.rb = g.AddComponent<Rigidbody>(); c.rb.mass = d.mass; c.rb.interpolation = RigidbodyInterpolation.Interpolate; c.rb.isKinematic = true; c.Setup(); g.SetActive(true); All.Add(c); return c;
+        c.rb = g.AddComponent<Rigidbody>(); c.rb.mass = d.mass; c.rb.interpolation = RigidbodyInterpolation.Interpolate; c.rb.isKinematic = true; c.Setup(); g.SetActive(true); All.Add(c); c.Shoo(); return c;
     }
     void Setup()
     {
@@ -74,7 +79,7 @@ public partial class Car : Assembly
     public bool AllWheels { get { return Moto ? Has("wheelFL") && Has("wheelRL") : WN.All(Has); } }
 
     public void SetLift(bool up, float y) { lifted = up; liftY = up ? y : 0; }
-    public void Place(Vector3 pos, float yaw) { rb.isKinematic = true; transform.position = pos; transform.rotation = Quaternion.Euler(0, yaw, 0); rb.position = pos; rb.rotation = transform.rotation; baseY = 0; curLift = 0; }
+    public void Place(Vector3 pos, float yaw) { rb.isKinematic = true; transform.position = pos; transform.rotation = Quaternion.Euler(0, yaw, 0); rb.position = pos; rb.rotation = transform.rotation; baseY = 0; curLift = 0; Shoo(); }
     float curLift; public static bool Diag; float diag = Diag ? 1 : 0;
     public void SetLivery(string girl) { livery = girl; if (girl == "") { body.decal.enabled = false; return; } var t = Girl.Poster(girl, 2); if (t) { var m = new Material(Kit.Sh("Glass")); m.mainTexture = t; m.color = Color.white; m.SetFloat("_Glossiness", .8f); body.decal.sharedMaterial = m; body.decal.enabled = true; } }
 
@@ -82,6 +87,7 @@ public partial class Car : Assembly
     {
         lidA = Mathf.Lerp(lidA, hoodOpen ? 1 : 0, Time.deltaTime * 6); body.Animate(Time.deltaTime, lidA, steer); body.Wear(dirt, rust);
         Cabin(); if (diag > 0 && (diag -= Time.deltaTime) <= 0) { diag = 1; WheelHit h; wc[2].GetGroundHit(out h); Debug.Log("[diag] v=" + speed.ToString("F1") + " rpm=" + (motor ? motor.rpm : 0).ToString("F0") + " pow=" + motor.power.ToString("F2") + " thr=" + throttle.ToString("F2") + " wrpm=" + wc[2].rpm.ToString("F0") + " slip=" + h.forwardSlip.ToString("F2") + " load=" + h.force.ToString("F0") + " tq=" + wc[2].motorTorque.ToString("F0") + " bt=" + wc[2].brakeTorque.ToString("F0") + "/" + wc[0].brakeTorque.ToString("F0") + " gear=" + gear); }
+        Symptoms();
         if (rb.isKinematic && Mathf.Abs(curLift - liftY) > .001f) { float n = Mathf.MoveTowards(curLift, liftY, Time.deltaTime * .5f); transform.position += Vector3.up * (n - curLift); curLift = n; }
         if (smoke) { var m = smoke.main; var e = smoke.emission; float b = 0, w = 0, k = 0, r = 0; if (motor && motor.running) { b = motor.smokeBlue; w = motor.smokeWhite + (motor.temp < 45 ? .25f : 0); k = motor.smokeBlack + burnt * .2f; r = 4 + (b + w + k) * 38; float s = b + w + k + .1f; m.startColor = new Color((.62f * w + .35f * b + .08f * k + .055f) / s, (.62f * w + .42f * b + .08f * k + .055f) / s, (.62f * w + .62f * b + .08f * k + .055f) / s, Mathf.Clamp(.08f + s * .32f, .05f, .6f)); } e.rateOverTime = r; }
     }
@@ -90,9 +96,10 @@ public partial class Car : Assembly
     {
         float dt = Time.fixedDeltaTime; bool drive = driver; ModTick(dt); int have = WN.Count(Has); speed = rb.isKinematic ? 0 : transform.InverseTransformDirection(rb.linearVelocity).z;
         if (Moto) { float ms = def.mass + (drive ? 52 : 0); if (rb.mass != ms) rb.mass = ms; } if (!drive) { throttle = 0; if (!rb.isKinematic && rb.linearVelocity.magnitude < .15f && Mathf.Abs(speed) < .1f) rb.isKinematic = true; } else if (rb.isKinematic && !lifted && curLift < .01f) { rb.isKinematic = false; }
-        float brake = 0, hand = 0, sIn = 0; if (drive) { throttle = driver.throttleIn; brake = driver.brakeIn; hand = driver.handIn ? 1 : 0; sIn = driver.steerIn; } else hand = 1;
+        float brake = 0, hand = 0, sIn = 0; if (drive) { throttle = driver.throttleIn; brake = driver.brakeIn; hand = driver.handIn || handOn ? 1 : 0; sIn = driver.steerIn; } else hand = 1;
+        hand01 = Mathf.MoveTowards(hand01, handOn || drive && driver.handIn ? 1 : 0, dt * 6);
         float maxS = Mathf.Lerp(34, 9, Mathf.Clamp01(Mathf.Abs(speed) / 30)); steer = Mathf.MoveTowards(steer, sIn * maxS / 34, dt * 2.6f);
-        bool front = def.drive == "FWD"; float bikeF = Moto ? def.mass / 900f : 1; Surface(); float gr = gear == 0 ? 0 : (gear < 0 ? -3.4f : Ratios[gear - 1]) * def.gr; float wr = 0; int dn = 0; for (int i = 0; i < 4; i++) { if (wc[i].enabled != Has(W(i))) wc[i].enabled = Has(W(i)); if ((i < 2) == front && wc[i].enabled) { wr += wc[i].rpm; dn++; } } if (dn > 0) wr /= dn;
+        bool front = def.drive == "FWD"; float bikeF = Moto ? def.mass / 900f : 1; Surface(); float gr = gear == 0 ? 0 : (gear < 0 ? -3.4f : def.Ratios[Mathf.Min(gear, def.Ratios.Length) - 1]) * def.gr; float wr = 0; int dn = 0; for (int i = 0; i < 4; i++) { if (wc[i].enabled != Has(W(i))) wc[i].enabled = Has(W(i)); if ((i < 2) == front && wc[i].enabled) { wr += wc[i].rpm; dn++; } } if (dn > 0) wr /= dn;
         float tq = 0; if (motor)
         {
             if (gr != 0 && (Moto ? motor.Has("clutch") && Has("chain") : motor.Has("gearbox") && motor.Has("clutch") && motor.Has("flywheel")) && !rb.isKinematic)
@@ -112,12 +119,12 @@ public partial class Car : Assembly
         }
         float sq = !rb.isKinematic && Mathf.Abs(speed) > 2 && surface != 1 ? Mathf.Clamp01(grip * 1.6f) * .7f : 0; skid.volume = Mathf.Lerp(skid.volume, sq, dt * 14); skid.pitch = .85f + Mathf.Clamp01(grip) * .25f + (Moto ? .3f : 0); slide = Mathf.Lerp(slide, grip, dt * 8);
         if (!rb.isKinematic) { rb.AddForce(-rb.linearVelocity * rb.linearVelocity.magnitude * (Moto ? .20f : .42f)); if (!Moto) rb.AddForce(-transform.up * speed * speed * (Mod("aerofolio") ? 1.5f : .45f)); if (Mathf.Abs(speed) > .15f) rb.AddForce(-transform.forward * Mathf.Sign(speed) * def.mass * (surface == 1 ? .5f : .16f)); if (Moto) Balance(dt); else { AntiRoll(0, 1); AntiRoll(2, 3); } odo += Mathf.Abs(speed) * dt / 1000; Trip(Mathf.Abs(speed) * dt); }
-        if (autoBox && drive && motor && motor.running) Auto();
+        Moods(dt); if (autoBox && drive && motor && motor.running) Auto();
         if (drive) foreach (var ph in Town.Potholes) { var p = transform.position; for (int i = 0; i < 4; i++) { var g = wc[i].transform.position; if ((g.x - ph.x) * (g.x - ph.x) + (g.z - ph.z) * (g.z - ph.z) < .36f && Mathf.Abs(speed) > 3 && Time.time > holeT) { holeT = Time.time + .25f; rb.AddForceAtPosition(Vector3.down * def.mass * 2.2f, g, ForceMode.Impulse); Sfx.At("clunk", g, 1, .7f); if (this[i < 2 ? "shocksF" : "shocksR"] != null) this[i < 2 ? "shocksF" : "shocksR"].Hurt(.004f * Mathf.Abs(speed) / 5); if (driver) driver.Shake(.25f); } } }
     }
     float holeT, shiftT;
-    void Auto() { float r = motor.rpm, rl = motor.spec.redline; if (shiftT > -1f) shiftT -= Time.fixedDeltaTime; if (gear <= 0) return; if (r > rl * .82f && gear < 5 && shiftT <= -1f) Shift(1); else if (r < rl * .33f && gear > 1 && shiftT <= -1f) Shift(-1); }
-    public void Shift(int d) { int g = Mathf.Clamp(gear + d, Moto ? 0 : -1, 5); if (g == -1 && speed > 2) return; if (g != gear) { gear = g; shiftT = Moto ? .14f : .22f; if (driver) Sfx.Play("gear", .8f, Random.Range(.94f, 1.05f)); if (motor && !Moto && !motor.Has("gearbox")) Game.I.Say("A alavanca mexe, mas não tem câmbio."); } }
+    void Auto() { float r = motor.rpm, rl = motor.spec.redline; if (shiftT > -1f) shiftT -= Time.fixedDeltaTime; if (gear <= 0) return; if (r > rl * .82f && gear < def.Ratios.Length && shiftT <= -1f) Shift(1); else if (r < rl * .33f && gear > 1 && shiftT <= -1f) Shift(-1); }
+    public void Shift(int d) { int g = Mathf.Clamp(gear + d, Moto ? 0 : -1, def.Ratios.Length); if (g == -1 && speed > 2) return; if (g != gear) { gear = g; shiftT = Moto ? .14f : .22f; if (driver) { if (motor && !Moto && (Fl("clutch") > .4f || Fl("gearbox") > .2f) && Random.value < Mathf.Max(Fl("clutch"), Fl("gearbox"))) { Sfx.Play("gear_grind", .7f); motor["gearbox"]?.Hurt(.002f); } else Sfx.Play("gear", .8f, Random.Range(.94f, 1.05f)); } if (motor && !Moto && !motor.Has("gearbox")) Game.I.Say("A alavanca mexe, mas não tem câmbio."); } }
     void AntiRoll(int a, int b) { if (!wc[a].enabled || !wc[b].enabled) return; WheelHit h; float ta = 1, tb = 1; bool ga = wc[a].GetGroundHit(out h); if (ga) ta = (-wc[a].transform.InverseTransformPoint(h.point).y - wc[a].radius) / wc[a].suspensionDistance; bool gb = wc[b].GetGroundHit(out h); if (gb) tb = (-wc[b].transform.InverseTransformPoint(h.point).y - wc[b].radius) / wc[b].suspensionDistance; float f = (ta - tb) * def.mass * (Mod("suspensao") ? 6 : 3.6f); if (ga) rb.AddForceAtPosition(transform.up * -f, wc[a].transform.position); if (gb) rb.AddForceAtPosition(transform.up * f, wc[b].transform.position); }
     void LoseWheel(Slot s, int i) { var it = Remove(s); it.rb.linearVelocity = rb.linearVelocity * 1.1f + transform.right * (i % 2 == 0 ? -2 : 2); Sfx.At("clunk", it.transform.position); Game.I.Say("A sua própria roda acabou de te ultrapassar. Parafuso de roda também tem torque, viu?", Kit.Hex("ff8080")); }
     Transform blob; static Material blobM;
@@ -126,7 +133,7 @@ public partial class Car : Assembly
         if (!blob) { if (!blobM) { blobM = new Material(Kit.Sh("Particle")); blobM.mainTexture = Kit.Tex("carblob", 64, 64, (u, v) => { float x = Mathf.Abs(u - .5f) * 2, y = Mathf.Abs(v - .5f) * 2; float a = Mathf.Clamp01((1 - x) * 2.6f) * Mathf.Clamp01((1 - y) * 4.5f); return new Color(0, 0, 0, a * a * (3 - 2 * a) * .62f); }); } blob = Kit.MeshObj(null, Kit.Make(new List<Vector3> { new Vector3(-.5f, 0, -.5f), new Vector3(-.5f, 0, .5f), new Vector3(.5f, 0, .5f), new Vector3(.5f, 0, -.5f) }, new List<int> { 0, 1, 2, 0, 2, 3 }, new List<Vector2> { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) }), blobM, Vector3.zero, null, null, "carblob").transform; blob.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; blob.GetComponent<MeshFilter>().sharedMesh.colors = new[] { Color.black, Color.black, Color.black, Color.black }; blob.localScale = new Vector3((Moto ? .35f : def.wid) + .34f, 1, def.len + .3f); }
         RaycastHit bh; float gy = Mathf.Max(0, transform.position.y - curLift); if (Physics.Raycast(transform.position + Vector3.up * .6f, Vector3.down, out bh, 3, 1, QueryTriggerInteraction.Ignore)) gy = bh.point.y; blob.position = new Vector3(transform.position.x, gy + .045f, transform.position.z); blob.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.forward, bh.collider ? bh.normal : Vector3.up), bh.collider ? bh.normal : Vector3.up);
     }
-    void LateUpdate() { Blob(); if (Moto) { BikeLook(); return; } for (int i = 0; i < 4; i++) { if (rb.isKinematic) { var l = hub[i].localPosition; float ty = WheelR - (lifted ? .08f : 0); if (Mathf.Abs(l.y - ty) > .001f) { l.y = Mathf.Lerp(l.y, ty, .1f); hub[i].localPosition = l; } continue; } if (!wc[i].enabled) continue; var wp = this[WN[i]].part; if (!wp) continue; Vector3 p; Quaternion q; wc[i].GetWorldPose(out p, out q); wp.Vis.position = p; wp.Vis.rotation = q * hub[i].localRotation; } }
+    void LateUpdate() { Blob(); if (Moto) { BikeLook(); return; } for (int i = 0; i < 4; i++) { if (rb.isKinematic) { var l = hub[i].localPosition; float ty = WheelR + dropped - (lifted ? .08f : 0); if (Mathf.Abs(l.y - ty) > .001f) { l.y = Mathf.Lerp(l.y, ty, .1f); hub[i].localPosition = l; } continue; } if (!wc[i].enabled) continue; var wp = this[WN[i]].part; if (!wp) continue; Vector3 p; Quaternion q; wc[i].GetWorldPose(out p, out q); wp.Vis.position = p; wp.Vis.rotation = q * hub[i].localRotation; } }
     void OnCollisionEnter(Collision c) { float v = c.relativeVelocity.magnitude; if (v < 4 || c.collider.gameObject.layer == 9) return; if (Moto && v > 5.5f && driver) Fall(); Sfx.At("clunk", transform.position, 1, .6f); if (v > 6) { Sfx.At("explode", transform.position, .35f, 1.8f); if (Has("radiator") && !def.rear) this["radiator"].Hurt(v * .012f); this["wheelFL"].Hurt(.02f); if (!Moto) this["wheelFR"].Hurt(.02f); if (driver) driver.Shake(Mathf.Clamp01(v / 15)); } }
     void OnDestroy() { All.Remove(this); if (body != null) body.Free(); if (blob) Destroy(blob.gameObject); }
     /// Is everything roadworthy? Used for jobs. Returns list of what is still wrong (not shown to the player directly).

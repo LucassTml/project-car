@@ -27,8 +27,10 @@ public class SlotMachine : Seat
 {
     static readonly int[] W = { 2, 3, 4, 5, 6, 6, 6, 8 }, Triple = { 150, 100, 60, 35, 25, 18, 14, 10 }, Bets = { 5, 10, 25, 50, 100, 250, 500, 1000 };
     static readonly string[] girls = { "", "sakura", "luna", "mika", "yuki", "hana", "bia", "" };
+    // themes: 0 car parts, 1 girls, 2 animals, 3 fruit. Themes 2 and 3 are repainted cabinets.
+    static readonly string[] names = { "TURBO SETE", "GAROTAS DA SORTE", "BICHO DA SORTE", "SALADA MISTA" }, nice = { "Turbo Sete", "Garotas da Sorte", "Bicho da Sorte", "Salada Mista" }, glows = { "ffb02e", "ff5fc0", "7dff9a", "5fd8ff" }, paint = { "", "", "1f7a4a", "1c5fa8" }; static readonly int[] beasts = { 15, 21, 13, 9, 16, 17, 22, 4 };
     static readonly string[] payText = { "150x + JACKPOT", "100x", "60x", "35x", "25x", "18x", "14x", "10x" };
-    static readonly Texture2D[] strips = new Texture2D[2]; static readonly bool[] complete = new bool[2]; static Mesh reelMesh;
+    static readonly Texture2D[] strips = new Texture2D[4]; static readonly bool[] complete = new bool[4]; static Mesh reelMesh;
     int theme, betIx = 1, stake, stopped, winLine; string msg = "BOA SORTE!"; float t = -1, flash, lever, idle, leverT = -1; bool demo, info; Transform arm, tr; TextMesh screen, betText; Renderer line; Material lineM; readonly Transform[] btn = new Transform[3]; readonly float[] push = new float[3]; public static readonly List<SlotMachine> All = new List<SlotMachine>(); public static bool Bot; static Near near; static readonly Queue<Transform> coins = new Queue<Transform>(); readonly Material[] mat = new Material[3];
     readonly float[] pos = new float[3], from = new float[3], to = new float[3]; readonly int[] res = new int[3];
 
@@ -43,7 +45,7 @@ public class SlotMachine : Seat
             int icon = th == 0 ? s : s == 0 ? 8 : 9;
             for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
                 {
-                    float u = (x + .5f) / N * 2 - 1, v = (y + .5f) / N * 2 - 1; Color c = Color.Lerp(bg, Color.white, .35f * (1 - u * u - v * v)); if (id == "" || face == null) c = Art.Icon(icon, u * 1.12f, v * 1.12f, c); else { var f = face[y * N + x]; c = Color.Lerp(c, new Color(f.r, f.g, f.b), f.a); }
+                    float u = (x + .5f) / N * 2 - 1, v = (y + .5f) / N * 2 - 1; Color c = Color.Lerp(bg, Color.white, .35f * (1 - u * u - v * v)); if (id == "" || face == null) c = th == 2 ? Art.Animal(beasts[s], u * 1.12f, v * 1.12f, c) : th == 3 ? Art.Fruit(s, u * 1.12f, v * 1.12f, c) : Art.Icon(icon, u * 1.12f, v * 1.12f, c); else { var f = face[y * N + x]; c = Color.Lerp(c, new Color(f.r, f.g, f.b), f.a); }
                     if (y < 2 || y > N - 3) c = Color.Lerp(c, Art.GoldC, .8f); c.a = 1; px[(s * N + y) * N + x] = c;
                 }
         }
@@ -59,15 +61,15 @@ public class SlotMachine : Seat
     public static void Build(Transform stat, Transform dyn, Vector3 at, float yaw, int theme, int number)
     {
         Transform s = Kit.Node(stat, at, "slot", new Vector3(0, yaw, 0)).transform, d = Kit.Node(dyn, at, "slot", new Vector3(0, yaw, 0)).transform; var m = d.gameObject.AddComponent<SlotMachine>(); m.theme = theme;
-        m.tr = d; All.Add(m); Color glow = theme == 0 ? Kit.Hex("ffb02e") : Kit.Hex("ff5fc0"); Kit.Model("Models/fun/slot" + theme, s, Vector3.zero); m.arm = Kit.Model("Models/fun/lever", d, new Vector3(-.43f, .99f, .17f)).transform; Kit.Model("Models/fun/stool", s, new Vector3(0, 0, .82f));
-        Art.Text(s, new Vector3(0, 2.17f, .118f), theme == 0 ? "TURBO SETE" : "GAROTAS DA SORTE", theme == 0 ? .1f : .062f, Kit.Hex("ffe9a8")); Art.Text(s, new Vector3(.3f, .16f, .335f), "Nº " + number, .03f, Art.GoldC); m.screen = Art.Text(d, new Vector3(0, 1.8f, .147f), "", .034f, Kit.Hex("ffe27a")); m.screen.transform.localEulerAngles = new Vector3(-7, 180, 0);
+        m.tr = d; All.Add(m); Color glow = Kit.Hex(glows[theme]); var cab = Kit.Model("Models/fun/slot" + (theme == 1 ? 1 : 0), s, Vector3.zero); if (theme > 1) foreach (var r in cab.GetComponentsInChildren<MeshRenderer>()) { var ms = r.sharedMaterials; for (int i = 0; i < ms.Length; i++) if (ms[i].name.Contains("b3202f")) ms[i] = Kit.Mat(Kit.Hex(paint[theme]), .78f, .25f, null, .03f); else if (ms[i].name.Contains("C=ffb02e")) ms[i] = Kit.Glow(glow, 1.6f); r.sharedMaterials = ms; } m.arm = Kit.Model("Models/fun/lever", d, new Vector3(-.43f, .99f, .17f)).transform; Kit.Model("Models/fun/stool", s, new Vector3(0, 0, .82f));
+        Art.Text(s, new Vector3(0, 2.17f, .118f), names[theme], theme == 0 ? .1f : theme == 1 ? .062f : .072f, Kit.Hex("ffe9a8")); Art.Text(s, new Vector3(.3f, .16f, .335f), "Nº " + number, .03f, Art.GoldC); m.screen = Art.Text(d, new Vector3(0, 1.8f, .147f), "", .034f, Kit.Hex("ffe27a")); m.screen.transform.localEulerAngles = new Vector3(-7, 180, 0);
         for (int i = 0; i < 8; i++) Art.Text(s, new Vector3(-.03f, .585f - i * .042f, .2935f + i * .0004f), payText[i], .023f, i == 0 ? Kit.Hex("ffd84d") : Color.white).anchor = TextAnchor.MiddleLeft; Art.Text(s, new Vector3(0, .252f, .297f), "par de baixo 2x  •  outros pares 1x", .017f, Kit.Hex("ffc4de"));
         for (int i = 0; i < 3; i++) { var bt = Kit.Node(d, new Vector3(.2f - i * (i == 2 ? .185f : .14f), .905f, .262f), "btn" + i, new Vector3(23, 0, 0)).transform; float w = i == 2 ? .19f : .1f; Kit.Box(bt, Vector3.zero, new Vector3(w, .026f, .085f), Kit.Mat(i == 2 ? Kit.Hex("ff3b6b") : Kit.Hex("ffd35a"), .7f, 0, (i == 2 ? Kit.Hex("ff3b6b") : Kit.Hex("ffb52e")) * .55f, 0), false); Kit.Text(bt, new Vector3(0, .0145f, 0), i == 0 ? "-" : i == 1 ? "+" : "GIRAR", i == 2 ? .042f : .06f, i == 2 ? Color.white : Kit.Hex("5a2a10"), new Vector3(90, 180, 0)); m.btn[i] = bt; }
         m.lineM = Kit.NewMat(Color.black, .3f, 0, glow * 1.6f, 0); foreach (float y in new[] { 1.19f, 1.37f }) Kit.Box(d, new Vector3(0, y, .139f), new Vector3(.58f, .006f, .004f), m.lineM, false);
         // reels: gently curved, showing 3 of the 8 cells
         if (!reelMesh) { var b = new Art.MB(); for (int i = 0; i < 8; i++) { float a0 = (i / 8f - .5f), a1 = ((i + 1) / 8f - .5f); Vector3 l0 = new Vector3(.09f, a0 * .48f, -a0 * a0 * .06f), l1 = new Vector3(.09f, a1 * .48f, -a1 * a1 * .06f), rr = new Vector3(-.18f, 0, 0); float v0 = i / 8f * .375f, v1 = (i + 1) / 8f * .375f; b.Tri(l0, new Vector2(0, v0), l1, new Vector2(0, v1), l1 + rr, new Vector2(1, v1)); b.Tri(l0, new Vector2(0, v0), l1 + rr, new Vector2(1, v1), l0 + rr, new Vector2(1, v0)); } reelMesh = b.Build(); reelMesh.RecalculateNormals(); }
         var tex = Strip(theme); var pi = new Art.MB(); for (int i = 0; i < 8; i++) { float y = .585f - i * .042f, z = .2925f; for (int k = 0; k < 3; k++) { float x0 = .235f - k * .042f, x1 = x0 - .038f; Vector2 a = new Vector2(0, i / 8f), c2 = new Vector2(1, (i + 1) / 8f); pi.Tri(new Vector3(x0, y - .019f, z), a, new Vector3(x0, y + .019f, z), new Vector2(0, c2.y), new Vector3(x1, y + .019f, z), c2); pi.Tri(new Vector3(x0, y - .019f, z), a, new Vector3(x1, y + .019f, z), c2, new Vector3(x1, y - .019f, z), new Vector2(1, a.y)); } } var pm = pi.Build(); pm.RecalculateNormals(); Kit.MeshObj(s, pm, Kit.TexMat(tex, .3f, null, new Color(.7f, .7f, .7f), Color.white * .45f), Vector3.zero); for (int i = 0; i < 3; i++) { m.pos[i] = (number * 3 + i * 5) % 8; m.mat[i] = Kit.TexMat(tex, .4f, new Vector2(1, 1), new Color(.6f, .6f, .6f), Color.white * .62f); Kit.MeshObj(d, reelMesh, m.mat[i], new Vector3(.19f - i * .19f, 1.28f, .134f)); m.Apply(i); }
-        Art.Hit(d, new Vector3(0, 1.1f, 0), new Vector3(.8f, 2.2f, .68f), () => "[E] Jogar no caça-níquel " + (theme == 0 ? "Turbo Sete" : "Garotas da Sorte"), _ => { Strip(theme); m.Sit(); }); m.Show();
+        Art.Hit(d, new Vector3(0, 1.1f, 0), new Vector3(.8f, 2.2f, .68f), () => "[E] Jogar no caça-níquel " + nice[theme], _ => { Strip(theme); m.Sit(); }); m.Show();
     }
     void Apply(int i) { mat[i].mainTextureOffset = new Vector2(0, Mathf.Repeat((pos[i] - 1) / 8, 1)); }
 
@@ -116,7 +118,7 @@ public class SlotMachine : Seat
     {
         if (!near) near = Near.On(gameObject, tr.position, 16); if (leverT >= 0) { leverT += Time.deltaTime; float k = leverT < .18f ? leverT / .18f : 1 - (leverT - .18f) / .45f; if (leverT > .63f) { leverT = -1; k = 0; } arm.localEulerAngles = new Vector3(Mathf.SmoothStep(0, 1, k) * 72, 0, 0); }
         for (int i = 0; i < 3; i++) if (push[i] > 0) { push[i] = Mathf.Max(0, push[i] - Time.deltaTime * 5); var p = btn[i].localPosition; p.y = .905f - push[i] * .012f; btn[i].localPosition = p; }
-        if (flash > 0) { flash -= Time.deltaTime; lineM.SetColor("_Emission", Mathf.Repeat(flash * 6, 1) < .5f ? Color.white * 2.5f : Kit.Hex("ffd84d") * 1.5f); if (flash <= 0) lineM.SetColor("_Emission", (theme == 0 ? Kit.Hex("ffb02e") : Kit.Hex("ff5fc0")) * 1.6f); }
+        if (flash > 0) { flash -= Time.deltaTime; lineM.SetColor("_Emission", Mathf.Repeat(flash * 6, 1) < .5f ? Color.white * 2.5f : Kit.Hex("ffd84d") * 1.5f); if (flash <= 0) lineM.SetColor("_Emission", Kit.Hex(glows[theme]) * 1.6f); }
     }
     void Bet(int d) { if (t >= 0 && !demo) return; push[d < 0 ? 0 : 1] = 1; betIx = Mathf.Clamp(betIx + d, 0, 7); Sfx.Play("tick"); msg = "Boa sorte!"; Show(); }
     void Pull(bool l) { if (t >= 0 && !demo) return; if (l) { leverT = 0; Sfx.Play("clunk", .5f); } else push[2] = 1; Spin(); }

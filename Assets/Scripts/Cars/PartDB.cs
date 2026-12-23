@@ -20,16 +20,18 @@ public class SlotDef
 public class EngineSpec
 {
     public string id, title, arch, cam, oil, fuel; public int n; public bool efi, water; public float disp, hp, torque, redline, oilCap, coolCap, ign, mix, pf; public int[] firing; public List<SlotDef> slots;
-    public float Len { get { return arch == "B" ? .36f : n * .1f + .08f; } }
+    public float Len { get { return arch == "B" ? .36f : arch == "V" ? .5f : arch == "F" ? .42f : n * .1f + .08f; } }
 }
 public enum Kind { Car, Van, Moto }
 public class CarDef
 { public Kind kind = Kind.Car;
-    public string id, name, year, engine, drive, body, blurb; public int price; public float len, wid, hgt, wb, mass, gr, wr = .29f, ax, top, flake = .25f, rake = 26; public Color color, color2 = new Color(.93f, .91f, .85f); public bool rear, trans;
+    public string id, name, year, engine, drive, body, blurb; public int price; public float len, wid, hgt, wb, mass, gr, wr = .29f, ax, top, flake = .25f, rake = 26, wing, eyeY; /* wing: 1 = the model already has a big rear wing */ public Color color, color2 = new Color(.93f, .91f, .85f); public bool rear, trans;
     public float[] prof; // see CarBody
+    /// Own gear ratios (up to 6 gears), null = Car.Ratios.
+    public float[] ratios; public float[] Ratios { get { return ratios ?? Car.Ratios; } }
 }
 
-public static class PartDB
+public static partial class PartDB
 {
     public static readonly Dictionary<string, Family> Fam = new Dictionary<string, Family>();
     public static readonly Dictionary<string, PartDef> Parts = new Dictionary<string, PartDef>();
@@ -129,9 +131,9 @@ public static class PartDB
         E(new EngineSpec { id = "m250", title = "Trail 250 (XT)", arch = "S", cam = "chain", n = 1, disp = .25f, hp = 21, torque = 23, redline = 8500, oil = "20W50", oilCap = 1.4f, fuel = "gasolina", ign = 12, mix = 2.25f, firing = new[] { 1 }, pf = .8f });
         E(new EngineSpec { id = "m400", title = "Bicilíndrica 400 (CB)", arch = "S", cam = "chain", n = 2, disp = .4f, hp = 42, torque = 35, redline = 9500, oil = "20W50", oilCap = 2.6f, fuel = "gasolina", ign = 14, mix = 2.25f, firing = new[] { 1, 2 }, pf = 1f });
         E(new EngineSpec { id = "m600", title = "Quatro em linha 600 (esportiva)", arch = "S", cam = "chain", n = 4, disp = .6f, hp = 98, torque = 64, redline = 12500, oil = "5W30", oilCap = 3.4f, fuel = "gasolina", ign = 16, mix = 2.5f, firing = new[] { 1, 2, 4, 3 }, pf = 2f });
-        BuildParts(); BuildCars();
+        ExtraEngines(); BuildParts(); BuildCars();
     }
-    static void E(EngineSpec s) { s.slots = s.arch == "B" ? Boxer(s) : s.arch == "S" ? Small(s) : Inline(s); Engines[s.id] = s; }
+    static void E(EngineSpec s) { s.slots = s.arch == "B" ? Boxer(s) : s.arch == "V" ? Vee(s) : s.arch == "F" ? Flat(s) : s.arch == "S" ? Small(s) : Inline(s); Engines[s.id] = s; }
     static SlotDef S(EngineSpec e, string id, string fam, Vector3 p, float nm, int bolts, string needs = "", string cover = "", string want = null)
     { return new SlotDef { id = id, fam = fam, cls = Cls(fam, e), pos = p, nm = nm, bolts = bolts, needs = Sp(needs), cover = Sp(cover), want = want }; }
     static string[] Sp(string s) { return s == "" ? new string[0] : s.Split(' '); }
@@ -252,7 +254,7 @@ public static class PartDB
         }
     }
     public static string CarCls(string fam, string eng) { bool mt = Engines[eng].arch == "S"; if (mt) return Uni.Contains(fam) || fam == "exhaust" ? "moto" : "uni"; return fam == "radiator" || fam == "hoses" || fam == "exhaust" || fam == "ecu" ? eng : "uni"; }
-    static string Short(string e) { switch (e) { case "ap": return "AP"; case "vw": return "Boxer"; case "gm4": return "GM 1.6"; case "gm6": return "GM 4100"; case "fire": return "Fiat 1.0"; case "b6": return "B6"; case "s50": return "S50"; case "gmf1": return "GM 1.0"; case "fiasa": return "Fiasa 1.5"; case "gmf2": return "GM 2.0"; case "cht": return "CHT"; case "d16": return "D16"; case "m100": return "Biz 100"; case "m125": return "CG 125"; case "m250": return "XT 250"; case "m400": return "CB 400"; case "m600": return "600 4c"; default: return "2JZ"; } }
+    static string Short(string e) { switch (e) { case "ap": return "AP"; case "vw": return "Boxer"; case "gm4": return "GM 1.6"; case "gm6": return "GM 4100"; case "fire": return "Fiat 1.0"; case "b6": return "B6"; case "s50": return "S50"; case "gmf1": return "GM 1.0"; case "fiasa": return "Fiasa 1.5"; case "gmf2": return "GM 2.0"; case "cht": return "CHT"; case "d16": return "D16"; case "m100": return "Biz 100"; case "m125": return "CG 125"; case "m250": return "XT 250"; case "m400": return "CB 400"; case "m600": return "600 4c"; case "v302": return "302 V8"; case "v318": return "318 V8"; case "ls1": return "LS1 V8"; case "xk": return "XK 4.2"; case "f27": return "2.7 flat-6"; case "f40": return "4.0 flat-6"; case "rb26": return "RB26"; case "s58": return "S58"; default: return "2JZ"; } }
     static void Add(string fam, string cls, string tag, string suffix, float q, string note, string v = "", float pf = 1, int n = 4)
     {
         string id = fam + "." + cls + (tag != null ? "." + tag : "") + (v != "" ? "." + v : ""); if (Parts.ContainsKey(id)) return; var f = Fam[fam];
@@ -270,10 +272,11 @@ public static class PartDB
             M("shocksF", "shocksF", new Vector3(0, r, hf), 30, 4, "", "wheelFL"); M("shocksR", "shocksR", new Vector3(0, r + .20f, -hf + .10f), 35, 4, "", ""); M("brakesF", "brakesF", new Vector3(-.075f, r, hf), 25, 2, "", ""); M("brakesR", "brakesR", new Vector3(.07f, r, -hf), 25, 2, "", "wheelRL"); M("chain", "chain", new Vector3(-.10f, r, -hf), 45, 4, "wheelRL", ""); M("wheelFL", "wheel", Vector3.zero, 60, 1, "", "brakesF"); M("wheelRL", "wheel", Vector3.zero, 80, 1, "", "chain"); return L;
         }
         System.Action<string, string, Vector3, float, int, string, string> A = (id, fam, p, nm, b, needs, cover) => L.Add(new SlotDef { id = id, fam = fam, cls = CarCls(fam, e.id), pos = p, nm = nm, bolts = b, needs = Sp(needs), cover = Sp(cover) });
-        if (e.water) { A("radiator", "radiator", new Vector3(0, .52f, fz), 10, 4, "", "fan"); A("hoses", "hoses", new Vector3(-.12f, .66f, fz - .1f), 5, 4, "radiator", ""); A("fan", "fan", new Vector3(.05f, .52f, fz - .07f), 10, 4, "radiator", ""); }
+        bool low = c.id == "miata" || c.id == "supra" || c.id == "rx7" || c.id == "etype" || c.id == "gt3"; float ry = low ? .435f : .52f, rz = low ? fz - .34f : fz; /* low noses: the radiator stands further back and lower, under the bonnet */
+        if (e.water) { A("radiator", "radiator", new Vector3(0, ry, rz), 10, 4, "", "fan"); A("hoses", "hoses", new Vector3(-.12f, ry + .14f, rz - .1f), 5, 4, "radiator", ""); A("fan", "fan", new Vector3(.05f, ry, rz - .07f), 10, 4, "radiator", ""); }
         if (e.efi) { A("ecu", "ecu", new Vector3(.3f, .8f, fire), 10, 2, "", ""); A("fuelpump", "fuelpump", new Vector3(.35f, .25f, -c.wb / 2 + .25f + ax), 10, 2, "fueltank", ""); L[L.Count - 1].cls = e.id; if (!Parts.ContainsKey("fuelpump." + e.id)) { Add("fuelpump", e.id, null, " elétrica " + Short(e.id), 1, "Bomba elétrica.", "", e.pf); Add("fuelpump", e.id, null, " elétrica " + Short(e.id) + " paralela", .55f, "Bomba elétrica paralela.", "eco", e.pf); } }
-        else A("coil", "coil", c.rear ? new Vector3(-.36f, .78f, -c.wb / 2 - .12f + ax) : new Vector3(.42f, .8f, fire), 10, 2, "", "");
-        A("battery", "battery", c.rear ? new Vector3(-.45f, .62f, -c.wb / 2 + .16f + ax) : new Vector3(-w + .26f, .68f, fire + .12f), 10, 2, "", "");
+        else A("coil", "coil", c.rear ? new Vector3(-.36f, .78f, -c.wb / 2 - .12f + ax) : c.id == "etype" ? new Vector3(.36f, .66f, fire) : new Vector3(.42f, .8f, fire), 10, 2, "", "");
+        A("battery", "battery", c.rear ? new Vector3(-.45f, .62f, -c.wb / 2 + .16f + ax) : c.id == "etype" ? new Vector3(-.42f, .52f, fire + .02f) : new Vector3(-w + .26f, .68f, fire + .12f), 10, 2, "", "");
         A("fueltank", "fueltank", new Vector3(0, .34f, c.rear ? c.wb / 2 + .22f + ax : -c.len / 2 + .5f), 25, 4, "", "");
         A("fuelline", "fuelline", c.rear ? new Vector3(-.3f, .5f, -c.wb / 2 - .05f + ax) : new Vector3(.32f, .62f, fire + .14f), 5, 2, "fueltank", "");
         A("exhaust", "exhaust", new Vector3(.18f, .2f, c.rear ? -c.len / 2 + .12f : -c.wb * .28f), 25, 3, "", "");
@@ -283,7 +286,7 @@ public static class PartDB
         return L;
     }
     static CarDef C(string id, string name, string year, string eng, string drive, string body, int price, float len, float wid, float hgt, float wb, float mass, float gr, string col, string blurb, params float[] prof)
-    { var c = new CarDef { id = id, name = name, year = year, engine = eng, drive = drive, body = body, price = price, len = len, wid = wid, hgt = hgt, wb = wb, mass = mass, gr = gr, color = Kit.Hex(col), blurb = blurb, rear = eng == "vw", trans = eng == "fire", prof = prof, kind = body == "van" ? Kind.Van : body == "moto" ? Kind.Moto : Kind.Car }; Cars.Add(c); return c; }
+    { var c = new CarDef { id = id, name = name, year = year, engine = eng, drive = drive, body = body, price = price, len = len, wid = wid, hgt = hgt, wb = wb, mass = mass, gr = gr, color = Kit.Hex(col), blurb = blurb, rear = Engines[eng].arch == "B" || Engines[eng].arch == "F", trans = eng == "fire", prof = prof, kind = body == "van" ? Kind.Van : body == "moto" ? Kind.Moto : Kind.Car }; Cars.Add(c); return c; }
     static void BuildCars()
     {
         // The bodies are made by Resources/Models/cars/src~/cars_def.py; sizes here must agree with it.
@@ -324,6 +327,15 @@ public static class PartDB
         C("xt", "Yamaha XT 250", "1990", "m250", "RWD", "moto", 9800, 2.12f, .82f, 1.18f, 1.40f, 128, 8.6f, "f2f2ee", "Buraco? Que buraco?", .92f, .16f, .875f, 1.13f, .32f, -.24f, .37f, .02f).wr = .335f;
         C("cb", "Honda CB 400", "1982", "m400", "RWD", "moto", 13500, 2.10f, .76f, 1.10f, 1.40f, 172, 7.6f, "7a1f24", "A primeira moto grande de muita gente. Ronco de respeito.", .84f, .18f, .795f, 1.05f, .34f, -.26f, .33f, -.02f).wr = .32f;
         C("ninja", "Esportiva 600", "1996", "m600", "RWD", "moto", 36000, 2.05f, .72f, 1.12f, 1.41f, 185, 7.2f, "2f9f4a", "Dobra o cotovelo, reza e vai.", .86f, .16f, .805f, .97f, .36f, -.30f, .38f, -.16f).wr = .305f;
+        // ---- v4: antigos de coleção e esportivos (carrocerias em src~/perf_def.py)
+        { var k = C("maverick", "Ford Maverick GT V8", "1974", "v302", "RWD", "coupe", 185000, 4.58f, 1.78f, 1.36f, 2.62f, 1270, 3.6f, "e8b41c", "Bebe por oito e anda por dez. O frentista conhece você pelo nome.", .835f, .92f, .965f, .955f, .845f, .59f, .02f, -.70f, -1.35f); k.wr = .325f; k.color2 = Kit.Hex("17171a"); }
+        { var k = C("charger", "Dodge Charger R/T", "1975", "v318", "RWD", "coupe", 260000, 4.96f, 1.81f, 1.38f, 2.82f, 1470, 3.5f, "5a1a6e", "Dodjão de respeito. Estacionar é esporte, acelerar é terapia.", .865f, .925f, .975f, .955f, .87f, .69f, .16f, -1.02f, -1.45f); k.wr = .33f; k.color2 = Kit.Hex("141416"); k.ax = -.02f; }
+        { var k = C("etype", "Jaguar E-Type 4.2", "1966", "xk", "RWD", "gt", 650000, 4.45f, 1.656f, 1.22f, 2.44f, 1240, 3.4f, "1f4a34", "O Enzo disse que era o carro mais bonito do mundo. Ninguém teve coragem de discordar.", .55f, .815f, .85f, .80f, .60f, .36f, -.06f, -.72f, -1.40f); k.wr = .325f; k.ax = .13f; k.eyeY = 1.02f; }
+        { var k = C("p911", "Porsche 911 Carrera RS", "1973", "f27", "RWD", "beetle", 640000, 4.10f, 1.652f, 1.32f, 2.27f, 960, 4.1f, "f4f2ea", "É um Fusca que fez faculdade, academia e um empréstimo.", .52f, .87f, .925f, .92f, .60f, .57f, .10f, -.46f, -1.10f); k.wr = .315f; k.ax = .02f; k.flake = .03f; }
+        { var k = C("r34", "Nissan Skyline GT-R R34", "2001", "rb26", "RWD", "coupe", 890000, 4.60f, 1.784f, 1.36f, 2.665f, 1560, 4.2f, "1f3f9a", "O Godzilla. Seu pôster de adolescente agora vaza óleo na sua garagem.", .745f, .935f, .98f, .985f, .905f, .67f, .04f, -.88f, -1.25f); k.wr = .33f; k.ax = .02f; k.wing = 1; k.ratios = new[] { 3.83f, 2.36f, 1.69f, 1.31f, 1f, .79f }; }
+        { var k = C("rx7", "Mazda RX-7 FD", "1999", "ls1", "RWD", "sport", 380000, 4.285f, 1.76f, 1.23f, 2.425f, 1310, 3.4f, "e8c81e", "O motor rotativo pediu demissão. Entrou um V8 no lugar. Não conte para o fã-clube.", .49f, .835f, .895f, .90f, .80f, .57f, -.04f, -.72f, -1.35f); k.wr = .32f; k.ax = -.03f; k.wing = 1; k.ratios = new[] { 2.66f, 1.78f, 1.30f, 1f, .80f, .63f }; }
+        { var k = C("gt3", "Porsche 911 GT3", "2022", "f40", "RWD", "sport", 900000, 4.573f, 1.852f, 1.279f, 2.457f, 1430, 4.3f, "3aa0d8", "Nove mil giros. A vizinha já sabe a que horas você sai para o trabalho.", .54f, .875f, .945f, .95f, .74f, .75f, .16f, -.42f, -1.30f); k.wr = .345f; k.ax = .045f; k.wing = 1; k.ratios = new[] { 3.75f, 2.38f, 1.72f, 1.34f, 1.08f, .88f }; }
+        { var k = C("m4", "BMW M4 G82", "2023", "s58", "RWD", "coupe", 720000, 4.794f, 1.888f, 1.393f, 2.857f, 1700, 3.6f, "6a8a1e", "A grade cresceu tanto que quase tem CEP próprio. Mas anda, viu?", .75f, .97f, 1.005f, 1.01f, .935f, .84f, .10f, -.80f, -1.50f); k.wr = .345f; k.ax = .02f; k.ratios = new[] { 4.11f, 2.32f, 1.54f, 1.18f, 1f, .85f }; }
         foreach (var c in Cars) CarSlots(c); // registers electric pumps
     }
     public static CarDef Car(string id) { return Cars.First(c => c.id == id); }

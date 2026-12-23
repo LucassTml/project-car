@@ -87,3 +87,27 @@ hana: Foi a rua que me consertou, Vovô.
 sad*: Eu achei que estava te deixando uma oficina. Você é que me devolveu uma casa.
 happy*: Bom. Chega de choro, que lágrima enferruja. Quem é o próximo cliente?
 = diary:fim, set:vo_home
+
+@vo_p1!
+happy: Hana. Senta aqui. Achei uma coisa no fundo da mala. Um cronômetro.
+hana: Ele está parado em quatro minutos e onze.
+n: É o meu tempo na Subida da Serra, em 89, até a última curva. Eu nunca cheguei no alto.
+sad: Eu disse a todo mundo que não me importava. Eu menti para todo mundo, inclusive para o Gol.
+? Então vamos terminar a corrida {+3}
+  love: "Vamos"? Eu estou velho, menina. ...Mas eu sei segurar um cronômetro.
+? Por que você parou? {+2}
+  n: Porque o outro carro tinha gente dentro. Tempo a gente recupera. Gente, não.
+-
+think: A Subida precisa de equipe. A família da Helena pagou a gasolina daquela vez. Ela tem uma loja de carro bonito no Centro. Comece por lá.
+
+@vo_fim2!
+nar: O cronômetro do Vovô está parado de novo. Desta vez, em três minutos e cinquenta e oito.
+love: Você chegou no alto.
+hana: A gente chegou.
+sad: Trinta e tantos anos, Hana. Eu achei que faltava velocidade. Faltava gente no carro.
+? Quer dar uma volta? {+3}
+  laugh: Só se eu dirigir. Só se você apertar o cinto. Só se o cachorro for junto.
+? Está chorando, Vovô? {+3}
+  shy: É etanol. Etanol no olho. Fecha essa lata.
+-
+happy: Fica com o cronômetro. E, menina: dá corda nele. Ele só anda se alguém der corda. É igual oficina.

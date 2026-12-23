@@ -50,7 +50,7 @@ public abstract class Seat : MonoBehaviour, IPanel
     public void Draw() { if (k < .6f) return; hints.Clear(); Overlay(); if (Money) { string m = Game.Brl(Game.I.money); float w = TextW(m, 30) + 54; PillAt(new Rect(1892 - w, 24, w, 54), m, 30, Ink, UI.Green); } DrawHints(); }
     protected virtual bool Money { get { return true; } }
     protected void Hint(string text, Action act = null, bool main = false) { hints.Add(new Pill { t = text, a = act, main = main }); }
-    protected static Vector2 ToUi(Vector3 world, out bool front) { var s = Game.I.player.cam.WorldToScreenPoint(world); front = s.z > 0; float u = Screen.height / 1080f; return new Vector2((s.x - (Screen.width - 1920 * u) / 2) / u, (Screen.height - s.y) / u); }
+    protected static Vector2 ToUi(Vector3 world, out bool front) { var s = Gfx.ToScreen(Game.I.player.cam, world); front = s.z > 0; float u = Screen.height / 1080f; return new Vector2((s.x - (Screen.width - 1920 * u) / 2) / u, (Screen.height - s.y) / u); }
     static GUIStyle pill; static readonly Dictionary<int, Texture2D> pillTex = new Dictionary<int, Texture2D>();
     public static readonly Color Ink = new Color(.10f, .04f, .12f, .80f);
     /// Small rounded label. Returns true when clicked.
@@ -100,5 +100,7 @@ public class Near : MonoBehaviour
 {
     public Vector3 centre; public float dist = 60; public GameObject[] objs = new GameObject[0]; public Behaviour[] comps = new Behaviour[0]; public Action<bool> changed; public bool Is { get; private set; } float t; bool first = true;
     public static Near On(GameObject host, Vector3 centre, float dist, params GameObject[] objs) { var n = host.AddComponent<Near>(); n.centre = centre; n.dist = dist; n.objs = objs; return n; }
+    /// Apply the state again (after somebody else switched the objects).
+    public void Again() { first = true; }
     void Update() { t -= Time.unscaledDeltaTime; if (t > 0 && !first) return; t = .3f; var p = Game.I && Game.I.player ? Game.I.player.cam.transform.position : Vector3.zero; float d = new Vector2(p.x - centre.x, p.z - centre.z).magnitude; bool n = d < dist + (Is ? 4 : 0); if (n == Is && !first) return; first = false; Is = n; foreach (var o in objs) if (o && o != gameObject) o.SetActive(n); foreach (var c in comps) if (c) c.enabled = n; if (changed != null) changed(n); }
 }

@@ -58,13 +58,13 @@ public static class Land
     static bool Chunk(int i, int j) { return i >= -12 && i <= -4 && j >= -7 && j <= 5 || i >= -3 && i <= -2 && j >= -7 && j <= -2 || i >= -4 && i <= -1 && j >= 3 && j <= 7; }
 
     // ---------- meshes ----------
-    static Material terra;
+    public static Material terra;
     public static void Build(Transform g)
     {
         Raster(); hgt = new float[NX * NZ]; for (int j = 0; j < NZ; j++) for (int i = 0; i < NX; i++) { float x = X0 + i * C, z = Z0 + j * C; if (Fine(x, z) || Fine(x - 1, z) || Fine(x, z - 1) || Fine(x - 1, z - 1)) hgt[j * NX + i] = Raw(x, z, j * NX + i); else hgt[j * NX + i] = Raw(x, z, -1); }
         // edges next to the coarse ground follow its straight 14 m lines
         for (int cj = -8; cj < 8; cj++) for (int ci = -12; ci < 0; ci++) { if (!Chunk(ci, cj)) continue; int i0 = (ci + 12) * CH, j0 = (cj + 8) * CH; if (!Chunk(ci - 1, cj)) Edge(i0, j0, 0, 1); if (!Chunk(ci + 1, cj)) Edge(i0 + CH, j0, 0, 1); if (!Chunk(ci, cj - 1)) Edge(i0, j0, 1, 0); if (!Chunk(ci, cj + 1)) Edge(i0, j0 + CH, 1, 0); }
-        terra = new Material(Kit.Sh("Terra")) { name = "terra" }; terra.mainTexture = Resources.Load<Texture2D>("Tex/leafy_grass_d"); terra.SetTexture("_BumpMap", Resources.Load<Texture2D>("Tex/leafy_grass_n")); terra.SetTexture("_Dirt", Resources.Load<Texture2D>("Tex/park_dirt_d")); terra.SetTexture("_DirtN", Resources.Load<Texture2D>("Tex/park_dirt_n"));
+        terra = new Material(Kit.Sh("Terra")) { name = "terra" }; terra.mainTexture = Resources.Load<Texture2D>("Tex/leafy_grass_d"); terra.SetTexture("_BumpMap", Resources.Load<Texture2D>("Tex/leafy_grass_n")); terra.SetTexture("_Dirt", Resources.Load<Texture2D>("Tex/park_dirt_d")); terra.SetTexture("_DirtN", Resources.Load<Texture2D>("Tex/park_dirt_n")); terra.SetTexture("_Sparse", Resources.Load<Texture2D>("Tex/sparse_grass_d")); terra.SetVector("_MaskR", new Vector4(GroundMask.X0, GroundMask.Z0, 1 / GroundMask.WX, 1 / GroundMask.WZ));
         for (int cj = -8; cj < 8; cj++) for (int ci = -12; ci < 0; ci++) if (Chunk(ci, cj)) Chunk_(g, (ci + 12) * CH, (cj + 8) * CH);
         Far(g); Water(g); Walls(g);
     }

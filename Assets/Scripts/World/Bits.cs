@@ -31,12 +31,17 @@ public static class Bits
             else { Blob(new Vector3(0, h * .68f, 0), new Vector3(2.3f, 1.9f, 2.3f), 10); for (int i = 0; i < 4; i++) { float a = i * 1.7f + k; Blob(new Vector3(Mathf.Cos(a) * 1.5f, h * R(.5f, .8f), Mathf.Sin(a) * 1.5f), Vector3.one * R(1.1f, 1.7f), 8); } } return b.Mesh();
         });
     }
-    static Material[] mata; static Material bark;
+    /// Leaf cards all over the crown, so that the woods look like leaves and not like balls.
+    static Mesh LeafMesh(int k)
+    {
+        return Get("folhas" + k, () => { var src = TreeMesh(k, false); var v = src.vertices; var n = src.normals; var c = src.colors32; var b = new MB(); var rn = new System.Random(k + 40); Func<float, float, float> R = (x, y) => x + (float)rn.NextDouble() * (y - x); for (int i = k % 4; i < v.Length; i += 4) { var d = n[i].normalized; if (d.y < -.55f) continue; float s = R(.42f, .72f) * (k >= 4 ? .8f : 1); var x = Vector3.Cross(d, new Vector3(R(-1, 1), R(-1, 1), R(-1, 1))).normalized * s; var y = (Vector3.Cross(x, d).normalized + d * R(.3f, .8f)).normalized * s; var o = v[i] + d * s * .18f; int q = b.v.Count; b.Quad(o - x - y, o + x - y, o + x + y, o - x + y, d); for (int e = 0; e < 4; e++) { b.n[q + e] = (d + Vector3.up * .35f).normalized; b.c.Add(c[i]); } } return b.Mesh(); });
+    }
+    static Material[] leaves; static Material[] mata; static Material bark;
     /// Cheap tree for the woods: k 0..3 round crowns, 4..5 araucária.
     public static void Wild(Transform p, Vector3 at, int k, float s, bool solid)
     {
         if (mata == null || !mata[0]) { mata = Array.ConvertAll(new[] { "4f8a34", "3f7a30", "6a9a3c", "35682f", "2f5f3a", "3a6b3e" }, c => { var m = Kit.TexMat(Kit.Tex("folhas", 128, 128, (u, v) => Color.white), .1f, null, Kit.Hex(c)); Town.Planar[m] = 1.3f; return m; }); bark = Kit.Mat(Kit.Hex("5b4836"), .1f); }
-        var e = new Vector3(0, Town.R(0, 360), 0); var z = new Vector3(s, s * Town.R(.85f, 1.15f), s); Kit.MeshObj(p, TreeMesh(k, false), mata[k], at, e, z, "mata"); var g = Kit.MeshObj(p, TreeMesh(k, true), bark, at, e, z, "tronco"); if (solid) { var c = g.AddComponent<BoxCollider>(); c.center = new Vector3(0, 1.5f, 0); c.size = new Vector3(.5f, 3, .5f); }
+        var e = new Vector3(0, Town.R(0, 360), 0); var z = new Vector3(s, s * Town.R(.85f, 1.15f), s); Kit.MeshObj(p, TreeMesh(k, false), mata[k], at, e, z, "mata"); if (leaves == null || !leaves[0]) leaves = Array.ConvertAll(new[] { "e8f0c8", "cfe6c0", "fff4c0", "bcd8b4", "a8c8b0", "b4d0b0" }, c => { var m = Kit.ModelMat("T=w_leaf_gen;cut=.35;wind=.35;s=.25;c=" + c); m.SetFloat("_Cull", 0); return m; }); Kit.MeshObj(p, LeafMesh(k), leaves[k], at, e, z, "folha"); var g = Kit.MeshObj(p, TreeMesh(k, true), bark, at, e, z, "tronco"); if (solid) { var c = g.AddComponent<BoxCollider>(); c.center = new Vector3(0, 1.5f, 0); c.size = new Vector3(.5f, 3, .5f); }
     }
 
     // ---------- street things ----------

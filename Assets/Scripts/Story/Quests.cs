@@ -72,6 +72,7 @@ public static class Quests
     public static Step Ring(string npc, string convo) { var s = new Step { text = Cast.Name(npc) + " vai ligar. [C] atende o celular.", convo = convo, start = () => Phone.Call(npc, convo) }; cur.steps.Add(s); return s; }
     public static Step On(string ev, string text, Func<float, bool> val = null, Func<Vector3?> at = null) { var s = new Step { text = text, on = ev, val = val, at = at }; cur.steps.Add(s); return s; }
     public static Step Go(string text, Vector3 p, float radius, Func<bool> also = null) { return S(text, () => Near(p, radius) && (also == null || also()), () => p + Vector3.up * 1.5f); }
-    public static Step Fix(string job, string text) { return S(text, () => Story.Has("job_" + job), () => Jobs.I.cur != null && Jobs.I.cur.story == job ? (Vector3?)(Jobs.BayPos + Vector3.up * 1.6f) : null, () => Campaign.Push(job)); }
+    public static Step Fix(string job, string text) { var st = S(text, () => Story.Has("job_" + job), () => Coach.Text(job, Who(job)) != null ? Coach.At : Jobs.I.cur != null && Jobs.I.cur.story == job ? (Vector3?)(Jobs.BayPos + Vector3.up * 1.6f) : null, () => Campaign.Push(job)); st.live = () => Coach.Text(job, Who(job)); return st; }
+    static string Who(string job) { var j = Campaign.Job(job); return j != null ? Cast.Name(j.girl) : ""; }
     public static bool Near(Vector3 p, float r) { var q = Game.I.player.transform.position; if (Game.I.player.Driving) q = Game.I.player.car.transform.position; return new Vector2(q.x - p.x, q.z - p.z).magnitude < r; }
 }

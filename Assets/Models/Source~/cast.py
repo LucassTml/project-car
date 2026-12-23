@@ -1,7 +1,7 @@
 """Everybody who lives in town. python cast.py [ids...]  -> out/   (then GirlBaker makes the prefabs)"""
 import sys,time
 from wear import *
-from hairdo import *
+from detail import *
 OUT=os.path.abspath(os.path.join(HERE,'..','..','..','GirlOut')); CAST={}
 def person(f): CAST[f.__name__]=f; return f
 SKIN=dict(pale='fdece4',fair='fbdfcd',warm='f5cfb3',tan='e3ae86',brown='b97b56',dark='85503a')
@@ -18,6 +18,7 @@ class Who:
         bl=('e86a5a' if s.dark else 'ff8f88',blush) if blush else None; s.fc=face(model,s.t,s.skin,eyes,brow,line,shape,makeup(bl,lips=lips,**mk),hl=hl,iris_style=style,**k); return s
     def add(s,name,bone='C_Head',pos=(0,0,0),rot=(0,0,0),scale=1,**c): s.acc+=acc(name,s.t,'J_Bip_'+bone,pos,rot,scale,{k.lstrip('_'):v for k,v in c.items()}); return s
     def locks(s,tex,name,fn,**k): L=Locks(s.t,tex,name,**k); fn(L); s.hair.append(L.part()); return s
+    def nocollar(s,j): s.over=[q for q in s.over if q is not getattr(j,'collar',None)]; return j
     def hat(s,line=.128,rx=.112,ry=.120,rz=.098):
         """press the hair under a hat"""
         h=s.t.pos['J_Bip_C_Head']; k=s.t.headr; c=np.array([0,line-.02,.0])
@@ -40,7 +41,10 @@ class Who:
             if hasattr(j,'collar'):
                 for q in s.over[:k]:
                     if q.name in('Tops_01','tank','tee','top'): hide(q,[j],.07,.032,1); push(q,lambda P,N:-.013*sstep(.045,.085,np.abs(P[:,0])))
-        s.over=[q for q in s.over if len(q.T)]; b=s.b if keepskin else hide(s.b,s.over); s.meta.update(m); mt=s.meta; hairshadow(next(p for p in s.fc if p.name=='face'),[h for h in s.hair if h.name!='scalp'] or [b],a=shadow if s.hair else 0); export(OUT,s.id,s.t,[b]+s.over+s.hair+s.acc,s.fc,s.h,size=mt.pop('size',2048),fsize=mt.pop('fsize',1024),meta=mt)
+        if s.id.split('_')[0] in EXTRA and '_' not in s.id: EXTRA[s.id](s)
+        for q in s.over: dress_up(q,s.t)
+        s.over=[q for q in s.over if len(q.T)]; late=getattr(s,'over_late',[]); b=s.b if keepskin else hide(s.b,s.over); s.meta.update(m); mt=s.meta; hairshadow(next(p for p in s.fc if p.name=='face'),[h for h in s.hair if h.name!='scalp'] or [b],a=shadow if s.hair else 0); export(OUT,s.id,s.t,[b]+s.over+late+s.hair+s.acc,s.fc,s.h,size=mt.pop('size',2048),fsize=mt.pop('fsize',1024),meta=mt)
+EXTRA={}
 YB=lambda s,b,o=0: Y(s.t,b,o)
 # =================================================================== main cast
 @person
@@ -53,9 +57,8 @@ def hana():
     ed=np.abs(x-(.075-.16*np.clip(y-Y(t,'C_Chest'),0,1)))<.0011; lay(bib,ed*(y<YB(s,'C_UpperChest',.0))*(y>YB(s,'C_Spine'))*fr*(np.sin(y*1500)>-.2),'fff0c8')
     lay(bib,(np.hypot(x-.060,y-YB(s,'C_UpperChest',-.012))<.0085)*fr,'f0c860',1,.3); star=np.array(Image.new('RGBA',(8,8)))
     decal(bib,text('H',220,'ffd860',outline='e8734a'),0,YB(s,'C_Chest',.018),.034); s.wear(bib); alpha(top,lambda P,N:P[...,1]>Y(t,'C_Spine',-.02)); push(ov,lambda P,N:-.012*sstep(YB(s,'C_Hips',-.05),YB(s,'C_Hips',.0),P[:,1]))
-    s.wear(boots(t,s.b,'c08a4c',.17,sole='5a3a28')); s.add('toolbelt','C_Hips',(0,.045,0),scale=1.07); s.add('goggles',pos=(0,.008,.004),rot=(-5,0,0),scale=1.05); s.add('bandana','C_Neck',(0,.0,0),scale=.98,d8402a='f0483a'); s.add('watch','L_Hand')
-    s.face('BF',('1466b8','46c8f4','c8fdff'),'b8486e',.6,('ff7a78',.35),'5a2436',dict(eye=1.13,eyew=1.07,jaw=.93,cheek=.035),mk=dict(smudge='55525c',freckles=.55),style='ring')
-    s.hair=hair('E',t,H('a83262','ee6ea2','ffa2c6','ffdbe8'),scale=1.075,tip=('ffd0a0',.72,1.05)); s.add('flower',pos=(-.098,.112,.062),rot=(0,-50,0),scale=1.15); s.done(ring=.6)
+    s.wear(boots(t,s.b,'c08a4c',.17,sole='5a3a28')); s.add('toolbelt','C_Hips',(0,.045,0),scale=1.07); s.add('bandana','C_Neck',(0,.0,0),scale=.98,d8402a='f0483a'); s.add('watch','L_Hand')
+    hanahead(s)
 @person
 def akemi():
     s=Who('akemi',1.70,'fair',rad={'spine':.95,'chest':.97},length={'upperleg':1.09,'lowerleg':1.1,'spine':1.02}); t=s.t; legs(s.b,t,'2c2438',sheer=.22)
@@ -209,6 +212,99 @@ def gearimg(c,size=256):
     im=Image.new('RGBA',(size*2,size*2)); d=ImageDraw.Draw(im); q=tuple(int(255*x) for x in hexc(c))+(255,); r=size
     for i in range(8): a=i/8*6.283; x,y=r+math.cos(a)*r*.78,r+math.sin(a)*r*.78; e=r*.17; pts=[(x+math.cos(a+k)*e*1.3,y+math.sin(a+k)*e*1.3) for k in(.78,2.36,3.93,5.5)]; d.polygon(pts,fill=q)
     d.ellipse((r*.24,r*.24,r*1.76,r*1.76),fill=q); d.ellipse((r*.62,r*.62,r*1.38,r*1.38),fill=(0,0,0,0)); return np.array(im.resize((size,size),Image.LANCZOS)).astype(F)/255
+# =================================================================== v4: eight new friends
+def gloves(s,col,fingerless=False,cuff=None,wrist=.012):
+    P,N,m=s.b.posmap(); x=np.abs(P[...,0]); h=abs(s.t.pos['J_Bip_L_Hand'][0]); k=x>h-wrist
+    if fingerless: k=k&(x<abs(s.t.pos['J_Bip_L_Middle1'][0])+.012)
+    if not hasattr(s.b,'sh'): s.b.sh=np.clip(lum(s.b.tex)/max(float(np.median(lum(s.b.tex)[m])),.1),.7,1.15)
+    lay(s.b,k*1.,col); 
+    if cuff: lay(s.b,band(x,h-wrist,h-wrist+.010),cuff)
+@person
+def helena():
+    s=Who('helena',1.72,'fair',rad={'spine':.94},length={'upperleg':1.10,'lowerleg':1.11,'spine':1.02}); t=s.t; legs(s.b,t,'33222a',sheer=.25); b=s.wear(blouse(t,'fff6ea',hem=YB(s,'C_Hips',.02))); k=s.wear(skirt(t,'6e2034')); P,N,m=k.posmap(); y0=P[...,1][m].min(); lay(k,band(P[...,1],y0+.012,y0+.017),'e0b868'); s.wear(tie(t,'8a2438')); 
+    c=s.wear(jacket(t,'c89a62',1.04,.062,hem=YB(s,'C_Hips',-.02),zipc='a87a48')); s.under(b); alpha(b,lambda P,N:~((N[...,1]>9))); a=wrap(t,s.b,[c,k],YB(s,'C_Hips',.0),YB(s,'L_LowerLeg',.06),318,42,.001,nu=56,nv=18,flare=.09); s.wear(fabric(a,'c89a62',.16)); s.wear(lapel(s,c,'a8763e',.062,.058,y0=YB(s,'C_Spine',.03)))
+    q,at=belt(s,YB(s,'C_Spine',-.005),.034,'5a3222',line='c89a62'); buckle(s,at(0),.034); [solidbox(s,at(d),(.017,.017,.004),'e0c070') for d in(-32,32)]; gloves(s,'5a3222',cuff='c89a62',wrist=.03); s.wear(boots(t,s.b,'5a2a22',.34,sole='2a1614',laces='5a2a22')); s.add('beret',pos=(.004,-.006,.006),rot=(-8,0,-7),scale=1.03,_5a2a34='7a2438',_401c24='54182a'); s.add('drops',e84a6a='2aa07a'); s.add('flower','C_UpperChest',(-.075,.012,.098),scale=1.1,ff9ac0='e0b868')
+    s.face('Shino',('2a6a4a','6ad098','e8ffd0'),'6a2a18',.26,('c83a50',.8),'36140e',dict(tilt=.12,jaw=.93,eye=1.03,eyew=1.07),hl='soft',mk=dict(shadow=('c88a60',.45),mole=(.030,-.052))); hc=H('4a1612','8a3220','c05a34','f0a070'); tx=strandtex(hc,21,tip=('e88a50',.6,1.05)); s.hair=[scalp(t,hc)]; s.locks(tx,'w',lambda L:(cover(L,.33,58,.044,.050,face=44,vol=.016,wave=(.015,2.1),layers=2),sidelocks(L,.20,.026,54,2,wave=(.011,2.))),stiff=.35,grav=.08); s.hair+=bangs('G',t,hc,sc=1.03); s.hat(.150,.116,.124,.090); s.done(ring=.55)
+@person
+def rin():
+    s=Who('rin',1.67,'pale',length={'upperleg':1.09,'lowerleg':1.09}); t=s.t; te=s.wear(shell(s.b,t,.005,lambda P,N:(P[...,1]>Y(t,'C_Hips',-.02))&(P[...,1]<Y(t,'C_Neck',-.02))&(np.abs(P[...,0])<.16),1024,'top')); P,N,m=te.posmap(); te.sh=.86+.28*fbm(P*[26,16,26],2); te.tex[...,:3]=np.clip(hexc('e8e8ee')*te.sh[...,None],0,1); decal(te,text('180 SX',200,'d8202c'),0,YB(s,'C_Chest',.05),.10)
+    j=s.wear(jacket(t,'1c1c24',1.02,.052,hem=YB(s,'C_Hips',.015),rib_='d8202c',zipc='c8ccd4')); P,N,m=j.posmap(); x=np.abs(P[...,0]); ux=abs(t.pos['J_Bip_L_UpperArm'][0]); y=P[...,1]; lay(j,band(x,ux+.03,ux+.075),'d8202c'); lay(j,band(x,ux+.083,ux+.092),'f4f4f8'); lay(j,(y>YB(s,'C_UpperChest',.035))*(x<ux+.01),'d8202c'); lay(j,band(y,YB(s,'C_UpperChest',.022),YB(s,'C_UpperChest',.031))*(x<ux),'f4f4f8'); decal(j,text('RIN',240,'f4f4f8',outline='d8202c'),0,YB(s,'C_UpperChest',-.01),.13,'back'); decal(j,text('DRIFT QUEEN',140,'f4f4f8'),0,YB(s,'C_Chest',.02),.19,'back'); decal(j,text('27',240,'f4f4f8'),.088,YB(s,'C_UpperChest',-.02),.034)
+    p=s.wear(trousers(t,'24242e',widen=.96)); P,N,m=p.posmap(); ky=YB(s,'L_LowerLeg'); lay(p,(np.abs(P[...,2])<.020)*(N[...,0]*np.sign(P[...,0])>.35),'d8202c'); lay(p,band(P[...,1],ky-.05,ky+.06)*(N[...,2]>.1),'3a3a48'); [lay(p,band(P[...,1],ky-.03+i*.022,ky-.026+i*.022)*(N[...,2]>.1),'14141a') for i in range(4)]; p.gloss=.22; j.gloss=.18; s.tuck(p,YB(s,'L_Foot',.105)); s.wear(boots(t,s.b,'1c1c22',.24,sole='d8202c',laces='d8202c'))
+    q,at=belt(s,YB(s,'C_Hips',.035),.026,'3a3a44',tilt=6,line='d8202c'); buckle(s,at(0),.026,'d0d4dc'); q,at=leg(s,'R',.42,.026,'3a3a44',line='d8202c'); buckle(s,at(20),.026,'d0d4dc'); pouch(s,at(70),(.055,.075,.026),'2a2a34',pin='d8202c'); q,at=leg(s,'R',.62,.018,'3a3a44'); buckle(s,at(20),.018,'d0d4dc'); choker(s,'1a1a20',.013); gloves(s,'24242c',True,'d8202c'); s.add('studs'); s.add('pendant','C_UpperChest',(0,.015,.012))
+    s.face('F',('7a0c20','f0455a','ffc0a8'),'1a1420',.14,('c84a60',.55),'120c14',dict(tilt=.20,jaw=.92,eye=.99,eyew=1.07),hl='sharp',style='cat',mk=dict(shadow=('b04a5a',.4),mole=(-.0365,-.022)),clean=True); hc=H('100e16','22202c','3c3a4c','8a88a8'); tx=strandtex(hc,22,tip=('d81e34',.60,1.0)); tr=strandtex(H('5a0814','b01828','f03c48','ff9a90'),23); s.hair=[scalp(t,hc)]
+    s.locks(tx,'c',lambda L:(cover(L,.12,50,.036,.040,face=48,vol=.016,seed=16),short(L,.055,70,.026,lift=.020,face=60,el0=20)),stiff=.6,grav=.05); s.locks(tr,'r',lambda L:(sidelocks(L,.19,.030,50,2),fringe(L,'side',4,.026,.080,9,.024,20),tail(L,(0,.03,-.105),.20,7,.022,.030,(0,-.3,-1),up=.0)),stiff=.5,grav=.05); s.hair+=bangs('HF',t,hc,sc=1.03); s.done(ring=.6)
+@person
+def mel():
+    s=Who('mel',1.54,'warm',length={'upperleg':1.02,'lowerleg':1.02}); t=s.t; top=s.wear(sweater(t,'f8f4e8',True,widen=1.02)); P,N,m=top.posmap(); hx=np.abs(P[...,0][m]).max(); hy=P[...,1][m].min(); ux=abs(t.pos['J_Bip_L_UpperArm'][0]); lay(top,sstep(hx-.05,hx-.048,np.abs(P[...,0])),'18b8a8'); lay(top,band(P[...,1],hy-.01,hy+.035),'18b8a8'); lay(top,band(np.abs(P[...,0]),ux+.03,ux+.062),'ff8a1e'); lay(top,band(np.abs(P[...,0]),ux+.07,ux+.078),'18b8a8'); decal(top,turboimg('ff8a1e','18b8a8'),0,YB(s,'C_Chest',.022),.115); decal(top,text('MAIS BOOST!',150,'ff8a1e',outline='ffffff'),0,YB(s,'C_UpperChest',-.03),.18,'back')
+    legs(s.b,t,'2a2a38'); P,N,m=s.b.posmap(); s.b.sh=np.ones(s.b.tex.shape[:2],F); lay(s.b,(np.abs(((P[...,1]-P[...,0]*.0)/.05)%1-.5)<.10)*(P[...,1]<YB(s,'L_LowerLeg',.10))*(np.abs(P[...,0])<.3),'18b8a8'); sh=s.wear(shorts(s,'ff8a1e',.055,-.15)); s.wear(boots(t,s.b,'f0c040',.19,sole='2a2a34',laces='18b8a8')); s.add('toolbelt','C_Hips',(0,.03,0),scale=1.06,_6a4630='3a3a48',_8a5c38='18b8a8',_704626='128a80'); q,at=leg(s,'L',.52,.022,'3a3a48',line='ff8a1e'); buckle(s,at(-15),.022); pouch(s,at(-70),(.045,.06,.024),'18b8a8',pin='f0c040'); gloves(s,'ff8a1e',True,'fff4e0'); s.add('goggles',pos=(0,.012,.004),rot=(-6,0,0),scale=1.05,_9fe8ff='a8ffd8',d8a03a='c8ccd8',f0c060='e8ecf4',_3a2622='18b8a8',_4a2f28='2a2a34')
+    s.face('D',('b8480a','ffa42e','fff2a0'),'b84a18',.6,('ff7a68',.4),'5a2010',dict(eye=1.14,eyew=1.08,jaw=.96,cheek=.05),hl='big',style='flower',mk=dict(freckles=1.2,smudge='5a5258')); hc=H('9a3a10','e06a1c','ff9a3c','ffd898'); tx=strandtex(hc,24,tip=('ffd24a',.62,1.05)); s.hair=[scalp(t,hc)]
+    for sg in(-1,1): s.locks(tx,'t%d'%(sg+1),lambda L:(pulled(L,(sg*.105,.125,-.030),40,.030,.010),tail(L,(sg*.115,.130,-.034),.34,20,.036,.058,(sg*1.,.25,-.25),up=.045,curl=.020,wave=(.007,1.5)),ring(L,(sg*.112,.128,-.033),.024,(sg*1.,.25,-.25))),stiff=.4,grav=.07)
+    s.hair=halves(s.hair); s.hair+=bangs('E',t,hc,sc=1.05); s.done(ring=.6)
+def halves(hs):
+    """two pulled-back halves: each side keeps only its own strands"""
+    for i,p in enumerate(q for q in hs if q.name=='hair'):
+        lab=p.comps('P'); k=np.ones(lab.max()+1,bool); sg=-1 if i==0 else 1
+        for l in range(lab.max()+1): v=p.P[np.unique(p.T[lab==l])]; k[l]=v[:,0].mean()*sg>-.012
+        p.keep(k[lab])
+    return hs
+def turboimg(c1,c2,S_=256):
+    y,x=np.mgrid[0:S_,0:S_]/S_*2-1; r=np.hypot(x,y); a=np.arctan2(y,x); im=np.zeros((S_,S_,4),F); im[...,:3]=hexc(c1); im[...,3]=((r<.86)|((x>.0)&(x<.98)&(y<-.42)&(y>-.86)))*1.; im[...,:3]=np.where((r<.62)[...,None],hexc('fff8ea'),im[...,:3]); bl=(np.sin(a*9+r*7)>.0)&(r<.56)&(r>.16); im[...,:3]=np.where(bl[...,None],hexc(c2),im[...,:3]); im[...,:3]=np.where((r<.16)[...,None],hexc(c1),im[...,:3]); return blur(im,1.)
+@person
+def valentina():
+    s=Who('valentina',1.73,'warm',rad={'spine':.93,'chest':.97},length={'upperleg':1.12,'lowerleg':1.12,'spine':1.02}); t=s.t; b=s.wear(blouse(t,'20243a',hem=YB(s,'C_Hips',-.01),widen=.96,sleeve=.5)); p=s.wear(trousers(t,'20243a',widen=1.0,flare=.012)); P,N,m=p.posmap(); lay(p,(np.abs(P[...,2])<.008)*(N[...,0]*np.sign(P[...,0])>.35),'d8b060'); 
+    j=s.wear(jacket(t,'fbf8f4',1.0,.040,hem=YB(s,'C_Hips',-.055),strength=.7,zipc='e4ddd4')); s.nocollar(j); s.under(b); P,N,m=j.posmap(); hx=np.abs(P[...,0][m]).max(); lay(j,band(np.abs(P[...,0]),hx-.030,hx-.024),'d8b060'); s.wear(lapel(s,j,'20243a',.040,.062,y0=YB(s,'C_Spine',.055),edge='d8b060')); f=(P[...,2]>0)&m; [lay(j,(np.hypot(np.abs(P[...,0])-.060,P[...,1]-YB(s,'C_Spine',.03-.045*i))<.0075)*f,'d8b060',1,.3) for i in range(3)]; lay(j,(np.abs(np.abs(P[...,0])-.10)<.030)*band(P[...,1],YB(s,'C_Hips',.012),YB(s,'C_Hips',.017))*f,'c8bca8')
+    q,at=belt(s,YB(s,'C_Hips',.055),.022,'8a5a34',under=[p,b]); buckle(s,at(0),.024); s.wear(shoes(t,'20243a','d8b060',sneaker=False)); s.add('scarf','C_Neck',(0,-.008,.0),scale=.70,e8d8c0='d83a5a',dcc8ac='b02a48'); s.add('badge','C_UpperChest',(.0,-.02,.018),ff7ab0='d8b060'); s.add('watch','L_Hand',_24242a='d8b060'); s.add('drops',e84a6a='f0f4ff')
+    s.face('Shino',('1c4ab0','4ab0ff','d8f8ff'),'a87a3a',.30,('e0405c',.85),'3a2418',dict(tilt=.10,jaw=.94,eye=1.04,eyew=1.07),hl='sharp',style='ring',mk=dict(shadow=('d8a060',.5))); hc=H('9a6a2c','dcae54','f8dc8c','fff6d0'); tx=strandtex(hc,25); s.hair=[scalp(t,hc)]; s.locks(tx,'b',lambda L:(cover(L,.055,62,.040,.016,face=42,vol=.018,tipin=.030,part=-26,layers=2),sidelocks(L,.05,.030,52,2)),stiff=.7,grav=.03); s.hair+=bangs('D',t,hc,sc=1.05); s.done(ring=.7)
+@person
+def kaori():
+    s=Who('kaori',1.71,'pale',rad={'spine':.95},length={'upperleg':1.11,'lowerleg':1.11}); t=s.t; racing(s,'f8fafe','2a6ae0','16225a','01',t); top,pn=s.over[0],s.over[1]; P,N,m=top.posmap(); y=P[...,1]; x=np.abs(P[...,0]); lay(top,(y>YB(s,'C_UpperChest',.045))*(x<abs(t.pos['J_Bip_L_UpperArm'][0])+.02),'2a6ae0'); lay(top,band(y,YB(s,'C_UpperChest',.036),YB(s,'C_UpperChest',.043))*(x<.18),'e8c050'); gradient(pn,'2a6ae0',YB(s,'L_LowerLeg',.10),YB(s,'L_Foot',.05)); gradient(top,'dce8fc',YB(s,'C_Spine',.03),YB(s,'C_Hips',.0),amt=.6); top.gloss=pn.gloss=.20
+    s.tuck(pn,YB(s,'L_Foot',.10)); s.wear(boots(t,s.b,'f4f6fc',.22,sole='2a6ae0',laces='e8c050')); q,at=belt(s,YB(s,'C_Hips',.04),.034,'16225a',line='e8c050'); buckle(s,at(0),.034); q,at=arm(s,'L',.42,.030,'e8c050',line='16225a'); q,at=leg(s,'L',.40,.024,'16225a',line='e8c050'); buckle(s,at(-20),.024); gloves(s,'16225a',False,'e8c050',.03); choker(s,'16225a',.014)
+    a=wrap(t,s.b,[top,pn],YB(s,'C_Hips',.045),YB(s,'L_UpperLeg',-.30),300,60,.008,nu=44,nv=14,flare=.22,shape=lambda u,v:v>.30+.68*np.abs(u-.5)*1.5-.35); fabric(a,'2a6ae0',.16); gradient(a,'16225a',YB(s,'L_UpperLeg',-.10),YB(s,'L_UpperLeg',-.30)); s.wear(a)
+    s.face('Fumi' if False else 'Shino',('1a2a8a','5a9aff','e0f6ff'),'8a90a8',.16,('c85a78',.55),'22263e',dict(tilt=.19,jaw=.915,eye=1.0,eyew=1.07,chin=.002),hl='sharp',style='cross',mk=dict(shadow=('7a8ac8',.35))); hc=H('8a92b4','c4cce4','eef2fc','ffffff'); tx=strandtex(hc,26,tip=('5a8af0',.62,1.08)); s.hair=[scalp(t,hc)]; s.locks(tx,'l',lambda L:(cover(L,.50,60,.040,.045,face=46,vol=.014,layers=2,bones=4),sidelocks(L,.26,.024,58,2)),stiff=.35,grav=.08); s.hair+=bangs('HF',t,hc,tex=None,sc=1.03,tip=('8ab0f8',.75,1.1)); s.add('gear',pos=(-.098,.125,.050),rot=(-10,-58,0),scale=1.05,d8b050='e8c050'); s.done(ring=.65)
+@person
+def jade():
+    s=Who('jade',1.60,'tan',length={'upperleg':1.04,'lowerleg':1.03}); t=s.t; top=s.wear(sweater(t,'20222c',True,widen=1.16)); P,N,m=top.posmap(); x=np.abs(P[...,0]); hy=P[...,1][m].min(); ux=abs(t.pos['J_Bip_L_UpperArm'][0]); hx=x[m].max(); gradient(top,'3a2a7a',YB(s,'C_Chest',.0),hy-.02,amt=.9); lay(top,band(x,ux+.06,ux+.066),'40ffe0',1,0); lay(top,band(x,ux+.078,ux+.084),'ff4ac0',1,0); lay(top,sstep(hx-.05,hx-.048,x),'3a2a7a'); decal(top,eqimg(),0,YB(s,'C_Chest',.02),.15); decal(top,text('JADE',220,'40ffe0'),0,YB(s,'C_UpperChest',-.01),.15,'back'); decal(top,text('SOUND SYSTEM',120,'ff4ac0'),0,YB(s,'C_Chest',.035),.17,'back')
+    push(top,lambda P,N:.012*sstep(YB(s,'C_Spine'),YB(s,'C_Hips'),P[:,1])); legs(s.b,t,'1c1c26'); P,N,m=s.b.posmap(); s.b.sh=np.ones(s.b.tex.shape[:2],F); lay(s.b,(np.abs(P[...,2])<.010)*(N[...,0]*np.sign(P[...,0])>.3)*(P[...,1]<YB(s,'C_Hips'))*(x[:1,:1]*0+1 if False else 1)*(np.abs(P[...,0])<.3),'40ffe0',1,0); s.wear(shorts(s,'3a3c4a',.03,-.17,.012)); s.wear(shoes(t,'f4f4fa','40ffe0')); q,at=leg(s,'L',1.72,.040,'ff4ac0',line='ffffff'); s.add('djphones',scale=1.0); s.add('bracelets','L_Hand',ff6aa8='ff4ac0',_6ad8e0='40ffe0',ffd84a='b48aff'); choker(s,'20222c',.012); gloves(s,'20222c',True,'40ffe0')
+    s.face('HF',('0a6a70','30e0c8','e0ffe0'),'1a6a68',.45,('e85a78',.55),'0c2a30',dict(eye=1.09,eyew=1.08,jaw=.94,tilt=.05),hl='big',style='ring',mk=dict(shadow=('8a5ad8',.5))); hc=H('0a4a54','12908c','34d0c0','b0fff0'); tx=strandtex(hc,27,tip=('ff6ad0',.66,1.05)); s.hair=[scalp(t,hc)]; s.locks(tx,'m',lambda L:(cover(L,.15,52,.044,.045,face=46,vol=.020,wave=(.010,1.7),seed=26),sidelocks(L,.12,.026,54,2,wave=(.008,1.5))),stiff=.5,grav=.05); s.hair+=bangs('G',t,hc,sc=1.04); s.done(ring=.65)
+def eqimg(n=9,rows=7):
+    h=[3,5,7,4,6,7,5,3,2]; a=np.zeros((rows*24,n*24,4),F)
+    for i in range(n):
+        for j in range(h[i]): y=(rows-1-j)*24; a[y+4:y+21,i*24+3:i*24+21,:3]=mix(hexc('40ffe0'),hexc('ff4ac0'),j/6); a[y+4:y+21,i*24+3:i*24+21,3]=1
+    return a
+@person
+def zoe():
+    s=Who('zoe',1.62,'fair',length={'upperleg':1.04,'lowerleg':1.04}); t=s.t; den='5a6ad0'; top=s.wear(tee(t,'fff2d8',.27,widen=.9)); P,N,m=top.posmap(); lay(top,((P[...,1]/.020)%2<1),'ffc85a'); s.wear(rib(top,t,'ffc85a')); ov=s.wear(trousers(t,den,weave=.3,widen=1.06)); push(ov,lambda P,N:-.010*sstep(YB(s,'C_Hips',-.05),YB(s,'C_Hips',.0),P[:,1])); s.tuck(ov,YB(s,'L_Foot',.07))
+    bib=shell(top,t,.007,lambda P,N:((np.abs(P[...,0])<.080-.14*np.clip(P[...,1]-Y(t,'C_Chest'),0,1))&(P[...,1]<Y(t,'C_UpperChest',.006))&(P[...,2]>0)|(np.abs(np.abs(P[...,0])-.060)<.0115)&(P[...,1]>Y(t,'C_Chest'))|(P[...,1]<Y(t,'C_Spine',.0)))&(np.abs(P[...,0])<.17),1024,'bib'); P,N,m=bib.posmap(); bib.sh=.88+.24*fbm(P*[34,20,34],3); bib.tex[...,:3]=np.clip(hexc(den)*bib.sh[...,None],0,1); decal(bib,text('OBD',200,'ffc85a',outline='3a3a8a'),0,YB(s,'C_Chest',.02),.055); lay(bib,(np.hypot(np.abs(P[...,0])-.060,P[...,1]-YB(s,'C_UpperChest',-.012))<.0085)*(N[...,2]>0),'f0c860',1,.3); s.wear(bib); alpha(top,lambda P,N:P[...,1]>Y(t,'C_Spine',-.02))
+    j=s.wear(jacket(t,'ffffff',1.10,.090,hem=YB(s,'C_Hips',-.03),strength=.9,zipc='d8dcec')); s.nocollar(j); P,N,m=j.posmap(); decal(j,text('Dra. ZOE',140,'7a4ad0','comicbd.ttf'),.105,YB(s,'C_UpperChest',-.03),.052); decal(j,text('DOUTORA DO MOTOR',120,'7a4ad0'),0,YB(s,'C_UpperChest',-.01),.22,'back'); decal(j,gearimg('7a4ad0'),0,YB(s,'C_Chest',.0),.075,'back'); a=wrap(t,s.b,[j,ov],YB(s,'C_Hips',-.01),YB(s,'L_LowerLeg',.10),318,42,.001,nu=56,nv=16,flare=.07); s.wear(fabric(a,'ffffff',.13)); s.wear(lapel(s,j,'eef0fa',.090,.045,edge='b8bcd8'))
+    q,at=belt(s,YB(s,'C_Hips',.055),.026,'7a4ad0',under=[bib,ov]); solidbox(s,at(28),(.052,.085,.026),'2a2c3a','cloth',8,shift=(0,-.030)); solidbox(s,at(28),(.040,.042,.0285),'7affc0','glow',8,shift=(0,-.018)); [solidbox(s,at(28),(.008,.008,.0295),c,'cloth',4,shift=(dx,-.056)) for dx,c in((-.013,'ff5a7a'),(0,'ffc85a'),(.013,'5ab0ff'))]; pouch(s,at(-40),(.05,.06,.026),'7a4ad0'); s.wear(shoes(t,'7a4ad0','fff8f0')); s.add('stethoscope','C_UpperChest',(0,.012,.024),_2a2c34='ff7ab0'); s.add('glasses_round',c89a4a='7a4ad0',scale=1.05)
+    s.face('E',('4a1a90','a868ff','ffd8ff'),'5a2a80',.5,('f07a90',.45),'2a1440',dict(scale=1.05,jaw=.96,cheek=.03,eye=1.06),hl='big'); hc=H('32145a','6a30a8','a060e0','e0b8ff'); tx=strandtex(hc,28,tip=('ff9ae0',.7,1.1)); s.hair=[scalp(t,hc)]; s.locks(tx,'s',lambda L:(short(L,.085,170,.030,sweep=(.10,0,.05),lift=.020,el0=-20),sidelocks(L,.06,.022,62)),stiff=.7); s.hair+=bangs('HM',t,hc,sc=1.02); s.add('pencil',pos=(-.104,.093,.012),rot=(-12,6,0),scale=1.15); s.done(ring=.55)
+@person
+def clara():
+    s=Who('clara',1.68,'tan',rad={'upperarm':1.05},length={'upperleg':1.08,'lowerleg':1.08}); t=s.t; top=s.wear(tee(t,'fffaf0',.24,widen=.90)); s.wear(rib(top,t,'2ab0c8')); decal(top,sunimg('ffd04a','ff6a5a'),0,YB(s,'C_Chest',.035),.12); decal(top,text('SAL & GRAXA',150,'2ab0c8'),0,YB(s,'C_Chest',-.035),.13)
+    j=s.wear(jacket(t,'28a8c0',1.06,.080,hem=YB(s,'C_Hips',-.06),sleeve=.36,zipc='28a8c0',strength=.9)); floral(j,'fff4e0','ff8a6a','ffd86a',seed=5,n=150,r=.022); s.nocollar(j); p=s.wear(jeans(t,'7ab0dc',length=.60,widen=1.05,fade=.8)); P,N,m=p.posmap(); lay(p,band(P[...,1],p.cut,p.cut+.022),'cfe6f8'); lay(p,sstep(.62,.74,fbm(P*16,4))*.8,'dff0fc'); s.wear(shoes(t,'ff8a6a','fffaf0'))
+    q,at=belt(s,YB(s,'C_Hips',.045),.018,'c8a070',line='fff4e0'); solidbox(s,at(0),(.028,.024,.006),'e8d8c0'); q,at=leg(s,'R',1.86,.010,'ffd86a'); q,at=arm(s,'L',1.86,.012,'ff8a6a'); q,at=arm(s,'L',1.80,.008,'2ab0c8'); q,at=arm(s,'R',1.86,.016,'c8a070',line='fff4e0'); q,at=choker(s,'c8a070',.005); solidbox(s,at(0),(.014,.020,.007),'fffaf0','cloth',3); q,at=leg(s,'L',.40,.018,'8a6a4a',line='fff4e0'); pouch(s,at(-60),(.045,.055,.022),'c8a070',pin='2ab0c8'); s.add('sunglasses',pos=(0,.066,.012),rot=(-18,0,0),scale=1.10,_16161a='ff8a6a',_1c1c24='2a6a8a')
+    s.face('BF',('0a6a90','38c8e8','e8fff0'),'a87038',.55,('e8786a',.4),'4a2a18',dict(eye=1.06,jaw=.98,cheek=.03,tilt=.02),hl='big',mk=dict(freckles=1.5)); hc=H('8a5828','c8904a','f0c878','fff2cc'); tx=strandtex(hc,29,tip=('fff4c8',.35,1.),root=('6a4020',.35)); s.hair=[scalp(t,H('6a4020','946030','c08a48','e8c080'))]; s.locks(tx,'p',lambda L:(pulled(L,(0,.150,-.112)),tail(L,(0,.152,-.118),.36,20,.036,.056,(0,.25,-1),up=.045,curl=.012,wave=(.012,1.9)),ring(L,(0,.152,-.120),.022,(0,.25,-1)),sidelocks(L,.15,.018,60,2,wave=(.006,1.3))),stiff=.4,grav=.08); s.hair+=bangs('HF',t,hc,sc=1.02); s.done(ring=.55)
+def hanahead(s):
+    t=s.t
+    s.face('BF',('1466b8','46c8f4','c8fdff'),'b8486e',.6,('ff7a78',.35),'5a2436',dict(eye=1.13,eyew=1.07,jaw=.93,cheek=.035),mk=dict(smudge='55525c',freckles=.55),style='ring')
+    s.hair=hair('E',t,H('a83262','ee6ea2','ffa2c6','ffdbe8'),scale=1.075,tip=('ffd0a0',.72,1.05)); s.add('flower',pos=(-.098,.112,.062),rot=(0,-50,0),scale=1.15); s.done(ring=.6)
+def hanaw(id): return Who(id,1.58,'fair',length={'upperleg':1.03,'lowerleg':1.04})
+@person
+def hana_corrida():
+    s=hanaw('hana_corrida'); t=s.t; racing(s,'ff8fc0','fff6fa','c83a7a','08',t); top,pn=s.over[0],s.over[1]; gradient(pn,'fff6fa',YB(s,'L_LowerLeg',.02),YB(s,'L_Foot',.05)); top.gloss=pn.gloss=.2; s.tuck(pn,YB(s,'L_Foot',.09)); s.wear(boots(t,s.b,'fff6fa',.19,sole='c83a7a',laces='c83a7a')); q,at=belt(s,YB(s,'C_Hips',.04),.032,'5a2040',line='fff6fa'); buckle(s,at(0),.032); gloves(s,'5a2040',False,'fff6fa',.03); q,at=leg(s,'R',.45,.022,'5a2040',line='fff6fa'); pouch(s,at(60),(.045,.06,.022),'c83a7a'); choker(s,'5a2040',.013); hanahead(s)
+@person
+def hana_rosa():
+    s=hanaw('hana_rosa'); t=s.t; u=s.wear(uniform(t,'ffb0d0','ff6aa8',buttons='f0c860',collarc='ff6aa8')); p=s.wear(trousers(t,'ffb0d0',weave=.2,widen=1.10)); P,N,m=p.posmap(); lay(p,(np.abs(P[...,2])<.012)*(N[...,0]*np.sign(P[...,0])>.35),'ff6aa8'); decal(u,text('OFICINA KAWAII',130,'ff4a90'),0,YB(s,'C_UpperChest',-.01),.20,'back'); decal(u,gearimg('ffffff'),0,YB(s,'C_Chest',-.02),.09,'back'); s.tuck(p,YB(s,'L_Foot',.085)); s.wear(boots(t,s.b,'fff4e8',.17,sole='ff6aa8',laces='ff6aa8')); q,at=belt(s,YB(s,'C_Hips',.06),.030,'8a4a2a',line='fff0c8'); buckle(s,at(0),.030); pouch(s,at(50),(.055,.07,.028),'8a4a2a'); pouch(s,at(-50),(.05,.06,.026),'8a4a2a'); gloves(s,'fff4e8',True,'ff6aa8'); s.add('bandana','C_Neck',(0,.0,0),scale=.98,d8402a='ffffff'); hanahead(s)
+@person
+def hana_jaqueta():
+    s=hanaw('hana_jaqueta'); t=s.t; te=s.wear(shell(s.b,t,.005,lambda P,N:(P[...,1]>Y(t,'C_Hips',-.03))&(P[...,1]<Y(t,'C_Neck',-.03))&(np.abs(P[...,0])<.16),1024,'top')); te.sh=np.ones(te.tex.shape[:2],F); te.tex[...,:3]=hexc('fff4e8'); decal(te,text('VRUM!',200,'ff5a9a'),0,YB(s,'C_Chest',.04),.11)
+    j=s.wear(jacket(t,'3a4a9a',1.04,.045,hem=YB(s,'C_Hips',.0),rib_='ffd0e4',zipc='f0c860')); P,N,m=j.posmap(); x=np.abs(P[...,0]); lay(j,(x>abs(t.pos['J_Bip_L_UpperArm'][0])+.015)*(x<np.abs(P[...,0][m]).max()-.045),'fff4e8'); decal(j,text('HANA',240,'ff8fc0',outline='ffffff'),0,YB(s,'C_UpperChest',-.01),.17,'back'); decal(j,starimg('ffd860'),0,YB(s,'C_Chest',.0),.07,'back'); decal(j,text('H',240,'ffd860'),.082,YB(s,'C_UpperChest',-.02),.036); p=s.wear(jeans(t,'5a86c0',widen=1.02)); s.tuck(p,YB(s,'L_Foot',.06)); s.wear(shoes(t,'ff7ab0')); q,at=belt(s,YB(s,'C_Hips',.045),.022,'5a3a28'); buckle(s,at(0),.022); q,at=sling(s,1,.022,'ff8fc0',line='ffffff'); choker(s,'3a4a9a',.010); hanahead(s)
+@person
+def hana_verao():
+    s=hanaw('hana_verao'); t=s.t; d=s.wear(dress(t,'fff8ee')); alpha(d,lambda P,N:np.abs(P[...,0])<abs(t.pos['J_Bip_L_UpperArm'][0])+.075); floral(d,'ffd23a','ff9a3a','8a5a2a',seed=9,n=120,r=.018); P,N,m=d.posmap(); y=P[...,1]; y0=y[m].min(); lay(d,band(y,y0,y0+.02),'8fd0a0'); lay(d,band(y,YB(s,'C_Spine',-.024),YB(s,'C_Spine',.0))*(np.abs(P[...,0])<.13),'8fd0a0'); s.wear(shoes(t,'b87848','f4e4c8',sneaker=False)); legs(s.b,t,'ffffff',top=YB(s,'L_Foot',.10)); choker(s,'8fd0a0',.010); q,at=arm(s,'L',1.84,.012,'ffd23a'); s.add('flower','C_UpperChest',(-.055,.018,.098),scale=1.2,ff9ac0='ffd23a',ffd84a='8a5a2a'); hanahead(s)
+@person
+def hana_moletom():
+    s=hanaw('hana_moletom'); t=s.t; top=s.wear(sweater(t,'ffe9a8',True,widen=1.14)); P,N,m=top.posmap(); hx=np.abs(P[...,0][m]).max(); hy=P[...,1][m].min(); lay(top,sstep(hx-.05,hx-.048,np.abs(P[...,0])),'e8a050'); lay(top,band(P[...,1],hy-.01,hy+.04),'e8a050'); decal(top,pixel(['##.....##','###...###','#########','#.#####.#','###.#.###','####.####','.#######.','..#####..'],{'#':'e8a050'}),0,YB(s,'C_Chest',.02),.10); decal(top,text('MIAU',220,'e8a050'),0,YB(s,'C_UpperChest',-.02),.14,'back'); legs(s.b,t,'4a3a4a'); s.wear(shorts(s,'7a5a4a',.03,-.16,.010)); s.wear(shoes(t,'e8a050')); q,at=leg(s,'L',1.62,.030,'ffe9a8',line='e8a050'); q,at=leg(s,'R',1.62,.030,'ffe9a8',line='e8a050'); hanahead(s)
 # =================================================================== passers-by (smaller textures)
 def ped(s,**k): s.done(size=1024,fsize=512,ped=1,**k)
 @person
@@ -250,7 +346,59 @@ def ped11():   # punk
 @person
 def ped12():   # dad in shorts
     s=male('ped12',1.74,'warm',{'spine':(1.24,1.35),'chest':1.1,'hips':(1.12,1.15),'upperarm':1.08},age=41); t=s.t; q=s.wear(tee(t,'d8d0c0',.26,widen=.97)); s.wear(rib(q,t,'3a7a9a')); P,N,m=q.posmap(); lay(q,band(P[...,1],YB(s,'C_Chest',-.01),YB(s,'C_Chest',.05)),'3a7a9a'); lay(q,band(P[...,1],YB(s,'C_Chest',.056),YB(s,'C_Chest',.064)),'d86a3a'); s.wear(trousers(t,'a8906a',length=.64,widen=1.12)); s.wear(shoes(t,'7a5a40','e8d8c0')); s.face('BM',('2a1c14','6a4a30','c8a880'),'2a1c16',.3,None,'2a1a16',dict(jaw=1.06,cheek=.06,eye=.92),mk=dict(stubble=('5a4438',.45),wrinkle=.25)); s.hair=hair('HM',t,HAIR['dkbrown'],scale=.97,sx=-1); fixflip(s.hair); ped(s)
+def _b(s,y,w,c,bc=None,line=None,tilt=0): q,at=belt(s,YB(s,'C_Hips',y),w,c,line=line,tilt=tilt); buckle(s,at(0),w,bc or 'e0c070'); return at
+def _g(s,sd,k,w,c,line=None,po=None,ang=20,bc='d0d4dc'):
+    q,at=leg(s,sd,k,w,c,line=line); buckle(s,at(ang if sd=='R' else -ang),w,bc)
+    if po: pouch(s,at(68 if sd=='R' else -68),(.046,.062,.024),po)
+def ex(f): EXTRA[f.__name__[1:]]=f; return f
+@ex
+def _hana(s): gloves(s,'8a5a34',True,'f0c860'); _g(s,'R',.50,.022,'6a4028',po='c08a4c'); choker(s,'6a4028',.009)
+@ex
+def _akemi(s): _b(s,.095,.018,'1c1828'); choker(s,'2e2a44',.010)
+@ex
+def _mika(s): choker(s,'2a1c3a',.012); arm(s,'L',.45,.014,'ffd050')
+@ex
+def _yumi(s): _b(s,.045,.024,'3a3a44'); arm(s,'L',.42,.030,'c8302a',line='ffffff'); gloves(s,'f4f4f0',False,'c8302a',.03)
+@ex
+def _bia(s): arm(s,'L',.36,.030,'ffffff',line='128a48'); arm(s,'R',1.82,.022,'128a48')
+@ex
+def _nina(s): choker(s,'ff5a9a',.010); _g(s,'L',.52,.020,'7a5ae8',po='ff9ac8',bc='f4f4fa'); gloves(s,'2a2640',True,'8affe0')
+@ex
+def _duda(s): gloves(s,'26262c',False,'f07a1e',.03); sling(s,1,.026,'2a2a32',line='f07a1e'); _g(s,'R',.45,.022,'2a2a32',line='f07a1e',po='f07a1e'); choker(s,'26262c',.010)
+@ex
+def _rafa(s): gloves(s,'5a3a28',True,'f0b03a'); _g(s,'L',.45,.022,'5a3a28',po='7a5238'); arm(s,'R',1.80,.020,'2f8f5b')
+@ex
+def _aya(s): _b(s,.04,.032,'18181e',line='d8202c'); gloves(s,'d8202c',False,'18181e',.03); _g(s,'R',.45,.022,'18181e',line='d8202c'); arm(s,'L',.45,.026,'18181e',line='ffffff')
+@ex
+def _malu(s): gloves(s,'ff5a8a',True,'5aff9a'); choker(s,'2a2a3a',.010); _g(s,'R',.42,.018,'2a2a3a',line='5aff9a')
+@ex
+def _kenji(s): _b(s,.045,.026,'2a1c18')
+@ex
+def _cris(s): arm(s,'R',.35,.034,'c8f03a',line='ffffff'); gloves(s,'f4f4f4',False,'2a3a5a',.02)
+@ex
+def _lara(s): arm(s,'L',1.80,.022,'c8703a',line='fff0c8'); arm(s,'R',1.84,.012,'f0c050')
+@ex
+def _jo(s): _b(s,.045,.030,'18181e',line='d8202c'); gloves(s,'18181e',True,'d8202c'); arm(s,'L',.40,.030,'f0c050',line='18181e'); _g(s,'R',.42,.022,'18181e',po='d8202c')
+@ex
+def _carol(s): choker(s,'3ab8a8',.008)
+@ex
+def _luna(s): choker(s,'20244a',.008)
+def wearables():
+    """hats, glasses, bags for the shop: one file with all of them, positions relative to their bone on Hana's body"""
+    s=hanaw('hana'); t=s.t; k=1.58/1.60; W=[('goggles','goggles','C_Head',(0,.008,.004),(-5,0,0),1.05,{}),('cap','cap','C_Head',(0,.012,.002),(6,0,0),1.12,{}),('beret','beret','C_Head',(.004,.010,.004),(-8,0,-7),1.10,{'5a2a34':'ff7ab0','401c24':'d8508a'}),('strawhat','strawhat','C_Head',(0,.016,0),(-4,0,0),1.10,{}),('catears','catears','C_Head',(0,.006,0),(0,0,0),1.09,{}),('crown','crown','C_Head',(0,.176,-.005),(-6,0,0),1.05,{}),('helmet','helmet','C_Head',(0,.004,0),(0,0,0),1.10,{}),('glasses_round','glasses_round','C_Head',(0,0,-.001),(0,0,0),1.06,{}),('glasses_heart','glasses_heart','C_Head',(0,0,-.001),(0,0,0),1.06,{}),('sunglasses','sunglasses','C_Head',(0,0,-.001),(0,0,0),1.06,{}),('headphones','headphones','C_Head',(0,.004,0),(0,0,0),1.07,{}),('djphones','djphones','C_Head',(0,.002,0),(0,0,0),1.03,{}),('backpack','backpack','C_UpperChest',(0,-.02,.0),(0,0,0),.92,{'4a6fb8':'ff8fc0','2f4a80':'c84a86'}),('capybag','capybag','C_UpperChest',(0,-.02,.0),(0,0,0),.95,{}),('scarf','scarf','C_Neck',(0,0,0),(0,0,0),1.,{'e8d8c0':'ff6a8a','dcc8ac':'d84a6a'})]
+    pal=[]; items=[]; blob=[]; off=0
+    def w(a,ty):
+        nonlocal off; a=np.ascontiguousarray(a,ty); blob.append(a.tobytes()); o=off; off+=a.nbytes; return o
+    for name,src,bone,pos,rot,sc,col in W:
+        P=[];N=[];C=[];U=[];T=[];SN=[]; b=0
+        for p in acc(src,t,'J_Bip_'+bone,pos,rot,sc,col):
+            q=tuple(np.round(p.tex[0,0],4)); 
+            if q not in pal: pal.append(q)
+            n=len(p.P); P.append((p.P-t.pos['J_Bip_'+bone])*k); N.append(p.N); SN.append(smooth_normals(p.P,p.N,p.T)); C.append(np.tile([KIND.get(p.kind,.25),p.out*.5,1,.25 if p.kind=='cloth' else 0],(n,1))); U.append(np.full(n,float(pal.index(q)))); T.append(p.T+b); b+=n
+        P,N,SN,C,U,T=map(np.concatenate,(P,N,SN,C,U,T)); items.append(dict(name=name,bone='J_Bip_'+bone,n=len(P),t=int(T.size),P=w(P,'<f4'),N=w(N,'<f4'),S=w(SN,'<f4'),C=w(C,'<f4'),U=w(U,'<f4'),T=w(T,'<i4')))
+    h=json.dumps(dict(items=items,pal=[[float(x) for x in q] for q in pal])).encode(); os.makedirs(OUT,exist_ok=True); open(os.path.join(OUT,'wear.wear'),'wb').write(struct.pack('<I',len(h))+h+b''.join(blob)); print('wear',len(items),len(pal))
 if __name__=='__main__':
+    if sys.argv[1:]==['wear']: wearables(); sys.exit()
     ids=sys.argv[1:] or list(CAST)
     if len(ids)>3:
         import subprocess; n=6; ps=[subprocess.Popen([sys.executable,__file__]+[i]) for i in ids[:n]]; rest=ids[n:]

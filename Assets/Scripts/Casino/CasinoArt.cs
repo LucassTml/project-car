@@ -105,6 +105,23 @@ public static class Art
         c = Color.Lerp(c, H("ff7f9f"), Disc(X, y, .4f, -.16f, .09f) * .55f); c = Color.Lerp(c, ink, Ell(X, y, .24f, .04f, .085f, .12f)); c = Color.Lerp(c, Color.white, Disc(x < 0 ? -x : x - .05f, y, .22f, .09f, .036f));
         return c;
     }
+    public static Color Animal(int i, float x, float y, Color bg) { return Face(i, x, y, bg); }
+    /// 0 diamond, 1 bell, 2 watermelon, 3 grapes, 4 lime, 5 orange, 6 strawberry, 7 cherries
+    public static Color Fruit(int id, float x, float y, Color c)
+    {
+        Color leaf = H("3f9a4a"), dark = H("5a2f1c"); float l = Len(x, y), a = Mathf.Atan2(y, x), k;
+        switch (id)
+        {
+            case 0: k = Aa(Mathf.Max(Mathf.Abs(x) * .8f + Mathf.Max(0, -y) * .75f - .56f, y - .5f)) * Aa(Mathf.Abs(x) + Mathf.Max(0, y - .1f) * .7f - .7f); c = Color.Lerp(c, Color.Lerp(H("3fb8f0"), H("c8f4ff"), Mathf.Repeat(Mathf.Floor((x + y * .35f) * 5) * .37f, 1)), k); c = Color.Lerp(c, Color.white, k * Aa(Mathf.Abs(y - .16f) - .02f)); break;
+            case 1: c = Color.Lerp(c, H("d9901a"), Disc(x, y, 0, -.56f, .15f)); k = Mathf.Max(Disc(x, y, 0, .18f, .4f), Aa(Mathf.Abs(x) - .4f - Mathf.Max(0, .1f - y) * .42f) * Box(x, y, 0, -.18f, 1, .32f)); c = Color.Lerp(c, H("ffc93c"), k); c = Color.Lerp(c, H("fff0b0"), Ell(x, y, -.17f, .16f, .07f, .24f)); c = Color.Lerp(c, H("d9901a"), Box(x, y, 0, -.44f, .62f, .06f)); break;
+            case 2: k = Disc(x, y, 0, .32f, .8f) * Aa(y - .3f); c = Color.Lerp(c, H("2f8a45"), k); c = Color.Lerp(c, H("e8f8d0"), Disc(x, y, 0, .32f, .7f) * Aa(y - .3f)); c = Color.Lerp(c, H("ff4f64"), Disc(x, y, 0, .32f, .63f) * Aa(y - .3f)); foreach (float q in new[] { -.3f, 0, .3f }) c = Color.Lerp(c, H("2b1b2b"), Ell(x, y, q, .04f - (q == 0 ? .16f : 0), .035f, .06f)); break;
+            case 3: c = Color.Lerp(c, dark, Seg(x, y, 0, .4f, .08f, .76f, .035f)); c = Color.Lerp(c, leaf, Ell(x, y, .26f, .56f, .2f, .1f)); for (int r = 0; r < 4; r++) for (int i = 0; i < 4 - r; i++) { float cx = (i - (3 - r) / 2f) * .32f, cy = .3f - r * .27f; c = Color.Lerp(c, H("7a3fb8"), Disc(x, y, cx, cy, .185f)); c = Color.Lerp(c, H("c8a0f0"), Disc(x, y, cx - .05f, cy + .06f, .05f)); } break;
+            case 4: case 5: { Color rind = H(id == 4 ? "4fae3a" : "ff8a1e"), pulp = H(id == 4 ? "c8f07a" : "ffc25a"); c = Color.Lerp(c, rind, Aa(l - .66f)); c = Color.Lerp(c, Color.white, Aa(l - .58f)); c = Color.Lerp(c, pulp, Aa(l - .54f) * Mathf.Clamp01(Mathf.Abs(Mathf.Sin(a * 4)) * l * 14 - .5f)); break; }
+            case 6: k = Aa(Mathf.Sqrt(x * x * (1 + Mathf.Max(0, -y) * 1.5f) + (y + .06f) * (y + .06f) * .8f) - .54f); c = Color.Lerp(c, H("ff3f55"), k); c = Color.Lerp(c, H("ffe08a"), k * Aa(Len(Mathf.Repeat(x + (Mathf.Floor(y * 5) % 2 == 0 ? .1f : 0), .22f) - .11f, Mathf.Repeat(y, .2f) - .1f) - .028f)); c = Color.Lerp(c, leaf, Aa(Len(x, y - .5f) - .2f - .13f * Mathf.Abs(Mathf.Cos(Mathf.Atan2(y - .5f, x) * 2.5f)))); break;
+            case 7: c = Color.Lerp(c, leaf, Mathf.Max(Seg(x, y, .05f, .68f, -.3f, -.1f, .035f), Seg(x, y, .05f, .68f, .32f, -.02f, .035f))); c = Color.Lerp(c, leaf, Ell(x, y, .27f, .64f, .22f, .1f)); foreach (float q in new[] { -.32f, .34f }) { c = Color.Lerp(c, H("d91a3c"), Disc(x, y, q, q < 0 ? -.34f : -.26f, .29f)); c = Color.Lerp(c, Color.white, Disc(x, y, q - .1f, q < 0 ? -.23f : -.15f, .06f) * .8f); } break;
+        }
+        return c;
+    }
     public static Texture2D Animals()
     {
         return Kit.Tex("cas_bichos", 480, 480, (u, v) => { int cx = (int)(u * 5), cy = (int)(v * 5), i = cy * 5 + cx; float x = (u * 5 - cx) * 2 - 1, y = (v * 5 - cy) * 2 - 1; return Face(i, x * 1.12f, y * 1.12f, i % 2 == 0 ? H("fff3e2") : H("ffe3ee")); }, false);

@@ -7,7 +7,7 @@ public static class Centro
     const float g = .14f; static Material M(string h, float s = .15f, float m = 0) { return Buildings.M(h, s, m); }
     public static readonly Vector3 Banco = new Vector3(-120.8f, .15f, 284), Farmacia = new Vector3(-120.8f, .15f, 244.5f), Turbo = new Vector3(-120.8f, .15f, 257.5f), Karaoke = new Vector3(-109, .15f, 297), Leilao = new Vector3(-150, .1f, 352), Deposito = new Vector3(-43.5f, .1f, 301), Encontro = new Vector3(-196, .1f, 316), Praca = new Vector3(-84, .15f, 262), Restaurante = new Vector3(-120.8f, .15f, 270.5f);
 
-    public static void Plan() { Ground(); West(); East(); Square(); FlatsAround(); Auction(); Depot(); Meet(); Entry(); }
+    public static void Plan() { Ground(); West(); East(); Square(); FlatsAround(); Auction(); Depot(); Meet(); Entry(); Showroom.Plan(); Toys.Centro(); }
     static Transform Sh(Region.Area a, float x, float z, float yaw, float w, float d, float od, string wall, string band, string name, string sub, string bg, string fg, string aw = null) { var n = Buildings.Shop(a.st, x, z, yaw, w, d, od, wall, band, name, sub, bg, fg, aw); Region.Lamp(a, n.TransformPoint(new Vector3(0, 3, od * .55f)), "ffe8c4", 9, 1.4f); return n; }
     static void Counter(Transform n, float x, float z, float w, string col) { Bits.Bx(n, x - w / 2, x + w / 2, g, 1.08f, z, z + .55f, M(col, .4f), true); Bits.Bx(n, x - w / 2 - .06f, x + w / 2 + .06f, 1.08f, 1.14f, z - .08f, z + .6f, M("f4f0e4", .5f)); }
 
@@ -64,7 +64,7 @@ public static class Centro
         foreach (var s in q) a.Do(() => { var v = s.Split(','); float F(int i) { return float.Parse(v[i], System.Globalization.CultureInfo.InvariantCulture); } Bits.Flats(a.st, F(0), F(1), F(2), F(3), F(4), (int)F(5), v[6], v[7]); });
         string[] names = { "Lotérica Mão Fria:28527a", "Salão Tesoura Louca:e8447c", "Sapataria do Cacá:6b3f22", "Pastel do Chan:c92f2f", "Ótica Vê Bem:2f6fb0", "Armarinho Zuzu:7a3fa0", "Xerox & Cia:3a3a42", "Papelaria Caderno:e0701f" }; for (int k = 0; k < 8; k++) { int i = k; a.Do(() => { var v = names[i].Split(':'); Vector3 p = i < 3 ? new Vector3(-61.44f, 0, new[] { 297f, 313, 327 }[i]) : i < 6 ? new Vector3(new[] { -112f, -92, -72 }[i - 3], 0, 348.44f) : new Vector3(-43.56f, 0, i == 6 ? 243 : 260); float yaw = i < 3 ? -90 : i < 6 ? 0 : 90; var n = Kit.Node(a.st, p, "loja", new Vector3(0, yaw, 0)).transform; Bits.Bx(n, -4.2f, 4.2f, .15f, 2.7f, -.06f, 0, M("27343c", .88f, .1f)); for (float x = -4.2f; x <= 4.3f; x += 1.4f) Bits.Bx(n, x - .05f, x + .05f, .15f, 2.7f, -.1f, 0, M("e9e6dc", .4f)); Buildings.Sign(n, -4.4f, 4.4f, 2.55f, 3.2f, -.05f, v[0], v[1], "fff6df"); Buildings.Awning(n, -4.3f, 4.3f, 2.6f, 1.1f, v[1], "f7f3e8"); }); }
         // houses on the south side
-        string[] wc = { "f4c28a", "b7dba0", "e8a0a0", "a9d6e5", "f7e08a" }; for (int k = 0; k < 5; k++) { int i = k; a.Do(() => { Buildings.House(a.st, -76 - i * 21, 223, 180, 11, 9.5f, 1 + i % 2, wc[i], "28527a", i % 2, false); }); }
+        string[] wc = { "f4c28a", "b7dba0", "e8a0a0", "a9d6e5", "f7e08a" }; for (int k = 0; k < 5; k++) { if (k == 1 || k == 2) continue; /* Showroom stands there */ int i = k; a.Do(() => { Buildings.House(a.st, -76 - i * 21, 223, 180, 11, 9.5f, 1 + i % 2, wc[i], "28527a", i % 2, false); }); }
     }
 
     // ---------- auction yard ----------

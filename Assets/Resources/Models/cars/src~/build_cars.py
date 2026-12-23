@@ -1,6 +1,6 @@
 """blender -b --factory-startup --python Assets/Resources/Models/cars/src~/build_cars.py -- [ids] [--view a,b,c] [--out png prefix] [--noexport]"""
 import sys, os, time; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cars_def import *; import carkit
+from cars_def import *; import carkit; from perf_def import PERF; CARS.update(PERF)
 try: from bikes_def import BIKES
 except ImportError: BIKES = {}
 a = sys.argv[sys.argv.index('--') + 1:]; opt = {a[i][2:]: a[i + 1] for i in range(len(a) - 1) if a[i].startswith('--') and not a[i + 1].startswith('--')}; ids = a[0].split(',') if a and not a[0].startswith('--') else list(CARS)
@@ -23,7 +23,7 @@ def one(i):
         if n.startswith('needle') or n.startswith('wiper') or m == 'mirror': continue
         P, N, T, c, u, w = s1.bag.cat(k)
         if m == 'glass': m = 'trim'; c = np.tile([*hexc('1c262b'), 1], (len(P), 1)); u = np.tile([.93, .1], (len(P), 1)); w = w * 0
-        if n == 'lever' or n == 'steer' and i not in BIKES: continue
+        if n in ('lever', 'gear', 'key', 'hbrake') or n == 'steer' and i not in BIKES: continue
         b.d.setdefault(('lodwR.' if n == 'wheelR' else 'lodw.' if n == 'wheel' else 'lod.') + m, []).append((P, N, T, c, u, w))
     lo, lt = make(b, '', sp['paint'])
     for o in lo:

@@ -4,7 +4,8 @@ cd "$(dirname "$0")"; L="$(cygpath -u "$TEMP")/oficina_unity"; mkdir -p "$L"
 while :; do for s in 1 2; do if mkdir "$L/slot$s" 2>/dev/null; then SLOT="$L/slot$s"; break 2; fi; o=$(cat "$L/slot$s/pid" 2>/dev/null); if [ -n "$o" ] && ! kill -0 "$o" 2>/dev/null; then rm -rf "$L/slot$s"; fi; done; sleep 3; done
 echo $$ > "$SLOT/pid"; trap 'rm -rf "$SLOT"' EXIT
 P="$(cygpath -w "$PWD")"; D=""
-if [ ${#P} -gt 120 ]; then D="U:"; subst.exe U: "$P" 2>/dev/null; P="U:\\"; fi
+if [ ${#P} -gt 120 ]; then for x in U W Y R N O; do if subst.exe $x: "$P" >/dev/null 2>&1; then D="$x:"; P="$x:\\"; break; fi; done; fi  # own drive letter for every copy of the project
 python Tools/hidden.py 1500 "C:\\Program Files\\Unity 6000.3.12f1\\Editor\\Unity.exe" -batchmode -projectPath "$P" -executeMethod Builder.Build -logFile build.log "$@"; r=$?
-[ -n "$D" ] && MSYS2_ARG_CONV_EXCL='*' subst.exe U: /d
+[ -n "$D" ] && MSYS2_ARG_CONV_EXCL='*' subst.exe $D /d
+if [ -z "$REBUILD" ] && grep -aq "no valid script\|referenced script.*missing" build.log; then echo "stale script references in the cache, building again"; rm -rf "$SLOT"; echo "// $(date +%s)" > /dev/null; f=Assets/Scripts/Characters/GirlRig.cs; if [ -z "$(tail -c1 $f)" ]; then truncate -s -1 $f; else echo >> $f; fi; REBUILD=1 exec ./build.sh "$@"; fi
 grep -aE "error CS|\[build\]|\[bake\]|Shader error|Exception|Licens.*(fail|error)" build.log | sort -u | head -40; echo "exit $r"

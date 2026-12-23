@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Linq;
 using UnityEngine;
@@ -83,7 +84,27 @@ static class QuestData
         Quests.Ring("vo", "vo_fone2"); Quests.Fix("s36", "Faça o Opala da fotografia cantar de novo. A Sakura vai trazer."); Quests.S("Volte para casa e durma. Amanhã é um dia grande.", () => Game.I.day > Story.V("job_s36"), () => Layout.House + Vector3.up * 1.6f);
         Quests.S("Tem alguém na porta da oficina.", () => Quests.Near(Layout.Workshop + Vector3.forward * 2, 7), () => Layout.Workshop + new Vector3(-2.4f, 1.8f, 1.6f), VoHome); Quests.TalkTo("vo", "vo_fim1", "...");
         Last.end = () => { Story.Set("chapter", 6); Story.Set("fim"); var o = Car.Create(Minis.Def("opala"), new Vector3(-13, .05f, 5.9f), 90, Kit.Hex("e6b422")); o.Complete(.95f, .02f); o.owned = true; Game.I.Open(new EndPanel()); };
+
+        // ---------- part two: the climb that was never finished
+        Quests.Q("zoe0", "Doutora do Motor", "zoe", "sj>=3", "Uma moça de jaleco está ouvindo os carros da rua. Um por um.", true); Quests.TalkTo("zoe", "zoe_q1", "Converse com a Zoe, na calçada perto da padaria."); Last.love = 2;
+        Quests.Q("mel0", "Turbo não é brinquedo", "mel", "job_u02", "A Mel põe turbo em tudo. Agora ela quer ver um no SEU carro.", true); Quests.TalkTo("mel", "mel_q1", "Fale com a Mel, em frente à oficina."); Missions.Mod("turbo", "Instale um kit turbo em um carro seu (Peças, Preparação)."); Quests.TalkTo("mel", "mel_q2", "Mostre o turbo para a Mel."); Last.love = 3; Last.lesson = "turbo";
+
+        Quests.Q("c7a", "Quatro minutos e onze", "vo", "done=c6", "O Vovô achou um cronômetro parado no fundo da mala. Falta terminar uma corrida de 1989.");
+        Quests.TalkTo("vo", "vo_p1", "O Vovô quer mostrar uma coisa."); Quests.TalkTo("helena", "helena_q1", "Procure a Helena, na Estrela Motors, no Centro."); Quests.Fix("u08", "Ouça o clássico da Helena e ache o capricho dele."); Quests.TalkTo("helena", "helena_q2", "Fale com a Helena."); Last.end = () => Story.Set("chapter", 7); Last.money = 2000;
+        Quests.Q("c7b", "A rainha da pista", "kaori", "done=c7a, sj>=26", "Tem um carro branco no autódromo que não faz barulho de esforço. A dona dele também não.");
+        Quests.TalkTo("kaori", "kaori_q1", "Conheça a Kaori, no autódromo."); Quests.On("race_finish:*", "Termine uma corrida no pódio, entre os três primeiros.", v => v <= 3, Gate); Quests.TalkTo("valentina", "valentina_q1", "A Valentina pediu para você passar na Estrela Motors. Sozinha."); Quests.TalkTo("kenji", "kenji_q4", "Leve o contrato para o Kenji."); Last.end = () => Story.Set("chapter", 8);
+        Quests.Q("c8a", "O número na mureta", "rin", "done=c7b", "Uma piloto calada desce a Serra da Capivara toda noite. Ela sabe de alguma coisa.");
+        Quests.TalkTo("rin", "rin_q1", "Fale com a Rin, perto do autódromo."); Quests.S("Suba até o mirante da serra, de noite (depois das 18h).", () => Quests.Near(new Vector3(-528, 0, 218), 26) && (Game.I.hour >= 18 || Game.I.hour < 5), () => new Vector3(-528, Land.Y(-528, 218) + 2, 218)); Quests.TalkTo("rin", "rin_q2", "Volte e conte à Rin o que você viu.");
+        Quests.Q("c8b", "Equipe 27", "jade", "done=c8a", "Piloto, turbo, doutora, chapéu. Falta som, falta apoio, falta melancia.");
+        Quests.TalkTo("jade", "jade_q1", "A Jade quer entrar na equipe. Ela não vai aceitar um não."); Quests.Fix("u03", "Conserte a elétrica do carro de som da Jade."); Quests.TalkTo("jade", "jade_q2", "Ouça o som da Jade."); Quests.TalkTo("clara", "clara_q1", "Chame a Clara, na Praia do Sossego, para o carro de apoio."); Last.love = 2;
+        Quests.Q("c9", "A Subida", "kaori", "done=c8b, sj>=28", "O regulamento é claro: carro preparado, inteiro, e uma equipe local. O resto é estrada.");
+        Quests.S("", () => Climb() != null).live = ClimbText; Quests.On("race_finish:*", "Vença uma corrida da Liga com o carro preparado. A Kaori vai estar olhando.", v => v == 1 && Ready27(Game.I.player.car), Gate); Quests.S("Agora a serra. Leve o carro preparado até o mirante. O Vovô está com o cronômetro.", () => Quests.Near(new Vector3(-528, 0, 218), 26) && Game.I.player.car && Ready27(Game.I.player.car), () => new Vector3(-528, Land.Y(-528, 218) + 2, 218)); Quests.TalkTo("kaori", "kaori_q2", "A Kaori está esperando no autódromo."); Quests.TalkTo("vo", "vo_fim2", "O Vovô quer te mostrar o cronômetro.");
+        Last.money = 40000; Last.rep = 15; Last.end = () => { Story.Set("chapter", 9); Story.Set("fim2"); Game.I.Open(new EndPanel(2)); };
     }
+    /// A car the rules of the climb accept: turbo, bigger brakes, sport suspension, nothing broken.
+    static bool Ready27(Car c) { return c && c.owned && c.Mod("turbo") && c.Mod("freios") && c.Mod("suspensao") && c.motor && !c.motor.seized; }
+    static Car Climb() { return Car.All.Find(Ready27); }
+    static string ClimbText() { Car b = null; int bn = -1; foreach (var c in Car.All) if (c && c.owned) { int n = (c.Mod("turbo") ? 1 : 0) + (c.Mod("freios") ? 1 : 0) + (c.Mod("suspensao") ? 1 : 0); if (n > bn) { bn = n; b = c; } } if (!b) return "Você precisa de um carro."; var l = new List<string>(); if (!b.Mod("turbo")) l.Add("turbo"); if (!b.Mod("freios")) l.Add("freios maiores"); if (!b.Mod("suspensao")) l.Add("suspensão esportiva"); return l.Count == 0 ? "O " + b.def.name + " precisa de um motor inteiro." : "Prepare um carro seu para a Subida. No " + b.def.name + " faltam: " + string.Join(", ", l) + "."; }
     static void Door27(Transform m) { Kit.Box(m, new Vector3(0, .5f, 0), new Vector3(1.1f, .95f, .07f), Kit.Mat(Kit.Hex("e6b422"), .5f), true, new Vector3(-14, 20, 0)); Kit.Text(m, new Vector3(-.03f, .52f, -.07f), "27", .5f, Kit.Hex("1d1d20"), new Vector3(-14, 20, 0)); }
 
     static void Side()
@@ -178,7 +199,9 @@ static class QuestData
 /// The last page.
 public class EndPanel : IPanel
 {
-    readonly float t0 = Time.unscaledTime; const string T = "OFICINA KAWAII\n\n\nO Vovô voltou a morar na casa da esquina.\nEle não aperta mais parafuso. Ele aponta.\n\nO Kenji estaciona o M3 na sua frente toda sexta. Para o café, diz ele.\n\nA Akemi pendurou uma foto sua atrás do balcão. Nega até hoje.\n\nA Dona Tereza ensina a rua inteira a dirigir no Azulão.\n\nO Caramelo tomou banho. Uma vez.\n\nE o Gol...\no Gol nunca mais ficou parado.\n\n\n\nObrigada por jogar.\nA oficina continua aberta: tem sempre mais um carro na porta.";
+    readonly float t0 = Time.unscaledTime; readonly string T; public EndPanel(int part = 1) { T = part == 1 ? T1 : T2; }
+    const string T2 = "A SUBIDA\n\n\nTrês minutos e cinquenta e oito.\n\nA estrada da serra continua aberta. Tem uma placa nova na última curva, pintada à mão: 27.\n\nA Kaori aparece às quintas. Ela come o pão devagar agora.\n\nA Rin desenhou todas vocês no caderno. Não mostra para ninguém.\n\nA Mel pôs um turbo na cafeteira. Funciona.\n\nA Valentina dirigiu um dos carros. Com lenço no cabelo.\n\nO Kenji levou o pai até a mureta. Os dois ficaram um tempo lá.\n\nE o cronômetro está na parede da oficina, andando.\nAlguém dá corda nele todo dia.\n\n\n\nObrigada por jogar até aqui.\nA porta continua aberta.";
+    const string T1 = "OFICINA KAWAII\n\n\nO Vovô voltou a morar na casa da esquina.\nEle não aperta mais parafuso. Ele aponta.\n\nO Kenji estaciona o M3 na sua frente toda sexta. Para o café, diz ele.\n\nA Akemi pendurou uma foto sua atrás do balcão. Nega até hoje.\n\nA Dona Tereza ensina a rua inteira a dirigir no Azulão.\n\nO Caramelo tomou banho. Uma vez.\n\nE o Gol...\no Gol nunca mais ficou parado.\n\n\n\nObrigada por jogar.\nA oficina continua aberta: tem sempre mais um carro na porta.";
     public void OnClose() { StoryBus.Fire("ending"); }
     public void Draw() { float u = Time.unscaledTime - t0; UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.07f, .03f, .09f, Mathf.Clamp01(u * .7f) * .93f)); var s = new GUIStyle(UI.Center) { fontSize = 34, alignment = TextAnchor.UpperCenter }; GUI.Label(new Rect(360, Mathf.Max(60, 1000 - u * 46), 1200, 1300), T, s); if (u > 6 && UI.Button(new Rect(840, 980, 240, 58), "Continuar", true)) Game.I.Close(); }
 }

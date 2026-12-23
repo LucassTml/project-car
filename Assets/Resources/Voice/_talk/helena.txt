@@ -1,0 +1,54 @@
+%hi happy: Hana, querida. Limpe as mãos e me dê um abraço. Nessa ordem.
+%hi n: Boa tarde. Ouça. Está ouvindo? É o silêncio de seis cilindros bem regulados.
+%bye fun: Vá com calma, querida. Carro antigo e gente boa não se apressam.
+%idle think: O cromado de 1966 reflete melhor. A luz era outra.
+%gift3 love: Ah... Você tem o olho dos Tanaka. Seu avô também sabia escolher.
+%gift2 happy: Que delicadeza. Vai para a prateleira da frente.
+%gift1 n: Obrigada, querida. O gesto vale o embrulho.
+
+@helena_q1!
+n: A neta do Tanaka. Tem o nariz dele e, espero, os ouvidos.
+hana: A senhora conhecia o Vovô?
+happy: Senhora não, por favor, tenho trinta anos e um colar da minha avó. Foi ELA quem o conheceu. Ela pagou a gasolina da corrida de 1989.
+think: Minha família guardou os carros. E uma promessa: no dia em que o 27 voltasse a subir a serra, nós pagaríamos a gasolina outra vez.
+? Por que a senhora... você acreditaria em mim? {+2}
+  happy: Porque você perguntou isso em vez de perguntar quanto.
+? Quanto? {+1}
+  laugh: Ha! Direta como um escapamento. Gosto.
+-
+n: Mas primeiro, uma prova. Meu E-Type tem um capricho que três oficinas não acharam. Vou lhe escrever. Ouça-o. Ele é inglês: reclama baixinho.
+
+@helena_q2!
+love: Você ouviu? Doze anos eu esperei por esse som. Ele está... ele está sorrindo.
+hana: Era simples. Só precisava de tempo.
+happy: Tudo que é simples e exige tempo ficou raríssimo, querida.
+-
+n: A Equipe 27 tem patrocínio. Gasolina, pneus e um chapéu para você. O chapéu não é negociável.
+
+@helena_01
+n: Um carro novo pergunta: aonde vamos? Um carro antigo pergunta: quem é você?
+? E o que você responde? {+2}
+  think: Depende da estrada. Em descida, eu minto um pouco.
+? O meu pergunta: cadê o óleo? {+1}
+  laugh: Esse é o mais sábio de todos.
+
+@helena_02 [h>=1]
+sad: Já me ofereceram uma fortuna pelo Porsche. O homem queria pôr numa sala com vidro, no escuro.
+? Você não vendeu, né? {+2}
+  happy: Mandei-o embora a pé. Para ele se lembrar para que serve um carro.
+? Fortuna é fortuna {+0}
+  n: E saudade é saudade. Só uma das duas se gasta.
+
+@helena_03 [h>=2]
+think: Você já pensou no que vai deixar para alguém consertar, um dia?
+? O Gol {+2}
+  love: Então cuide para ele estar sujo de estrada, e não de poeira.
+? Uma oficina aberta {+2}
+  love: Seu avô respondeu exatamente isso. Com exatamente essa cara.
+
+@helena_04 [h>=3]
+shy: Eu nunca contei isto. O primeiro carro que consertei na vida... eu quebrei antes. De propósito. Para ter o que consertar.
+? Que carro era? {+2}
+  laugh: O da minha avó. Ela sabia. Ela me deixou consertar e depois me deu a chave.
+? Eu faria o mesmo {+2}
+  happy: Eu sei, querida. Está escrito nas suas unhas.

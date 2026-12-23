@@ -17,6 +17,7 @@ public class Sfx : MonoBehaviour
         if (!loop) { int k = Mathf.Min(200, c / 4); for (int i = 0; i < k; i++) d[c - 1 - i] *= i / (float)k; }
         var a = AudioClip.Create(n, c, 1, SR, false); a.SetData(d, 0); clips[n] = a;
     }
+    /// More loops: start_slow belt_squeal bearing_hum vacuum_hiss brake_grind brake_squeal tappet rod_knock ping exhaust_leak cv_click boil fuel_pump turbo_spool gear_whine wheel_hum nitro. One-shots: hand_up hand_down key_on key_off engine_off start_click gear_grind blowoff xp_start xp_ding xp_error xp_click mail paper door_garage cash_big (Tools/car_sounds.py)
     /// Names: click error cash coin talk pickup drop bolt strip clunk snap explode backfire pop spin tick win lose card chips door box splash bark horn eat crank idle(loop) knock(loop) fire(loop) hiss(loop) skid(loop) rain birds(loop) crickets(loop) reel shutter
     public static void Init(GameObject host)
     {
@@ -57,39 +58,20 @@ public class Sfx : MonoBehaviour
         Add("fire", 1f, t => { lp = Mathf.Lerp(lp, N(), .06f); return lp * 1.7f + (rng.NextDouble() < .0012 ? N() : 0); }, true);
         Add("hiss", 1f, t => { lp = Mathf.Lerp(lp, N(), .7f); return (N() - lp) * .35f; }, true);
         Add("skid", .4f, t => (Saw(620 + 25 * S(5, t), t) * .12f + N() * .16f), true);
-        Add("birds", 6f, t => { float u = Mathf.Repeat(t, 1.5f); int k = (int)(t / 1.5f); return k == 2 ? 0 : u < .5f ? S(2600 + 700 * S(9 + k * 3, u) + k * 300, t) * Mathf.Sin(u / .5f * Mathf.PI) * .09f : 0; }, true);
-        Add("crickets", 1f, t => S(4300, t) * (Mathf.Repeat(t * 18, 1) < .5f ? 1 : 0) * (t < .55f ? .05f : 0), true);
-        MakeMusic(); LoadBank(); FadeIn();
-    }
-    // small bossa / funk loops for the radio
-    static void MakeMusic()
-    {
-        float[][] ch = { new[] { 220f, 261.6f, 329.6f, 392 }, new[] { 293.7f, 349.2f, 440, 523.3f }, new[] { 196, 246.9f, 293.7f, 349.2f }, new[] { 261.6f, 329.6f, 392, 493.9f } };
-        float[] mel = { 659, 0, 587, 523, 0, 587, 659, 784, 698, 0, 659, 587, 0, 523, 587, 0, 587, 0, 523, 494, 0, 523, 587, 698, 659, 0, 523, 0, 494, 523, 0, 0 };
-        float st = 60f / 132 / 2; float n1 = 0;
-        Add("bossa", st * 32, t =>
-        {
-            int s = (int)(t / st) % 32; float u = t - s * st; var c = ch[(s / 8) % 4]; float o = 0; int b = s % 8; bool hit = b == 0 || b == 3 || b == 6 || b == 5;
-            if (hit) foreach (var f in c) o += (S(f, t) + .3f * S(f * 2, t)) * Mathf.Exp(-u * 9) * .07f;
-            o += S(c[0] / 2, t) * Mathf.Exp(-u * 4) * ((b % 4 == 0 || b % 4 == 3) ? .22f : 0); if (mel[s] > 0) o += S(mel[s] + 5 * S(5.5f, t), t) * Mathf.Exp(-u * 3) * .12f;
-            o += N() * Mathf.Exp(-u * 60) * .05f + (b == 3 || b == 6 ? S(1700, t) * Mathf.Exp(-u * 120) * .12f : 0); return o;
-        }, true);
-        float fs = 60f / 130 / 4; int[] kick = { 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0 }; float[] fm = { 440, 0, 440, 523, 0, 440, 0, 392, 440, 0, 0, 330, 349, 0, 392, 0 };
-        Add("funk", fs * 64, t =>
-        {
-            int s = (int)(t / fs); float u = t - s * fs; int b = s % 16; float o = 0; if (kick[b] == 1) o += S(60 + 90 * Mathf.Exp(-u * 45), t) * Mathf.Exp(-u * 14) * .55f; if (b == 4 || b == 12 || b == 7 && s > 32) { n1 = N(); o += n1 * Mathf.Exp(-u * 30) * .3f; }
-            if (b % 4 == 2) o += S(320, t) * Mathf.Exp(-u * 40) * .25f; float f = fm[b] * (s >= 32 ? 1.122f : 1); if (f > 0) o += Sq(f, t) * Mathf.Exp(-u * 16) * .09f; return o;
-        }, true);
-        float js = 60f / 150 / 2; float[] jm = { 784, 880, 988, 0, 1175, 988, 880, 784, 659, 0, 784, 880, 0, 784, 659, 587, 659, 784, 880, 0, 988, 880, 784, 0, 740, 784, 880, 988, 1175, 0, 1319, 0 }; float[] jb = { 196, 147, 165, 131 };
-        Add("jpop", js * 32, t => { int s = (int)(t / js) % 32; float u = t - s * js; float o = Saw(jb[s / 8] * (s % 2 == 0 ? 1 : 2) / 2, t) * Mathf.Exp(-u * 9) * .16f; if (jm[s] > 0) o += Sq(jm[s] / 2, t) * Mathf.Exp(-u * 5) * .08f + S(jm[s], t) * Mathf.Exp(-u * 4) * .1f; if (s % 2 == 0) o += S(55 + 80 * Mathf.Exp(-u * 40), t) * Mathf.Exp(-u * 15) * .4f; else o += N() * Mathf.Exp(-u * 45) * .1f; if (s % 4 == 2) o += N() * Mathf.Exp(-u * 24) * .2f; return o; }, true);
+        Add("birds", .1f, t => 0, true); Add("crickets", .1f, t => 0, true); // silent: Soundscape plays the noise of each place now
+        LoadBank(); FadeIn(); host.AddComponent<Soundscape>(); host.AddComponent<Jukebox>();
     }
     static readonly Dictionary<string, List<AudioClip>> takes = new Dictionary<string, List<AudioClip>>(); static readonly Dictionary<string, float> lastAt = new Dictionary<string, float>(); static readonly Dictionary<string, int> lastTake = new Dictionary<string, int>();
     static void LoadBank()
     {
         takes.Clear(); foreach (var c in Resources.LoadAll<AudioClip>("Audio/sfx")) { string k = c.name.Substring(0, c.name.LastIndexOf('_')); List<AudioClip> l; if (!takes.TryGetValue(k, out l)) takes[k] = l = new List<AudioClip>(); l.Add(c); }
-        foreach (var c in Resources.LoadAll<AudioClip>("Audio/engine")) clips[c.name] = c;
+        foreach (var c in Resources.LoadAll<AudioClip>("Audio/engine")) clips[c.name] = c; foreach (var c in Resources.LoadAll<AudioClip>("Audio/loops")) clips[c.name] = c;
     }
-    public static AudioClip Clip(string n) { List<AudioClip> l; if (takes.TryGetValue(n, out l)) { int k = l.Count == 1 ? 0 : UnityEngine.Random.Range(0, l.Count), o; if (l.Count > 1 && lastTake.TryGetValue(n, out o) && o == k) k = (k + 1) % l.Count; lastTake[n] = k; return l[k]; } AudioClip c; clips.TryGetValue(n, out c); return c; }
+    public static AudioClip Clip(string n) { List<AudioClip> l; if (takes.TryGetValue(n, out l)) { int k = l.Count == 1 ? 0 : UnityEngine.Random.Range(0, l.Count), o; if (l.Count > 1 && lastTake.TryGetValue(n, out o) && o == k) k = (k + 1) % l.Count; lastTake[n] = k; return l[k]; } AudioClip c; if (clips.TryGetValue(n, out c)) return c; string r; if (!old.TryGetValue(n, out r)) r = n; c = Resources.Load<AudioClip>("Audio/music/" + r); if (!c) c = Resources.Load<AudioClip>("Audio/amb/" + r); clips[n] = c; return c; }
+    /// Songs and place noise are loaded when first asked for. Old names still work.
+    static readonly Dictionary<string, string> old = new Dictionary<string, string> { { "bossa", "bossa_tarde" }, { "funk", "future_funk" }, { "jpop", "city_pop" }, { "rain", "chuva" } };
+    /// All songs with a name for the radio display.
+    public static readonly string[][] Songs = { new[] { "bossa_tarde", "Bossa da Tarde" }, new[] { "samba_lounge", "Samba no Lounge" }, new[] { "city_pop", "Avenida Neon" }, new[] { "lofi_oficina", "Graxa e Chuva" }, new[] { "future_funk", "Fita Cassete" }, new[] { "phonk_corrida", "Marcha Fantasma" }, new[] { "eurobeat_turbo", "Turbo no Coração" }, new[] { "piano_noite", "Rua Vazia" }, new[] { "jazz_cassino", "Meia-noite na Roleta" }, new[] { "forro_radio", "Forró do Radiador" }, new[] { "praia_dub", "Maré Mansa" } };
     /// The same effect never stacks up into a loud burst.
     static bool Soon(string n, float gap = .045f) { float t, now = Time.unscaledTime; if (lastAt.TryGetValue(n, out t) && now - t < gap && now >= t) return true; lastAt[n] = now; return false; }
     /// 1 = the player hears the street, 0 = inside a building. Smoothed. Multiply the volume of traffic, birds, crowds... with it.

@@ -1,0 +1,53 @@
+%hi happy: Oi, sereia de macacão! Chegou com a maré boa.
+%hi fun: Hana! Tem areia no seu cabelo. Não tem? Então está faltando.
+%bye happy: Vai pela beira, que o vento ajuda!
+%idle think: Maresia come tudo: lata, cabo, bobina... Só não come alegria.
+%gift3 love: Ah, para! Vou pendurar no retrovisor e contar para o mar.
+%gift2 happy: Que bonitinho! Combina com sal.
+%gift1 fun: Valeu, Hana! Guardo na Kombi, junto com tudo.
+
+@clara_q1!
+happy: Você veio até a praia de carro que VOCÊ montou? Tira o sapato, menina, isso merece pé na areia.
+hana: Ouvi dizer que você conserta carro aqui.
+laugh: Conserto com o que o mar devolve. Uma vez tapei um radiador com caju. Durou até Fortaleza.
+? Me ensina o truque do caju? {+2}
+  fun: Só em emergência! E depois tem que comer o caju quente. É a regra.
+? Isso não está no manual {+1}
+  think: O manual foi escrito longe da praia.
+-
+n: A Rin passou aqui. Disse três palavras. Entendi que vocês vão subir a serra. Eu levo a Kombi de apoio. Pneu, água e melancia.
+
+@clara_01
+think: O que você faz quando está tudo dando errado?
+? Desmonto e recomeço {+2}
+  happy: Eu entro no mar. É a mesma coisa, só que molhado.
+? Reclamo com o Caramelo {+2}
+  laugh: O melhor terapeuta da Vila! E cobra em biscoito.
+
+@clara_02 [h>=1]
+sad: Meu irmão foi embora trabalhar na cidade grande. Deixou a prancha e a Kombi. A prancha eu entendi rápido.
+? E a Kombi? {+2}
+  happy: A Kombi me ensinou a esperar. Ela só pega quando quer. Igual ele no telefone.
+? Ele volta? {+1}
+  think: Toda onda volta. Só não volta igual.
+
+@clara_03
+fun: Concha ou parafuso? Achei os dois na areia hoje. Um deles é M8.
+? Parafuso! {+2}
+  laugh: Sabia! Fica com você. A concha eu guardo para dias sem oficina.
+? Concha {+1}
+  happy: Encosta no ouvido. Não é o mar, é um motor em ponto morto. Juro.
+
+@clara_04 [h>=2]
+think: Se a sua oficina fosse na praia, como seria o nome?
+? Oficina Maré Alta {+2}
+  love: Eu pinto a placa! Com um pistão surfando!
+? Continuaria Oficina Kawaii {+2}
+  happy: Com areia dentro. Aí eu trabalhava com você.
+
+@clara_05 [h>=3]
+shy: Eu economizei para um amortecedor novo e acabei comprando um caderno. Quero aprender motor direito. Do livro. Você me empresta o do seu avô?
+? Vem ler lá na oficina {+3}
+  love: Às segundas? Segunda não tem onda mesmo.
+? Eu te ensino o que sei {+3}
+  happy: Fechado! Pago em peixe. E em pôr do sol.

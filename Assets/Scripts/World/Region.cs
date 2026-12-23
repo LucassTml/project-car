@@ -20,6 +20,7 @@ public class Region : MonoBehaviour
     public static Place At(Vector3 p)
     {
         foreach (var q in Places) if ((p.x - q.c.x) * (p.x - q.c.x) + (p.z - q.c.z) * (p.z - q.c.z) < q.r * q.r) return q; var T = Layout.Track; if (p.x > 200) return Find("autodromo", "Autódromo", "capacete é obrigatório, juízo também"); if (p.z > 205 && p.x > -224) return Find("centro", "Centro", "banco, buzina e bilhete de estacionamento"); if (p.x > -200 && p.z > -82) return Find("vila", "Vila Kawaii", "aqui todo mundo sabe do seu carburador");
+        if (p.z < -1500) return Find("retao", "Retão de Teste", "quatro quilômetros sem desculpa");
         if (p.z < -190) return p.x < -490 ? Find("serra", "Estrada da Serra", "curva sim, curva também") : Find("praia", "Praia do Sossego", "sombra, água fresca e areia no carpete"); if (p.x > -200) return Find("estpraia", "Estrada da Praia", "abra o vidro, já dá para sentir o sal"); return Find("serra", "Estrada da Serra", "curva sim, curva também");
     }
     static readonly Dictionary<string, Place> wide = new Dictionary<string, Place>(); static Place Find(string id, string n, string s) { Place p; if (!wide.TryGetValue(id, out p)) wide[id] = p = new Place { id = id, name = n, sub = s }; return p; }

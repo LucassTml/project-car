@@ -27,13 +27,15 @@ public static class Campaign
     }
     static bool Around(string id) { return Jobs.I.offers.Any(o => o.story == id) || Jobs.I.cur != null && Jobs.I.cur.story == id; }
     /// Makes sure this story customer is waiting for an answer.
-    public static void Push(string id) { var s = Job(id); if (s == null || Story.Has("job_" + id) || Around(id)) return; var j = Offer(s); if (j == null) { Debug.LogWarning("no car fits " + id); Story.Set("job_" + id); return; } Jobs.I.offers.Insert(0, j); Game.I.Say("E-mail novo no computador: " + j.who, UI.Yellow); Sfx.Play("coin", .6f); }
+    public static void Push(string id) { var s = Job(id); if (s == null || Story.Has("job_" + id) || Around(id)) return; var j = Offer(s); if (j == null) { Debug.LogWarning("no car fits " + id); Story.Set("job_" + id); return; } Jobs.I.offers.Insert(0, j); Sort(); Game.I.Say("E-mail novo no computador: " + j.who, UI.Yellow); Sfx.Play("coin", .6f); }
     /// Keeps two or three story customers in the mailbox, in learning order.
     public static void Tick()
     {
-        if (!Quests.Done("tutorial")) return; next -= .4f; if (next > 0) return; next = 6; if (Jobs.I.offers.Count(o => o.story != "") >= 2) return; int open = 0; foreach (var s in Jobs_) { if (Story.Has("job_" + s.id)) continue; if (Around(s.id)) { if (++open >= 3) return; continue; } if (Story.V("wait_" + s.id) >= Game.I.day || !Story.Ok(s.need, s.girl) || Jobs.I.offers.Any(o => o.girl == s.girl)) { if (++open >= 6) return; continue; } Push(s.id); return; }
+        if (!Quests.Done("tutorial")) return; next -= .4f; if (next > 0) return; next = Coach.Early ? 2 : 6; Sort(); if (Jobs.I.offers.Count(o => o.story != "") >= (Coach.Early ? 1 : 2) || Coach.Early && Jobs.I.cur != null) return; int open = 0; foreach (var s in Jobs_) { if (Story.Has("job_" + s.id)) continue; if (Around(s.id)) { if (++open >= 3) return; continue; } if (Story.V("wait_" + s.id) >= Game.I.day || !Story.Ok(s.need, s.girl) || Jobs.I.offers.Any(o => o.girl == s.girl)) { if (++open >= 6) return; continue; } Push(s.id); return; }
         if (Jobs.I.offers.Count == 0) Jobs.I.Offer(1);
     }
+    /// Story mail first, in the order of the story, so that the person a quest talks about is always on top.
+    static void Sort() { var l = Jobs.I.offers; if (l.Count < 2) return; var s = l.OrderBy(o => { int i = Jobs_.FindIndex(j => j.id == o.story); return i < 0 ? 999 : i; }).ToList(); l.Clear(); l.AddRange(s); }
     public static void Finished(Job j) { Story.Set("job_" + j.story, Mathf.Max(1, Game.I.day)); Story.Add("storyjobs", 1); var s = Job(j.story); if (s != null && s.done != null) s.done(); }
     public static void Again(Job j) { Story.Set("wait_" + j.story, Game.I.day); }
     /// The page that sums up what this job taught.

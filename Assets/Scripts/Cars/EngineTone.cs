@@ -9,7 +9,7 @@ static class EngineTone
     public static float Scale(EngineSpec s) { return s.arch == "S" ? 6000 / s.redline : 1; }
     public static AudioClip Get(EngineSpec s, bool high)
     {
-        string kind = s.arch == "B" ? "b4" : s.arch == "S" ? s.n == 1 ? "s1" : s.n == 2 ? "s2" : "s4" : s.n > 5 ? "i6" : s.disp < 1.25f || s.redline > 6800 ? "i4s" : "i4"; var rc = Resources.Load<AudioClip>("Audio/engine/" + kind + (high ? "_high" : "_low")); if (rc) return rc;
+        string kind = s.arch == "B" ? "b4" : s.arch == "S" ? s.n == 1 ? "s1" : s.n == 2 ? "s2" : "s4" : s.arch == "V" ? "v8" : s.n > 5 ? "i6" : s.disp < 1.25f || s.redline > 6800 ? "i4s" : "i4"; var rc = Resources.Load<AudioClip>("Audio/engine/" + kind + (high ? "_high" : "_low")); if (!rc && kind == "v8") rc = Resources.Load<AudioClip>("Audio/engine/i6" + (high ? "_high" : "_low")); if (rc) return rc;
         string key = s.id + high; AudioClip c; if (made.TryGetValue(key, out c) && c) return c; var rng = new System.Random(key.GetHashCode()); float rpm = (high ? High : Low) / Scale(s), cyc = 120 / rpm; int cycles = high ? 12 : 5, n = (int)(cyc * cycles * SR); var d = new float[n]; float pipe = Mathf.Lerp(148, 62, Mathf.InverseLerp(.1f, 4, s.disp)), body = Mathf.Lerp(620, 240, Mathf.InverseLerp(.1f, 4, s.disp)); if (s.arch == "B") { pipe = 96; body = 410; }
         var amp = new float[s.n]; var off = new float[s.n]; for (int i = 0; i < s.n; i++) { amp[i] = .82f + .36f * (float)rng.NextDouble(); off[i] = ((float)rng.NextDouble() - .5f) * .05f + (s.arch == "B" && i % 2 == 1 ? .13f : 0) + (s.n == 2 && i == 1 ? .06f : 0); }
         float dec = high ? 95 : 58; for (int y = -2; y < cycles; y++) for (int i = 0; i < s.n; i++)

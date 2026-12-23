@@ -7,7 +7,7 @@ public static class Voice
 {
     static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>(); static AudioSource flat, cur; static string lastEmo; static float lastT;
     public static string Key(string text) { uint h = 2166136261; foreach (var b in System.Text.Encoding.UTF8.GetBytes(text)) h = (h ^ b) * 16777619; return "l_" + h.ToString("x8"); }
-    public static AudioClip Clip(string id, string key) { string k = id + "/" + key; AudioClip c; if (!clips.TryGetValue(k, out c)) clips[k] = c = Resources.Load<AudioClip>("Voice/" + k); return c; }
+    public static AudioClip Clip(string id, string key) { string k = id + "/" + key; AudioClip c; if (!clips.TryGetValue(k, out c)) { string o; c = Resources.Load<AudioClip>("Voice/" + k); if (!c && Girl.VoiceOf.TryGetValue(id, out o)) c = Clip(o, key); clips[k] = c; } return c; }
     public static bool Exists(string id, string key) { return Clip(id, key); }
     /// Plays a clip on a person (their mouth follows it) or flat when g is null. Returns its length, 0 if there is none.
     public static float Play(string id, string key, Girl g = null, float vol = 1)

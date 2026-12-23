@@ -23,18 +23,21 @@ public enum Pose
     public static readonly Dictionary<string, string> Names = new Dictionary<string, string> {
         { "hana", "Hana" }, { "mika", "Mika" }, { "sakura", "Sakura" }, { "luna", "Luna" }, { "yuki", "Yuki" }, { "bia", "Bia" }, { "nina", "Nina" }, { "akemi", "Akemi" }, { "duda", "Duda" }, { "rafa", "Rafa" },
         { "yumi", "Yumi" }, { "aya", "Aya" }, { "malu", "Malu" }, { "tereza", "Dona Tereza" }, { "tiao", "Seu Tião" }, { "kenji", "Kenji" }, { "cris", "Cris" }, { "lara", "Lara" }, { "iris", "Iris" }, { "jo", "Jô" }, { "carol", "Carol" }, { "vo", "Vovô Tanaka" },
+        { "helena", "Helena" }, { "rin", "Rin" }, { "mel", "Mel" }, { "valentina", "Valentina" }, { "kaori", "Kaori" }, { "jade", "Jade" }, { "zoe", "Zoe" }, { "clara", "Clara" },
         { "ped01", "Renata" }, { "ped02", "Lucas" }, { "ped03", "Dona Neide" }, { "ped04", "Jorge" }, { "ped05", "Marina" }, { "ped06", "Seu Osvaldo" }, { "ped07", "Felipe" }, { "ped08", "Tainá" }, { "ped09", "Caio" }, { "ped10", "Paula" }, { "ped11", "Vick" }, { "ped12", "Marcelo" } };
+    /// People without recordings of their own borrow the voice that fits best (used by Voice.Clip).
+    public static readonly Dictionary<string, string> VoiceOf = new Dictionary<string, string> { { "helena", "sakura" }, { "rin", "duda" }, { "mel", "mika" }, { "valentina", "akemi" }, { "kaori", "aya" }, { "jade", "nina" }, { "zoe", "malu" }, { "clara", "bia" } };
     public static bool Exists(string id) { return Resources.Load<GameObject>("Girls/" + id); }
 
     public static Girl Spawn(string id, Transform parent, Vector3 pos, float yaw, Pose pose = Pose.Idle)
     {
-        var pf = Resources.Load<GameObject>("Girls/" + id); if (!pf) return null;
+        var pf = Resources.Load<GameObject>("Girls/" + (id == "hana" ? Look.model : id)); if (!pf) return null;
         var g = Instantiate(pf, parent, false); g.name = "girl_" + id; g.transform.localPosition = pos; g.transform.localRotation = Quaternion.Euler(0, yaw, 0);
         var c = g.AddComponent<Girl>(); c.id = id; string n; c.displayName = Names.TryGetValue(id, out n) ? n : id; c.pose = pose; c.Setup(); return c;
     }
     void Setup()
     {
-        rig = GetComponent<GirlRig>(); seed = Random.value * 50; Style(); Bones(); FaceSetup(); SpringSetup(); LightSetup();
+        rig = GetComponent<GirlRig>(); seed = Random.value * 50; Style(); Bones(); FaceSetup(); SpringSetup(); LightSetup(); if (id == "hana") Dress();
         Solve(1); Solve(1); Write(1, 0); SpringReset();
     }
     public bool Visible { get { return vis; } }
@@ -42,7 +45,7 @@ public enum Pose
     public void Tint(Color cloth) { mpb.SetColor("_Dye", cloth); lightDirty = true; foreach (var r in rends) if (r) r.SetPropertyBlock(mpb); }
     public float Height { get { return rig.height; } }
     public Transform Bone(string humanName) { int i = System.Array.IndexOf(rig.boneNames, humanName); return i < 0 ? null : rig.bones[i]; }
-    public void SetHidden(bool hide) { foreach (var r in GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = hide ? UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly : UnityEngine.Rendering.ShadowCastingMode.On; }
+    public void SetHidden(bool hide) { foreach (var r in GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = hide ? UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly : r.name == "face" ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On; }   // the hair already draws the shadow of the head
 
     /// One-off line with mouth movement (no dialogue screen).
     public void Say(string line) { Talk(.5f + line.Length * .055f); if (Game.I) Game.I.Speak(displayName, line, Portrait(id)); }

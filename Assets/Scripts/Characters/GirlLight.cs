@@ -7,7 +7,7 @@ public partial class Girl
     static readonly List<Light> lamps = new List<Light>(); static Light sun; static float nextScan; static readonly int SunId = Shader.PropertyToID("_Sun"), LampsId = Shader.PropertyToID("_Lamps"), LP = Shader.PropertyToID("_LP"), LC = Shader.PropertyToID("_LC"), StudioId = Shader.PropertyToID("_Studio");
     MaterialPropertyBlock mpb; readonly Vector4[] lp = new Vector4[3], lc = new Vector4[3]; readonly Light[] slot = new Light[3]; readonly float[] fade = new float[3], block = new float[3]; float sunK = 1, sunT = 1, lightT; bool studio, lightDirty = true; Renderer[] rends;
     static void Scan() { nextScan = Time.time + 3; lamps.Clear(); foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None)) if (l.type == LightType.Directional) { if (!sun || l.intensity > sun.intensity) sun = l; } else lamps.Add(l); }
-    void LightSetup() { mpb = new MaterialPropertyBlock(); rends = GetComponentsInChildren<SkinnedMeshRenderer>(true); lightT = Random.value * .3f; }
+    void LightSetup() { mpb = new MaterialPropertyBlock(); rends = GetComponentsInChildren<SkinnedMeshRenderer>(true); foreach (var r in rends) if (r.name == "face") r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; lightT = Random.value * .3f; }
     static float Power(Light l, Vector3 p) { if (!l || !l.isActiveAndEnabled || l.intensity < .02f) return 0; var d = p - l.transform.position; float r = l.range, q = d.sqrMagnitude / (r * r); if (q >= 1) return 0; float x = 1 - q; x = x * x / (1 + 5 * q) * l.intensity * l.color.maxColorComponent; if (l.type == LightType.Spot) { float a = Vector3.Angle(l.transform.forward, d); x *= Mathf.Clamp01((l.spotAngle * .5f - a) / 8 + .5f); } return x; }
     void Lights(float dt)
     {

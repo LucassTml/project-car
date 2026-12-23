@@ -78,12 +78,12 @@ def shoes(t,upper='7a4a30',sole='f4f1ea',src='BF',sneaker=True,key='Shoes_01'):
         fx=np.abs(np.abs(P[...,0])-abs(t.pos['J_Bip_L_Foot'][0])); z=P[...,2]-t.pos['J_Bip_L_Foot'][2]
         for i in range(4): lay(p,band(z,.035+i*.016,.041+i*.016)*(fx<.02)*(N[...,1]>.35),'ffffff')
     else: lay(p,1-sstep(.018,.020,y),sole)
-    p.name='shoes'; p.dens=.8; return p
+    p.name='shoes'; p.dens=.8; p.gloss=.18 if sneaker else .55; return p
 def boots(t,b,col,h=.2,sole='2a2422',off=.012,laces='d8c8a0'):
     """work boot: loafer foot + shaft grown from the leg"""
     s=shoes(t,col,sole,sneaker=False); y0=Y(t,'L_Foot',-.035); y1=Y(t,'L_Foot')+h-.06; q=shell(b,t,lambda P,N:off+.010*sstep(y1-.05,y1,P[:,1])+.006*(1-sstep(y0,y0+.05,P[:,1])),lambda P,N:(P[...,1]>y0-.03)&(P[...,1]<y1)&(P[...,2]<t.pos['J_Bip_L_Foot'][2]+.075),1024,'boot'); P,N,m=q.posmap(); f=fbm(P*[30,60,30],3); q.sh=.82+.36*f; q.tex[...,:3]=np.clip(hexc(col)*q.sh[...,None],0,1); lay(q,band(P[...,1],y1-.016,y1),hexc(col)*.7); fx=np.abs(np.abs(P[...,0])-abs(t.pos['J_Bip_L_Foot'][0]))
     for i in range(int((y1-y0)/.022)): y=y0+.02+i*.022; lay(q,band(P[...,1]+fx*.35,y,y+.006)*(fx<.026)*(N[...,2]>.35),laces)
-    q.dens=.7; return [s,q]
+    q.dens=.7; q.gloss=.5; return [s,q]
 def socks(b,t,col,h=.1): return legs(b,t,col,top=Y(t,'L_Foot')+h)
 # ---- edges, wraps
 def loops(p,sel):

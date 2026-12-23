@@ -48,7 +48,7 @@ public static partial class Town
         Kit.Box(bs, new Vector3(2.5f, 1.3f, -.5f), new Vector3(.07f, 2.6f, .07f), steel); Kit.Box(bs, new Vector3(2.5f, 2.5f, -.56f), new Vector3(.5f, .6f, .03f), M("1f5fae", .4f), false); Kit.Text(bs, new Vector3(2.5f, 2.58f, -.59f), "ÔNIBUS", .1f, Color.white); Kit.Text(bs, new Vector3(2.5f, 2.4f, -.59f), "Linha 157\nVila Kawaii", .06f, Color.white);
 
         // football bunting across the street
-        var cols = new[] { Buildings.Dbl("119a4c"), Buildings.Dbl("f7d21e"), Buildings.Dbl("1c4fb0") }; var fl = new[] { new MB(), new MB(), new MB() }; float[] nx = { -69.3f, -55, -41.5f, -23.6f }, sx = { -71, -59, -41, -26.6f }; var white = M("e8e6dd");
+        var cols = new[] { Buildings.Dbl("119a4c"), Buildings.Dbl("f7d21e"), Buildings.Dbl("1c4fb0") }; var fl = new[] { new MB(), new MB(), new MB() }; float[] nx = { -69.3f, -55, -43.4f, -23.6f }, sx = { -71, -59, -41, -26.6f }; var white = M("e8e6dd");
         foreach (float x in nx) Kit.Cyl(st, new Vector3(x, 2.7f, 7.2f), .05f, 5.3f, wood, null, true, 8); foreach (float x in sx) Kit.Cyl(st, new Vector3(x, 2.7f, -7.2f), .05f, 5.3f, wood, null, true, 8);
         Action<Vector3, Vector3> Bunt = (a, b) =>
         {
@@ -64,12 +64,12 @@ public static partial class Town
     static void Wire(Transform p, Vector3 a, Vector3 b, float sag, float r, Material m) { var q = new Vector3[9]; for (int i = 0; i < 9; i++) { float t = i / 8f; q[i] = Vector3.Lerp(a, b, t) - Vector3.up * sag * 4 * t * (1 - t); } Kit.Pipe(p, q, r, m, 3, "fio"); }
     static void Bin(Transform st, Vector3 pos, float yaw)
     {
-        var n = Kit.Node(st, pos, "lixeira", new Vector3(0, yaw, 0)).transform; Kit.Cyl(n, new Vector3(0, .5f, 0), .035f, 1, M("5a5f63", .4f, .5f), null, false, 8); var c = Pick("f07c1c", "1f8f4d", "2467b5"); Kit.Cone(n, new Vector3(0, .72f, -.17f), .15f, .19f, .5f, M(c, .4f), null, 12); Kit.Cone(n, new Vector3(0, 1.0f, -.17f), .2f, .1f, .08f, M("33363a", .3f), null, 12); var b = n.gameObject.AddComponent<BoxCollider>(); b.center = new Vector3(0, .5f, -.1f); b.size = new Vector3(.4f, 1, .5f);
+        var n = Kit.Node(st, pos, "lixeira", new Vector3(0, yaw, 0)).transform; Kit.Cyl(n, new Vector3(0, .5f, 0), .035f, 1, M("5a5f63", .4f, .5f), null, false, 8); var c = Pick("f07c1c", "1f8f4d", "2467b5"); Kit.Cone(n, new Vector3(0, .72f, -.17f), .15f, .19f, .5f, M(c, .4f), null, 12); Kit.Cone(n, new Vector3(0, 1.0f, -.17f), .2f, .1f, .08f, M("33363a", .3f), null, 12); var b = n.gameObject.AddComponent<BoxCollider>(); b.center = new Vector3(0, .5f, -.1f); b.size = new Vector3(.4f, 1, .5f); Toys.BinUse(n.gameObject);
     }
     public static void Bench(Transform p, Vector3 pos, float yaw)
     {
         var n = Kit.Node(p, pos, "banco", new Vector3(0, yaw, 0)).transform; var w = M("8a5a33", .25f); var c = M("aaa69c"); foreach (float x in new[] { -.7f, .7f }) { Kit.Box(n, new Vector3(x, .21f, 0), new Vector3(.1f, .42f, .4f), c, false); Kit.Box(n, new Vector3(x, .62f, .21f), new Vector3(.08f, .5f, .06f), c, false, new Vector3(10, 0, 0)); }
-        for (int i = 0; i < 3; i++) Kit.Box(n, new Vector3(0, .44f, -.15f + i * .145f), new Vector3(1.8f, .04f, .12f), w, false); for (int i = 0; i < 2; i++) Kit.Box(n, new Vector3(0, .62f + i * .17f, .19f + i * .03f), new Vector3(1.8f, .12f, .03f), w, false, new Vector3(10, 0, 0)); var b = n.gameObject.AddComponent<BoxCollider>(); b.center = new Vector3(0, .25f, 0); b.size = new Vector3(1.8f, .48f, .45f);
+        for (int i = 0; i < 3; i++) Kit.Box(n, new Vector3(0, .44f, -.15f + i * .145f), new Vector3(1.8f, .04f, .12f), w, false); for (int i = 0; i < 2; i++) Kit.Box(n, new Vector3(0, .62f + i * .17f, .19f + i * .03f), new Vector3(1.8f, .12f, .03f), w, false, new Vector3(10, 0, 0)); var b = n.gameObject.AddComponent<BoxCollider>(); b.center = new Vector3(0, .25f, 0); b.size = new Vector3(1.8f, .48f, .45f); Toys.Bench(n.gameObject);
     }
 
     // ---------- plants ----------
@@ -110,17 +110,21 @@ public static partial class Town
     {
         var sm = Kit.Node(root, Vector3.zero, "TownSmall").transform; Kit.ModelMat("T=w_grass;cut=.35;wind=1.6;s=.3");
         System.Action<string, float, float, float> P = (m, x, z, s) => Deco.Put(m, sm, new Vector3(x, -.04f, z), R(0, 360), s);
-        for (int i = 0; i < 5200; i++) { bool near = i < 3600; float x = near ? R(-140, 140) : R(-190, 190), z = near ? (i % 5 == 0 ? R(120, 165) : R(-34, 48)) : R(-75, 195); if (Free(x, z, .25f)) P(i % 11 == 0 ? "wild" : "grass", x, z, R(.55f, 1.25f)); }
-        for (int i = 0; i < 260; i++) { float x = R(-150, 150), z = i % 3 == 0 ? R(120, 165) : R(-34, 48); if (Free(x, z, .8f)) P(i % 4 == 0 ? "fern" : i % 4 == 1 ? "bush_flor" : "bush", x, z, R(.7f, 1.6f)); }
+        // blades of grass come from GrassField; here only the bigger plants
+        for (int i = 0; i < 1100; i++) { bool near = i < 750; float x = near ? R(-140, 140) : R(-190, 190), z = near ? (i % 5 == 0 ? R(120, 165) : R(-34, 48)) : R(-75, 195); if (Free(x, z, .25f)) P(i % 3 == 0 ? "wild" : "grass", x, z, R(.7f, 1.35f)); }
+        for (int i = 0; i < 560; i++) { float x = i % 2 == 0 ? R(-150, 150) : R(-190, 190), z = i % 2 == 1 ? R(-70, 195) : i % 3 == 0 ? R(120, 165) : R(-34, 48); if (!Free(x, z, .8f)) continue; int n = i % 7 == 0 ? 3 : 1; for (int k = 0; k < n; k++) P((i + k) % 5 == 0 ? "fern" : (i + k) % 5 == 1 ? "bush_flor" : (i + k) % 5 == 2 ? "bougain" : "bush", x + R(-.9f, .9f) * (n - 1) / 2, z + R(-.9f, .9f) * (n - 1) / 2, R(.7f, 1.7f)); }
+        for (int i = 0; i < 90; i++) { float x = R(-190, 190), z = R(-75, 195); if (!Free(x, z, 1)) continue; int n = 1 + i % 3; for (int k = 0; k < n; k++) Bits.Rock(root.Find("TownStatic"), new Vector3(x + R(-.8f, .8f), -.04f, z + R(-.8f, .8f)), R(.25f, k == 0 ? 1.1f : .5f), false); }
         Merge(sm, 28); Kit.SetLayer(sm.gameObject, 21); foreach (var r in sm.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
     }
     static void Nature(Transform st)
     {
         // street trees with pits
-        int k = 0; foreach (float x in new[] { -114f, -81, -52.4f, -40, -12.6f, 28.2f, 39.4f, 48.6f, 63.4f, 102.6f, 116 }) { var c = new Vector3(x, .12f, 6.55f); Buildings.Bx(st, x - .5f, x + .5f, .1f, .135f, 6.05f, 7.05f, Buildings.M("4a3524", .05f)); Tree(st, c, k++ % 2 == 0 ? 1 : 2, R(.8f, .95f)); }
+        int k = 0; foreach (float x in new[] { -114f, -81, -52.4f, -46.8f, -12.6f, 28.2f, 39.4f, 48.6f, 63.4f, 102.6f, 116 }) { var c = new Vector3(x, .12f, 6.55f); Buildings.Bx(st, x - .5f, x + .5f, .1f, .135f, 6.05f, 7.05f, Buildings.M("4a3524", .05f)); Tree(st, c, k++ % 2 == 0 ? 1 : 2, R(.8f, .95f)); }
         for (float x = -126; x < 130; x += 21) { Palm(st, new Vector3(x + 3, .12f, 133.6f), R(6.5f, 9)); if (Mathf.Abs(x - 6) > 5 && Mathf.Abs(x - 6 + 53) > 8) Palm(st, new Vector3(x - 6, .12f, 146.6f), R(6.5f, 9)); }
         for (float z = 26; z < 125; z += 24) { Palm(st, new Vector3(-143.4f, .12f, z), R(6, 9)); Palm(st, new Vector3(143.4f, .12f, z + 6), R(6, 9)); }
-        int made = 0; for (int i = 0; i < 900 && made < 120; i++) { float x = R(-192, 192), z = R(-76, 198); if (!Free(x, z, 3.2f)) continue; made++; var c = new Vector3(x, -.04f, z); int t = rng.Next(10); if (t < 3) Palm(st, c, R(6, 10)); else Tree(st, c, t < 6 ? 0 : t < 7 ? 1 : t < 8 ? 2 : 3, R(1f, 1.7f)); Occupy(x - 1.5f, x + 1.5f, z - 1.5f, z + 1.5f); }
-        Small(st.parent);
+        var grown = new List<Vector3>(); var lots = new List<Rect>(occupied); int made = 0; for (int i = 0; i < 900 && made < 120; i++) { float x = R(-192, 192), z = R(-76, 198); if (!Free(x, z, 3.2f)) continue; made++; var c = new Vector3(x, -.04f, z); grown.Add(c); int t = rng.Next(10); if (t < 3) Palm(st, c, R(6, 10)); else Tree(st, c, t < 6 ? 0 : t < 7 ? 1 : t < 8 ? 2 : 3, R(1f, 1.7f)); Occupy(x - 1.5f, x + 1.5f, z - 1.5f, z + 1.5f); }
+        // short cuts people walk
+        GroundMask.Trail(-1, 23, 1, 6, 45, 1.1f, -4, 74, .9f, 5, 104, 1, 24, 132, 1.1f); GroundMask.Trail(-39, 48, 1.4f, -30, 78, .9f, -34, 104, .9f, -58, 132, 1); GroundMask.Trail(83, 34, 1.4f, 74, 66, 1, 60, 96, .9f, 62, 132, 1); GroundMask.Trail(-97, 45, 1.2f, -108, 82, 1, -96, 108, .9f, -82, 132, 1); GroundMask.Trail(-30, 78, .8f, 5, 84, .7f, 74, 66, .8f); GroundMask.Trail(20, 21, .8f, 6, 45, .9f); GroundMask.Trail(-85, -25, .8f, -40, -40, .9f, 20, -36, .8f, 72, -30, .8f);
+        Land.terra.SetTexture("_Mask", GroundMask.Paint(lots, grown)); GrassField.Make(st.parent); Small(st.parent);
     }
 }

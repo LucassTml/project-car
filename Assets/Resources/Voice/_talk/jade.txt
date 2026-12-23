@@ -1,0 +1,62 @@
+%hi laugh: Hanaaa! Abaixa um pouquinho aí que eu quero te ouvir. Não, pera, sou eu que estou alta.
+%hi fun: Tum tum tá, tum tum tá... oi! Entrou no ritmo certinho.
+%bye fun: Falou! Vai no compasso!
+%idle happy: Testando grave... um, dois... (as janelas tremem)
+%gift3 love: Isso vai para a capa do disco! Que disco? O que eu vou gravar agora!
+%gift2 happy: Aí sim! Vou samplear o barulho do embrulho.
+%gift1 fun: Valeu, valeu! Coração em grave!
+
+@jade_q1!
+laugh: E aí, chefe da 27! Ouvi dizer que a equipe tem piloto, turbo, doutora e chapéu. E o SOM? Quem é que narra? Quem é que levanta a galera?
+hana: A gente nem pensou nisso.
+surprised: Nem pensou! Corrida sem som é só trânsito com pressa!
+? Está contratada {+2}
+  love: SEM SALÁRIO? FECHADO!
+? A gente não tem dinheiro {+1}
+  fun: Paga em bateria. O meu paredão come bateria no café.
+-
+n: Só um problema: o som derruba a elétrica de qualquer carro. O meu está morrendo no meio do refrão. Vou te mandar, tá?
+
+@jade_q2!
+love: OUVE ISSO! O farol nem pisca! O grave está REDONDO! Hana, você consertou a minha alma!
+hana: Era o alternador.
+laugh: A minha alma é um alternador, então!
+-
+happy: Na Subida eu ponho o som no mirante. Quando você passar, a serra inteira vai saber.
+
+@jade_01
+fun: Que som faz o seu motor preferido?
+? Um ronco grave e gordo {+2}
+  love: SUBGRAVE! Você é das minhas!
+? Um assobio fininho {+1}
+  happy: Turbo! Melodia! Já ouvi a música inteira!
+? Silêncio {+0}
+  think: Hmm. Pausa também é música. Respeito.
+
+@jade_02 [h>=1]
+sad: Eu quase não escuto do ouvido esquerdo, sabia? Desde criança. Por isso o grave: grave eu sinto no peito.
+? Eu não sabia. Obrigada por contar {+2}
+  shy: Você fala do lado certo sem eu pedir. Eu já tinha reparado.
+? Por isso é tão bom o seu som {+2}
+  love: É som para sentir. Exatamente!
+
+@jade_03
+happy: Me dá três barulhos da oficina. Vou fazer uma batida.
+? Catraca, compressor, latido {+2}
+  love: Tec-tec-tec, PSSS, au! Meu Deus, já é número um!
+? Só silêncio e café {+1}
+  think: Lo-fi. Chamo de "Hana, seis da manhã".
+
+@jade_04 [h>=2]
+fun: Fiz uma música sobre você. Tem três minutos e nenhuma palavra.
+? Quero ouvir! {+3}
+  shy: Começa baixinho, com uma chave caindo. Depois entra o motor. Você vai saber quando.
+? Sobre mim? {+2}
+  love: Você faz barulho bonito. Alguém tinha que gravar.
+
+@jade_05 [h>=3]
+think: Se eu parar de ouvir de vez, um dia, você acha que eu ainda faço som?
+? O grave você sente no peito {+3}
+  love: No peito e no volante. É verdade. Obrigada por não fazer cara de pena.
+? Eu te ajudo a afinar {+3}
+  happy: Você e a Zoe. Uma escuta, uma aperta, e eu danço.

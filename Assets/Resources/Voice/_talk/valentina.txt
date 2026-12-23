@@ -1,0 +1,49 @@
+%hi happy: Bem-vinda à Estrela Motors. Café, água, ou um V8?
+%hi fun: Hana! Você olhou para o carro certo. Eu vi.
+%bye happy: Volte sempre. O carro também sente a sua falta, eu perguntei.
+%idle n: Boa tarde, posso... ah, é só um passarinho. Bem-vindo, passarinho.
+%gift3 love: Ninguém traz presente para vendedora. Ninguém. Você quebrou o meu roteiro.
+%gift2 shy: É de verdade? Não é uma troca? ...Obrigada.
+%gift1 happy: Que gentileza! Posso oferecer um chaveiro em contrapartida?
+
+@valentina_q1!
+n: Hana. Feche a porta, por favor. E finja que está olhando o conversível.
+hana: Estou olhando de verdade.
+sad: O Grupo Estrela comprou o autódromo. E entrou com pedido para fechar a estrada da serra. Vai virar condomínio, com cancela. A Subida nunca mais.
+? Por que está me contando? {+2}
+  think: Porque eu vendo carro. Carro precisa de estrada. E porque a minha mãe me levava naquele mirante.
+? Você trabalha para eles {+1}
+  sad: Trabalho. E mesmo assim fechei a porta. Pense nisso com carinho.
+-
+n: O contrato tem uma cláusula velha: se houver uma Subida oficial até o fim do verão, a estrada continua pública. Eles contam com ninguém se inscrever.
+happy: Fale com o Kenji. Ninguém lê cláusula como ele. E, Hana... eu nunca disse nada. Eu só mostrei o conversível.
+
+@valentina_01
+fun: Posso adivinhar o seu carro ideal em três perguntas. Praia ou serra?
+? Praia {+1}
+  happy: Conversível. Pequeno. Vermelho ou azul. Acertei a cor ou errei a cor?
+? Serra {+1}
+  think: Tração atrás, freio grande. Você sorri em curva, não em reta.
+? Oficina {+2}
+  laugh: Ah. Então o seu carro ideal é qualquer um que esteja quebrado.
+
+@valentina_02 [h>=1]
+sad: Sabe quantos clientes me perguntam o meu nome? Eu uso crachá. Está escrito aqui.
+? Valentina. Bonito {+2}
+  love: ...Viu? Não custa nada. Vou te dar desconto no cafezinho.
+? Eles são bobos {+1}
+  laugh: Bobos com cartão de crédito. É a pior espécie.
+
+@valentina_03 [h>=2]
+shy: Eu nunca dirigi os carros que vendo. Só da vitrine para a calçada.
+? Então vem comigo um dia {+3}
+  love: Na serra? De verdade? ...Vou comprar um lenço para o cabelo.
+? Nenhum? {+1}
+  sad: Nenhum. Eu sei todos os números deles e nenhum vento.
+
+@valentina_04 [h>=3]
+think: Se eu largasse a loja, você me contrataria? Eu não sei apertar parafuso. Mas eu sei vender qualquer coisa. Até paciência.
+? Começa amanhã {+3}
+  love: Eu levo o café. E o crachá, mas virado para dentro.
+? Aprende o parafuso primeiro {+2}
+  laugh: Justo. Direita aperta, esquerda afrouxa. Viu? Já sou meio mecânica.

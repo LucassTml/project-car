@@ -30,17 +30,20 @@ def iris(tex,c1,c2,c3=None,pupil='1a1020',style='',size=1024):
         x,y,w,hh,a=st[i]
         if a<200: continue
         cx,cy=x+w/2,y+hh/2; yy,xx=np.mgrid[0:h,0:size].astype(F); u=(xx+.5-cx)/(w/2); v=(yy+.5-cy)/(hh/2); r=np.sqrt(u*u+v*v); m=1-sstep(.97,1.03,r)
-        t=sstep(-.75,.85,v); col=c1*.62*(1-t)[...,None]+c2*t[...,None]; col=mix(col,c1*.75,(np.exp(-((v+.05)/.3)**2)*.35)[...,None])
-        an=np.arctan2(v,u); st1=.5+.5*np.sin(an*23+np.sin(an*7)*2); col=col*(1+.16*(st1-.5)*sstep(.35,.7,r)*(1-sstep(.85,.95,r)))[...,None]
-        g=np.exp(-((u/.62)**2+((v-.55)/.36)**2)*1.3); col=mix(col,c3,(g*.85)[...,None])                                  # lower light pool
-        g=np.exp(-(((r-.72)/.09)**2))*sstep(-.1,.7,v); col=mix(col,np.clip(c3*1.1+.1,0,1),(g*.45)[...,None])
-        pc=hexc(pupil); pr=np.sqrt((u/(.17 if style=='cat' else .34))**2+((v+.02)/(.5 if style=='cat' else .4))**2); pk=1-sstep(.82,1.06,pr); col=mix(col,pc,(pk*.95)[...,None]); col=mix(col,c3,(np.exp(-((pr-1.18)/.1)**2)*.28)[...,None])
+        t=sstep(-.62,.62,v); col=c1*.80*(1-t)[...,None]+np.clip(c2*1.06,0,1)*t[...,None]
+        an=np.arctan2(v,u); st1=.5+.5*np.sin(an*21+np.sin(an*6)*2); st2=.5+.5*np.sin(an*47+1.3*np.sin(an*9)); col=col*(1+(.20*(st1-.5)+.10*(st2-.5))*sstep(.38,.62,r)*(1-sstep(.86,.95,r)))[...,None]
+        g=np.exp(-((u/.70)**2+((v-.60)/.42)**2)*1.2); col=mix(col,c3,(g*.92)[...,None])                                  # lower light pool
+        g=np.exp(-(((r-.74)/.10)**2))*sstep(-.25,.6,v); col=mix(col,np.clip(c3*1.1+.12,0,1),(g*.55)[...,None])
+        pc=mix(hexc(pupil),c1*.42,.45); pr=np.sqrt((u/(.17 if style=='cat' else .30))**2+((v+.05)/(.5 if style=='cat' else .37))**2); pk=1-sstep(.78,1.10,pr); col=mix(col,pc,(pk*.92)[...,None]); col=mix(col,c3,(np.exp(-((pr-1.22)/.12)**2)*.32)[...,None])
         if style=='star':
             a5=np.cos(an*4); sr=r/(.16+.2*np.maximum(a5,0)**3); col=mix(col,np.array([1,.97,.85],F),((1-sstep(.8,1.05,sr))*.9)[...,None])
-        if style=='ring': col=mix(col,np.clip(c3+.15,0,1),(np.exp(-((r-.56)/.045)**2)*.7)[...,None])
-        edge=sstep(.8,.98,r); col=mix(col,c1*.2,(edge*.9)[...,None]); col=mix(col,c1*.12,(sstep(.0,-.95,v)*.66)[...,None])        # lid shadow
-        b=np.exp(-(((u-.42)/.16)**2+((v-.38)/.1)**2)); col=mix(col,np.ones(3,F),(b*.4)[...,None])
-        q=m[...,None]; out[...,:3]=out[...,:3]*(1-q)+col*q; out[...,3]=np.maximum(out[...,3],m)
+        if style=='ring': col=mix(col,np.clip(c3+.15,0,1),(np.exp(-((r-.54)/.05)**2)*.62)[...,None])
+        if style=='flower': pt=.30+.13*np.cos(an*5); col=mix(col,np.clip(c3+.1,0,1),(np.exp(-((r-pt)/.045)**2)*.8)[...,None])
+        if style=='cross': k=np.minimum(np.abs(u)/.07+np.abs(v+.05)/.34,np.abs(v+.05)/.07+np.abs(u)/.34); col=mix(col,np.array([1,1,1],F),((1-sstep(.8,1.2,k))*.85)[...,None])
+        edge=sstep(.84,.99,r); col=mix(col,c1*.26,(edge*.88)[...,None]); col=mix(col,c1*.20,(sstep(-.30,-1.0,v)*.62)[...,None])        # lid shadow
+        rf=np.exp(-(((u+.10)/.62)**2+((v+.52)/.20)**2)**2); col=mix(col,np.clip(c2*.5+np.array([.50,.55,.66],F),0,1),(rf*.42)[...,None])      # sky in the upper half
+        b=np.exp(-(((u-.40)/.20)**2+((v-.42)/.12)**2)); col=mix(col,np.ones(3,F),(b*.55)[...,None])
+        q=m[...,None]; out[...,:3]=out[...,:3]*(1-q)+np.clip(col,0,1)*q; out[...,3]=np.maximum(out[...,3],m)
     f=out[...,3]>.02; c,_=out[...,:3],0; 
     for _ in range(2): c2_,f2=dilate(out[...,:3],f); out[...,:3]=c2_; f=f2
     return out
@@ -53,9 +56,9 @@ def highlights(tex,kind='big',size=1024,tint='ffffff'):
     for c in L:
         if c is None: continue
         x,y=c
-        if kind=='big': el(x,y,26*k,33*k,1,.35); el(x+62*k,y+100*k,13*k,15*k,.9); el(x-6*k,y+62*k,7*k,8*k,.7)
-        elif kind=='soft': el(x,y,22*k,26*k,.95,.3); el(x+58*k,y+92*k,10*k,11*k,.7)
-        elif kind=='sharp': el(x,y,30*k,15*k,1,-.35); el(x+58*k,y+96*k,11*k,7*k,.8,-.3)
+        if kind=='big': el(x-2*k,y+2*k,33*k,41*k,1,.35); el(x+62*k,y+100*k,17*k,19*k,.95); el(x-10*k,y+72*k,8*k,9*k,.8); el(x+44*k,y+6*k,6*k,7*k,.8)
+        elif kind=='soft': el(x,y,29*k,34*k,.97,.3); el(x+58*k,y+92*k,14*k,15*k,.8); el(x-10*k,y+66*k,6*k,7*k,.7)
+        elif kind=='sharp': el(x,y+2*k,34*k,20*k,1,-.35); el(x+58*k,y+94*k,15*k,10*k,.9,-.3); el(x-8*k,y+50*k,7*k,6*k,.8)
         elif kind=='dull': el(x,y,17*k,15*k,.75)
     return out
 def recol(tex,hexv,dark=.0,size=None):
@@ -77,12 +80,13 @@ def face(model,tgt,skin,eyes,brow,line='2a1a22',shape={},paint_fn=None,lash=True
         if kind=='line': t=recol(resize(t,1024,256),line,.35); 
         if kind=='lash': t=recol(resize(t,1024,256),line,.3)
         if kind=='brow': t=recol(resize(t,1024,256),brow,.25)
-        if kind=='white': l=lum(t); t=t.copy(); t[...,:3]=hexc(eyewhite)*np.clip(l/max(l.max(),.01),.6,1)[...,None]; yy=np.linspace(0,1,t.shape[0])[:,None]; 
+        if kind=='white': l=lum(t); t=t.copy(); t[...,:3]=hexc(eyewhite)*np.clip(l/max(l.max(),.01),.6,1)[...,None]
         if kind=='mouth': t=t.copy()
         if kind=='face' and (clean or m.name=='AvatarSample_F' and clean is None): t=Model('BF').part('Face','Face_00_SKIN').tex
         if kind=='face': t=tone(resize(t,res,res),skin) 
         p.tex=t; out.append(p)
     hd=m.pos['J_Bip_C_Head']; ip=m.part('Face','EyeIris').P; ip=ip[ip[:,0]<0]; eye=(ip.min(0)+ip.max(0))/2; sh=dict(shape); sh['_eye']=eye
+    if not male and sh.get('eye',1)>.95: sh['eyew']=sh.get('eyew',sh.get('eye',1))*1.045; sh['eye']=sh.get('eye',1)*1.09
     th=tgt.pos['J_Bip_C_Head']; s=tgt.headr*sh.get('scale',1)
     for p in out:
         P0=p.P.copy(); P1=warp_face(P0.copy(),hd,sh)
@@ -112,11 +116,11 @@ def makeup(blush=None,freckles=0,lips=None,smudge=None,wrinkle=0,beard=None,stub
         P,N,m=p.posmap(); t=p.tex.copy(); x=(P[...,0])/s; y=(P[...,1]-eye[1])/s; z=(P[...,2]-eye[2])/s; ax=np.abs(x); fr=(N[...,2]>.1)&m; ex=abs(eye[0])/s; c=t[...,:3]
         def lay(k,h,a=1): c[:]=mix(c,hexc(h) if isinstance(h,str) else h,(np.clip(k,0,1)*a)[...,None])
         def mul(k,h,a=1): c[:]=c*mix(np.ones(3,F),hexc(h),(np.clip(k,0,1)*a)[...,None])
-        if blush: k=np.exp(-(((ax-ex*1.22)/.0165)**2+((y+.031)/.0098)**2))*fr; mul(k,blush[0],blush[1]); 
+        if blush: k=np.exp(-(((ax-ex*1.16)/.0205)**2+((y+.0295)/.0120)**2))*fr; mul(k,blush[0],blush[1]*.72); mul(np.exp(-((x/.013)**2+((y+.034)/.006)**2))*fr,blush[0],blush[1]*.30); 
         if blush and blush[1]>.3:
-            for i in(-1,0,1): lx=ax-ex*1.22-i*.0052-(y+.031)*-.45; mul((np.abs(lx)<.00055)*(np.abs(y+.031)<.0036)*fr,blush[0],.55)
+            for i in(-1,0,1): lx=ax-ex*1.22-i*.0052-(y+.031)*-.45; mul((np.abs(lx)<.00055)*(np.abs(y+.031)<.0036)*fr,blush[0],.30)
         if nose: mul(np.exp(-((x/.006)**2+((y+.036)/.004)**2))*fr,'ff9a90',.35*nose)
-        if lips: mul(np.exp(-((x/.0105)**2+((y+.0638)/.0026)**2)**2)*fr,lips[0],lips[1])
+        if lips: mul(np.exp(-((x/.0110)**2+((y+.0640)/.0030)**2)**2)*fr,lips[0],lips[1]); lay(np.exp(-(((x-.0015)/.0030)**2+((y+.0652)/.0007)**2))*fr,'ffffff',.55*min(1,lips[1]*1.6)); mul(np.exp(-((x/.0085)**2+((y+.0700)/.0016)**2))*fr,'d88a80',.32)
         if shadow: k=np.exp(-(((ax-ex)/.026)**2+((y-.013)/.012)**2))*fr; mul(k,shadow[0],shadow[1])
         if freckles:
             rs=np.random.RandomState(3)
@@ -141,12 +145,12 @@ def hairshadow(facep,hair,d=(0,.62,.8),col='c98f8c',a=.5,size=700):
     Q,N,cm=f.posmap(); X=((Q@r.astype(F)-mn[0])*sc).astype(F); Y=((Q@u.astype(F)-mn[1])*sc).astype(F); z=Q@d.astype(F); s=(zb>-1e8).astype(F); zz=np.where(zb>-1e8,zb,-9).astype(F); near=cv2.remap(zz,X,Y,cv2.INTER_NEAREST,borderValue=-9); sh=((near>z+.003)&cm&(N[...,2]>-.2)).astype(F); sh=blur(sh,1.6)
     t=f.tex.copy(); t[...,:3]*=mix(np.ones(3,F),hexc(col),(sh*a)[...,None]); f.tex=t
 # ------------------------------------------------------------------ hair
-def hairtex(tex,stops,streak=.0): t=np.ones((1024,512,4),F); a=resize(tex,512,1024); l=lum(a); rm=blur(np.repeat(l.mean(1,keepdims=True),4,1),12)[:,:1]; l=l*(rm.mean()/np.maximum(rm,.05))**.95; lo,hi=np.percentile(l,2),np.percentile(l,98); l=np.clip((l-lo)/(hi-lo+1e-6),0,1); t[...,:3]=ramp(l,stops); return t
+def hairtex(tex,stops,streak=.0): t=np.ones((1024,512,4),F); a=resize(tex,512,1024); l=lum(a); rm=blur(np.repeat(l.mean(1,keepdims=True),4,1),12)[:,:1]; l=l*(rm.mean()/np.maximum(rm,.05))**.95; lo,hi=np.percentile(l,2),np.percentile(l,98); l=np.clip((l-lo)/(hi-lo+1e-6),0,1); l=.56+(mix(l,blur(l,2.2),.55)-.5)*.62; g=np.linspace(0,1,1024)[:,None]; l=np.clip(l*(.86+.20*sstep(.05,.55,g)),0,1); t[...,:3]=ramp(l,stops); return t
 def strandtex(stops,seed=1,tip=None,root=None):
     """own hair strip: u across, v root->tip, fine painted strands. stops = shadow..light colours"""
     h,w=1024,512; rs=np.random.RandomState(seed); base=np.zeros(w,F)
     for k,a in((6,.5),(17,.35),(43,.3),(90,.18)): base+=a*np.interp(np.arange(w),np.linspace(0,w,k),rs.rand(k))
-    base=(base-base.min())/(base.max()-base.min()); v=np.linspace(0,1,h)[:,None]; l=np.clip(.32+.5*base[None]+.10*np.sin(v*5+base[None]*4),0,1); l=l*(1-.35*sstep(.16,0,v))*(1-.18*sstep(.75,1,v)); t=np.ones((h,w,4),F); t[...,:3]=ramp(l,stops)
+    base=(base-base.min())/(base.max()-base.min()); v=np.linspace(0,1,h)[:,None]; l=np.clip(.42+.34*base[None]+.07*np.sin(v*5+base[None]*4),0,1); l=l*(1-.35*sstep(.16,0,v))*(1-.18*sstep(.75,1,v)); t=np.ones((h,w,4),F); t[...,:3]=ramp(l,stops)
     if tip: k=sstep(tip[1],tip[2] if len(tip)>2 else 1.,v+.10*(base[None]-.5)); t[...,:3]=mix(t[...,:3],ramp(l,[(0,tip[0]),(1,tip[0])])*(.72+.5*l)[...,None],k[...,None])
     if root: k=1-sstep(.0,root[1],v+.12*(base[None]-.5)); t[...,:3]=mix(t[...,:3],hexc(root[0])*(.7+.5*l)[...,None],k[...,None])
     t[...,:3]=t[...,:3].clip(0,1); return t
@@ -188,7 +192,7 @@ class Locks:
     def lock(s,pts,w,th=.35,chain=None,seg=10,sides=6,normal=None,u=(0,1),v=(0,1),taper=(.55,1,.0),twist=0,wave=None):
         """one strand through control points (relative to head)"""
         pts=np.array(pts,float); t=np.linspace(0,1,seg+1); c=spline(pts,t)
-        if wave: a,fq,ph=wave; tg=norm(np.gradient(c,axis=0)); n0=norm(np.cross(tg,[.3,.1,1.])); b0=np.cross(tg,n0); e=np.minimum(t*4,1)[:,None]*a; c=c+n0*np.cos(t*fq*6.283+ph)[:,None]*e+b0*np.sin(t*fq*6.283+ph)[:,None]*e
+        if wave: a,fq,ph=(tuple(wave)+(0.,))[:3]; tg=norm(np.gradient(c,axis=0)); n0=norm(np.cross(tg,[.3,.1,1.])); b0=np.cross(tg,n0); e=np.minimum(t*4,1)[:,None]*a; c=c+n0*np.cos(t*fq*6.283+ph)[:,None]*e+b0*np.sin(t*fq*6.283+ph)[:,None]*e
         tg=norm(np.gradient(c,axis=0)); out=c*[1,.6,1] if normal is None else np.tile(normal,(seg+1,1)); n=norm(out-tg*(out*tg).sum(1,keepdims=True)); b=np.cross(tg,n); wd=w*np.interp(t,[0,.35,1],taper)
         if twist: a=t*twist; n,b=n*np.cos(a)[:,None]+b*np.sin(a)[:,None],b*np.cos(a)[:,None]-n*np.sin(a)[:,None]
         base=sum(len(x) for x in s.P); P=[];N=[];UV=[];J=[];W=[]
@@ -256,6 +260,16 @@ KIND={'skin':0.,'cloth':.25,'hair':.5,'metal':.75,'glow':1.,'face':0.,'eye':1.}
 def faceshell(fp,mask,off,stops,seed=1):
     """beard / moustache grown from the face mesh, moves with the expressions. mask(x,y,z)->0..1 in metres around the eye line"""
     p=fp.copy(); p.morph={k:v.copy() for k,v in fp.morph.items()}; p.name='beard'; p.kind='hair'; p.out=.5; e=fp.eye; P,N,m=fp.posmap(); x,y,z=P[...,0],P[...,1]-e[1],P[...,2]; k=mask(x,y,z); n=fbm(np.stack([x*700,y*90,z*200],-1),seed,2); l=np.clip(.25+.6*fbm(np.stack([x*900,y*60,z*300],-1),seed+3,3)+.25*(n-.5),0,1); t=np.ones(p.tex.shape,F); t[...,:3]=ramp(l,stops); t[...,3]=((k+(n-.5)*.55)>.5)&m; p.tex=t; q=fp.P; kv=mask(q[:,0],q[:,1]-e[1],q[:,2]); p.P=q+fp.N*(np.clip(kv,0,1)*off-.0006)[:,None]; p.pm=None; p.eye=fp.eye; return trim(p)
+def handmask(p): h=np.array([('Hand' in n or any(f in n for f in('Thumb','Index','Middle','Ring','Little'))) for n in p.JN]); return ((p.W*h[p.J]).sum(1)>.5)*1.
+def own(p,t):
+    """own shadow per vertex: below the chin, inside the hair, under the arms"""
+    o=np.ones(len(p.P)); hd=t.pos['J_Bip_C_Head']; q=(p.P-hd)/t.headr
+    if p.name=='scalp': o*=.45
+    elif p.kind=='skin' and p.name=='body': o*=1-.80*sstep(-.075,-.030,q[:,1])*sstep(-.045,.0,q[:,2])*(np.abs(q[:,0])<.09)
+    elif p.kind=='hair': r=np.sqrt((q[:,0]/.105)**2+(q[:,2]/.115)**2); o*=1-.55*(1-sstep(.72,.98,r))*(q[:,1]<.03)*(q[:,1]>-.2)
+    ux=abs(t.pos['J_Bip_L_UpperArm'][0])
+    if p.kind=='cloth' and not p.name.startswith('acc'): o*=1-.40*np.exp(-(((np.abs(p.P[:,0])-ux+.012)/.026)**2+((p.P[:,1]-t.pos['J_Bip_L_UpperArm'][1]+.055)/.035)**2))
+    return o
 def smooth_normals(P,N,T):
     _,inv=np.unique(np.round(P*2e4).astype(np.int64),axis=0,return_inverse=True); inv=inv.ravel(); a=np.zeros((inv.max()+1,3)); np.add.at(a,inv,N); r=norm(a)[inv]; bad=(np.abs(np.linalg.norm(r,axis=1)-1)>.01); r[bad]=N[bad]; return r
 def export(outdir,id,tgt,parts,faceparts,height,size=2048,fsize=1024,rate=None,meta={}):
@@ -267,6 +281,7 @@ def export(outdir,id,tgt,parts,faceparts,height,size=2048,fsize=1024,rate=None,m
     for p in parts:   # angel ring coordinate: elevation around the head + strand random
         if p.kind=='hair':
             q=(p.P-hd)/tgt.headr-np.array([0,.085,0]); r=np.linalg.norm(q,axis=1); p.ring=np.stack([np.arcsin(np.clip(q[:,1]/np.maximum(r,1e-3),-1,1))/1.5708,np.repeat(0.,len(q))],1); lab=p.comps('P'); vl=np.zeros(len(p.P)); vl[p.T.ravel()]=np.repeat(lab,3); p.ring[:,1]=(np.sin(vl*12.9898)*43758.5453)%1+p.UV[:,0]*2
+            out=norm(q*[1,1/1.05,1]); w=.66*(1-sstep(.135,.21,r))[:,None]; p.N=norm(p.N*(1-w)+out*w)
         else: p.ring=np.zeros((len(p.P),2))
         if p.name=='scalp': p.ring[:,0]=-5
     at,f=pack(parts,size); cv2.imwrite(os.path.join(outdir,id+'_body.png'),(at[...,[2,1,0,3]]*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,6])
@@ -298,7 +313,7 @@ def export(outdir,id,tgt,parts,faceparts,height,size=2048,fsize=1024,rate=None,m
     def w(a,t): a=np.ascontiguousarray(a,t); blob.append(a.tobytes()); o=off[0]; off[0]+=a.nbytes; return o
     def mesh(name,groups,morphs):
         ps=[p for g in groups for p in g]; P=np.concatenate([p.P for p in ps])*k-[0,ground,0]; N=np.concatenate([p.N for p in ps]); base=np.cumsum([0]+[len(p.P) for p in ps]); subs=[]; i=0
-        SN=np.concatenate([smooth_normals(p.P,p.N,p.T) for p in ps]); C=np.concatenate([np.tile([KIND[p.kind] if p.kind in KIND else 0,1. if False else min(1,p.out*.5),1,1],(len(p.P),1)) for p in ps]); UV=np.concatenate([p.UV for p in ps]); UV2=np.concatenate([p.ring for p in ps]); J=np.concatenate([np.array([idx.get(n,idx['J_Bip_C_Head'] if name=='face' else 0) for n in p.JN])[p.J] for p in ps]); W=np.concatenate([p.W for p in ps])
+        SN=np.concatenate([smooth_normals(p.P,p.N,p.T) for p in ps]); C=np.concatenate([np.concatenate([np.tile([KIND[p.kind] if p.kind in KIND else 0,min(1,p.out*.5)],(len(p.P),1)),own(p,tgt)[:,None],(handmask(p) if p.name=='body' else np.full(len(p.P),getattr(p,'gloss',0.)))[:,None]],1) for p in ps]); UV=np.concatenate([p.UV for p in ps]); UV2=np.concatenate([p.ring for p in ps]); J=np.concatenate([np.array([idx.get(n,idx['J_Bip_C_Head'] if name=='face' else 0) for n in p.JN])[p.J] for p in ps]); W=np.concatenate([p.W for p in ps])
         for g in groups:
             t=[]
             for p in g: t.append(p.T+base[i]); i+=1

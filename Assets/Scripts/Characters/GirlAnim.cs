@@ -13,13 +13,14 @@ public partial class Girl
 
     // -------- personality
     float sway = 1, energy = 1, smile = .28f; static readonly int[] PIdle = { 0, 1, 2 }; int[] idles = PIdle;
+    // 14 shades the eyes and looks down the street, 15 pulls the gloves tight
     // idle variants: 0 relaxed, 1 hand on hip, 2 hands clasped in front, 3 holds own arm, 4 arms crossed, 5 checks the watch, 6 stretches, 7 hands behind the back, 8 phone, 9 touches hair, 10 both hands on hips, 11 bounces, 12 thinks, 13 hands in pockets
     void Style()
     {
         switch (id)
         {
-            case "hana": idles = new[] { 0, 1, 7, 9, 11, 0 }; home = 0; energy = 1.15f; smile = .4f; break;
-            case "akemi": idles = new[] { 4, 1, 12, 5, 4 }; home = 4; sway = .8f; smile = .12f; break;
+            case "hana": idles = new[] { 0, 1, 7, 9, 11, 14, 15 }; home = 0; energy = 1.15f; smile = .4f; break;
+            case "akemi": idles = new[] { 4, 1, 12, 5, 14 }; home = 4; sway = .8f; smile = .12f; break;
             case "mika": idles = new[] { 1, 11, 9, 10, 1 }; home = 1; sway = 1.5f; energy = 1.4f; smile = .5f; break;
             case "sakura": idles = new[] { 2, 1, 9, 2 }; home = 2; sway = 1.2f; energy = .75f; smile = .4f; break;
             case "luna": idles = new[] { 3, 7, 12, 0 }; home = 3; energy = .7f; smile = .15f; break;
@@ -40,7 +41,15 @@ public partial class Girl
             case "iris": idles = new[] { 3, 12, 2, 8 }; home = 3; energy = .7f; smile = .05f; break;
             case "jo": idles = new[] { 4, 10, 5, 13 }; home = 4; sway = .6f; smile = .3f; break;
             case "carol": idles = new[] { 2, 13, 9, 0 }; home = 13; smile = .45f; break;
-            default: idles = rig.male ? new[] { 0, 13, 5, 8, 10 } : new[] { 0, 1, 2, 8, 9 }; home = idles[(int)seed % idles.Length]; if (rig.male) sway = .5f; break;
+            case "helena": idles = new[] { 1, 2, 15, 5 }; home = 1; sway = 1.1f; energy = .75f; smile = .35f; break;
+            case "rin": idles = new[] { 13, 4, 15, 14 }; home = 13; sway = .7f; energy = .7f; smile = .04f; break;
+            case "mel": idles = new[] { 11, 10, 6, 1 }; home = 10; energy = 1.5f; smile = .55f; break;
+            case "valentina": idles = new[] { 1, 2, 5, 8 }; home = 2; sway = 1.2f; energy = 1; smile = .5f; break;
+            case "kaori": idles = new[] { 4, 1, 15, 14 }; home = 4; sway = .8f; energy = .8f; smile = .12f; break;
+            case "jade": idles = new[] { 11, 13, 9, 8 }; home = 13; sway = 1.4f; energy = 1.1f; smile = .4f; break;
+            case "zoe": idles = new[] { 12, 0, 10, 8 }; home = 12; energy = 1.2f; smile = .42f; break;
+            case "clara": idles = new[] { 6, 10, 9, 14 }; home = 10; sway = 1.3f; energy = 1.05f; smile = .5f; break;
+            default: idles = rig.male ? new[] { 0, 13, 5, 8, 10 } : new[] { 0, 1, 2, 8, 9, 14 }; home = idles[(int)seed % idles.Length]; if (rig.male) sway = .5f; break;
         }
         idle = home; idleT = 5 + seed % 6;
     }
@@ -81,7 +90,7 @@ public partial class Girl
     // -------- the poses
     void Solve(float dt)
     {
-        float t = Time.time + seed, br = Mathf.Sin(t * 1.55f * Mathf.Lerp(.8f, 1.2f, energy - .5f)), slow = N(.13f, 3), sx = 0, sy = 0, sz = 0, hYaw = 0, hRoll = 0; bool sit = pose == Pose.Sit || seated || pose == Pose.Drink, fk = pose == Pose.Drive || pose == Pose.Ride || pose == Pose.SitGround, move = wSpeed > .12f && !sit && !fk, snap = dt >= .5f; Motion(dt, move); gTy = gTz = 0; kneeOut = 0; hipT = hipRest; T[LSh] = T[RSh] = Quaternion.identity; Fingers(true, 16); Fingers(false, 16); lookX = lookY = 0; hop = 0; crossed = false; gaitOff = Vector3.zero; Pose p = pose; T[Hips] = Quaternion.identity;
+        float t = Time.time + seed, br = Mathf.Sin(t * 1.55f * Mathf.Lerp(.8f, 1.2f, energy - .5f)), slow = N(.13f, 3), sx = 0, sy = 0, sz = 0, hYaw = 0, hRoll = 0; bool sit = pose == Pose.Sit || seated || pose == Pose.Drink, ride = FindCar(dt), fk = ride || pose == Pose.Drive || pose == Pose.Ride || pose == Pose.SitGround, move = wSpeed > .12f && !sit && !fk, snap = dt >= .5f; Motion(dt, move); gTy = gTz = 0; kneeOut = 0; hipT = hipRest; T[LSh] = T[RSh] = Quaternion.identity; Fingers(true, 16); Fingers(false, 16); lookX = lookY = 0; hop = 0; crossed = false; gaitOff = Vector3.zero; Pose p = pose; T[Hips] = Quaternion.identity;
         if (!sit && !fk)
         {
             // standing: weight moves from one foot to the other, feet stay planted
@@ -97,7 +106,8 @@ public partial class Girl
                 float q = gaitW; Vector3 h0 = hipT; GaitBody(ref sx, ref sy, ref sz, ref hYaw, ref hRoll); gaitOff = hipT - h0; if (p == Pose.Carry) CarryArms(); else if (p == Pose.Phone && q >= 1) { GaitArms(1); PhoneArms(t); } else if (p == Pose.Call && q >= 1) { GaitArms(1); CallArm(); } else if (p == Pose.Umbrella && q >= 1) { GaitArms(1); ArmIK(false, new Vector3(.10f, -.03f, .19f), new Vector3(.5f, -1, -.3f), new Vector3(-.4f, .3f, .9f), new Vector3(-1, .1f, -.2f)); Fingers(false, 62, 30); } else if (p != Pose.Phone && p != Pose.Call && p != Pose.Umbrella) { Quaternion r0 = T[RUA], r1 = T[RLA], r2 = T[RHa]; GaitArms(q); if (p == Pose.Wave && q >= 1) { ArmIK(false, new Vector3(.205f + Mathf.Sin(t * 8.5f) * .035f, .20f, .09f), new Vector3(1, -.7f, -.2f), new Vector3(Mathf.Sin(t * 8.5f) * .5f, 1, .05f), new Vector3(0, 0, 1), 4); Fingers(false, 3, 2, 8); } if (talking > .05f && !isPlayer) Gesture(t, talking * .6f * q); }
             }
         }
-        if (sit || p == Pose.SitGround || p == Pose.Drive || p == Pose.Ride)
+        if (ride) RideSolve(dt, t, br, ref sx, ref sy, ref sz);
+        else if (sit || p == Pose.SitGround || p == Pose.Drive || p == Pose.Ride)
         {
             switch (p)
             {
@@ -115,7 +125,7 @@ public partial class Girl
         }
         // rising or sinking (sit down, stand up, out of the car): the trunk leans over the feet
         int mode = fk ? 2 : sit ? 1 : 0; if (snap || legMode < 0) { legMode = mode; legX = 1; sitT = 9; crossWas = crossed; } if (mode != legMode) { sitT = 0; if (mode == 2 || legMode == 2) { Snap8(); if (legMode == 2) { for (int i = 0; i < 2; i++) { ref Foot f = ref feet[i]; var a = B[i == 0 ? LFo : RFo].position; f.p = new Vector3(a.x, a.y - ankle, a.z); f.yaw = transform.eulerAngles.y; f.pitch = f.lift = 0; f.sw = false; } feetOk = true; } } legMode = mode; } if (crossed != crossWas) { crossWas = crossed; Snap8(); } sitT += dt; legX = Mathf.MoveTowards(legX, 1, dt * 2.2f);
-        float st = sitT < 1.2f ? .20f : .085f; if (snap) { hipS = hipT; hipV = Vector3.zero; hipQ = T[Hips]; } else { Vector3 go = hipT - gaitOff; hipS = Vector3.SmoothDamp(hipS, go, ref hipV, st, 9, dt); hipT = hipS + gaitOff; Quaternion gq = T[Hips]; hipQ = Quaternion.Slerp(hipQ, gq, 1 - Mathf.Exp(-dt * Mathf.Lerp(sitT < 1.2f ? 7 : 11, 45, gaitW))); T[Hips] = hipQ; if (sitT < 1.2f && mode < 2) sx += Mathf.Clamp(Mathf.Abs(hipV.y) * 26, 0, 32); }
+        float st = sitT < 1.2f ? .20f : .085f; if (snap || ride) { hipS = hipT; hipV = Vector3.zero; hipQ = T[Hips]; } else { Vector3 go = hipT - gaitOff; hipS = Vector3.SmoothDamp(hipS, go, ref hipV, st, 9, dt); hipT = hipS + gaitOff; Quaternion gq = T[Hips]; hipQ = Quaternion.Slerp(hipQ, gq, 1 - Mathf.Exp(-dt * Mathf.Lerp(sitT < 1.2f ? 7 : 11, 45, gaitW))); T[Hips] = hipQ; if (sitT < 1.2f && mode < 2) sx += Mathf.Clamp(Mathf.Abs(hipV.y) * 26, 0, 32); }
         if (mode < 2) { Feet(snap ? 1 : dt, move); if (hop > 0) feet[0].lift = feet[1].lift = hop; Legs(dt, snap, !crossed); } else { feetOk = false; dropS = 0; }
         // spine: breathing on top, spread over the chain
         float bre = br * (.9f + .3f * energy); T[Spine] = E(sx * .38f, (sy + gTy) * .3f - hYaw * .4f, (sz + gTz) * .4f - hRoll * .55f); T[Chest] = E(sx * .34f + bre * .5f, (sy + gTy) * .4f - hYaw * .3f, (sz + gTz) * .35f - hRoll * .35f); T[UChest] = E(sx * .28f - bre * .45f, (sy + gTy) * .3f - hYaw * .3f, (sz + gTz) * .25f - hRoll * .1f); float sr = 1.2f * br; T[LSh] *= E(0, 0, -sr * .5f); T[RSh] *= E(0, 0, sr * .5f); bodyPitch = sx; bodyYaw = sy;
@@ -129,9 +139,11 @@ public partial class Girl
     /// Hands talk along: amount 0..1
     void Gesture(float t, float a)
     {
-        float x = N(.8f, 21), y = N(1.05f, 22), z = N(.7f, 23), q = N(.5f, 24); Vector3 r = new Vector3(.135f + x * .05f, -.10f + y * .07f, .205f + z * .05f), l = new Vector3(.13f - z * .05f, -.12f + x * .06f, .20f + y * .05f); Quaternion a0 = T[RUA], a1 = T[RLA], a2 = T[RHa], b0 = T[LUA], b1 = T[LLA], b2 = T[LHa]; a *= Mathf.Clamp01(.55f + energy * .35f);
-        ArmIK(false, r, new Vector3(.75f, -1, -.35f), new Vector3(-.15f + x * .3f, .35f + y * .4f, 1), new Vector3(-.55f, .65f + q * .3f, -.25f)); Fingers(false, 14 + 14 * q, 6); T[RUA] = Quaternion.Slerp(a0, T[RUA], a); T[RLA] = Quaternion.Slerp(a1, T[RLA], a); T[RHa] = Quaternion.Slerp(a2, T[RHa], a);
-        float m = a * Mathf.Clamp01(.5f + q * 1.4f); ArmIK(true, l, new Vector3(.75f, -1, -.35f), new Vector3(-.15f, .3f + x * .4f, 1), new Vector3(-.55f, .65f, -.25f)); T[LUA] = Quaternion.Slerp(b0, T[LUA], m); T[LLA] = Quaternion.Slerp(b1, T[LLA], m); T[LHa] = Quaternion.Slerp(b2, T[LHa], m);
+        float x = N(.8f, 21), y = N(1.05f, 22), z = N(.7f, 23), q = N(.5f, 24); float up = 0, wide = 1, beat = 0; bool fist = false; float lk = 0;
+        switch (emo) { case "Joy": case "Fun": up = .035f; wide = 1.18f; lk = .35f; break; case "Angry": up = .02f; beat = Mathf.Abs(Mathf.Sin(t * 5.2f)) * .06f; fist = true; break; case "Sorrow": case "Shy": up = -.05f; wide = .62f; break; case "Surprised": up = .10f; wide = 1.25f; lk = .8f; break; }   // the mood shapes the hands
+        Vector3 r = new Vector3((.135f + x * .05f) * wide, -.10f + up - beat + y * .07f, .205f + z * .05f), l = new Vector3((.13f - z * .05f) * wide, -.12f + up + x * .06f, .20f + y * .05f); Quaternion a0 = T[RUA], a1 = T[RLA], a2 = T[RHa], b0 = T[LUA], b1 = T[LLA], b2 = T[LHa]; a *= Mathf.Clamp01(.55f + energy * .35f);
+        ArmIK(false, r, new Vector3(.75f, -1, -.35f), new Vector3(-.15f + x * .3f, .35f + y * .4f, 1), new Vector3(-.55f, .65f + q * .3f, -.25f)); Fingers(false, fist ? 62 : 14 + 14 * q, 6); if (emo == "Angry") curl[6] = 6; T[RUA] = Quaternion.Slerp(a0, T[RUA], a); T[RLA] = Quaternion.Slerp(a1, T[RLA], a); T[RHa] = Quaternion.Slerp(a2, T[RHa], a);
+        float m = a * Mathf.Clamp01(.5f + lk + q * 1.4f); ArmIK(true, l, new Vector3(.75f, -1, -.35f), new Vector3(-.15f, .3f + x * .4f, 1), new Vector3(-.55f, .65f, -.25f)); T[LUA] = Quaternion.Slerp(b0, T[LUA], m); T[LLA] = Quaternion.Slerp(b1, T[LLA], m); T[LHa] = Quaternion.Slerp(b2, T[LHa], m);
     }
     static readonly Vector3 Dn = new Vector3(.6f, -1, -.35f);
     void HipHand(bool left) { ArmIK(left, new Vector3(rig.male ? .165f : .148f, -.265f, .035f), new Vector3(1, .05f, -.55f), new Vector3(-.72f, -.35f, .55f), new Vector3(-.65f, -.25f, -.45f), 2); Fingers(left, 24, 34); }
@@ -192,6 +204,8 @@ public partial class Girl
             case 11: ArmIK(true, new Vector3(.16f, -.20f + br * .01f, .10f), new Vector3(1, -.4f, -.7f), new Vector3(.2f, -.5f, .8f), new Vector3(-.4f, -.6f, -.2f)); ArmIK(false, new Vector3(.16f, -.20f - br * .01f, .10f), new Vector3(1, -.4f, -.7f), new Vector3(.2f, -.5f, .8f), new Vector3(-.4f, -.6f, -.2f)); Fingers(true, 46); Fingers(false, 46); break;
             case 12: ArmIK(true, new Vector3(-.045f, -.125f, .155f), new Vector3(1, -1, -.2f), new Vector3(-1, .1f, .15f), new Vector3(0, .4f, -.8f)); ArmIK(false, new Vector3(.022f, .098f, .150f), new Vector3(.4f, -1, .4f), new Vector3(-.45f, .9f, -.05f), new Vector3(-.3f, -.2f, -1)); Fingers(false, 48, 6); curl[6] = 12; lookX = -4; lookY = 9; break;
             case 13: ArmIK(true, new Vector3(.150f, -.300f, .055f), new Vector3(1, -.1f, -.8f), new Vector3(-.35f, -1, .25f), new Vector3(-1, 0, 0)); ArmIK(false, new Vector3(.150f, -.300f, .055f), new Vector3(1, -.1f, -.8f), new Vector3(-.35f, -1, .25f), new Vector3(-1, 0, 0)); Fingers(true, 34); Fingers(false, 34); break;
+            case 14: Hang(true, br, slow, k); { float d = Ease(Mathf.Sin((t - idleAt) * .8f) * 2); Hang(false, br, slow, k); Quaternion a = T[RUA], b = T[RLA], c = T[RHa]; ArmIK(false, new Vector3(.072f, .175f, .165f), new Vector3(1, -.3f, .2f), new Vector3(-.95f, .15f, .1f), new Vector3(0, -1, .2f)); T[RUA] = Quaternion.Slerp(a, T[RUA], d); T[RLA] = Quaternion.Slerp(b, T[RLA], d); T[RHa] = Quaternion.Slerp(c, T[RHa], d); lookY = Mathf.Sin((t - idleAt) * .7f) * 34 * d; lookX = -4 * d; } break;   // looks down the street
+            case 15: { float d = .5f + .5f * Mathf.Sin(t * 2.1f); ArmIK(true, new Vector3(-.015f, -.12f, .205f), Dn, new Vector3(-.7f, .3f, .7f), new Vector3(0, .9f, -.4f)); ArmIK(false, new Vector3(-.010f + d * .035f, -.085f, .215f), Dn, new Vector3(-.75f, -.1f, .65f), new Vector3(0, -1, .1f)); Fingers(true, 22); Fingers(false, 40); lookX = 18; lookY = -7; } break;   // pulls the gloves tight
             default: Hang(true, br, slow, k); Hang(false, br, -slow, k); break;
         }
         if (talking > .02f && idle != 8) Gesture(t, talking * .85f);
@@ -202,7 +216,7 @@ public partial class Girl
     static Quaternion NL(Quaternion a, Quaternion b, float k) { if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0) { b.x = -b.x; b.y = -b.y; b.z = -b.z; b.w = -b.w; } float j = 1 - k; var q = new Quaternion(a.x * j + b.x * k, a.y * j + b.y * k, a.z * j + b.z * k, a.w * j + b.w * k); float n = 1 / Mathf.Sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w); q.x *= n; q.y *= n; q.z *= n; q.w *= n; return q; }
     void Write(float k, float dt)
     {
-        bool snap = k >= 1; float ka = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(13, 38, gaitW)), kb = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(17, 45, gaitW)); B[Hips].localPosition = hipT; HeadAim(dt, snap); float lx = Ease(legX);
+        bool snap = k >= 1; float fast = Mathf.Max(gaitW, rb_ != null ? .8f : 0), ka = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(13, 38, fast)), kb = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(17, 45, fast)); B[Hips].localPosition = hipT; HeadAim(dt, snap); float lx = Ease(legX);
         for (int i = 0; i < NB; i++) { if (!B[i]) continue; if (i == Hips || i == Neck || i == Head) C1[i] = C2[i] = T[i]; else if (i >= LUL) { if (lx < 1) T[i] = NL(legSnap[i - LUL], T[i], lx); C1[i] = C2[i] = T[i]; } else { C1[i] = NL(C1[i], T[i], ka); C2[i] = snap ? C1[i] : NL(C2[i], C1[i], kb); } B[i].localRotation = C2[i]; }
         if (lod > 1 && !snap) return; bool ch = snap; for (int i = 0; i < 10; i++) { float n = Mathf.Lerp(curlC[i], curl[i], ka); if (Mathf.Abs(n - curlC[i]) > .02f) ch = true; curlC[i] = n; } if (!ch) return;
         for (int s = 0; s < 2; s++) { float g = s == 0 ? 1 : -1; for (int f = 0; f < 5; f++) for (int j = 0; j < 3; j++) { var tr = fing[s * 15 + f * 3 + j]; if (!tr) continue; float c = curlC[s * 5 + f], sp = s == 0 ? thumbL : thumbR; tr.localRotation = f == 0 ? E(0, g * (j == 0 ? c * .35f - 8 : c * .7f), g * (j == 0 ? 12 : 0)) : E(0, j == 0 ? g * (f - 2.4f) * -(1.6f + sp * .5f) : 0, g * c * (j == 2 ? .65f : 1)); } }
@@ -285,7 +299,7 @@ public partial class Girl
 
     // -------- frame loop with level of detail
     float acc; int frame;
-    public static bool Measure; public static double Cpu; static readonly System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+    public static bool Measure, AllVisible; public static double Cpu; static readonly System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
     void Update() { if (Measure) { sw.Restart(); Tick(); Cpu += sw.Elapsed.TotalMilliseconds; } else Tick(); }
     void LateUpdate() { if (Measure) { sw.Restart(); Late(); Cpu += sw.Elapsed.TotalMilliseconds; } else Late(); }
     void Tick()
@@ -294,11 +308,11 @@ public partial class Girl
         if (!vis) { phase = Mathf.Repeat(phase + wSpeed * dt / 1.4f, 1); springLive = false; feetOk = false; rootWas = transform.position; return; }
         acc += dt; float step = lod < 2 || wSpeed > .1f || gaitW > 0 ? 0 : lod == 2 ? .04f : .09f; if (acc < step) return; float d = acc; acc = 0;
         if (!isPlayer && pose == Pose.Idle && wSpeed < .1f) { idleT -= d; if (idleT < 0) { idleT = Random.Range(7f, 15f); idleAt = Time.time + seed; int n = Random.value < .4f ? home : idles[Random.Range(0, idles.Length)]; idle = n; if (n == 6) idleT = 4.6f; } }
-        Solve(d); Write(1 - Mathf.Exp(-d * 15), d); if (lod < 2) FaceTick(d); Props(); Lights(d);
+        Solve(d); Write(1 - Mathf.Exp(-d * 15), d); if (lod < 2) FaceTick(d); Props(); Lights(d); Room(d);
     }
     void Level()
     {
-        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; int n = d < 7 ? 0 : d < 15 ? 1 : d < 34 ? 2 : 3; if (n != lod) { if (n == 3 != (lod == 3)) Far(n == 3); lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
+        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; int n = d < 7 ? 0 : d < 15 ? 1 : d < 27 ? 2 : 3; if (n != lod) { if (n == 3 != (lod == 3)) Far(n == 3); lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
     }
     /// Far away: no outline pass and no shadow (both invisible there), saves two draws each.
     static readonly Dictionary<Material, Material> farMat = new Dictionary<Material, Material>(); static readonly Dictionary<Material, Material> nearMat = new Dictionary<Material, Material>();
@@ -307,7 +321,7 @@ public partial class Girl
         foreach (var r in rends)
         {
             if (!r) continue; var m = r.sharedMaterials; for (int i = 0; i < m.Length; i++) { Material q; if (!m[i]) continue; if (on) { if (nearMat.ContainsKey(m[i])) continue; if (!farMat.TryGetValue(m[i], out q) || !q) { q = new Material(m[i]); q.SetShaderPassEnabled("Always", false); farMat[m[i]] = q; nearMat[q] = m[i]; } m[i] = q; } else if (nearMat.TryGetValue(m[i], out q)) m[i] = q; }
-            r.sharedMaterials = m; if (r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly) r.shadowCastingMode = on ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
+            r.sharedMaterials = m; if (r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly) r.shadowCastingMode = on || r.name == "face" ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
         }
     }
     void Late() { if (Time.timeScale == 0 || Time.deltaTime <= 0 || !vis) return; if (lod < 2) { if (!springLive) SpringReset(); Springs(Mathf.Min(Time.deltaTime, .034f)); } else springLive = false; }

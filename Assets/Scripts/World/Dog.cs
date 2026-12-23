@@ -69,6 +69,24 @@ public class Dog : Interactable
         if (pd < 55 || Time.frameCount % 6 == 0) Animate(dt, act == Act.Rest && !restLie || act == Act.Paw || act == Act.Scratch, act == Act.Rest && restLie || act == Act.Sleep, pd, pp);
     }
 
+    // ---------- wardrobe (cosmetics, cat "Caramelo") ----------
+    static readonly System.Collections.Generic.HashSet<string> look = new System.Collections.Generic.HashSet<string>(); readonly System.Collections.Generic.List<GameObject> worn = new System.Collections.Generic.List<GameObject>(); Material scarf0;
+    void Dress()
+    {
+        foreach (var w in worn) if (w) { w.SetActive(false); Destroy(w); } worn.Clear(); Vector3 e = (eyeL.localPosition + eyeR.localPosition) * .5f; float k = Mathf.Abs(eyeL.localPosition.x - eyeR.localPosition.x) * .5f / .036f;
+        foreach (var n in look) { if (n == "bandana") continue; bool eyes = n == "sunglasses"; var g = Girl.WearItem(n, head); if (!g) continue; float s = k * (eyes ? 1.12f : n == "crown" ? .78f : .66f); g.transform.localScale = Vector3.one * s; g.transform.localRotation = Quaternion.Euler(eyes ? 0 : -8, 0, 0); g.transform.localPosition = eyes ? e + new Vector3(0, -.066f * s, -.112f * s) : e + new Vector3(0, n == "crown" ? .040f * k - .176f * s : .034f * k - .130f * s, n == "crown" ? -.050f * k : -.062f * k); worn.Add(g); }
+        var b = Kit.Part(gameObject, "bandana"); var r = b ? b.GetComponentInChildren<Renderer>() : null; if (r) { if (!scarf0) scarf0 = r.sharedMaterial; if (look.Contains("bandana")) { r.material = new Material(scarf0) { color = Kit.Hex("3aa8ff") }; r.material.mainTexture = null; } else r.sharedMaterial = scarf0; }
+    }
+    static Texture Photo(string n)
+    {
+        if (!I) return null; var was = new System.Collections.Generic.List<string>(look); look.Clear(); look.Add(n); I.Dress(); var rs = I.GetComponentsInChildren<Renderer>(); var ly = new int[rs.Length]; for (int i = 0; i < rs.Length; i++) { ly[i] = rs[i].gameObject.layer; rs[i].gameObject.layer = 20; } var t = PartIcon.Snap(I.head.position + I.transform.forward * .06f, Quaternion.LookRotation(-I.transform.forward) * Quaternion.Euler(6, 24, 0), 1.9f, 20, 384, 384, new Color(0, 0, 0, 0)); for (int i = 0; i < rs.Length; i++) if (rs[i]) rs[i].gameObject.layer = ly[i]; look.Clear(); foreach (var w in was) look.Add(w); I.Dress(); return t;
+    }
+    static void Sell(string item, string name, string note, float price, string group) { Texture pic = null; Cosmetics.Add(new Cosmetic { id = "caramelo_" + item, cat = "Caramelo", name = name, note = note, price = price, group = group, pic = () => pic ? pic : pic = Photo(item), apply = on => { if (on) look.Add(item); else look.Remove(item); if (I) I.Dress(); } }); }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] static void Shop()
+    {
+        look.Clear(); Sell("bandana", "Bandana azul-céu", "Uniforme oficial do gerente de latidos.", 22, "dog_neck"); Sell("sunglasses", "Óculos de sol canino", "Ele já era o mais descolado da rua. Agora tem prova.", 45, "dog_eyes"); Sell("cap", "Boné do Caramelo", "Aba boa para cochilar no sol.", 35, "dog_hat"); Sell("crown", "Coroa de vira-lata", "Rei do quarteirão, duque do pastel caído.", 90, "dog_hat"); Sell("beret", "Boina de artista", "Late em francês às quintas.", 48, "dog_hat");
+    }
+
     // ---------- animation ----------
     void Rig()
     {

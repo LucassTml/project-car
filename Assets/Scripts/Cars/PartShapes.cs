@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// Builds the 3D look of each part family. slot == null means it lies loose in the world.
-public static class PartShapes
+public static partial class PartShapes
 {
     static Material Iron, Alu, Dark, Black, Chrome, Copper, Rubber, Red, Yellow, White, Blue; static Transform P;
     static Material Aged(string hex, float cond, float smooth, float metal) { var c = Kit.Hex(hex); float a = Mathf.Round((1 - Mathf.Clamp01(cond)) * 4) / 4; c = Color.Lerp(c, Kit.Hex(cond < .1f ? "1d1512" : "5a3520"), a * .7f); return Kit.Mat(c, smooth * (1 - a * .7f), metal * (1 - a * .6f), null, .15f + a * .5f); }
@@ -33,7 +33,7 @@ public static class PartShapes
     {
         var cr = slot != null ? slot.asm as Car : null; var mo = slot != null ? slot.asm as Motor : null; if (d.fam == "wheel") { P = parent; Wheel(d, slot, cond); return; }
         if (d.fam == "fueltank" && cr && cr.Moto) { var cm = CarModel.Get(cr.def.id); var off = Vector3.zero; foreach (var q in new[] { "paint", "trim" }) { var tm = cm.Find("tank", q); if (tm) Kit.MeshObj(parent, tm, q == "paint" ? cr.body.paint : cr.body.trim, off, null, null, "tank"); } return; }
-        int cb = cond < .02f ? 9 : Mathf.RoundToInt((1 - Mathf.Clamp01(cond)) * 4); string key = d.id + "|" + cb + "|" + (slot == null ? "" : slot.def.id + (mo ? mo.spec.id : cr ? cr.def.id : "")); System.Collections.Generic.List<Baked> l; bool ok = cache.TryGetValue(key, out l); if (ok) foreach (var b in l) ok &= b.mesh;
+        int cb = cond < .02f ? 9 : Mathf.RoundToInt((1 - Mathf.Clamp01(cond)) * 4); string key = d.id + "|" + cb + "|" + (slot == null ? "" : slot.def.id + (mo ? mo.spec.id : cr ? cr.def.id : "")) + KitKey(d, slot); System.Collections.Generic.List<Baked> l; bool ok = cache.TryGetValue(key, out l); if (ok) foreach (var b in l) ok &= b.mesh;
         if (!ok)
         {
             // the plug wires are laid out from the real slots, so shapes are always made in place and then baked
@@ -45,9 +45,9 @@ public static class PartShapes
     static void Label(Transform p) { Kit.Text(p, new Vector3(0, 0, -.0825f), "TROVÃO\n12V 60Ah", .03f, Color.white); }
     static void Shape(PartDef d, Transform parent, Slot slot, float cond)
     {
-        P = parent; if (slot != null && slot.asm is Motor && ((Motor)slot.asm).Small || d.cls.StartsWith("m") && PartDB.Engines.ContainsKey(d.cls) || d.cls == "moto" || d.cls == "motocarb") { Mats(d, cond); if (Bike(d, slot)) return; }
-        Mats(d, cond);
-        bool vw = d.cls == "vw"; int n = d.n; bool on = slot != null; EngineSpec e = null; if (PartDB.Engines.ContainsKey(d.cls)) e = PartDB.Engines[d.cls]; if (on && slot.asm is Motor) { e = ((Motor)slot.asm).spec; n = e.n; } float L = vw ? .36f : n * .1f + .08f, h = L / 2; Motor mo = on ? slot.asm as Motor : null;
+        P = parent; if (slot != null && slot.asm is Motor && ((Motor)slot.asm).Small || d.cls.StartsWith("m") && PartDB.Engines.ContainsKey(d.cls) || d.cls == "moto" || d.cls == "motocarb") { Mats(d, cond); if (slot != null && KitShape(d, slot, slot.asm is Motor ? ((Motor)slot.asm).spec : null, slot.asm is Motor ? ((Motor)slot.asm).spec.n : 1)) return; if (Bike(d, slot)) return; }
+        Mats(d, cond); if (slot != null && KitShape(d, slot, slot.asm is Motor ? ((Motor)slot.asm).spec : null, slot.asm is Motor ? ((Motor)slot.asm).spec.n : 4)) return;
+        bool vw = d.cls == "vw"; int n = d.n; bool on = slot != null; EngineSpec e = null; if (PartDB.Engines.ContainsKey(d.cls)) e = PartDB.Engines[d.cls]; if (on && slot.asm is Motor) { e = ((Motor)slot.asm).spec; n = e.n; } if (ShapeVF(d, e, on, on ? slot.asm as Motor : null, cond)) return; float L = vw ? .36f : e != null ? e.Len : n * .1f + .08f, h = L / 2; Motor mo = on ? slot.asm as Motor : null;
         switch (d.fam)
         {
             case "block":
@@ -140,9 +140,14 @@ public static class PartShapes
     static void Wheel(PartDef d, Slot slot, float cond)
     {
         var car = slot != null ? slot.asm as Car : null; var id = slot != null ? slot.def.id : ""; var cm = CarModel.Get(car ? car.def.id : d.cls == "moto" ? "cg" : "gol"); bool rr = car && car.Moto && id == "wheelRL"; var me = cm.Find(rr ? "wheelR" : "wheel", "trim"); if (!me) return; var m = CarModel.Trim(cond, d.quality > 1.1f);
-        var turn = new Vector3(0, id.EndsWith("L") && !(car && car.Moto) ? 180 : 0, 0); var n = Kit.MeshObj(P, me, m, Vector3.zero, turn, null, "tyre").GetComponent<Renderer>(); var far = cm.Find(rr ? "lodwR" : "lodw", "trim"); if (!far || !car) return; var f = Kit.MeshObj(P, far, m, Vector3.zero, turn, null, "tyreFar").GetComponent<Renderer>();
+        string rim = car ? car.Look("rodas") : null; if (rim != null) { var rq = rim.Split(':'); float k = car.WheelR / .30f; var g0 = Car.Extra(rq[0], P, Vector3.zero, new Vector3(0, id.EndsWith("L") ? 180 : 0, 0), Car.KitPaint(rq[1]), k); g0.transform.localScale = new Vector3(car.Mod("pneus") ? k * 1.12f : k * .96f, k, k); if (car.Mod("pneus")) Slick(g0.transform, .30f, .10f); return; }
+        bool soft = car && car.Mod("pneus");
+        var turn = new Vector3(0, id.EndsWith("L") && !(car && car.Moto) ? 180 : 0, 0); var n = Kit.MeshObj(P, me, m, Vector3.zero, turn, soft && !car.Moto ? new Vector3(1.18f, 1, 1) : (Vector3?)null, "tyre").GetComponent<Renderer>(); if (soft) Slick(n.transform, car.WheelR, me.bounds.extents.x); var far = cm.Find(rr ? "lodwR" : "lodw", "trim"); if (!far || !car) return; var f = Kit.MeshObj(P, far, m, Vector3.zero, turn, null, "tyreFar").GetComponent<Renderer>();
         var g = P.gameObject.AddComponent<LODGroup>(); g.SetLODs(new[] { new LOD(.17f * .16f, new[] { n }), new LOD(.002f, new[] { f }) }); g.size = car.WheelR * 2;
     }
+
+    /// Soft tyres: a coloured ring on the side wall.
+    static void Slick(Transform t, float r, float w) { foreach (var x in new[] { 1f, -1f }) { if (x < 0 && w > .08f) continue; Kit.Torus(t, new Vector3(x * w * .965f, 0, 0), r * .86f, .0042f, Hot, AX); } }
 
     // ---------- motorcycle parts
     static bool Bike(PartDef d, Slot slot)

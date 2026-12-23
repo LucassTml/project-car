@@ -28,6 +28,10 @@ public partial class Girl
             case "tereza": case "ped03": Walk(.76f, .072f, 3.6f, 4, 13, .9f, 8, 7, 24, 3); break;
             case "vo": case "ped06": Walk(.74f, .078f, 2, 3, 12, .7f, 10, 10, 20, 2); break;
             case "tiao": case "ped12": Walk(.88f, .100f, 3.4f, 4, 17, .9f, 1, 12, 16, 6); break;
+            case "helena": case "valentina": Walk(1.03f, .034f, 5.6f, 7, 15, .75f, 0, 2, 14); break;
+            case "rin": case "kaori": Walk(1.06f, .040f, 4.2f, 6, 17, .8f, 0, 2, 10); break;
+            case "mel": case "zoe": Walk(.92f, .052f, 4, 7, 28, 1.45f, 4, 2, 26); break;
+            case "jade": case "clara": Walk(.98f, .055f, 5.2f, 8, 25, 1.3f, 1, 5, 14, 1); break;
             case "kenji": Walk(1.04f, .076f, 2.6f, 5, 20, .9f, -2, 9, 12, 2); break;
             case "cris": Walk(1.05f, .052f, 3, 5, 20, .9f, 1, 4, 12); break;
             default: if (rig.male) Walk(1, .074f, 2, 5, 21, 1, 2, 7, 14, 1); else Walk(.96f, .052f, 4, 6, 20, 1, 2, 3); if (rig.age > 60) { gStep *= .78f; gLean += 7; } float r = seed % 1; gStep *= .96f + r * .08f; gArm *= .85f + r * .3f; break;

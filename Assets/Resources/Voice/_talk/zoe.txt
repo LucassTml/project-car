@@ -1,0 +1,56 @@
+%hi happy: Hana! Seu motor mandou lembranças. O óleo também.
+%hi think: Shhh. Tem um carro tossindo a três ruas daqui. Bobina, eu aposto.
+%bye fun: Se apitar, me chama. Se não apitar, me chama também.
+%idle think: Um motor nunca mente. As pessoas, quando falam do motor, sempre.
+%gift3 love: Você guardou na memória! Vou anotar no seu prontuário: excelente paciente.
+%gift2 happy: Para mim? Diagnóstico: felicidade aguda.
+%gift1 n: Obrigada! Vou usar... em alguma coisa. Prometo.
+
+@zoe_q1!
+happy: Então você é a Hana. Zoe, Doutora do Motor. Eu examino, escuto e escrevo o laudo. Só não conserto.
+hana: Por que não conserta?
+shy: Porque eu desmaio com graxa. É sério. Uma gota e puf.
+? Então somos a dupla perfeita {+2}
+  love: Eu digo o que é, você resolve. Como médico e... outro médico, mais corajoso.
+? E como você virou mecânica? {+1}
+  think: Diagnosticista. Eu ouvia o carro da minha mãe e sabia o que ia quebrar. Ela achava que eu era vidente.
+-
+n: Quando um carro SEU estiver estranho e você não achar o motivo, entre no meu site, no computador da oficina. Eu vou até ele.
+think: E se o carro do cliente te enlouquecer, eu vendo dica. Baratinha. Sem entregar a resposta: isso estraga a mecânica.
+
+@zoe_01
+think: Teste rápido. Fumaça branca, cheiro doce, água sumindo. O que é?
+? Junta do cabeçote {+2}
+  happy: Correto! E eu nem precisei piscar para você.
+? Fome de pipoca doce {+1}
+  laugh: Também. Mas não no escapamento.
+? Vela {+0}
+  sad: Vela faz tremer, não faz neblina. Releia o capítulo de arrefecimento.
+
+@zoe_02
+n: Sabe a diferença entre rolamento cansado e correia frouxa, só pelo som?
+? Correia grita, rolamento ronca {+2}
+  love: Case comigo. Quer dizer: contrato de parceria. Eu quis dizer parceria.
+? Os dois me dão medo {+1}
+  fun: Medo é bom. Medo faz a gente desligar a chave a tempo.
+
+@zoe_03 [h>=1]
+sad: Um dia eu errei um diagnóstico. Disse que era bateria. Era o alternador. O homem ficou parado na estrada com a filha.
+? Todo mundo erra {+2}
+  n: Eu sei. Mas desde então eu escuto cada carro duas vezes. Uma com o ouvido e uma com a culpa.
+? E o que aconteceu com eles? {+2}
+  happy: Viraram meus clientes. A menina quer ser engenheira. Eu mando livro no aniversário dela.
+
+@zoe_04 [h>=2]
+shy: Eu treinei. Toquei numa mancha de óleo por três segundos sem desmaiar.
+? Isso é enorme! {+2}
+  happy: Três segundos! Amanhã tento quatro. Você segura a cadeira?
+? Vai devagar {+1}
+  think: Como amaciar motor. Entendi.
+
+@zoe_05 [h>=3]
+love: Hoje eu segurei uma vareta de óleo. Vinte segundos. Vinte! E aí eu olhei o nível e estava certo.
+? Doutora de verdade! {+3}
+  happy: Doutora com mancha no jaleco. Não vou lavar. Vou emoldurar.
+? Um dia você troca o óleo {+2}
+  think: Um dia. Você troca, eu narro. Depois a gente inverte. Talvez.

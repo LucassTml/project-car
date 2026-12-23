@@ -1,0 +1,57 @@
+%hi n: Hm. Você.
+%hi think: Pneu frio. Volta em dez minutos.
+%bye n: Vai pela sombra. A pista agradece.
+%idle think: ...A lua está na terceira curva.
+%gift3 shy: Isto... como você sabia? ...Não responde.
+%gift2 n: Aceito. Não conta para ninguém.
+%gift1 n: Hm. Obrigada. Acho.
+
+@rin_q1!
+n: Você é a do 27.
+hana: Do Gol. O 27 era do meu avô.
+think: Eu desço a Serra da Capivara toda noite. Tem um número pintado na mureta da última curva. Vinte e sete. Com a data de 1989.
+? Ele correu lá? {+2}
+  n: Correu. E parou na mureta. De frente. Sem bater. Ninguém para ali sem bater.
+? Me leva até lá? {+1}
+  n: Não. Vai sozinha. À noite. Se chegar, a gente conversa.
+-
+n: O mirante. Leva um carro que freia.
+
+@rin_q2!
+think: Você veio. O farol estava torto, mas você veio.
+hana: Dá para ver a cidade inteira. Ele parou aqui para olhar?
+n: Parou porque o carro do lado saiu da pista. Ele viu a luz do outro lado da mureta. Largou a corrida e desceu a pé.
+? O pai do Kenji {+2}
+  shy: Todo mundo acha que a serra é sobre velocidade. É sobre quem para.
+? Você sabe muita coisa {+1}
+  n: A serra fala. Eu só escuto. E a Jô bebe às vezes.
+-
+n*: Vocês vão correr a Subida. Eu desço, você sobe. Entro na equipe. Não abraça.
+
+@rin_01
+n: Drift não é fazer fumaça. É pedir desculpa para a curva, com estilo.
+? E ela aceita? {+2}
+  fun: Às vezes. Quando eu falo baixinho com o freio de mão.
+? Gasta pneu demais {+1}
+  n: Gasta. A Rafa me manda flores no Natal.
+
+@rin_02 [h>=1]
+think: Por que você fala com os carros?
+? Porque eles respondem {+2}
+  shy: ...Eu também falo. Só que eu sussurro.
+? Porque ninguém mais escuta {+2}
+  sad: Hm. Eu escuto. Às vezes. Quando estou parada.
+
+@rin_03 [h>=2]
+shy: Eu tenho um caderno. Desenho todas as curvas que já fiz. Você quer... não. Esquece.
+? Quero ver {+3}
+  happy: ...Esta aqui é a sua. A primeira vez que você subiu. Você freou tarde. Ficou bonita.
+? Outro dia, com calma {+1}
+  n: Está bem. Ele não vai a lugar nenhum.
+
+@rin_04 [h>=3]
+shy: ...Eu contei as palavras que falo por dia. Com você são quarenta. Com o resto, nove.
+? São boas palavras {+3}
+  love: Hm. ...Quarenta e uma.
+? Posso contar também? {+2}
+  fun: Não. Vai estragar a surpresa.

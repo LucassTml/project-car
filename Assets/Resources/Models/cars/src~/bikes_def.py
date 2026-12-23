@@ -43,7 +43,7 @@ class Bike:
         ly, lz, lr = p['lamp']
         if not p.get('fair'): s.t(lathe((0, ly, lz), [(0, -.13), (lr * .6, -.115), (lr * .95, -.06), (lr * 1.02, 0), (lr * .93, .004)], 'z', 24), CHR if p.get('chromelamp') else BLK, S) if p['lampk'] == 0 else s.pa(rbox((0, ly, lz - .05), (lr * 2.4, lr * 2.2, .11), .03, None, 2), p.get('ltone', 0), S); s.lamp((0, ly, lz + (.006 if p['lampk'] else 0)), lr * (.96 if not p['lampk'] else .85), ('e8ecef', 1, 0), S)
         # clocks
-        R = rot(-40, 'x'); gc = A([0, hy + p.get('gup', .10), hz + .03]); add(rbox(gc + R @ A([0, 0, .022]), (.19, .09, .04), .014, R), BLK)
+        R = rot(40, 'x'); gc = A([0, hy + p.get('gup', .10) - .01, hz + .02]); add(rbox(gc + R @ A([0, .018, .022]), (.19, .128, .04), .014, R), BLK); dc = gc + R @ A([0, .057, -.001]); PN.drum(s.bag, add, dc, R, .022, .022); [PN.lamp(add, q, dc + R @ A([x, 0, 0]), .0085, R) for q, x in (('left', -.080), ('oil', -.056), ('battery', -.032), ('fuel', .032), ('lights', .056), ('right', .080))]
         for x, kd in ((-.045, 'speed'), (.045, 'rpm')): Auto.gauge(s, 0, gc + R @ A([x, 0, -.001]), .036, R, kd)
         for q in ('needlespeed', 'needlerpm'):
             c = s.bag.pivot[q]

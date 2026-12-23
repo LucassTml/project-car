@@ -56,7 +56,7 @@ public static class Story
     {
         int a = HeartLevel(npc); vars["hp_" + npc] = Mathf.Max(0, V("hp_" + npc) + d); int b = HeartLevel(npc); if (b > a) { Game.I.Say("Amizade com " + Cast.Name(npc) + ": " + new string('♥', b), UI.Pink); Sfx.Play("win", .6f); StoryBus.Fire("heart:" + npc, b); }
     }
-    static readonly string[] chapters = { "A chave da oficina", "Graxa até o cotovelo", "Peças no lugar", "Asfalto de verdade", "Coração do motor", "A Liga da Vila", "O caminho do mar" }; public static string ChapterName { get { return chapters[Mathf.Clamp(Chapter, 0, chapters.Length - 1)]; } }
+    static readonly string[] chapters = { "A chave da oficina", "Graxa até o cotovelo", "Peças no lugar", "Asfalto de verdade", "Coração do motor", "A Liga da Vila", "O caminho do mar", "Quatro minutos e onze", "A rainha da pista", "A Subida" }; public static string ChapterName { get { return chapters[Mathf.Clamp(Chapter, 0, chapters.Length - 1)]; } }
     public static int Chapter { get { return (int)V("chapter"); } }
 
     static float Val(string n, string npc)

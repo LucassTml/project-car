@@ -119,7 +119,7 @@ public class TalkPanel : IPanel
         // portrait card
         var card = new Rect(236, 640 + dy, 330, 390); Skin.Box(card, col, 22); Skin.Box(new Rect(card.x + 6, card.y + 6, card.width - 12, card.height - 12), Color.Lerp(col, Color.white, .55f), 18); var face = Cast.Face(who, line.emo); if (face) { float k = Mathf.Sin(Time.unscaledTime * 1.6f) * 3; GUI.BeginGroup(new Rect(card.x + 6, card.y + 6, card.width - 12, card.height - 12)); GUI.DrawTexture(new Rect(-24, 6 + k, 366, 384), face, ScaleMode.ScaleAndCrop); GUI.EndGroup(); }
         // text
-        var r = new Rect(590, 800 + dy, 1100, 230); Skin.Box(r, new Color(.10f, .065f, .14f, .96f), 24); Skin.Box(new Rect(r.x + 24, r.y - 26, 300, 52), col, 24); UI.Text(new Rect(r.x + 24, r.y - 28, 300, 52), ci.name, nm, Kit.Hex("20122a")); if (who != "hana") Hearts(new Rect(r.x + 340, r.y + 6, 200, 24), Story.HeartLevel(who)); if (phone) GUI.Label(new Rect(r.xMax - 210, r.y + 8, 190, 30), "ao telefone", UI.Tiny);
+        var r = new Rect(590, 800 + dy, 1100, 230); Skin.Box(r, new Color(.10f, .065f, .14f, .96f), 24); Skin.Box(new Rect(r.x + 24, r.y - 22, 260, 44), col, 24); UI.Text(new Rect(r.x + 24, r.y - 24, 260, 44), ci.name, nm, Kit.Hex("20122a")); if (who != "hana") Hearts(new Rect(r.x + 300, r.y + 8, 200, 24), Story.HeartLevel(who)); if (phone) GUI.Label(new Rect(r.xMax - 210, r.y + 8, 190, 30), "ao telefone", UI.Tiny);
         int n = Mathf.Clamp((int)shown, 0, text.Length); GUI.Label(new Rect(r.x + 34, r.y + 40, r.width - 68, 170), n >= text.Length ? text : text.Substring(0, n) + "<color=#00000000>" + text.Substring(n) + "</color>", txt);
         if (n >= text.Length && opts == null) UI.Text(new Rect(r.xMax - 150, r.yMax - 42 + Mathf.Sin(Time.unscaledTime * 5) * 3, 130, 34), "[E]  ▼", UI.Small, col);
         if (heartNote != null && Time.unscaledTime - heartT < 1.8f) { float u = Time.unscaledTime - heartT; UI.Shadow(new Rect(card.x + 90, card.y - 40 - u * 40, 200, 50), heartNote, UI.H2, heartNote[0] == '+' ? UI.Pink : Kit.Hex("8a9ac0")); }
@@ -136,6 +136,7 @@ public static class Skin
     public static GUIStyle Opt { get { if (opt == null) opt = new GUIStyle(UI.Label) { alignment = TextAnchor.MiddleLeft, fontSize = 23 }; return opt; } }
     public static void Box(Rect r, Color c, int rad = 16)
     {
+        rad = Mathf.Min(rad, 5); // the v4 look: precise corners everywhere
         GUIStyle s; if (!st.TryGetValue(rad, out s) || !s.normal.background) { int n = rad * 2 + 4; var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp }; for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) { float dx = Mathf.Max(0, Mathf.Max(rad - x - .5f, x + .5f - (n - rad))), dy = Mathf.Max(0, Mathf.Max(rad - y - .5f, y + .5f - (n - rad))); t.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(rad - Mathf.Sqrt(dx * dx + dy * dy)))); } t.Apply(); s = new GUIStyle { border = new RectOffset(rad, rad, rad, rad) }; s.normal.background = t; st[rad] = s; }
         if (Event.current.type != EventType.Repaint) return; var o = GUI.color; GUI.color = new Color(c.r, c.g, c.b, c.a * o.a); s.Draw(r, false, false, false, false); GUI.color = o;
     }

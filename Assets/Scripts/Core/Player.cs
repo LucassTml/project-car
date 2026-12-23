@@ -9,7 +9,7 @@ public partial class Player : MonoBehaviour
 {
     public Camera cam; public CharacterController cc; public Carryable held; public Tool tool; public Car car; public Girl body; [System.NonSerialized] public Photo photo; public Interactable target; [System.NonSerialized] public Hands hands; [System.NonSerialized] public float ratchDir; public Slot targetSlot, ghostSlot; public string prompt = "";
     public float throttleIn, brakeIn, steerIn; public bool handIn, third; public bool Driving { get { return car; } }
-    float yaw, pitch, vy, step, shake, lookYaw, lookPitch, hintT, orbit = 5.2f; Light torch; AudioSource ratchet, pour; float pourT; readonly RaycastHit[] hits = new RaycastHit[48]; public float wrenchNm; float bob; public bool auto; ParticleSystem foam;
+    float yaw, pitch, vy, step, shake, lookYaw, lookPitch, hintT, orbit = 5.2f; Light torch; AudioSource ratchet, pour; float pourT; readonly RaycastHit[] hits = new RaycastHit[48]; public float wrenchNm; float bob; public bool auto, thirdCar; ParticleSystem foam;
     readonly List<Assembly> near = new List<Assembly>(); float scanT;
 
     public static Player Create(Vector3 pos, float yaw)
@@ -35,7 +35,7 @@ public partial class Player : MonoBehaviour
 
     void Update()
     {
-        var gm = Game.I; if (gm.title) return; if (In.GetKeyDown(KeyCode.V) && !gm.Busy) { third = !third; ApplyView(); }
+        var gm = Game.I; if (gm.title) return; if (In.GetKeyDown(KeyCode.V) && !gm.Busy && Driving) { third = thirdCar = !third; ApplyView(); } // third person exists only at the wheel
         bool busy = gm.Busy; bool zoomKey = !busy && !held && In.GetMouseButton(1) && !(tool == Tool.Wrench && targetSlot != null && !Driving); Zoom = Mathf.MoveTowards(Zoom, zoomKey ? 1 : 0, Time.deltaTime * 5.5f); if (!busy) Look(); if (Driving) Drive(busy); else { Walk(busy); if (!busy) { Tools(); Interact(); } else { prompt = ""; } }
         if (pourT > 0) { pourT -= Time.deltaTime; if (!pour) pour = Sfx.Loop("hiss", transform, Vector3.up, 0); pour.pitch = .35f; } if (pour) pour.volume = pourT > 0 ? .5f : 0;
         if (In.GetKeyDown(KeyCode.B) && !gm.paused) { if (gm.panel is BookPanel) gm.Close(); else if (gm.panel == null) gm.Open(new BookPanel()); }
@@ -91,12 +91,19 @@ public partial class Player : MonoBehaviour
             if (ghostSlot != null) { prompt = "[LMB] Encaixar aqui   <color=#e5daed>" + ghostSlot.asm.Label(ghostSlot) + "</color>"; if (In.GetMouseButtonDown(0) || In.GetKeyDown(KeyCode.E)) { var why = ghostSlot.asm.BlockedInstall(ghostSlot); if (why != null) { Game.I.Say(why, Kit.Hex("ffc27a")); Sfx.Play("clunk", .5f); } else { var s = ghostSlot; held = null; s.asm.ShowGhosts(null); s.asm.Install(part, s); charging = false; charge = 0; Sfx.At("clunk", s.anchor.position); PopIn.On(part); if (AdjustPanel.Has(s.def.fam)) Game.I.Say("Essa peça precisa de regulagem: chave de fenda [3], mire nela e aperte [E].", UI.Yellow); StoryBus.Fire("fit:" + s.def.fam); if (s.def.nm > 0) Game.I.Say("Encaixado, só com os dedos. Agora aperte com a chave [2] até " + s.def.nm.ToString("F0") + " N·m."); if (s.def.fam == "wires" && s.asm is Motor) Game.I.Open(new WirePanel((Motor)s.asm)); } return; } }
         }
         // look for the thing under the crosshair
-        int n = Physics.RaycastNonAlloc(ray, hits, 3.2f + extra, ~(1 << 2), QueryTriggerInteraction.Collide); System.Array.Sort(hits, 0, n, HitCmp.I); float bestVol = 1e9f, stop = 99; PartItem bp = null; Interactable other = null; float od = 99;
+        // Everything the ray touches down to the first solid surface (and a finger behind it, so flat things lying on a table count); the smallest wins, so a letter beats the bench it lies on.
+        int n = Physics.RaycastNonAlloc(ray, hits, 3.2f + extra, ~(1 << 2), QueryTriggerInteraction.Collide); System.Array.Sort(hits, 0, n, HitCmp.I); float bestVol = 1e9f, otherVol = 1e9f, stop = 99; PartItem bp = null; Interactable other = null; float od = 99;
         for (int i = 0; i < n; i++)
         {
-            var h = hits[i]; if (h.distance > stop) break; if (held && h.collider.transform.IsChildOf(held.transform)) continue; if (h.collider.gameObject.layer == 10) continue; var it = h.collider.GetComponentInParent<Interactable>(); var pi = it as PartItem;
-            if (pi && pi.slot != null) { if (!pi.slot.asm.Reach(pi.slot) || Covered(pi.slot)) continue; float vol = h.collider.bounds.size.x * h.collider.bounds.size.y * h.collider.bounds.size.z; if (vol < bestVol) { bestVol = vol; bp = pi; } continue; }
-            if (it && other == null && h.distance - extra < it.Range && !string.IsNullOrEmpty(it.Prompt(this))) { other = it; od = h.distance; if (!h.collider.isTrigger) stop = h.distance; continue; } if (!h.collider.isTrigger) stop = h.distance + (h.collider.GetComponentInParent<Assembly>() ? 1f : 0);
+            var h = hits[i]; if (h.distance > stop + .10f) break; if (held && h.collider.transform.IsChildOf(held.transform)) continue; if (h.collider.gameObject.layer == 10) continue; var it = h.collider.GetComponentInParent<Interactable>(); var pi = it as PartItem; var bs = h.collider.bounds.size; float vol = bs.x * bs.y * bs.z;
+            if (pi && pi.slot != null) { if (!pi.slot.asm.Reach(pi.slot) || Covered(pi.slot)) continue; if (vol < bestVol) { bestVol = vol; bp = pi; } continue; }
+            if (it && h.distance - extra < it.Range && !string.IsNullOrEmpty(it.Prompt(this))) { if (vol < otherVol) { other = it; otherVol = vol; od = h.distance; } if (!h.collider.isTrigger) stop = Mathf.Min(stop, h.distance); continue; } if (!h.collider.isTrigger) stop = Mathf.Min(stop, h.distance + (h.collider.GetComponentInParent<Assembly>() ? 1f : 0));
+        }
+        // nothing exactly under the crosshair: take the closest usable thing within a few centimetres of it
+        if (!bp && !other && !part)
+        {
+            int m = Physics.SphereCastNonAlloc(ray, .09f, hits, Mathf.Min(2.4f + extra, stop + .05f), ~((1 << 2) | (1 << 10)), QueryTriggerInteraction.Collide); float ba = 9;
+            for (int i = 0; i < m; i++) { var it = hits[i].collider.GetComponentInParent<Interactable>(); if (!it || it is PartItem && ((PartItem)it).slot != null || held && it == (Interactable)held || string.IsNullOrEmpty(it.Prompt(this))) continue; var cp = hits[i].collider.bounds.ClosestPoint(ray.GetPoint(hits[i].distance)); var v = cp - ray.origin; if (v.magnitude - extra > it.Range) continue; float an = Vector3.Angle(ray.direction, v); if (an < ba) { ba = an; other = it; od = v.magnitude; } }
         }
         bool preferZone = other != null && (held is FluidItem || other is Zone && bp == null); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
         if (target is PartItem && ((PartItem)target).slot != null) targetSlot = ((PartItem)target).slot;

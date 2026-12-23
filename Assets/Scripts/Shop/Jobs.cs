@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum JobState { Offered, Coming, Waiting, Working, Done }
 [System.Serializable]
-public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; }
+public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; }
 
 /// Customers: offers, their car in the bay, the talk at the counter, payment. Arrival.cs does the driving in and out.
 public class Jobs : MonoBehaviour
@@ -24,19 +24,20 @@ public class Jobs : MonoBehaviour
     /// Random customers. Difficulty follows the reputation.
     public void Offer(int n)
     {
-        if (CampaignOnly) return; for (int i = 0; i < n && offers.Count < 6; i++) { Job j = null; for (int t = 0; t < 6 && j == null; t++) j = Make(); if (j != null) offers.Add(j); }
+        if (CampaignOnly || Coach.Early) return; for (int i = 0; i < n && offers.Count < 6; i++) { Job j = null; for (int t = 0; t < 6 && j == null; t++) j = Make(); if (j != null) offers.Add(j); }
     }
     static Job Make()
     {
         float rep = Game.I.rep; int lvl = rep < 10 ? 0 : rep < 28 ? 1 : rep < 55 ? 2 : 3; var pool = PartDB.Cars.Where(c => c.price < 36000 || rep > 40 || rep > 20 && c.price < 100000).ToList(); var cd = pool[Random.Range(0, pool.Count)]; int k = lvl == 0 ? 1 : Random.Range(1, 2 + Mathf.Min(2, lvl)); var fs = new List<Fault>(); int guard = 0;
-        if (Random.value < .1f && !Story.Plain) { var qs = Faults.All.Where(f => f.quirk && Faults.Fits(f, cd)).ToList(); if (qs.Count > 0) { fs.Add(qs[Random.Range(0, qs.Count)]); k = 1; } }
-        while (fs.Count < k && guard++ < 80) { var f = Faults.All[Random.Range(0, Faults.All.Count)]; if (Story.Plain && (f.id == "brakefluid" || f.id == "wrongplugs" || f.id == "carbjets")) continue; /* the regression test only swaps worn parts */ if (f.level > lvl || f.quirk || fs.Contains(f) || !Faults.Fits(f, cd) || fs.Any(x => x.sys == f.sys)) continue; if (lvl >= 2 && fs.Count == 0 && f.level < lvl - 1) continue; fs.Add(f); }
+        if (!Story.Plain && rep > 30 && Random.value < .16f) { var ks = Faults.All.Where(f => f.kit != null && Faults.Fits(f, cd)).ToList(); if (ks.Count > 0) { fs.Add(ks[Random.Range(0, ks.Count)]); k = Random.value < .5f ? 1 : 2; } }
+        else if (Random.value < .1f && !Story.Plain) { var qs = Faults.All.Where(f => f.quirk && Faults.Fits(f, cd)).ToList(); if (qs.Count > 0) { fs.Add(qs[Random.Range(0, qs.Count)]); k = 1; } }
+        while (fs.Count < k && guard++ < 80) { var f = Faults.All[Random.Range(0, Faults.All.Count)]; if (Story.Plain && (f.id == "brakefluid" || f.id == "wrongplugs" || f.id == "carbjets")) continue; /* the regression test only swaps worn parts */ if (f.level > lvl || f.quirk || f.kit != null || fs.Contains(f) || !Faults.Fits(f, cd) || fs.Any(x => x.sys == f.sys)) continue; if (lvl >= 2 && fs.Count == 0 && f.level < lvl - 1) continue; fs.Add(f); }
         if (fs.Count == 0) return null; var P = People.Where(x => I.offers.All(o => o.girl != x)).ToArray(); if (P.Length == 0) return null; var g = P[Random.Range(0, P.Length)]; float pf = Mathf.Lerp(1, PartDB.Engines[cd.engine].pf, .5f), lab = Mathf.Round(fs.Sum(f => f.pay) * pf * Random.Range(1f, 1.25f) / 10) * 10; string nm = PersonName(g);
         string body = string.Join("\n\nAh, e mais uma coisa: ", fs.Select(f => f.say)), hi = Pick("Oi, Hana!", "Bom dia, moça da oficina!", "Hanaaa, socorro!", "Oi, querida, tudo bem?", "E aí, Hana?");
         return new Job { girl = g, who = nm, car = cd.id, day = Game.I.day, faults = fs.Select(f => f.id).ToArray(), labour = lab, subject = cd.name + ": " + Pick("socorro!", "tá doente", "dá uma olhada?", "urgente (de novo)"), text = hi + "\n\nÉ sobre o meu " + cd.name + ", " + cd.year + ".\n\n" + body + "\n\nPosso pagar " + Game.Brl(lab) + " pela mão de obra, mais as peças que estiverem ruins de verdade.\n\nBeijo,\n" + nm, colorH = Random.value, tow = fs.Any(f => f.dead) };
     }
     static string Pick(params string[] a) { return a[Random.Range(0, a.Length)]; }
-    public static IEnumerable<string> FaultIds() { return Faults.All.Where(f => !f.quirk).Select(f => f.id); }
+    public static IEnumerable<string> FaultIds() { return Faults.All.Where(f => !f.quirk && f.kit == null).Select(f => f.id); }
     public static bool CanApply(string f, string car) { return Faults.Fits(Faults.Get(f), PartDB.Car(car)); }
 
     // ---------------- arriving
@@ -71,7 +72,7 @@ public class Jobs : MonoBehaviour
             cur.eta -= Time.deltaTime; if (cur.eta <= 0) { if (BayBlocked()) { cur.eta = 6; Game.I.Say(cur.who + " está esperando: o box de clientes está ocupado."); } else if (Story.Plain || Vector3.Distance(Game.I.player.transform.position, BayPos) > 75) Arrive(); else { arrival = Arrival.In(cur); } }
         }
         // somebody just turns up
-        if (cur == null && !Story.Plain && Quests.Done("tutorial") && Game.I.hour > 8.5f && Game.I.hour < 17.5f && Game.I.panel == null) { walkIn -= Time.deltaTime; if (walkIn < 0) { walkIn = Random.Range(260, 480); if (!BayBlocked() && leaving.Count == 0 && Vector3.Distance(Game.I.player.transform.position, BayPos) < 40) { var j = Make(); if (j != null) { j.via = "visita"; cur = j; j.state = JobState.Coming; j.eta = 0; } } } }
+        if (cur == null && !Story.Plain && !Coach.Early && Quests.Done("tutorial") && Game.I.hour > 8.5f && Game.I.hour < 17.5f && Game.I.panel == null) { walkIn -= Time.deltaTime; if (walkIn < 0) { walkIn = Random.Range(260, 480); if (!BayBlocked() && leaving.Count == 0 && Vector3.Distance(Game.I.player.transform.position, BayPos) < 40) { var j = Make(); if (j != null) { j.via = "visita"; cur = j; j.state = JobState.Coming; j.eta = 0; } } } }
     }
     public void Arrived(Arrival a) { car = a.car; arrival = null; cur.state = JobState.Waiting; Game.I.Say(cur.who + " chegou na oficina.", UI.Yellow); StoryBus.Fire("customer:" + cur.girl); }
 
@@ -101,14 +102,14 @@ public class Jobs : MonoBehaviour
     // ---------------- the bill
     public float PartsBill()
     {
-        float t = 0; if (car) foreach (var id in cur.bad) foreach (var a in new Assembly[] { car.motor, car }) if (a) { var s = a[id]; if (s != null && s.part && s.part.cond > .75f && s.RightTag) t += PartDB.Right(s.def).price * 1.15f; } return Mathf.Round(t);
+        float t = 0; if (car) foreach (var id in cur.faults) { var kf = Faults.Get(id); if (kf != null && kf.kit != null && car.Mod(kf.kit)) t += ShopStock.Price("mod:" + kf.kit) * 1.15f; } if (car) foreach (var id in cur.bad) foreach (var a in new Assembly[] { car.motor, car }) if (a) { var s = a[id]; if (s != null && s.part && s.part.cond > .75f && s.RightTag) t += PartDB.Right(s.def).price * 1.15f; } return Mathf.Round(t);
     }
     public bool Near { get { return car && Vector2.Distance(new Vector2(car.transform.position.x, car.transform.position.z), new Vector2(BayPos.x, 10)) < 13; } }
     /// The keys go back to the owner. Pays by what was really done.
     public void Finish()
     {
         var g = Game.I; if (!Near) { g.Say("Traga o carro de volta para a oficina primeiro."); return; } if (g.player.car == car) return; if (car.lifted) { g.Say("Desça o elevador antes de entregar o carro."); return; }
-        var bad = car.Faults(); var left = cur.faults.Select(Faults.Get).FirstOrDefault(f => f != null && f.quirk && !cur.quirkDone); float parts = PartsBill(); string line, emo; bool dead = !car.motor || car.motor.seized || car.motor.slots.Any(s => !s.part), good = false; var sj = Campaign.Job(cur.story); string id = cur.girl; int love = 0;
+        var bad = car.Faults(); var left = cur.faults.Select(Faults.Get).FirstOrDefault(f => f != null && (f.quirk && !cur.quirkDone || f.kit != null && !car.Mod(f.kit))); float parts = PartsBill(); string line, emo; bool dead = !car.motor || car.motor.seized || car.motor.slots.Any(s => !s.part), good = false; var sj = Campaign.Job(cur.story); string id = cur.girl; int love = 0;
         if (dead) { float fee = Mathf.Min(g.money, cur.labour); if (fee > 0) { g.money -= fee; g.ledger.Insert(0, "Dia " + g.day + "  -" + Game.Brl(fee) + "   Indenização para " + cur.who); } g.rep = Mathf.Max(0, g.rep - 8); line = "Ele chegou aqui andando e vai embora de guincho?! Quem paga isso é você!"; emo = "angry"; love = -2; }
         else if (bad.Count == 0 && left == null)
         {
@@ -123,7 +124,7 @@ public class Jobs : MonoBehaviour
     /// What the tracker says when no quest is on screen.
     public string Hint(out string head, out Vector3? at)
     {
-        head = null; at = null; if (cur == null || CampaignOnly) return null; head = cur.who + ": " + PartDB.Car(cur.car).name; if (cur.state == JobState.Coming) return "Está a caminho da oficina."; if (npcGo && cur.state == JobState.Waiting) { at = npcGo.transform.position + Vector3.up * 1.75f; return "Converse com " + cur.who + " no balcão."; }
+        head = null; at = null; if (cur == null || CampaignOnly) return null; if (cur.story != "") { var ct = Coach.Text(cur.story, cur.who); if (ct != null) { head = cur.who + ": " + PartDB.Car(cur.car).name; at = Coach.At; return ct; } } head = cur.who + ": " + PartDB.Car(cur.car).name; if (cur.state == JobState.Coming) return "Está a caminho da oficina."; if (npcGo && cur.state == JobState.Waiting) { at = npcGo.transform.position + Vector3.up * 1.75f; return "Converse com " + cur.who + " no balcão."; }
         return "Descubra o defeito, conserte e devolva as chaves.";
     }
 }

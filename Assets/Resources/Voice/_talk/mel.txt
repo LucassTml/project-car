@@ -1,0 +1,60 @@
+%hi laugh: HANA! Hana Hana Hana! Quantos quilos de pressão você almoçou hoje?
+%hi happy: Chegou na hora! Eu ia ligar uma coisa que talvez exploda!
+%bye fun: Tchau! Se ouvir um assobio, sou eu! Se ouvir um bum, também!
+%idle laugh: Vruuum... tchiu! Vruuum... tchiu! Desculpa, estou ensaiando.
+%gift3 love: VOCÊ É A MELHOR PESSOA DO CILINDRO INTEIRO!
+%gift2 happy: Uau! Cabe um turbo nisso? Tudo cabe um turbo.
+%gift1 fun: Legal! Vou desmontar com carinho.
+
+@mel_q1!
+laugh: Você é a Hana do Gol! Eu sou a Mel! Eu coloco turbo nas coisas! Já pus num aspirador de pó!
+hana: E funcionou?
+fun: Aspirou o gato da vizinha! Ele está bem! Ele gostou!
+? Turbo quebra motor, não quebra? {+1}
+  think: Quebra motor RUIM. Turbo é um microfone: tudo que o motor já tem, ele grita mais alto. Inclusive o defeito.
+? Me ensina {+2}
+  love: SIM! Regra um: motor saudável. Regra dois: óleo bom. Regra três: gritar "tchiu" é opcional, mas é falta de educação não gritar.
+-
+n: Compra o kit na loja da Akemi, em Preparação. Leva a caixa até o carro, de capô aberto. Depois olha lá dentro: a turbina fica do lado do coletor.
+happy: Tem gente querendo isso na cidade toda. Vou mandar eles para você!
+
+@mel_q2!
+surprised: Você montou! Deixa eu ouvir. Acelera. Solta. ...Tchiu! AI MEU CORAÇÃO.
+hana: Ele esquenta mais agora.
+think: Claro que esquenta. Ar apertado é ar quente. Por isso existe o intercooler. E por isso a água e o óleo agora são seus melhores amigos.
+? E se eu abusar? {+2}
+  sad: Aí ele abre a biela na janela e acena para você. Eu já vi. É lindo e é horrível.
+? Quero mais pressão {+1}
+  laugh: EU TAMBÉM! Mas hoje não. Hoje a gente respeita o Vovô Motor.
+-
+happy: Estou dentro! Equipe 27, né? Eu cuido do sopro. Você cuida do resto. E do extintor.
+
+@mel_01
+fun: Se você pudesse turbinar qualquer coisa no mundo, o que seria?
+? O café {+2}
+  laugh: EXPRESSO SOBREALIMENTADO! Vou patentear!
+? A paciência dos clientes {+1}
+  think: Isso nem com nitro.
+? Nada, estou bem {+0}
+  sad: Nada? Nem uma torradeira?
+
+@mel_02 [h>=1]
+sad: Todo mundo ri quando eu falo de motor. Porque eu falo alto. Mas eu sei as contas, sabia? Eu faço de cabeça.
+? Eu nunca ri das contas {+2}
+  love: ...Obrigada. Um vírgula quatro de relação de pressão, só porque você foi legal.
+? Fala mais baixo, então {+0}
+  n: Eu tentei. Saí assim de fábrica.
+
+@mel_03 [h>=2]
+happy: Minha avó era costureira. Ela dizia: aperta a linha devagar, senão arrebenta. É igual parafuso de cabeçote!
+? Sua avó era engenheira {+2}
+  love: ERA! Eu sempre achei isso!
+? Vou lembrar disso {+1}
+  fun: Lembra na hora do estalinho do torquímetro!
+
+@mel_04 [h>=3]
+think: Você acha que eu sou... demais? Tipo, pressão demais?
+? Você tem a pressão certa {+3}
+  love: ...Vou chorar vapor! Sai de perto que é quente!
+? Todo turbo precisa de válvula {+2}
+  shy: Você é a minha válvula, então. Tchiu. Bem baixinho.

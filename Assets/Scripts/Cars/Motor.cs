@@ -64,14 +64,23 @@ public class Motor : Assembly
     float K(string id) { var s = this[id]; return s == null ? 1 : s.part ? Mathf.Clamp01(s.Cond * 1.6f) : 0; }
     float KL(string id) { var s = this[id]; return s == null ? 1 : K(id) * (1 - .75f * s.Loose); }
     Slot HeadOf(int i) { return spec.arch == "B" ? this[i < 2 ? "headR" : "headL"] : this["head"]; }
-    public float Volts { get { return car ? car.charge : 0; } }
+    /// What reaches the ignition: the battery through its (tight?) clamps, or the alternator while it charges. A running engine survives without a battery only as long as the alternator does.
+    public float Volts { get { if (!car) return 0; var b = car["battery"]; float v = b == null ? car.charge : b.part ? car.charge * (1 - .55f * b.Loose) : 0; if (running && Charging > .5f) v = Mathf.Max(v, .45f); return v; } }
+    /// 0..1 how well the alternator charges right now.
+    public float Charging { get { if (this["alternator"] == null) return Small ? 1 : 0; return Has("alternator") && belt > .25f && this["alternator"].Tight ? K("alternator") * belt * Mathf.Clamp01(rpm / 1100) : 0; } }
+    /// 0 = healthy .. 1 = finished, for one part. Below 45 % condition a part starts to misbehave in its own way.
+    public float Flaw(string id) { var q = this[id] ?? (car ? car[id] : null); return q == null || !q.part ? 0 : Mathf.Clamp01((.45f - q.part.cond) / .42f); }
+    /// Fuel waiting in the carburettor: the engine lives on it for a few seconds when the pump, the hose or the tank gives up.
+    public float bowl, ageT;
     public float FirePower { get { float a = 0; for (int i = 0; i < spec.n; i++) a += comp[i] * spark[i]; return a / spec.n; } }
 
     void Evaluate()
     {
         int n = spec.n; bool electric = car && car.ignitionOn && Volts > .12f; float cam = Mathf.Abs(camTeeth); float camF = !Has(Drive) || !Has("camshaft") || (this["campulley"] != null && !Has("campulley")) ? 0 : cam == 0 ? 1 : cam < 1.5f ? .72f : cam < 2.5f ? .4f : .1f;
         if (this["pushrods"] != null && !Has("pushrods")) camF = 0;
-        float dist = spec.efi ? K("coilpack") * (car ? car.K("ecu") : 0) * K("sensor") : K("distributor") * (car ? car.K("coil") : 0);
+        float rev = rpm / spec.redline, dist = spec.efi ? K("coilpack") * (car ? car.K("ecu") : 0) * K("sensor") : K("distributor") * (car ? car.K("coil") : 0);
+        // tired electrics have moods: a coil gives up when hot, a distributor at high revs, cracked wires in the rain, a loose battery clamp on bumps
+        dist *= 1 - Mathf.Clamp01(Flaw("coil") * Mathf.Clamp01((temp - 72) / 14) * 1.15f); dist *= 1 - Flaw(spec.efi ? "coilpack" : "distributor") * Mathf.Clamp01((rev - .5f) * 2.4f) * .8f; float leakV = Flaw("wires") * (Weather.Wet > .3f ? 1 : .3f); if (car && car["battery"] != null && car["battery"].Loose > .5f && Mathf.Abs(car.speed) > 3 && Random.value < .06f) dist *= .1f;
         for (int i = 0; i < n; i++)
         {
             var hd = HeadOf(i); var p = this["piston" + (i + 1)]; var pl = this["plug" + (i + 1)]; float c = 0;
@@ -81,18 +90,20 @@ public class Motor : Assembly
                 if (this["headgasket"] != null) c *= !Has("headgasket") ? .22f : (.35f + .65f * K("headgasket")) * (this["headgasket"].RightTag ? 1 : .8f);
                 c *= pl.part ? 1 - .5f * pl.Loose : .02f;
             }
+            if (spec.arch == "B" && (!Has("headR") || !Has("headL"))) c *= .35f; // one side of a boxer open: the crankcase breathes out there, it never really fires
             comp[i] = c;
             float sp = electric && pl.part && H("wires") ? dist * K("plug" + (i + 1)) * Mathf.Clamp01(K("wires") * 1.2f) : 0; bool right = false; for (int k = 0; k < n; k++) if (spec.firing[k] == i + 1) right = wires[k] == i + 1;
-            if (!right) sp = 0; if (pl.part && !pl.RightTag && pl.part.def.tag == "cold") sp *= .75f; spark[i] = sp;
+            if (!right) sp = 0; if (leakV > 0 && Random.value < leakV * .55f) sp *= .15f; if (pl.part && !pl.RightTag && pl.part.def.tag == "cold") sp *= .75f; spark[i] = sp;
         }
         // fuel
         float f = car ? car.K("fueltank") * (1 - .5f * car["fueltank"].Loose) * (car.fuel > .05f ? 1 : 0) * car.KL("fuelline") : 0;
-        f *= spec.efi ? (car ? car.K("fuelpump") : 0) * K("injectors") * K("throttle") * (electric ? 1 : 0) : K("fuelpump") * K("carb"); if (!H("intake")) f = 0; fuelOK = f;
+        float pumpFlaw = Flaw("fuelpump"); // a weak pump keeps up while cruising and starves the engine at full load
+        f *= spec.efi ? (car ? car.K("fuelpump") : 0) * K("injectors") * K("throttle") * (electric ? 1 : 0) : K("fuelpump"); if (spec.efi) { bowl = f; } else { float use = running ? .03f + rev * (.05f + .24f * (car ? Mathf.Abs(car.throttle) : 0)) : rpm > 60 ? .012f : 0; float feed = rpm > 60 ? f * .36f * (1 - .72f * pumpFlaw) : 0; bowl = Mathf.Clamp01(bowl + (feed - use) * .2f); if (!Has("carb")) bowl = 0; f = K("carb") * Mathf.Clamp01(bowl * 5); if (Flaw("carb") > 0 && car && car.throttle < .12f) f *= 1 - Flaw("carb") * (.45f + .4f * Mathf.Sin(Time.time * 2.1f)); } if (!H("intake")) f = 0; fuelOK = f;
         // mixture quality
         float ae; float want = spec.mix; float dm = spec.efi ? 0 : mix - want; string jets = spec.efi ? null : (Has("carb") ? this["carb"].part.def.tag : "gasolina"); string tank = car ? car.fuelType : spec.fuel;
         if (!spec.efi) { if (tank == "etanol" && jets == "gasolina") dm -= 1.6f; if (tank == "gasolina" && jets == "etanol") dm += 1.6f; }
         else if (tank == "etanol") dm -= 1.2f; // no flex-fuel in these ECUs
-        if (H("intake")) dm -= Lo("intake") * 1.2f; if (!Has("airfilter")) dm -= .3f; else dm += (1 - K("airfilter")) * 1.6f;
+        if (H("intake")) dm -= Mathf.Max(Lo("intake"), Flaw("intake") * .8f) * 1.2f; if (!Has("airfilter")) dm -= .3f; else dm += (1 - K("airfilter")) * 1.6f;
         lean = Mathf.Max(0, -dm); rich = Mathf.Max(0, dm); ae = Mathf.Exp(-dm * dm * .22f);
         float di = spec.efi ? 0 : ign - spec.ign; float ie = Mathf.Exp(-di * di / 180); if (di < -14 || di > 18) ie *= .4f; adv = di;
         eff = ae * ie * (Has("exmanifold") ? 1 : .93f) * (.6f + .4f * (car ? car.K("exhaust") : 1)); float q = 1; if (Has("carb")) q *= this["carb"].part.def.quality; if (Has("camshaft")) q *= .5f + .5f * this["camshaft"].part.def.quality; if (Has("exmanifold")) q *= .8f + .2f * this["exmanifold"].part.def.quality; if (car && car.Has("exhaust")) q *= .8f + .2f * car["exhaust"].part.def.quality; tuneQ = Mathf.Clamp(q, .6f, 1.7f);
@@ -109,25 +120,28 @@ public class Motor : Assembly
     public void Step(float dt, float throttle, bool starter, float clutchTorque)
     {
         evalT -= dt; if (evalT <= 0) { Evaluate(); evalT = .2f; }
+        if (starter && !wasStart) stuck = Random.value < Flaw("starter") * .75f; wasStart = starter; // a dying starter sometimes only clicks; try again and it turns
         bool rotates = H("crank") && Has("block") && !seized; float w = rpm * Mathf.PI / 30, inertia = Small ? .012f + spec.disp * .05f : .06f + (Has("flywheel") ? .13f : 0) + spec.disp * .02f, tq = 0; bool cranking = false;
         // starter motor
         if (starter)
         {
-            bool turn = Has("starter") && this["starter"].Tight && H("flywheel") && H("gearbox") && Volts > .1f && this["starter"].Cond > .1f;
-            if (turn && rotates) { float target = 240 * Mathf.Clamp01(Volts * 1.25f) * (.5f + .5f * K("starter")); if (rpm < target) { tq += (target - rpm) * Mathf.Min(.9f, inertia * 4); cranking = true; } car.charge = Mathf.Max(0, car.charge - dt * .006f); }
-            else if (clickT <= 0) { Sfx.At("clunk", transform.position, .7f, seized ? .6f : 1.5f); clickT = .5f; if (seized) Game.I.Say("CLAQUE. Não gira nem um pouquinho."); }
+            bool turn = Has("starter") && this["starter"].Tight && !stuck && H("flywheel") && H("gearbox") && Volts > .1f && this["starter"].Cond > .1f;
+            if (turn && rotates) { float target = 250 * Mathf.Clamp01(Volts * 2.1f) * (.45f + .55f * K("starter")) * (1 - .35f * Mathf.Clamp01((15 - temp) / 40)); if (rpm < target) { tq += (target - rpm) * Mathf.Min(.9f, inertia * 4); cranking = true; } car.charge = Mathf.Max(0, car.charge - dt * .010f); this["starter"].Hurt(dt * .00022f); }
+            else if (clickT <= 0) { Sfx.At(Volts > .1f && !seized ? "start_click" : "clunk", transform.position, Volts < .03f ? 0 : .7f, seized ? .6f : 1); clickT = Volts < .25f ? .16f : .5f; if (seized) Game.I.Say("CLAQUE. Não gira nem um pouquinho."); }
         }
         clickT -= dt; if (aCrank) aCrank.volume = cranking && !running ? .3f * Settings.SfxVol : 0; if (aCrank && cranking) aCrank.pitch = .6f + rpm / 400;
         // valves meet pistons
         if (rotates && rpm > 90 && Mathf.Abs(camTeeth) >= 3 && Has(Drive) && Has("camshaft") && (Has("piston1"))) { foreach (var h in slots.Where(s => s.def.fam == "head" && s.part && s.part.cond > .05f)) { h.part.cond = .04f; h.part.Refresh(); Sfx.At("snap", transform.position); Sfx.At("clunk", transform.position); Death("TLEC-TLEC-TLEC... Era metal encontrando metal em cada subida. Adeus, compressão.", "válvulas bateram nos pistões: comando " + Mathf.Abs(camTeeth) + " dentes fora do ponto"); } running = false; }
         float fp = FirePower, need = .30f; float cold = car && car.fuelType == "etanol" && temp < 35 ? .5f : 1; // ethanol hates cold starts
-        if (!running && cranking && rpm > 110)
+        // pushed or rolling in gear with the key on, an engine starts without any starter
+        bool dragged = !cranking && car && car.ignitionOn && clutchTorque < -.5f && rpm > 380;
+        if (!running && (cranking && rpm > 110 || dragged))
         {
             if (fp * fuelOK * eff > need * .75f) { catchT += dt * cold * fp * fuelOK * (throttle > .15f && !spec.efi ? 1.6f : 1); if (catchT > 1.1f) { running = true; catchT = 0; rpm = Mathf.Max(rpm, 600); } }
             // crossed wires / silly timing: backfire
             bool crossed = Has("wires") && wires.Any(x => x > 0) && spark.Any(x => x <= 0) && fuelOK > .2f; bfT -= dt; if ((crossed || Mathf.Abs(adv) > 13 && fp > .2f) && bfT <= 0) { bfT = Random.Range(.5f, 1.6f); Backfire(); }
         }
-        else if (!cranking) catchT = 0;
+        else if (!cranking && !dragged) catchT = 0;
         if (running && (fp * fuelOK * eff < need * .55f || !car || !car.ignitionOn)) { running = false; if (car && car.ignitionOn) { Game.I.Say("O motor tosse e morre."); if (car.driver) Voice.React("hana", "stall"); } }
         missLevel = Mathf.Clamp01(1 - fp * 1.15f); knockLevel = 0;
         if (running)
@@ -141,7 +155,7 @@ public class Motor : Assembly
         Fluids(dt); Wear(dt, throttle); Fire(dt); Sounds(dt, throttle);
         foreach (var t in spinning) if (t) t.Rotate(0, 0, rpm * 6 * dt, Space.Self);
     }
-    float clickT;
+    float clickT; bool stuck, wasStart;
     /// Revs on the scale of a car engine, so that wear and heat of a screaming little bike stay sane.
     float Rn { get { return Small ? rpm * 6000 / spec.redline : rpm; } }
 
@@ -152,7 +166,7 @@ public class Motor : Assembly
         leak = seal; if (oil > 0 && seal > 0) { oil = Mathf.Max(0, oil - seal * dt * .6f); puddleT -= dt * Mathf.Min(1, seal * 14); if (puddleT <= 0) { puddleT = 1.2f; Puddle(Kit.Hex("1a120a"), Random.Range(.12f, .35f)); } }
         float lvl = Mathf.Clamp01(oil / (spec.oilCap * .55f)); float visc = 1; if (oilType != spec.oil && oilType != "") visc = spec.oil == "5W30" ? .85f : oilType == "5W30" ? .62f : .88f; float bear = (H("mainbearing") ? .4f + .6f * K("mainbearing") : .15f) * (H("rodbearing") ? .5f + .5f * K("rodbearing") : .3f);
         float target = H("oilpump") && (this["oilfilter"] == null || Has("oilfilter")) ? K("oilpump") * (1 - .6f * Lo("oilpump")) * lvl * lvl * visc * bear * (1 - oilDirt * .3f) * Mathf.Clamp01(rpm / 1400) * 5 * (temp > 110 ? .7f : 1) : 0; oilP = Mathf.Lerp(oilP, target, dt * 3);
-        if (running) oilDirt = Mathf.Min(1, oilDirt + dt * .00012f);
+        if (running) oilDirt = Mathf.Min(1, oilDirt + dt * .00007f * (temp > 108 ? 4 : 1) * (Has("airfilter") ? 1 : 3));
         // coolant
         if (spec.water)
         {
@@ -161,7 +175,7 @@ public class Motor : Assembly
         }
         // temperature
         float amb = 28, heat = running ? (Rn / 1000f) * (.55f + .8f * power * (car ? Mathf.Abs(car.throttle) : 0)) * (1 + lean * .25f + Mathf.Max(0, -adv) * .03f) * 1.25f : 0; float air = Mathf.Clamp01((car ? car.speed : 0) / 14f); float cool;
-        if (spec.water) { float wl = Mathf.Clamp01(coolant / (spec.coolCap * .7f)); float pumpOk = K("waterpump") * belt; float th = !Has("thermostat") ? 1 : this["thermostat"].Cond < .2f ? .1f : Mathf.Clamp01((temp - 80) / 12); float fan = car && car.Has("fan") && Volts > .1f && temp > 92 ? car.K("fan") : 0; cool = .004f + th * wl * pumpOk * (car ? car.K("radiator") * car["radiator"].part_q() : 0) * (.012f + .05f * Mathf.Max(air, fan)); }
+        if (spec.water) { float wl = Mathf.Clamp01(coolant / (spec.coolCap * .7f)); float pumpOk = K("waterpump") * belt; float th = !Has("thermostat") ? 1 : this["thermostat"].Cond < .2f ? .1f : Mathf.Clamp01((temp - 80) / 12); float fan = car && car.Has("fan") && Volts > .1f && temp > 92 ? car.K("fan") * car.K("fan") : 0; cool = .004f + th * wl * pumpOk * (car ? car.K("radiator") * car["radiator"].part_q() : 0) * (.012f + .05f * Mathf.Max(air, fan)); }
         else { float sh = H("fanshroud") ? K("fanshroud") * belt : 0; cool = .004f + sh * (.022f + Rn * .000008f) * (K("oilcooler") * .4f + .6f) + air * .006f; }
         temp += (heat - (temp - amb) * cool * 1.6f) * dt * .9f; if (temp > 170) temp = 170;
     }
@@ -170,11 +184,11 @@ public class Motor : Assembly
         smokeBlue = smokeWhite = smokeBlack = 0; if (rpm < 200) return; float r = Rn / 3000f;
         // lubrication
         float starving = Mathf.Clamp01((.8f * Mathf.Clamp01(rpm / 1400) + .15f - oilP) * 1.3f); float bw = dt * r * r * starving * .035f;
-        foreach (var id in new[] { "mainbearing", "rodbearing" }) Hu(id, bw + dt * r * .00002f); if (Small) { Hu("block", bw * .8f); if (starving > .3f) knockLevel += starving * .8f; if (this["block"].Cond < .04f) { seized = true; running = false; rpm = 0; Death("O motor travou de vez. Moto sem óleo é peso de papel.", "motor travado: faltou óleo"); return; } } else if (this["crank"].part) { float cw = 0; if (!Has("mainbearing") || this["mainbearing"].Cond < .03f) cw += .03f; if (!Has("rodbearing") || this["rodbearing"].Cond < .03f) cw += .034f; this["crank"].Hurt(dt * r * r * cw); if (this["crank"].Loose > .3f) this["crank"].Hurt(dt * r * .03f * this["crank"].Loose); knockLevel += cw * 16 + this["crank"].Loose * .8f; }
+        foreach (var id in new[] { "mainbearing", "rodbearing" }) Hu(id, bw + dt * r * .00002f); if (Small) { Hu("block", bw * .8f); if (starving > .3f) knockLevel += starving * .8f; if (this["block"].Cond < .04f) { seized = true; running = false; rpm = 0; Death("O motor travou de vez. Moto sem óleo é peso de papel.", "motor travado: faltou óleo"); return; } } else if (this["crank"].part) { float cw = 0; if (!Has("mainbearing") || this["mainbearing"].Cond < .03f) cw += .03f; if (!Has("rodbearing") || this["rodbearing"].Cond < .03f) cw += .034f; this["crank"].Hurt(dt * r * r * cw); if (this["crank"].Loose > .3f) this["crank"].Hurt(dt * r * .03f * this["crank"].Loose); knockLevel += cw * 16 + this["crank"].Loose * .8f + Flaw("crank") * .5f; }
         knockLevel += Mathf.Clamp01(.45f - Cd("rodbearing")) * 1.4f; if (!running) knockLevel *= .3f;
         // rod bolts
         for (int i = 0; i < spec.n; i++) { var p = this["piston" + (i + 1)]; if (!p.part) continue; if (p.Loose > .15f) { knockLevel += .35f * p.Loose; if (running && Random.value < dt * r * r * p.Loose * .09f) { Boom("Uma biela acabou de sair pela lateral do bloco. BIELA NA JANELA!", "parafusos de biela do cilindro " + (i + 1) + " sem torque"); return; } } p.Hurt(dt * (starving * r * .004f + det * r * throttle * .014f + r * .000012f + (Has("airfilter") ? 0 : .0004f * r)) + (temp > 122 ? dt * .006f : 0)); smokeBlue += Mathf.Clamp01(.45f - p.Cond) * 2.2f / spec.n; }
-        if (det > .2f && running && throttle > .2f) knockLevel += det * .25f;
+        if (det > .2f && running && throttle > .2f) knockLevel += det * .25f; if (running) Aging.Engine(this, dt, throttle);
         if (!Small && this["crank"].part && this["crank"].Cond <= .02f) { if (r > .6f) Boom("Ronca... ronca... BUM! O virabrequim desistiu e levou o bloco junto.", oil < .4f ? "rodou sem óleo" : !Has("mainbearing") || !Has("rodbearing") ? "faltavam bronzinas" : "as bronzinas ficaram sem pressão de óleo"); else { seized = true; running = false; rpm = 0; Death("O motor geme e trava. Fundiu.", "virabrequim travado: sem óleo ou sem bronzina"); } return; }
         if (rpm > spec.redline * 1.12f && Random.value < dt * .25f) { Boom("Muito além da faixa vermelha. O motor se desmontou sozinho.", "giro excessivo"); return; }
         // flywheel
@@ -190,11 +204,11 @@ public class Motor : Assembly
         if (temp > 105 && spec.water && steam == null) steam = Fx.Steam(transform, new Vector3(0, .5f, .2f)); if (steam) { var em = steam.emission; em.rateOverTime = temp > 105 ? (temp - 100) * 2 : 0; }
         smokeBlack = Mathf.Clamp01(rich * .5f) + (oilP > 0 && oil > spec.oilCap * 1.35f ? .2f : 0); smokeBlue += oil > spec.oilCap * 1.3f ? .8f : 0; if (belt < .5f && Has("vbelt")) this["vbelt"].Hurt(dt * .002f); if (beltTen > .8f && Has("alternator")) this["alternator"].Hurt(dt * .002f);
                 // charging
-        if (car && running && Has("alternator") && belt > .25f && this["alternator"].Tight) car.charge = Mathf.Min(1, car.charge + dt * .012f * K("alternator")); else if (car && running) car.charge = Mathf.Max(0, car.charge - dt * .0045f);
+        if (car && running && Has("alternator") && belt > .25f && this["alternator"].Tight) car.charge = Mathf.MoveTowards(car.charge, Mathf.Min(1, .25f + car.K("battery")), dt * .012f * Charging); else if (car && running) car.charge = Mathf.Max(0, car.charge - dt * .0045f);
         // backfires while running on crossed wires
         if (running && missLevel > .2f && Has("wires")) { bfT -= dt * missLevel; if (bfT <= 0 && spark.Any(s => s <= 0) && wires.Count(x => x > 0) == spec.n) { bfT = Random.Range(1f, 3f); Backfire(); } }
         // fuel leak above a hot engine
-        if (!onFire && car && car.fuel > .2f) { float fl = car.Has("fuelline") ? car["fuelline"].Loose : 0; if (!spec.efi && Has("fuelpump")) fl += this["fuelpump"].Loose * .6f; if (Has("carb")) fl += this["carb"].Loose * .4f; if (fl > .2f && running) { smell += dt * fl; car.fuel -= dt * fl * .01f; if (smell > 6 && smell - dt * fl <= 6) Game.I.Say("Está cheirando a combustível...", Kit.Hex("ffb070")); if (smell > 14 && Random.value < dt * .1f) Ignite("combustível vazou no escapamento quente"); } }
+        if (!onFire && car && car.fuel > .2f) { float fl = car.Has("fuelline") ? Mathf.Max(car["fuelline"].Loose, Flaw("fuelline") * .45f) : 0; if (!spec.efi && Has("fuelpump")) fl += this["fuelpump"].Loose * .6f; if (Has("carb")) fl += this["carb"].Loose * .4f; if (fl > .2f && running) { smell += dt * fl; car.fuel -= dt * fl * .01f; if (smell > 6 && smell - dt * fl <= 6) Game.I.Say("Está cheirando a combustível...", Kit.Hex("ffb070")); if (smell > 14 && Random.value < dt * .1f) Ignite("combustível vazou no escapamento quente"); } }
         // explosive belts
         if (Has("timingbelt") && this["timingbelt"].Cond < .12f && Random.value < dt * .03f * r) { this["timingbelt"].part.cond = 0; camTeeth = 6; Sfx.At("snap", transform.position); }
     }

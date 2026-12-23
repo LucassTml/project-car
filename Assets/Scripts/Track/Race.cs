@@ -8,7 +8,7 @@ public class RaceEv { public string id, name, desc, need; public int kind /* 0 c
 /// Free practice with ghost, circuit races against rivals, time trials, drag races and drift. Works with whatever the player drives.
 public class Race : MonoBehaviour
 {
-    public static Race I; public Near near; float begun; public static bool Bot;
+    public static IEnumerable<string> Names() { foreach (var e in Events) yield return e.id; } public static Race I; public Near near; float begun; public static bool Bot;
     static string[] A(params string[] s) { return s; } static int[] P(params int[] v) { return v; }
     public static readonly string[] Cls = { "Popular", "Esportivo", "Importado" };
     public static readonly List<RaceEv> Events = new List<RaceEv> {
@@ -30,7 +30,7 @@ public class Race : MonoBehaviour
 
     [Serializable] class Rec { public string id; public int pos; public float val; } [Serializable] class Gh { public int cls; public string car; public float time; public List<float> d = new List<float>(); } [Serializable] class Data { public List<Rec> rec = new List<Rec>(); public float[] best = new float[3]; public List<Gh> ghost = new List<Gh>(); } Data data = new Data();
     class Riv { public Shells.Shell sh; public Rigidbody rb; public AudioSource snd; public string who; public BoxCollider box; public float s, v, off, pace, react, dist, fin, bump, stuck; public float[] prof; }
-    readonly List<Riv> riv = new List<Riv>(); RaceEv ev; int phase; float t, lapT, bestRun, wrong, offT, msgT, goT, stallT, react, et, x0, trap; Car car; int idx = -1, lap, place, medal, treeN; float dist, lastS; bool valid, foul, moved; string msg, sub; readonly List<float> rec = new List<float>(); float recT; Shells.Shell ghost; Gh gplay; float ghostT; float driftS, driftC, driftM, driftHold; readonly List<string> table = new List<string>(); Rigidbody held; Texture2D map; bool lapOn; int freeCls;
+    readonly List<Riv> riv = new List<Riv>(); RaceEv ev; int phase; /* for the music */ public bool Racing { get { return phase > 0; } } float t, lapT, bestRun, wrong, offT, msgT, goT, stallT, react, et, x0, trap; Car car; int idx = -1, lap, place, medal, treeN; float dist, lastS; bool valid, foul, moved; string msg, sub; readonly List<float> rec = new List<float>(); float recT; Shells.Shell ghost; Gh gplay; float ghostT; float driftS, driftC, driftM, driftHold; readonly List<string> table = new List<string>(); Rigidbody held; Texture2D map; bool lapOn; int freeCls;
     void Awake() { I = this; SaveGame.Register("race", () => JsonUtility.ToJson(data), j => { data = string.IsNullOrEmpty(j) ? new Data() : JsonUtility.FromJson<Data>(j) ?? new Data(); if (data.best == null || data.best.Length != 3) data.best = new float[3]; ShowBoard(); }); }
     public static int Class(Car c) { return c.def.price < 20000 ? 0 : c.def.price < 100000 ? 1 : 2; }
     public static string Time_(float v) { if (v <= 0) return "--:--.---"; int m = (int)(v / 60); return m + ":" + (v - m * 60).ToString("00.000", System.Globalization.CultureInfo.InvariantCulture); }

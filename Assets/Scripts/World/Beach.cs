@@ -9,7 +9,7 @@ public static class Beach
     static Vector3 V(float x, float z, float y = 0) { return new Vector3(x, Y0 + y, z); }
     public static readonly Vector3 PierEnd = new Vector3(-300, 1.3f, -343), VoHouse = new Vector3(-424, .9f, -246), Quiosque = new Vector3(-255, .9f, -280), Fuel = new Vector3(-392, .9f, -247), Peixaria = new Vector3(-296, .9f, -254);
 
-    public static void Plan() { Avenue(); Village(); Sand(); Pier(); Blue(); }
+    public static void Plan() { Avenue(); Village(); Sand(); Pier(); Blue(); Toys.Beach(); }
 
     static void Avenue()
     {
@@ -62,7 +62,7 @@ public static class Beach
         a.Do(() => { Boat(st, Land.P(-181, -286, .25f), 25, "2f6fb0", "f2b81e", "SORTE GRANDE"); Boat(st, Land.P(-172, -291, .2f), 40, "e85a6b", "f4f4f0", "SAUDADE"); for (int i = 0; i < 6; i++) Kit.Torus(st, Land.P(-187 + i * .5f, -284 + i % 2 * .6f, .08f + i % 3 * .1f), .3f, .06f, M("e0701f")); });
         a.Do(() => { for (int i = 0; i < 16; i++) { float s = i < 8 ? -1 : 1, x = s < 0 ? -412 - i * 6 : -148 + (i - 8) * 7, z = -296 - i % 8 * 3 + Town.R(-5, 5); Bits.Rock(st, new Vector3(x, Mathf.Max(Land.Y(x, z), -1.6f), z), Town.R(2.4f, 6)); } });
         a.Do(() => { foreach (var q in new[] { new Vector3(-352, -345, 60), new Vector3(-235, -352, 200), new Vector3(-268, -366, 120) }) { var b = new GameObject("barco").transform; b.SetParent(a.dyn, false); b.position = new Vector3(q.x, Land.Sea + .12f, q.y); b.eulerAngles = new Vector3(0, q.z, 0); Boat(b, Vector3.zero, 0, q.x < -300 ? "2f8f83" : "e8447c", "f4f4f0", q.x < -300 ? "MANHÊ" : "VOLTO JÁ"); b.gameObject.AddComponent<Bob>(); } });
-        a.Do(() => { foreach (float x in new[] { -190f, -290, -365 }) { var s = Sfx.Loop("hiss", a.dyn, Vector3.zero, .16f, 75); s.transform.position = new Vector3(x, 0, -312); s.pitch = .24f; var w = s.gameObject.AddComponent<Surf>(); } });
+        // the sound of the sea is part of the place ambience (Soundscape in Sfx.cs)
     }
     static void Boat(Transform p, Vector3 at, float yaw, string col, string band, string name)
     {

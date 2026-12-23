@@ -20,7 +20,7 @@ public class Pedestrian : MonoBehaviour
         for (int i = 0; i < Who.Length; i++)
         {
             var q = Who[i].Split(':'); if (!Girl.Exists(q[0])) continue; var go = Kit.Node(root, new Vector3(0, -50 - i, 0), "ped_" + q[0]); var p = go.AddComponent<Pedestrian>(); p.girl = Girl.Spawn(q[0], go.transform, Vector3.zero, 0); if (!p.girl) { Destroy(go); continue; }
-            if (q.Length > 1) { p.girl.displayName = q[2]; p.girl.Tint(Tints[1 + i % 3]); } p.mine = Lines(q[0]); p.cap = go.AddComponent<CapsuleCollider>(); p.cap.height = p.girl.Height; p.cap.radius = .24f; p.cap.center = Vector3.up * p.girl.Height * .5f; var rb = go.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.mass = 60; foreach (var sm in go.GetComponentsInChildren<SkinnedMeshRenderer>()) sm.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            if (q.Length > 1) { p.girl.displayName = q[2]; p.girl.Tint(Tints[1 + i % 3]); } p.mine = Lines(q[0]); p.cap = go.AddComponent<CapsuleCollider>(); p.cap.height = p.girl.Height; p.cap.radius = .24f; p.cap.center = Vector3.up * p.girl.Height * .5f; var rb = go.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.mass = 60;
             Simple.On(go, () => p.st == S.Jump ? "" : "[E] Falar com " + p.girl.displayName, x => p.Greet(x), 3); p.speed = p.girl.id == "ped04" ? 2.9f : p.girl.id == "ped06" || p.girl.id == "ped03" ? .82f : Random.Range(1.05f, 1.4f); p.away = true; go.SetActive(false); all.Add(p);
         }
         root.gameObject.AddComponent<Crowd>();
@@ -30,7 +30,7 @@ public class Pedestrian : MonoBehaviour
     {
         float t = .5f; void Update()
         {
-            t -= Time.deltaTime; if (t > 0 || !Game.I || !Game.I.player || Game.I.title) return; t = .4f; var g = Game.I; if (blocked == null) Survey(); float h = g.hour; want = h < 5 || h > 23 ? 2 : h < 6.5f || h > 21 ? 5 : h > 18.5f ? 11 : 18; if (Weather.Rain > .3f) want *= .6f; want = Mathf.Min(want, Limit); Vector3 pp = g.player.transform.position; int on = 0; foreach (var p in all) if (!p.away) on++;
+            t -= Time.deltaTime; if (t > 0 || !Game.I || !Game.I.player || Game.I.title) return; t = .4f; var g = Game.I; if (blocked == null) Survey(); Parked(); float h = g.hour; want = h < 5 || h > 23 ? 2 : h < 6.5f || h > 21 ? 5 : h > 18.5f ? 11 : 18; if (Weather.Rain > .3f) want *= .6f; want = Mathf.Min(want, Limit); Vector3 pp = g.player.transform.position; int on = 0; foreach (var p in all) if (!p.away) on++;
             float me = Town.Nearest(pp); foreach (var p in all)
             {
                 if (!p.away) { float d = (p.transform.position - pp).magnitude; if (d > 125 || on > want && d > 45 && !p.girl.Visible) { p.Leave(); on--; } }
@@ -47,7 +47,14 @@ public class Pedestrian : MonoBehaviour
     }
     static readonly List<KeyValuePair<Vector3, Vector3>> seats = new List<KeyValuePair<Vector3, Vector3>>(); static bool[] taken = new bool[0]; Vector3 seatAt, seatDir;
     static void Seats() { seats.Clear(); foreach (var t in FindObjectsByType<Transform>(FindObjectsSortMode.None)) if (t.name == "cadeira" && t.parent) { var p = t.position; if (Mathf.Abs(p.z) > 10.5f || Mathf.Abs(p.z) < 5 || p.x < -75 || p.x > 90) continue; var d = t.parent.position - p; d.y = 0; if (d.magnitude > .4f && d.magnitude < 1.3f) seats.Add(new KeyValuePair<Vector3, Vector3>(p, d.normalized)); } taken = new bool[seats.Count]; }
-    static float Ground(float s, float off) { int i = (int)Mathf.Repeat(s, n) % n, k = off > 0 ? 0 : 3; float a = Mathf.Abs(off); int l = a < 6.05f ? 0 : a < 6.65f ? 1 : 2; return blocked[i * 6 + k + l]; }
+    static float Ground(float s, float off) { int i = (int)Mathf.Repeat(s, n) % n, k = off > 0 ? 0 : 3; float a = Mathf.Abs(off); int l = a < 6.05f ? 0 : a < 6.65f ? 1 : 2; if (parked.Length == blocked.Length && parked[i * 6 + k + l]) return -1; return blocked[i * 6 + k + l]; }
+    /// Cars left on the pavement close those spots.
+    static bool[] parked = new bool[0]; static readonly List<int> flagged = new List<int>(); static float parkT;
+    static void Parked()
+    {
+        if (parked.Length != n * 6) parked = new bool[n * 6]; foreach (int f in flagged) if (f < parked.Length) parked[f] = false; flagged.Clear(); Vector3 e;
+        foreach (var c in Car.All) { if (!c || !c.isActiveAndEnabled || Mathf.Abs(c.speed) > 2) continue; float at = Town.Nearest(c.transform.position); if ((Town.Beside(at, 0) - c.transform.position).magnitude > 12) continue; for (int d = -5; d <= 5; d++) for (int k = 0; k < 6; k++) { int i = (int)Mathf.Repeat(at + d, n) % n, j = i * 6 + k; if (!parked[j] && Girl.InCar(Town.Beside(i, (k < 3 ? 1 : -1) * Lanes[k % 3]), .3f, out e)) { parked[j] = true; flagged.Add(j); } } }
+    }
     float Free(float at, float want) { float sg = Mathf.Sign(want), best = -1, bd = 9; for (int l = 0; l < 3; l++) { float o = Lanes[l] * sg; if (Ground(at, o) < 0 || Ground(at + dir, o) < 0 || Ground(at + dir * 2, o) < 0) continue; float d = Mathf.Abs(Lanes[l] - Mathf.Abs(want)); if (d < bd) { bd = d; best = o; } } return bd > 8 ? 0 : best; }
 
     bool Enter(float at, Vector3 player)

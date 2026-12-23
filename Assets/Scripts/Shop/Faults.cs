@@ -5,7 +5,7 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 
 /// A thing that can be wrong with a customer's car. say = how the owner puts it, more = answer to "tell me more", after = if you give it back like that.
-public class Fault { public string id, say, more, after, sys; public float pay; public int level; public string[] need; public bool dead, quirk; public Func<CarDef, EngineSpec, bool> can; public Action<Car> make; }
+public class Fault { /* v4: an order for an upgrade instead of a defect */ public string kit; public string id, say, more, after, sys; public float pay; public int level; public string[] need; public bool dead, quirk; public Func<CarDef, EngineSpec, bool> can; public Action<Car> make; }
 
 public static class Faults
 {
@@ -18,6 +18,7 @@ public static class Faults
     /// need: slots (or part families) the car must have for this fault to make sense.
     static Fault L(string id, float pay, int lvl, string sys, string need, string say, string more, string after, Action<Car> mk, Func<CarDef, EngineSpec, bool> can = null) { last = new Fault { id = id, pay = pay, level = lvl, sys = sys, need = need == "" ? new string[0] : need.Split(' '), say = say, more = more, after = after, make = mk, can = can }; All.Add(last); return last; }
 
+    static void K(string kit, float pay, string say, string more, string after) { L("kit_" + kit, pay, 2, "kit", "", say, more, after, c => { c.mods.Remove(kit); }, (d, e) => d.kind != Kind.Moto || Car.Mods.First(m => m.id == kit).moto).kit = kit; }
     static Faults()
     {
         // ---- simple
@@ -80,6 +81,9 @@ public static class Faults
         L("mains", 1650, 3, "bottom", "mainbearing", "É um ronco fundo, lá de baixo, e a luz do óleo acende na lenta.", "Parece trovão longe. Mas é o meu carro perto.", "O trovão continua.", c => { Worn(c, "mainbearing", .1f); });
         L("piston", 1700, 3, "bottom", "piston", "Deixa uma nuvem azul. A vizinhança me chama de fumacê.", "Um litro de óleo por semana. Já tenho desconto no posto.", "Ainda sou o fumacê.", c => { Worn(c, "piston1", .1f); Worn(c, "piston2", .14f); });
         L("head", 2100, 3, "head", "head", "Continuei andando com o ponteiro no vermelho. Só 40 quilômetros! Agora não tem força.", "Eu achei que vermelho era a cor dele.", "Sem força nenhuma.", c => { foreach (var s in c.motor.slots) if (s.def.fam == "head") Worn(c, s.def.id, .15f); });
+        // ---- not broken at all: the owner wants more
+        K("escape", 260, "Quero que ele ronque bonito. Escape esportivo, dá para fazer?", "Bonito, não escandaloso. Tá, um pouco escandaloso.", "Continua com voz de liquidificador."); K("weber", 480, "Quero fôlego: admissão nova, bem acertada.", "Li que respirar melhor é metade da potência. Quero as duas metades.", "Não senti diferença nenhuma na subida."); K("turbo", 1100, "Quero turbo. Pronto, falei.", "Eu sei que esquenta, eu sei que é perigoso, eu sei que é caro. Quero turbo.", "Cadê o tchiu? Eu pedi o tchiu."); K("intercooler", 520, "E um intercooler, por favor. Ar quente é ar preguiçoso.", "O turbo dele sua. Eu suo junto.", "Continua quente que nem chapa de pastel."); K("suspensao", 420, "Baixa e firme. Quero suspensão esportiva.", "Minha rua tem três lombadas. Eu aceito o destino.", "Ainda inclina que nem barco."); K("freios", 380, "Ele anda mais do que freia. Quero freio maior.", "Ontem eu parei com o pé e com a fé.", "Continuo parando com a fé."); K("nitro", 620, "Quero uma garrafinha de nitro. Para emergência.", "Emergência é quando o cara do lado olha para mim no semáforo.", "Cadê o botão da emergência?"); K("aerofolio", 200, "Quero um aerofólio. É pela aerodinâmica. Juro.", "Tá bom, é pela foto.", "A traseira continua pelada."); K("leve", 300, "Quero ele mais leve. Pode tirar o que não precisa.", "O banco de trás só leva a minha sogra.", "Ele continua pesado. E a sogra também.");
+        K("pneus", 280, "Pneu macio, daqueles que grudam.", "Quero sentir a curva, não rezar por ela.", "Continua cantando pneu em curva de padaria.");
         // ---- strange ones: nothing is worn, something does not belong there
         foreach (var q in Quirk.Kinds) { L(q.id, q.pay, 0, "", q.need, q.say, q.more, q.after, c => { }).quirk = true; }
     }
@@ -94,7 +98,7 @@ public static class Faults
     /// Is this fault still there?
     public static bool Still(Fault f, Car c, Job j)
     {
-        if (f.quirk) return !j.quirkDone; var m = c.motor; if (!m) return true; var bad = c.Faults(); if (bad.Count == 0) return false; foreach (var n in f.need) foreach (var a in new Assembly[] { m, c }) foreach (var s in a.slots) if ((s.def.id == n || s.def.fam == n) && (!s.part || s.part.cond < .3f || !s.Tight || !s.RightTag)) return true;
+        if (f.kit != null) return !c.Mod(f.kit); if (f.quirk) return !j.quirkDone; var m = c.motor; if (!m) return true; var bad = c.Faults(); if (bad.Count == 0) return false; foreach (var n in f.need) foreach (var a in new Assembly[] { m, c }) foreach (var s in a.slots) if ((s.def.id == n || s.def.fam == n) && (!s.part || s.part.cond < .3f || !s.Tight || !s.RightTag)) return true;
         switch (f.id) { case "wires": for (int i = 0; i < m.spec.n; i++) if (m.wires[i] != m.spec.firing[i]) return true; return false; case "ign": case "ignlate": return Mathf.Abs(m.ign - m.spec.ign) > 2.6f; case "mix": case "mixlean": return Mathf.Abs(m.mix - m.spec.mix) > .6f; case "timing": return m.camTeeth != 0; case "belttight": case "belt": return m.beltTen < .3f || m.beltTen > .72f; case "oil": case "oilover": return m.oil > m.spec.oilCap * 1.3f || m.oil < m.spec.oilCap * .75f || m.oilDirt > .75f; case "oilwrong": return m.oilType != m.spec.oil; case "brakefluid": return c.brakeFluid < .6f; } return false;
     }
 }

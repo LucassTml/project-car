@@ -76,9 +76,10 @@ public class Boot : MonoBehaviour
     static readonly string[] Tips = { "Peça só encostada não está instalada. Use a chave [2].", "Torque demais espana a rosca. A tabela fica no fim do manual.", "Antes de dar a partida: óleo, água, combustível e faísca.", "Etanol abaixo de 70% do preço da gasolina? Vai de etanol.", "Luz do óleo acesa com o motor ligado? Desligue AGORA.", "O Caramelo sabe sentar. Peça com jeitinho.", "Cliente conta o sintoma. O defeito é você quem descobre.", "Peça paralela é barata por um motivo.", "Fumaça branca e doce: olhe a junta do cabeçote.", "A Dona Tereza faz o melhor bolo de fubá da rua. Consertar o Fusca dela ajuda.", "No cassino, a casa sempre ganha. O dinheiro é de mentira, a lição não.", "Dormir salva o jogo automaticamente." };
     void OnGUI()
     {
-        if (Ready && Time.unscaledTime - readyAt > .8f) return; UI.Begin(); GUI.depth = -50; float a = Ready ? 1 - (Time.unscaledTime - readyAt) / .8f : 1; GUI.color = new Color(1, 1, 1, a); float t = Time.unscaledTime; UI.Rect(new Rect(-700, 0, 3320, 1080), Kit.Hex("33183c")); UI.Img(new Rect(-300, -500, 2500, 1700), "soft", new Color(1, .35f, .62f, .5f));
-        GUI.color = new Color(1, 1, 1, .05f * a); GUI.DrawTextureWithTexCoords(new Rect(-700, 0, 3320, 1080), UI.Pic("dots"), new Rect(t * .05f, t * .03f, 26, 8.4f)); GUI.color = new Color(1, 1, 1, a); var L = UI.Pic("logo"); float w = 860, h = w * L.height / L.width; UI.Img(new Rect(960 - w / 2, 250 + Mathf.Sin(t * 1.6f) * 8, w, h), L);
-        UI.Bar(new Rect(610, 790, 700, 26), Mathf.Max(.03f, progress), UI.Pink); UI.T(new Rect(460, 740, 1000, 40), doing, UI.Bold, 24, TextAnchor.MiddleCenter, UI.Cream); UI.Prompt(960, 880, Tips[tip % Tips.Length], 23, false); GUI.color = Color.white;
+        if (Ready && Time.unscaledTime - readyAt > .8f) return; UI.Begin(); GUI.depth = -50; float a = Ready ? 1 - (Time.unscaledTime - readyAt) / .8f : 1; GUI.color = new Color(1, 1, 1, a); UI.Rect(new Rect(-700, 0, 3320, 1080), Kit.Hex("120f17")); UI.Img(new Rect(-300, -300, 2500, 1700), "soft", new Color(.55f, .16f, .34f, .34f));
+        var L = UI.Pic("logo"); float w = 760, h = w * L.height / L.width; UI.Img(new Rect(960 - w / 2, 290, w, h), L); float pr = Mathf.Max(.02f, progress);
+        // the bar fills like a rev counter
+        for (int i = 0; i < 60; i++) { float f = i / 59f; UI.Rect(new Rect(610 + i * 11.8f, 792 - (i % 10 == 0 ? 10 : 0), 5, i % 10 == 0 ? 28 : 18), f <= pr ? (f > .84f ? UI.Red : UI.Pink) : new Color(1, 1, 1, .13f)); } UI.T(new Rect(460, 736, 1000, 40), doing, UI.H3, 25, TextAnchor.MiddleCenter, UI.Cream); UI.Prompt(960, 890, Tips[tip % Tips.Length], 22, false); GUI.color = Color.white;
     }
     void Update()
     {

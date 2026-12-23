@@ -40,7 +40,7 @@ public static partial class Town
         LampMat = Kit.NewMat(Kit.Hex("f3e3bb"), .4f, 0, Color.black, 0);
         Buildings.Init(); MakePath(); Roads.Define(); Region.Reset();
         Transform ground = Kit.Node(root, Vector3.zero, "TownGround").transform, st = Kit.Node(root, Vector3.zero, "TownStatic").transform, dyn = Kit.Node(root, Vector3.zero, "TownDynamic").transform;
-        Occupy(-12, 12, 4, 26); Occupy(31, 65, -33, -4); Occupy(84, 116, -34, -4); Occupy(12, 28, 4, 21); Occupy(150, 210, 62, 78);
+        Occupy(-12, 12, 4, 26); Occupy(31, 65, -33, -4); Occupy(84, 116, -34, -4); Occupy(12, 28, 4, 21); Occupy(150, 210, 62, 78); Occupy(207, 245, 170, 196);
         Ground(ground); Streets(ground, st); Buildings.All(st, dyn); Furniture(st); Morro(st); TrackRoad(ground, st); Roads.Build(ground, st); Nature(st); Region.Build(root, ground, st);
         foreach (var r in ground.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         Merge(st, 64); dyn.gameObject.AddComponent<TownView>();
@@ -96,7 +96,7 @@ public static partial class Town
     static void MakePath()
     {
         path.Clear(); rights.Clear(); cum.Clear(); float X = Layout.LoopX, Z = Layout.LoopZ, C = CornerR;
-        var xs = new SortedSet<float> { -118.6f, -117.4f, -102.6f, -101.4f, -10.2f, -9, 9, 10.2f, 84.8f, 86, 114, 115.2f }; for (float x = -X + C; x < X - C; x += 4) xs.Add(x);
+        var xs = new SortedSet<float> { -44f, -42.8f, -36.6f, -35.4f, -118.6f, -117.4f, -102.6f, -101.4f, -10.2f, -9, 9, 10.2f, 84.8f, 86, 114, 115.2f }; for (float x = -X + C; x < X - C; x += 4) xs.Add(x);
         foreach (float x in xs) path.Add(new Vector3(x, 0, 0));
         Arc(new Vector3(X - C, 0, C), -90); Line(new Vector3(X, 0, C), new Vector3(X, 0, Z - C)); Arc(new Vector3(X - C, 0, Z - C), 0); Line(new Vector3(X - C, 0, Z), new Vector3(-X + C, 0, Z)); Arc(new Vector3(-X + C, 0, Z - C), 90); Line(new Vector3(-X, 0, Z - C), new Vector3(-X, 0, C)); Arc(new Vector3(-X + C, 0, C), 180);
         int n = path.Count; float s = 0; for (int i = 0; i < n; i++) { cum.Add(s); s += Vector3.Distance(path[i], path[(i + 1) % n]); rights.Add(Vector3.Cross(Vector3.up, ((path[(i + 1) % n] - path[i]).normalized + (path[i] - path[(i + n - 1) % n]).normalized).normalized)); }
@@ -118,7 +118,7 @@ public static partial class Town
         float best = 1e9f, bs = 0; for (int i = 0; i < path.Count; i++) { Vector3 a = path[i], d = path[(i + 1) % path.Count] - a; float t = Mathf.Clamp01(Vector3.Dot(p - a, d) / d.sqrMagnitude), q = (a + d * t - p).sqrMagnitude; if (q < best) { best = q; bs = cum[i] + d.magnitude * t; } } return bs;
     }
 
-    static float Kerb(int i, float side) { var p = path[i]; if (side > 0 && (p.x < -149 && Mathf.Abs(p.z - 100) < 7.5f || Mathf.Abs(p.z) < .01f && Mathf.Abs(p.x + 110) < 7.5f || p.z > 139.9f && Mathf.Abs(p.x + 53) < 7.5f)) return 0; if (side > 0 && p.x > 149 && Mathf.Abs(p.z - 70) < 7.5f) return 0; if (Mathf.Abs(p.z) > .01f) return 1; return side < 0 ? (Mathf.Abs(p.x) < 9.1f ? 0 : 1) : (p.x > 85.9f && p.x < 114.1f ? 0 : 1); }
+    static float Kerb(int i, float side) { var p = path[i]; if (side > 0 && (p.x < -149 && Mathf.Abs(p.z - 100) < 7.5f || Mathf.Abs(p.z) < .01f && Mathf.Abs(p.x + 110) < 7.5f || p.z > 139.9f && Mathf.Abs(p.x + 53) < 7.5f)) return 0; if (side > 0 && p.x > 149 && Mathf.Abs(p.z - 70) < 7.5f) return 0; if (Mathf.Abs(p.z) > .01f) return 1; return side < 0 ? (Mathf.Abs(p.x) < 9.1f || p.x > -42.9f && p.x < -36.5f ? 0 : 1) : (p.x > 85.9f && p.x < 114.1f ? 0 : 1); }
     static Mesh Sweep(Vector2[] prof, Func<int, bool> inc, float us, float vs, float minY)
     {
         var b = new MB(); int n = path.Count;

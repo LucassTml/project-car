@@ -14,7 +14,7 @@ Shader "BR/Paint" {
   half3 c=lerp(_Color.rgb,_Color2.rgb,step(.5,IN.vc.g)); half ndv=saturate(dot(normalize(IN.viewDir),o.Normal));
   float dist=length(_WorldSpaceCameraPos-IN.worldPos); half fl=h31(floor(IN.op*900)); half fine=saturate(1-dist/7)*_Flake;
   half3 base=c*lerp(1,.55+.45*ndv*ndv,_Flake); base+=c*fine*(fl-.5)*.55; o.Emission=0;
-  half spec=.045+_Flake*.05; half sm=_Glossiness;
+  half spec=.05+_Flake*.05+.12*pow(1-ndv,4); half sm=_Glossiness;
   half3 n=normalize(IN.on); half up=saturate(n.y);
   // faded roof and bonnet of cars that live in the sun
   half fd=_Fade*up*saturate(n31(IN.op*2.3)*1.3); base=lerp(base,lerp(dot(base,.333).xxx,1,.35)*.9,fd*.55); sm=lerp(sm,.45,fd);

@@ -8,6 +8,8 @@ public static class Gfx
 {
     public static int Quality = 2;                    // 0 low, 1 medium, 2 high, 3 ultra
     public static bool MotionBlur, Mirrors = true, VSync = true; public static float Brightness = 1; public static int FpsCap = 0;
+    /// Single choices from the options screen; -1 = follow the quality preset. AA: 0 off, 1 FXAA, 2 SMAA, 3 TAA.
+    public static int AA = 2, Shadows = -1, AO = -1, SSR = -1, Textures = -1, View = -1, MirrorQ = 1; public static bool Bloom_ = true, Vig = true; public static float Scale = 1;
     static PostProcessResources res; static PostProcessVolume vol; static readonly List<PostProcessLayer> layers = new List<PostProcessLayer>();
     static AmbientOcclusion ao; static Bloom bloom; static ColorGrading grade; static ScreenSpaceReflections ssr; static Vignette vig; static MotionBlur mb; static DepthOfField dof;
 
@@ -40,9 +42,14 @@ public static class Gfx
         QualitySettings.shadowDistance = new[] { 40, 65, 90, 130 }[q]; QualitySettings.shadowCascades = q == 0 ? 2 : 4; QualitySettings.shadowCascade4Split = new Vector3(.06f, .17f, .42f); QualitySettings.shadowProjection = ShadowProjection.StableFit; QualitySettings.shadowNearPlaneOffset = 3;
         QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = new[] { 3, 5, 8, 10 }[q]; QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable; QualitySettings.skinWeights = SkinWeights.FourBones; QualitySettings.lodBias = new[] { 1f, 1.5f, 2, 3 }[q]; QualitySettings.globalTextureMipmapLimit = q == 0 ? 1 : 0; QualitySettings.softParticles = q > 1;
         QualitySettings.vSyncCount = VSync ? 1 : 0; Application.targetFrameRate = VSync || FpsCap <= 0 ? -1 : FpsCap;
-        if (!vol) return; layers.RemoveAll(l => !l); foreach (var l in layers) l.antialiasingMode = q == 0 ? PostProcessLayer.Antialiasing.FastApproximateAntialiasing : PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing;
-        ao.enabled.Override(q > 0); ssr.enabled.Override(q >= 3); ssr.preset.Override(ScreenSpaceReflectionPreset.Medium); mb.enabled.Override(MotionBlur); bloom.fastMode.Override(q < 2); grade.postExposure.Override(.18f + (Brightness - 1) * 1.5f);
+        int sq = Shadows < 0 ? q : Shadows; if (Shadows >= 0) { QualitySettings.shadows = sq == 0 ? UnityEngine.ShadowQuality.HardOnly : UnityEngine.ShadowQuality.All; QualitySettings.shadowResolution = sq >= 2 ? UnityEngine.ShadowResolution.VeryHigh : sq == 1 ? UnityEngine.ShadowResolution.High : UnityEngine.ShadowResolution.Medium; QualitySettings.shadowDistance = new[] { 40, 65, 90, 130 }[sq]; QualitySettings.shadowCascades = sq == 0 ? 2 : 4; }
+        if (Textures >= 0) QualitySettings.globalTextureMipmapLimit = 2 - Textures; if (View >= 0) QualitySettings.lodBias = new[] { 1f, 2f, 3.4f }[View];
+        if (!vol) return; layers.RemoveAll(l => !l); foreach (var l in layers) { l.antialiasingMode = AA == 0 ? PostProcessLayer.Antialiasing.None : AA == 1 ? PostProcessLayer.Antialiasing.FastApproximateAntialiasing : AA == 3 ? PostProcessLayer.Antialiasing.TemporalAntialiasing : PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing; l.temporalAntialiasing.jitterSpread = .75f; l.temporalAntialiasing.sharpness = .28f; l.temporalAntialiasing.stationaryBlending = .93f; l.temporalAntialiasing.motionBlending = .78f; l.subpixelMorphologicalAntialiasing.quality = SubpixelMorphologicalAntialiasing.Quality.High; l.fastApproximateAntialiasing.keepAlpha = false; RenderScale.On(l.GetComponent<Camera>()); }
+        ao.enabled.Override(AO < 0 ? q > 0 : AO > 0); ssr.enabled.Override(SSR < 0 ? q >= 3 : SSR > 0); ssr.preset.Override(ScreenSpaceReflectionPreset.Medium); mb.enabled.Override(MotionBlur); bloom.enabled.Override(Bloom_); vig.enabled.Override(Vig); bloom.fastMode.Override(q < 2); grade.postExposure.Override(.18f + (Brightness - 1) * 1.5f);
     }
+
+    /// Screen pixels of a world point, whatever size the picture is rendered at.
+    public static Vector3 ToScreen(Camera c, Vector3 w) { var v = c.WorldToViewportPoint(w); return new Vector3(v.x * Screen.width, v.y * Screen.height, v.z); }
 
     // ---------- distance limits ----------
     const int Tiny = 12, Small = 13; static readonly float[] far = new float[32], shadowFar = new float[32];
@@ -85,3 +92,19 @@ public static class Gfx
         rt = new RenderTexture(w, h, 16, RenderTextureFormat.DefaultHDR) { name = name, useMipMap = false }; var c = new GameObject(name).AddComponent<Camera>(); c.enabled = false; c.targetTexture = rt; c.fieldOfView = fov; c.nearClipPlane = .05f; c.farClipPlane = 220; c.renderingPath = RenderingPath.Forward; c.allowMSAA = false; c.allowHDR = true; c.useOcclusionCulling = false; return c;
     }
 }
+
+/// Renders a camera larger (supersampling: the cleanest edges there are) or smaller (speed) than the window and fits the picture to the screen.
+public class RenderScale : MonoBehaviour
+{
+    Camera cam, show; RenderTexture rt; int w, h; float k = 1;
+    public static void On(Camera c) { if (!c) return; var r = c.GetComponent<RenderScale>(); if (!r) { if (Mathf.Abs(Gfx.Scale - 1) < .01f) return; r = c.gameObject.AddComponent<RenderScale>(); r.cam = c; } r.k = Gfx.Scale; r.Fit(); }
+    void Fit()
+    {
+        bool own = rt && cam.targetTexture == rt; if (cam.targetTexture && !own) return; int nw = Mathf.RoundToInt(Screen.width * k), nh = Mathf.RoundToInt(Screen.height * k); if (Mathf.Abs(k - 1) < .01f) { Free(); return; } if (rt && nw == w && nh == h) return; Free(); w = nw; h = nh;
+        rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { name = "RenderScale", filterMode = FilterMode.Bilinear }; cam.targetTexture = rt; show = new GameObject("RenderScaleShow").AddComponent<Camera>(); show.transform.SetParent(transform, false); show.cullingMask = 0; show.clearFlags = CameraClearFlags.Nothing; show.depth = cam.depth + 50; show.allowHDR = show.allowMSAA = false; show.renderingPath = RenderingPath.Forward; show.gameObject.AddComponent<RenderScaleShow>().src = this;
+    }
+    void Free() { if (rt) { if (cam && cam.targetTexture == rt) cam.targetTexture = null; rt.Release(); Destroy(rt); rt = null; } if (show) Destroy(show.gameObject); show = null; w = h = 0; }
+    void Update() { if (rt && (Mathf.RoundToInt(Screen.width * k) != w || Mathf.RoundToInt(Screen.height * k) != h)) Fit(); if (show) show.enabled = cam.enabled; }
+    void OnDestroy() { Free(); } public RenderTexture Picture { get { return rt; } }
+}
+public class RenderScaleShow : MonoBehaviour { public RenderScale src; void OnPostRender() { if (src && src.Picture) Graphics.Blit(src.Picture, (RenderTexture)null); } }

@@ -18,7 +18,7 @@ public class PartWatch : MonoBehaviour
             if (c.rb) { c.rb.linearVelocity = Vector3.zero; c.rb.angularVelocity = Vector3.zero; } c.transform.position = Bench + new Vector3(n++ * .3f, 0, 0); c.transform.rotation = Quaternion.identity; g.Say("Achei uma peça perdida: " + c.Title + ". Deixei na bancada da oficina.", UI.Yellow);
         }
     }
-    static Vector2 Ui(Vector3 w, out bool front) { var s = Game.I.player.cam.WorldToScreenPoint(w); front = s.z > 0; float u = Screen.height / 1080f; return new Vector2((s.x - (Screen.width - 1920 * u) / 2) / u, (Screen.height - s.y) / u); }
+    static Vector2 Ui(Vector3 w, out bool front) { var s = Gfx.ToScreen(Game.I.player.cam, w); front = s.z > 0; float u = Screen.height / 1080f; return new Vector2((s.x - (Screen.width - 1920 * u) / 2) / u, (Screen.height - s.y) / u); }
     static void Mark(Vector3 w, string label, Color c, float a, bool big)
     {
         bool f; var p = Ui(w, out f); float half = Screen.width / (Screen.height / 1080f) / 2; bool off = !f || p.x < 960 - half + 40 || p.x > 960 + half - 40 || p.y < 60 || p.y > 980; if (off) { if (!big) return; var d = f ? p - new Vector2(960, 540) : new Vector2(960, 540) - p; if (!f) d.y = Mathf.Abs(d.y) + 200; d.Normalize(); p = new Vector2(960 + d.x * 560, 520 + d.y * 330); }

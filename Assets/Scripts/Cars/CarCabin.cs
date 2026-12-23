@@ -4,7 +4,7 @@ using UnityEngine;
 /// What happens around the driver: lamps, gauges, wipers, radio, dust, trip events and road surface.
 public partial class Car
 {
-    public int indicate; /* -1 left, 1 right, 2 both */ public int radio = -1; public bool wipers; float blinkT, wipeT, needleS, needleR, needleT, needleF, brakeGlow, slide; AudioSource radioSrc; static readonly string[] Tunes = { "bossa", "funk", "jpop" }, TuneNames = { "Rádio Vila 98,7: bossa da tarde", "Quebrada FM: batidão", "Kawaii Station: J-pop sem parar" }; Transform lever;
+    public int indicate; /* -1 left, 1 right, 2 both */ public int radio = -1; public bool wipers; float blinkT, wipeT, needleS, needleR, needleT, needleF, brakeGlow, slide; AudioSource radioSrc; static readonly string[] Tunes = { "bossa_tarde", "city_pop", "phonk_corrida", "future_funk", "forro_radio", "eurobeat_turbo", "lofi_oficina", "samba_lounge", "praia_dub", "piano_noite" }, TuneNames = { "Rádio Vila 98,7: Bossa da Tarde", "Kawaii Station: city pop, Avenida Neon", "Rádio Madrugada: phonk de garagem", "Fita Cassete FM: future funk", "Rádio Forró da Serra", "Turbo FM: eurobeat para curva fechada", "Rádio Chuva: lo-fi, graxa e café", "Rádio Lounge: samba baixinho", "Rádio Maresia: dub de praia", "Rádio Lua: piano da noite" }; float bulbT;
     /// 0 asphalt, 1 dirt or grass, 2 race track. World code may set Ground to answer for places it knows.
     public static System.Func<Vector3, int> Ground; public int surface; float grip0 = 1, surfT;
     void Surface()
@@ -17,11 +17,13 @@ public partial class Car
         float dt = Time.deltaTime; bool power = charge > .05f && Has("battery"), night = lights && power; foreach (var l in beams) if (l.enabled != night) l.enabled = night; if (night && !(motor && motor.running)) charge = Mathf.Max(0, charge - dt * .002f);
         bool br = driver && driver.brakeIn > .1f && power && gear >= 0; brakeGlow = Mathf.MoveTowards(brakeGlow, br ? 1.6f : 0, dt * 14); blinkT = indicate != 0 && power ? blinkT + dt : 0; bool bl = indicate != 0 && power && Mathf.Repeat(blinkT, .72f) < .38f; if (driver && bl != wasBl) Sfx.Play("tick", .22f); wasBl = bl; if (indicate == 1 && steer > .5f || indicate == -1 && steer < -.5f) turned = true; if (turned && Mathf.Abs(steer) < .08f && indicate != 2) { indicate = 0; turned = false; }
         body.Lamps(night ? 1 : 0, Mathf.Max(brakeGlow, night ? .4f : 0), bl && indicate > 0 ? 1.3f : 0, bl && (indicate < 0 || indicate == 2) ? 1.3f : 0, gear == -1 && power && ignitionOn ? 1 : 0, night ? .8f : 0, power && ignitionOn ? (night ? 1 : .25f) : 0);
+        bool on = ignitionOn && power, run = motor && motor.running; bulbT = on ? bulbT + dt : 0; float test = on && bulbT < 1.7f ? 1 : 0; /* every lamp lights for a moment when the key is turned, like in a real car */
+        for (int i = 0; i < 8; i++) { var id = CarBody.LampIds[i]; body.AutoLamp(id, Mathf.Max(LampState(id), i > 1 && i != 5 && i != 7 ? test : 0)); } body.AutoLamp("abs", test); body.AutoLamp("left", bl && indicate != 1 ? 1 : 0); body.AutoLamp("right", bl && indicate > 0 ? 1 : 0); body.Levers(gear, hand01, KeyPos, def.ratios != null && def.ratios.Length > 5, dt);
         if (!driver && radio < 0 && !(motor && motor.running)) { if (needleS + needleR + needleF > .002f) Needles(0, 0, 0, 0, dt); return; }
-        bool on = ignitionOn && power; bool run = motor && motor.running; body.Warn(new Vector4(on && !(run && motor.oilP > .5f) ? 1 : 0, on && (!run || charge < .2f) ? 1 : 0, bl ? 1 : 0, night ? 1 : 0)); Needles(on ? Mathf.Clamp01(Mathf.Abs(speed) * 3.6f / 200) : 0, motor && on ? Mathf.Clamp01(motor.rpm / (Moto ? 14000 : 8000)) : 0, on && motor ? Mathf.InverseLerp(40, 130, motor.temp) : 0, on ? fuel / tankCap : 0, dt);
+        Needles(on ? Mathf.Clamp01(Mathf.Abs(speed) * 3.6f / 200) : 0, motor && on ? Mathf.Clamp01(motor.rpm / (Moto ? 14000 : 8000)) : 0, on && motor ? Mathf.InverseLerp(40, 130, motor.temp) : 0, on ? fuel / tankCap : 0, dt);
         bool wipe = wipers || Weather.Rain > .15f && driver && on; if (wipe || wipeT > 0) { wipeT += dt * (Weather.Rain > .6f ? 1.5f : 1); if (wipeT > 1.3f) wipeT = wipe ? 0 : -1; body.Wipe(wipeT > 0 ? .5f - .5f * Mathf.Cos(Mathf.Clamp01(wipeT / 1.3f) * Mathf.PI * 2) : 0); if (wipeT < 0) wipeT = 0; }
-        if (!lever) lever = body.Part("lever"); if (lever) { var q = gear == 0 ? Quaternion.identity : Quaternion.Euler(gear == -1 || gear % 2 == 0 ? -13 : 13, 0, gear < 0 ? 14 : 8 - (gear - 1) / 2 * 8); lever.localRotation = Quaternion.Slerp(lever.localRotation, q, dt * 12); }
-        if (radioSrc) radioSrc.volume = radio >= 0 && power ? (driver ? .34f : .5f) : 0;
+        Swing(dt);
+        if (radioSrc) radioSrc.volume = radio >= 0 && power ? (driver ? .62f : .8f) * Settings.Music : 0;
     }
     bool wasBl, turned;
     void Needles(float s, float r, float t, float f, float dt) { float k = 1 - Mathf.Exp(-dt * 9); needleS = Mathf.Lerp(needleS, s, k); needleR = Mathf.Lerp(needleR, r, k); needleT = Mathf.Lerp(needleT, t, k * .4f); needleF = Mathf.Lerp(needleF, f, k * .4f); body.Needle("speed", needleS, 135, -135); body.Needle("rpm", needleR, 135, -135); body.Needle("temp", needleT, 60, -60); body.Needle("fuel", needleF, 60, -60); }
@@ -34,6 +36,11 @@ public partial class Car
     public static void Persist() { SaveGame.Register("carFirsts", () => string.Join(",", firsts), t => { firsts.Clear(); if (!string.IsNullOrEmpty(t)) foreach (var x in t.Split(',')) firsts.Add(x); }); }
     void Started() { bool r = motor.running; if (r && !wasRun && owned && firsts.Add(def.id)) StoryBus.Fire("first_start:" + def.id); wasRun = r; }
     void Trip(float m) { if (!driver) return; trip += m; if (trip > 1000 && !tripped) { tripped = true; StoryBus.Fire("test_drive:" + def.id, trip / 1000); } }
+    /// A vehicle that appears on top of the player pushes her to its side: someone standing inside a collider could walk through it.
+    void Shoo()
+    {
+        var p = Game.I ? Game.I.player : null; if (!p || p.Driving || !p.cc || !p.cc.enabled) return; var l = transform.InverseTransformPoint(p.transform.position); float w = (Moto ? .18f : def.wid / 2) + .32f; if (Mathf.Abs(l.x) > w || Mathf.Abs(l.z) > def.len / 2 + .32f || l.y < -1 || l.y > 1.6f) return; l.x = l.x < 0 ? -w : w; p.cc.enabled = false; p.transform.position = transform.TransformPoint(l); Physics.SyncTransforms(); p.cc.enabled = true;
+    }
     public void NewTrip() { trip = 0; tripped = false; }
 
     // ---- motorcycles: the physics stands upright, only the picture leans
@@ -50,20 +57,21 @@ public partial class Car
     }
 }
 
-/// Real mirrors: one small camera picture per frame at most, only for the car being driven (first person) or a parked one right next to you.
+/// Real mirrors: one small camera picture per frame at most (inside mirror every second frame, the two outside ones share the others), only for the car being driven (first person) or a parked one right next to you.
 public class CarMirrors : MonoBehaviour
 {
-    static readonly Camera[] cam = new Camera[3]; static readonly RenderTexture[] rt = new RenderTexture[3]; static readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock(); static readonly int Tex = Shader.PropertyToID("_MainTex"), On = Shader.PropertyToID("_On"); Car cur; int next; float scan;
+    static readonly Camera[] cam = new Camera[3]; static readonly RenderTexture[] rt = new RenderTexture[3]; static readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock(); static readonly int Tex = Shader.PropertyToID("_MainTex"), On = Shader.PropertyToID("_On"); Car cur; int next; float scan; bool side;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Go() { new GameObject("CarMirrors").AddComponent<CarMirrors>(); }
     void LateUpdate()
     {
         var p = Game.I ? Game.I.player : null; if (!p || Game.I.title) return; if ((scan -= Time.deltaTime) < 0 || p.car != cur && p.car) { scan = .4f; Car want = null; if (Gfx.Mirrors) { if (p.car) { if (!p.third) want = p.car; } else { float best = 3.2f; foreach (var c in Car.All) if (c && c.gameObject.activeInHierarchy) { float d = Vector3.Distance(c.transform.position + c.transform.up * .8f + c.transform.forward * c.def.prof[5], p.transform.position); if (d < best) { best = d; want = c; } } } } if (want != cur) { Show(cur, false); cur = want; Show(cur, true); } }
-        if (!cur || (Time.frameCount & 1) == 1) return; for (int k = 0; k < 3; k++) { next = (next + 1) % 3; var r = cur.body.mirrors[next]; if (r && r.isVisible) { Draw(next, r, p); return; } }
+        if (!cur) return; bool odd = (Time.frameCount & 1) == 1; if (odd && Try(1, p)) return; next = next == 0 ? 2 : 0; if (!Try(next, p)) if (!Try(2 - next, p) && !odd) Try(1, p);
     }
-    static void Show(Car c, bool on) { if (!c || c.body == null) return; for (int i = 0; i < 3; i++) { var r = c.body.mirrors[i]; if (!r) continue; if (!cam[i]) { cam[i] = Gfx.MirrorCam("mirror" + i, i == 1 ? 384 : 256, i == 1 ? 104 : 176, i == 1 ? 21 : 27, out rt[i]); cam[i].farClipPlane = 160; } mpb.Clear(); mpb.SetTexture(Tex, rt[i]); mpb.SetFloat(On, on ? 1 : 0); r.SetPropertyBlock(on ? mpb : null); } }
+    bool Try(int i, Player p) { var r = cur.body.mirrors[i]; if (!r || !r.isVisible) return false; Draw(i, r, p); return true; }
+    static void Show(Car c, bool on) { if (!c || c.body == null) return; for (int i = 0; i < 3; i++) { var r = c.body.mirrors[i]; if (!r) continue; if (!cam[i]) { cam[i] = Gfx.MirrorCam("mirror" + i, i == 1 ? 768 : 320, i == 1 ? 192 : 200, i == 1 ? 14 : 24, out rt[i]); cam[i].farClipPlane = 180; cam[i].layerCullDistances = Game.I.player.cam.layerCullDistances; cam[i].layerCullSpherical = true; } if (on) { var b = r.localBounds.size; cam[i].aspect = b.y > .01f ? Mathf.Clamp(b.x / b.y, .8f, 5) : 1.6f; } mpb.Clear(); mpb.SetTexture(Tex, rt[i]); mpb.SetFloat(On, on ? 1 : 0); r.SetPropertyBlock(on ? mpb : null); } }
     void Draw(int i, Renderer r, Player p)
     {
-        var c = cur.transform; Vector3 pos = r.transform.position, dir; bool drv = p.car == cur; if (drv) { dir = -c.forward + c.right * (i == 1 ? 0 : i == 0 ? -.16f : .16f) - c.up * .04f; if (i == 1) pos = c.TransformPoint(new Vector3(0, r.transform.localPosition.y, Mathf.Max(cur.def.prof[8], -cur.def.len / 2 + .3f) - .05f)); } else dir = Vector3.Reflect(pos - p.cam.transform.position, -c.forward);
-        cam[i].transform.SetPositionAndRotation(pos + dir.normalized * .06f, Quaternion.LookRotation(dir, c.up)); float sd = QualitySettings.shadowDistance; QualitySettings.shadowDistance = 0; cam[i].Render(); QualitySettings.shadowDistance = sd;
+        var c = cur.transform; Vector3 pos = r.transform.position, dir; bool drv = p.car == cur; float near = .05f; if (drv) { dir = -c.forward + c.right * (i == 1 ? 0 : i == 0 ? -.13f : .13f) - c.up * (i == 1 ? .035f : .05f); if (i == 1 && !cur.Moto) near = c.InverseTransformPoint(pos).z + cur.def.len / 2 + .12f; /* true place of the mirror; the near plane cuts away the own seats, heads and rear pillars */ } else dir = Vector3.Reflect(pos - p.cam.transform.position, -c.forward);
+        cam[i].transform.SetPositionAndRotation(pos + dir.normalized * .06f, Quaternion.LookRotation(dir, c.up)); cam[i].nearClipPlane = near; float sd = QualitySettings.shadowDistance; QualitySettings.shadowDistance = 0; cam[i].Render(); QualitySettings.shadowDistance = sd;
     }
 }

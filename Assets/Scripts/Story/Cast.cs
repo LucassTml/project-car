@@ -33,6 +33,15 @@ public static class Cast
         P("iris", "Íris", "Estudante de mecânica", "b08ad0", "Pela oficina, com caderno", "manga", "livro cha", "Toda de preto em pleno verão. Pergunta o porquê do porquê.");
         P("jo", "Jô", "Chefe de box", "ff8a5c", "Boxes do autódromo", "velaouro", "chaveiro cafe", "Cronômetro no pescoço, apelido para todo mundo.");
         P("carol", "Carol", "Veterinária", "9be8c8", "Clínica / praça", "pelucia", "livro flores", "Cuida do Caramelo e finge que não tem favorito.");
+        // new in v4
+        P("helena", "Helena", "Colecionadora de clássicos", "e8b48a", "Garagem de clássicos", "relogio", "flores disco", "Trinta anos, nove carros e nenhum da década dela. Usa luva para dirigir e para dar bronca.");
+        P("rin", "Rin", "Piloto de drift", "ff6a78", "Estacionamento do Encontro", "chaveiro", "cafe adesivo", "Anda de lado melhor do que muita gente anda para a frente. Fala pouco. O pneu fala por ela.");
+        P("mel", "Mel", "Preparadora de turbo", "ffb04a", "Galpão do turbo", "velaouro", "bombom adesivo", "Mede felicidade em quilos de pressão. Dorme cinco horas e acorda espirrando.");
+        P("valentina", "Valentina", "Vendedora de carros de luxo", "9fc4ff", "Salão Valentina Motors", "relogio", "cafe flores", "Vende conversível até em dia de granizo. Nunca mentiu: só escolhe bem a ordem das verdades.");
+        P("kaori", "Kaori", "Tricampeã do autódromo", "a8c8ff", "Autódromo", "cha", "velaouro livro", "Decora cada curva antes do café. Quer uma rival à altura e já decidiu que vai ser você.");
+        P("jade", "Jade", "DJ e montadora de som", "5af0d8", "Encontro / paredão", "disco", "fita adesivo", "O porta-malas dela tem mais watts que a rua inteira. Pede desculpa aos vizinhos com bolo.");
+        P("zoe", "Zoe", "Diagnóstico móvel, a Doutora do Motor", "c9a0ff", "Onde o carro parou", "livro", "cafe fita", "Ausculta motor com estetoscópio e receita vela nova. O jaleco já foi branco uma vez.");
+        P("clara", "Clara", "Surfista e mecânica de praia", "7ae0ee", "Praia do Sossego", "manga", "chaveiro bolo", "Troca óleo olhando o mar. Se a onda estiver boa, o orçamento sai amanhã.");
         Far(); P("vo", "Vovô Tanaka", "Seu avô", "ffcf9f", "Em algum lugar do litoral", "", "", "Deixou a oficina, um Gol desmontado e um bilhete. Foi ver o mar.");
     }
     /// People of the new places. They are not in Order, so the notebook does not count them among the neighbours until you meet them.
@@ -47,7 +56,13 @@ public static class Cast
     public static CastInfo Get(string id) { CastInfo c; if (All.TryGetValue(id ?? "", out c)) return c; string n; if (id != null && Girl.Names.TryGetValue(id, out n)) return new CastInfo { id = id, name = n, job = "", bio = "", where = "", color = unknown.color }; return unknown; }
     public static string Name(string id) { return Get(id).name; }
     /// Our emotion names to the models' expression names.
-    public static string Expr(string emo) { switch (emo) { case "happy": case "laugh": case "shy": return "Joy"; case "fun": case "think": case "n": return "Fun"; case "sad": return "Sorrow"; case "angry": return "Angry"; case "surprised": return "Surprised"; } return "Fun"; }
+    public static string Expr(string emo) { switch (emo) { case "happy": case "laugh": case "love": case "shy": return "Joy"; case "fun": case "think": case "n": return "Fun"; case "sad": return "Sorrow"; case "angry": return "Angry"; case "surprised": return "Surprised"; } return "Fun"; }
+    /// Little sticker version for chats, mail and menus. Moods: happy sad angry surprised love sleepy think thumbs. Falls back to the portrait.
+    static Func<string, string, Texture> chib; static bool chibLooked; public static Texture Chibi(string id, string mood)
+    {
+        if (!chibLooked) { chibLooked = true; var m = typeof(Girl).GetMethod("Chibi", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string), typeof(string) }, null); if (m != null) chib = (a, b) => (Texture)m.Invoke(null, new object[] { a, b }); }
+        Texture t = chib != null ? chib(Models.ContainsKey(id) ? Models[id] : id, mood) : null; return t ? t : Face(id, mood == "love" || mood == "thumbs" ? "happy" : mood);
+    }
     static bool looked; static Func<string, string, Texture> bust; static readonly Dictionary<string, Texture> faces = new Dictionary<string, Texture>();
     /// Best picture we have: Girl.Bust(id, emotion) when the girls module provides it, else the portrait.
     public static Texture Face(string id, string emo = "fun")

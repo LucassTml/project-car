@@ -1,0 +1,59 @@
+%hi n: Você piscou na freada. De novo.
+%hi think: Hana Tanaka. Seu nome está no meu espelho. Ainda.
+%bye n: A próxima volta decide. Sempre é a próxima.
+%idle think: Um minuto, vinte e três e quatro décimos. Eu perdi um décimo num suspiro.
+%gift3 surprised: Você reparou nisso?... Ninguém repara. Só cronometram.
+%gift2 shy: Eu não sei receber. Coloque ali. Obrigada.
+%gift1 n: Peso extra. Mas aceito.
+
+@kaori_q1!
+n: Kaori. Tricampeã da Grande Liga. O Grupo Estrela me contratou para inaugurar o autódromo deles.
+hana: O autódromo é da Vila.
+think: Era. Dizem que você tem um Gol e uma equipe de gente que nunca correu. Dizem que vocês querem a Subida.
+? Queremos {+2}
+  n: Bom. Eu detesto ganhar sozinha.
+? Quem disse? {+1}
+  n: Todo mundo. Vocês não são exatamente discretas. Uma de vocês pôs turbo num aspirador.
+-
+think: Mostre que sabe terminar uma prova na minha frente. Depois a gente fala de serra.
+
+@kaori_q2!
+sad: Você passou por fora. Na última curva. Ninguém passa por fora ali.
+hana: Você deixou espaço.
+think: Eu deixei porque você ia bater. ...Não. Não é verdade. Eu deixei porque eu quis ver.
+? Por quê? {+3}
+  shy: Porque faz cinco anos que eu ganho e não me lembro de nenhuma corrida. Desta eu vou me lembrar.
+? Obrigada {+2}
+  n: Não agradeça. Da próxima vez eu fecho a porta. Com educação.
+-
+happy: O contrato com o Grupo Estrela acabou às seis da tarde. A Subida é oficial. A estrada é de todo mundo. E a sua mecânica de óculos disse que meu carro está com o rolamento cansado.
+hana: Traz aqui amanhã.
+love: Eu ia pedir isso.
+
+@kaori_01
+n: Qual foi o seu melhor tempo hoje?
+? Não olhei {+2}
+  surprised: Não... olhou? E como você sabe se foi bom? ...Você está sorrindo. Entendi.
+? Pior que o seu {+1}
+  n: Honesta. Isso economiza meio segundo.
+
+@kaori_02 [h>=1]
+sad: Meu pai cronometrava até o meu café da manhã. Eu como muito rápido. Você deve ter notado.
+? Aqui ninguém conta {+2}
+  shy: ...Este pão está bom. Eu nunca tinha percebido que pão tem casca.
+? Isso parece triste {+1}
+  think: Era eficiente. Triste eu só descobri depois.
+
+@kaori_03 [h>=2]
+think: Se eu parar de correr, o que sobra de mim?
+? A Kaori {+3}
+  love: ...Você fala como se fosse uma peça que eu já tenho. Só não achei a caixa.
+? Uma ótima cliente {+2}
+  laugh: Ha. ...Eu ri. Anote a hora.
+
+@kaori_04 [h>=3]
+shy: Comprei um relógio sem ponteiro de segundos. Foi estranho. Cheguei atrasada e ninguém morreu.
+? Orgulho de você {+3}
+  love: ...Ninguém nunca disse isso sem olhar o cronômetro antes.
+? Chegou atrasada aonde? {+2}
+  happy: No café da Yuki. Ela pediu desculpa. Eu também. Foi muito eficiente.

@@ -9,7 +9,7 @@ public static class Workshop
     static readonly List<Vector4> shelf = new List<Vector4>(); // places for parts: x, y, z, free width (negative: along +Z)
     static readonly Bounds Room = Box(-9, 9, .01f, 4.58f, 8.1f, 21.9f);
     static Bounds Box(float x0, float x1, float y0, float y1, float z0, float z1) { var b = new Bounds(); b.SetMinMax(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1)); return b; }
-    static Material Wall, Low, Trim, Brick, Steel, Wood; static Transform st, dyn;
+    static Material floorM, Wall, Low, Trim, Brick, Steel, Wood; static Transform st, dyn;
     static Material M(string h, float s = .3f, float m = 0) { return Kit.Mat(Kit.Hex(h), s, m); }
 
     public static void Build(Transform root)
@@ -19,7 +19,7 @@ public static class Workshop
         Shell(); Roof(); Front(); Lights();
         foreach (var bay in new[] { HeroBay, Jobs.BayPos }) Lift(bay);
         Bench(); Shelving(); LeftSide(); Reception(); Office(); StandAndHoist();
-        Town.Merge(st, 0); dyn.gameObject.AddComponent<WorkshopFx>().Init(panels, dyn);
+        Town.Merge(st, 0); Restyle.Learn("ofloor", st, floorM); Restyle.Learn("olow", st, Low); Cosmetica.Register(dyn); dyn.gameObject.AddComponent<WorkshopFx>().Init(panels, dyn);
         Gfx.AddRoom(new Vector3(-9.1f, 0, 8), new Vector3(9.1f, 6.4f, 22), .72f, 5, .12f, .12f); Gfx.Probe(new Vector3(-1, 2, 14.8f), new Vector3(18.2f, 6.2f, 14.2f), 128, true, 2);
         SelfTest.Do["novsync"] = () => { Gfx.VSync = false; Gfx.Apply(); };
     }
@@ -31,7 +31,7 @@ public static class Workshop
     }
     static void Shell()
     {
-        Kit.Box(st, new Vector3(0, -.045f, 15), new Vector3(18, .1f, 14), M("77736c")); Deco.Floor(st, -9, 9, 8, 22, .01f, Deco.FloorMat("concrete_floor_worn_001", "w_shop", 2.6f, Kit.Hex("e2dcd2") * 1.4f, 1.3f, .8f, .4f), Room);
+        Kit.Box(st, new Vector3(0, -.045f, 15), new Vector3(18, .1f, 14), M("77736c")); Deco.Floor(st, -9, 9, 8, 22, .01f, floorM = Deco.FloorMat("concrete_floor_worn_001", "w_shop", 2.6f, Kit.Hex("e2dcd2") * 1.4f, 1.3f, .8f, .4f), Room);
         W(true, -9.2f, 9.2f, 22, Brick); W(false, 8.1f, 21.9f, -9.1f, Wall); W(false, 8.1f, 21.9f, 9.1f, Wall);
         W(true, -9.1f, 9.1f, 8, Wall, -7.9f, 3.8f, 0, 3.6f, 4.8f, 7.6f, 0, 2.6f);
         foreach (var z in new[] { 8f, 22f }) Kit.MeshObj(st, Kit.Extrude("gable", new[] { new Vector2(-9.2f, 0), new Vector2(9.2f, 0), new Vector2(0, 1.62f) }, .2f), z < 10 ? Wall : Brick, new Vector3(0, 4.58f, z));
@@ -106,7 +106,7 @@ public static class Workshop
         // manual
         var bk = Kit.Node(dyn, new Vector3(-2.1f, .925f, 21.25f), "book", new Vector3(0, 14, 0)); Kit.Box(bk.transform, new Vector3(0, .025f, 0), new Vector3(.3f, .05f, .4f), M("8c2f3f", .4f)); Kit.Box(bk.transform, new Vector3(.01f, .025f, 0), new Vector3(.29f, .038f, .39f), M("f3e6c8"), false); foreach (float z in new[] { -.17f, .17f }) foreach (float x in new[] { -.125f, .125f }) Kit.Box(bk.transform, new Vector3(x, .0505f, z), new Vector3(.05f, .003f, .05f), M("d9b04a", .7f, .8f), false, new Vector3(0, 45, 0)); Kit.Text(bk.transform, new Vector3(0, .0525f, .03f), "MANUAL\nDO VOVÔ", .05f, Kit.Hex("ffd84d"), new Vector3(90, 0, 0)); Kit.Box(bk.transform, new Vector3(.06f, .03f, -.215f), new Vector3(.02f, .003f, .06f), M("ff5f9a"), false); Simple.On(bk, () => "[E] Ler o manual do Vovô  (ou [B] em qualquer lugar)", p => Game.I.Open(new BookPanel()));
         // radio
-        var rd = Kit.Node(dyn, new Vector3(-3.1f, .92f, 21.5f), "radio", new Vector3(0, -8, 0)); Deco.Prop("boombox", rd.transform, Vector3.zero, 0, .72f); string[] ch = { "", "bossa", "jpop", "funk" }, cn = { "desligado", "Rádio Bossa 98.1", "J-Pop da Liberdade", "Funk FM" }; int ci = 1; var src = Sfx.Loop("bossa", rd.transform, Vector3.zero, .22f, 22); Simple.On(rd, () => "[E] Rádio: " + cn[ci], p => { ci = (ci + 1) % 4; if (ci == 0) src.Stop(); else { src.clip = Sfx.Clip(ch[ci]); src.Play(); } Sfx.Play("click"); });
+        var rd = Kit.Node(dyn, new Vector3(-3.1f, .92f, 21.5f), "radio", new Vector3(0, -8, 0)); Deco.Prop("boombox", rd.transform, Vector3.zero, 0, .72f); string[] ch = { "", "lofi_oficina", "bossa_tarde", "city_pop", "future_funk", "forro_radio" }, cn = { "desligado", "lo-fi, graxa e chuva", "bossa da tarde", "city pop da Liberdade", "fita cassete", "forró da serra" }; int ci = 1; var src = Sfx.Loop("lofi_oficina", rd.transform, Vector3.zero, .22f, 22); Simple.On(rd, () => "[E] Rádio: " + cn[ci], p => { ci = (ci + 1) % ch.Length; src.volume = .5f * Settings.Music; if (ci == 0) src.Stop(); else { src.clip = Sfx.Clip(ch[ci]); src.Play(); } Sfx.Play("click"); });
         // right of the bench: drill press on a chest, parts washer, drums, ladder
         Deco.Prop("metal_tool_chest", st, new Vector3(.02f, .01f, 21.52f), 0, 1.15f, true); Deco.Prop("drill_press_01", st, new Vector3(.02f, .755f, 21.5f), 0, 1, true); Deco.Put("partswasher", st, new Vector3(1.15f, .01f, 21.5f), 0, 1, true); Deco.Put("shelfaltar", st, new Vector3(1.15f, 2.05f, 21.89f), 0, 1.1f); Deco.Put("oils", st, new Vector3(1.15f, 2.07f, 21.78f), 0, .92f);
         Deco.Prop("Barrel_01", st, new Vector3(2.15f, .01f, 21.45f), 20, 1, true); Deco.Prop("barrel_03", st, new Vector3(2.85f, .01f, 21.4f), 130, .95f, true); Deco.Prop("oil_tin", st, 2.15f, .89f, 21.45f, 30); Deco.Prop("can_rusted", st, 2.95f, .9f, 21.4f); Deco.Prop("plastic_jerrycan", st, 2.55f, .01f, 20.85f, 30); Deco.Prop("ladder_sectioned_01", st, 3.6f, .01f, 21.72f, 0).transform.localEulerAngles = new Vector3(5, 0, 0);
@@ -134,8 +134,11 @@ public static class Workshop
     static void Fan(Vector3 p, float yaw, float s) { var n = Kit.Node(dyn, p, "fan", new Vector3(0, yaw, 0)); var b = Deco.Put("fanblade", n.transform, Vector3.zero, 0, s).AddComponent<Spinner>(); b.axis = Vector3.forward; b.speed = 900; }
     static void Reception()
     {
-        Deco.Put("counter", st, new Vector3(6.1f, .01f, 10.8f)); Deco.Col(st, new Vector3(6.1f, .52f, 10.8f), new Vector3(2.6f, 1.04f, .6f)); Deco.Prop("CashRegister_01", st, 6.75f, 1.055f, 10.85f, 180, .62f); Deco.Put("maneki", st, new Vector3(5.75f, 1.055f, 10.95f), 0, .8f); Deco.Prop("potted_plant_04", st, 7.2f, 1.055f, 10.95f, 60);
-        Deco.Prop("plastic_monobloc_chair_01", st, 8.4f, .01f, 9.0f, 45); Deco.Prop("bar_chair_round_01", st, 6.2f, .01f, 11.6f, 0, .85f); Deco.Prop("potted_plant_01", st, 8.55f, .01f, 10.05f, 80, .75f); Deco.Prop("standing_chalkboard_01", st, 3.95f, .01f, 8.9f, 160, .8f); Deco.Pic("w_signs/jornal", st, new Vector3(5.2f, 1.056f, 10.75f), .4f, .2f, new Vector3(90, 15, 0)); Deco.Pic("w_signs/hexa", st, new Vector3(6.2f, 2.85f, 8.11f), 1.5f, .5f, new Vector3(0, 180, 0)); Deco.Poster(st, "yuki", 0, new Vector3(8.98f, 2.2f, 9.3f), 1.15f, 90, -1.5f);
+        var ct = Deco.Put("counter", st, new Vector3(6.1f, .01f, 10.8f));
+        // the clipboard of the model looked exactly like Vovô's letter, which lies right beside it: take it off
+        foreach (var r in ct.GetComponentsInChildren<MeshRenderer>()) { var mn = r.sharedMaterial ? r.sharedMaterial.name : ""; if (mn.Contains("d8a878") || mn.Contains("fdfdf6") || mn.Contains("2456b8")) Object.DestroyImmediate(r.gameObject); }
+        Deco.Col(st, new Vector3(6.1f, .529f, 10.8f), new Vector3(2.6f, 1.058f, .6f)); /* top = the wood you see, so papers do not sink in */ Deco.Prop("CashRegister_01", st, 6.75f, 1.055f, 10.85f, 180, .62f); Deco.Put("maneki", st, new Vector3(5.75f, 1.055f, 10.95f), 0, .8f); Deco.Prop("potted_plant_04", st, 7.2f, 1.055f, 10.95f, 60);
+        Deco.Prop("plastic_monobloc_chair_01", st, 8.4f, .01f, 9.0f, 45); Deco.Prop("bar_chair_round_01", st, 6.2f, .01f, 11.6f, 0, .85f); Deco.Prop("potted_plant_01", st, 8.55f, .01f, 10.05f, 80, .75f); Deco.Prop("standing_chalkboard_01", st, 3.95f, .01f, 8.9f, 160, .8f); Deco.Pic("w_signs/jornal", st, new Vector3(6.3f, 1.064f, 10.68f), .4f, .2f, new Vector3(90, 15, 0)); Deco.Pic("w_signs/hexa", st, new Vector3(6.2f, 2.85f, 8.11f), 1.5f, .5f, new Vector3(0, 180, 0)); Deco.Poster(st, "yuki", 0, new Vector3(8.98f, 2.2f, 9.3f), 1.15f, 90, -1.5f);
     }
 
     // ---------- Hana's corner ----------
@@ -146,7 +149,7 @@ public static class Workshop
         // pink feature wall behind the desk
         Deco.Slab(st, new Vector3(4.55f, 1.2f, 21.875f), new Vector3(8.99f, 2.9f, 21.9f), Kit.Pbr("painted_plaster_wall", 2.2f, Kit.Hex("ffc4dc"), 1, 1, 0), false, Room); Kit.Box(st, new Vector3(6.77f, 2.91f, 21.87f), new Vector3(4.44f, .04f, .05f), M("fff4f8", .4f), false);
         Deco.Put("desk", st, new Vector3(7.6f, .02f, 21.42f)); Deco.Col(st, new Vector3(7.6f, .39f, 21.42f), new Vector3(2.4f, .78f, .8f));
-        var pc = Kit.Node(dyn, new Vector3(7.55f, .785f, 21.52f), "pc"); Deco.Put("pc", pc.transform, Vector3.zero); var wall = Girl.Poster("mika", 0); Kit.Card(pc.transform, new Vector3(0, .335f, -.1885f), new Vector2(.345f, .262f), wall ? Kit.TexMat(wall, .7f, new Vector2(1, .55f), Color.black, Color.white * .9f) : Kit.Glow(Kit.Hex("7fd6ff"), 1)).GetComponent<Renderer>().sharedMaterial.mainTextureOffset = new Vector2(0, .4f); var pcc = pc.AddComponent<BoxCollider>(); pcc.center = new Vector3(-.1f, .28f, -.1f); pcc.size = new Vector3(1.1f, .56f, .62f); Simple.On(pc, () => "[E] Usar o computador   e-mail, peças e carros", p => Game.I.Open(new ComputerPanel()));
+        var pc = Kit.Node(dyn, new Vector3(7.55f, .785f, 21.52f), "pc"); Deco.Put("pc", pc.transform, Vector3.zero); var wall = Girl.Poster("mika", 0); Kit.Card(pc.transform, new Vector3(0, .335f, -.1885f), new Vector2(.345f, .262f), wall ? Kit.TexMat(wall, .7f, new Vector2(1, .55f), Color.black, Color.white * .9f) : Kit.Glow(Kit.Hex("7fd6ff"), 1)).GetComponent<Renderer>().sharedMaterial.mainTextureOffset = new Vector2(0, .4f); var pcc = pc.AddComponent<BoxCollider>(); pcc.center = new Vector3(0, .27f, -.12f); pcc.size = new Vector3(.62f, .54f, .5f); Simple.On(pc, () => "[E] Usar o computador   e-mail, peças e carros", p => Game.I.Open(new ComputerPanel()));
         Deco.Put("chair", st, new Vector3(7.5f, .025f, 20.62f), 165); Deco.Col(st, new Vector3(7.5f, .45f, 20.62f), new Vector3(.5f, .9f, .5f));
         Chibi.Make("chibi_hana", st, new Vector3(8.15f, .785f, 21.55f), 1.1f, 190); Chibi.Make("chibi_mika", st, new Vector3(8.35f, .785f, 21.62f), 1.0f, 200); Deco.Put("trophies", st, new Vector3(5.45f, 2.17f, 21.76f), 0, .85f); Deco.Prop("rubber_duck_toy", st, 6.75f, .785f, 21.3f, 200, .3f);
         // wall: notice board, altar shelf, fairy lights

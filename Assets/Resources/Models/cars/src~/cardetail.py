@@ -1,5 +1,6 @@
 """Fittings shared by all vehicles: seals, bumpers, lamps, grilles, mirrors, interior, underbody, wheels."""
 from carkit import *
+import panel as PN
 RUB = trim('141416', .35); BLK = trim('1b1b1e', .42); GREY = trim('3a3b3f', .4); CHR = trim('e4e7ea', .93, 1); ALU = trim('b9bdc2', .7, .9); STEEL = trim('5c6066', .5, .7, .3); DARK = trim('121214', .15); UNDER = trim('26262a', .12, 0, .6)
 PEB = lambda h, s=.25: trim(h, s, 0, .35)          # pebbled plastic
 CLOTH = lambda h: trim(h, .06, 0, .8)
@@ -11,7 +12,11 @@ class Auto(Body):
         s.sp = sp; sh = sp['shape'];  s.wr = sp['wr']; s.wb = sp['wb']; s.xz = [s.wb / 2 + sp.get('axf', 0), -s.wb / 2 + sp.get('axr', 0)]; s.C = sp.get('int', dict()); sh.lining = PEB(s.C.get('door', '54493f'), .2); zc0, zc1 = sp['cabz']; sh.inside = lambda c: (c[:, 2] < zc0) & (c[:, 2] > zc1) | (c[:, 1] > sp['belt'] + .06); s.W = sh.W; s.Wi = sp.get('wi', sh.W); s.Lh = sh.L / 2; super().__init__(sh, sp['panels'], lod, sp.get('lines', ())); s.S = trimset(sp)
     def finish(s):
         for f in s.sp['fit']: f(s)
-        if not s.lod: s.interior(); s.under(); s.linings()
+        if not s.lod: s.interior(); s.under(); s.linings(); s.doorseals()
+    def doorseals(s):
+        """Rubber behind the door gaps, so that no daylight shows from the seat."""
+        for p in s.panels:
+            if p.kind == 'panel' and p.part.startswith('door'): P, N, h = s.on('side', resample(p.poly, .06)); s.put('shell.trim', sweep(P[h] - N[h] * .0235, N[h], [(-.020, 0), (-.020, .0015), (.020, .0015), (.020, 0)], bool(h.all())), RUB, True)
     def linings(s):
         q = dict(ang=22, amax=.3, amin=.05)
         for v in ('side', 'top', 'front', 'back'): s.view(v, q, True)
@@ -77,15 +82,15 @@ class Auto(Body):
         P, N = s.sh.at(view, 0, y); g = 1 if view == 'front' else -1; z = P[2] if z is None else z; s.bag.add('shell.trim', *lathe((0, y, z + g * off), [(r, -g * .02), (r, g * .003), (r * .86, g * .006), (r * .8, g * .002)], 'z', 24), **k); h = [(0, -r * .6)] + [(.6 * r * math.sin(t) ** 3 * 1.0, r * .6 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17 + .04 * r) for t in np.linspace(2.9, -2.9, 14)]; s.bag.add('shell.trim', *extr([(a, b) for a, b in h], 'z', 0, g * .005), **k) if False else s.bag.add('shell.trim', *move(extr(h, 'z', 0, g * .006), (0, y, z + g * off - g * .002)), **k)
     def wells(s, wx=.30):
         for c in s.xz:
-            R = s.sp['ar'] + .02; x1 = s.W - (.035 if s.Wi == s.W else .17); x0 = s.W - wx; y0 = s.wr; m = lathe((0, y0, c), [(R, x0), (R, x1)], 'x', 16, None, 40, -90, 90); m = (m[0], -m[1], m[2][:, ::-1]); s.put('shell.trim', m, UNDER, True); s.put('shell.trim', extr([(c + R * math.cos(t), y0 + R * math.sin(t)) for t in np.linspace(0, math.pi, 14)], 'x', x0 - .004, x0), UNDER, True)
+            R = s.sp['ar'] + .02; x1 = s.W - s.sp.get('wx1', .035 if s.Wi == s.W else .17); x0 = s.W - wx; y0 = s.wr; m = lathe((0, y0, c), [(R, x0), (R, x1)], 'x', 16, None, 40, -90, 90); m = (m[0], -m[1], m[2][:, ::-1]); s.put('shell.trim', m, UNDER, True); s.put('shell.trim', extr([(c + R * math.cos(t), y0 + R * math.sin(t)) for t in np.linspace(0, math.pi, 14)], 'x', x0 - .004, x0), UNDER, True)
     # ---- inside
     def seat(s, x, y, z, st, col, w=.47, bench=0):
-        k = CLOTH(col); k2 = CLOTH(s.C.get('seat2', col)); W = bench or w; n = max(3, round(W / .13)); gr = lambda P, f, a: -a * np.exp(-((((P[:, 0] / W + .5) * f) % 1 - .5) / .09) ** 2) * (np.abs(P[:, 0]) < W * .44); hb = {'low': .50, 'head': .56, 'sport': .64}[st]; dv = 2 * n + 1
+        k = dict(CLOTH(col), uv2=(.8, 3)); k2 = dict(CLOTH(s.C.get('seat2', col)), uv2=(.8, 3)); W = bench or w; n = max(3, round(W / .13)); gr = lambda P, f, a: -a * np.exp(-((((P[:, 0] / W + .5) * f) % 1 - .5) / .09) ** 2) * (np.abs(P[:, 0]) < W * .44); hb = {'low': .50, 'head': .56, 'sport': .64}[st]; dv = 2 * n + 1
         cush = lambda P: gr(P, n, .007) * (P[:, 1] > .03) + .016 * (1 - (2 * P[:, 0] / W) ** 2) * (P[:, 1] > .03) + (.022 * (np.abs(P[:, 0]) > W * .36) * (P[:, 1] > .03) if st == 'sport' else 0)
-        s.bag.add('shell.trim', *rbox((x, y + .045, z + .02), (W, .15, .50), .045, rot(-6, 'x'), 1, (dv, 1, 2), cush), **k); s.bag.add('shell.trim', *rbox((x, y + .06 + hb / 2, z - .285), (W * .97, hb, .125), .045, rot(-14, 'x'), 1, (dv, 2, 1), lambda P: gr(P, n, .007) * (P[:, 2] > .02) + (.03 * (np.abs(P[:, 0]) > W * .34) * (P[:, 2] > 0) if st == 'sport' else 0)), **k2)
+        s.bag.add(s.sp_, *rbox((x, y + .045, z + .02), (W, .15, .50), .045, rot(-6, 'x'), 1, (dv, 1, 2), cush), **k); s.bag.add(s.sp_, *rbox((x, y + .06 + hb / 2, z - .285), (W * .97, hb, .125), .045, rot(-14, 'x'), 1, (dv, 2, 1), lambda P: gr(P, n, .007) * (P[:, 2] > .02) + (.03 * (np.abs(P[:, 0]) > W * .34) * (P[:, 2] > 0) if st == 'sport' else 0)), **k2)
         if st == 'head':
-            for q in ([x] if not bench else [x - W * .27, x + W * .27]): s.bag.add('shell.trim', *rbox((q, y + .15 + hb, z - .385), (.25, .15, .085), .035, rot(-10, 'x'), 2), **k); [s.bag.add('shell.trim', *cyl((q + d, y + .06 + hb, z - .365), .006, .1, 'y', 6), **CHR) for d in (-.06, .06)] if not bench else 0
-        if not bench: [s.bag.add('shell.trim', *rbox((x + d, y - .05, z + .02), (.03, .035, .46), .006), **DARK) for d in (-.15, .15)]; s.bag.add('shell.trim', *cyl((x + (.25 if x > 0 else -.25) * W / .5, y + .06, z - .22), .028, .02, 'x', 12, .004), **BLK); s.bag.add('shell.trim', *rbox((x - (.26 if x > 0 else -.26), y + .10, z - .2), (.025, .09, .03), .008), **trim('a01c1c', .4))
+            for q in ([x] if not bench else [x - W * .27, x + W * .27]): s.bag.add(s.sp_, *rbox((q, y + .15 + hb, z - .385), (.25, .15, .085), .035, rot(-10, 'x'), 2), **k); [s.bag.add(s.sp_, *cyl((q + d, y + .06 + hb, z - .365), .006, .1, 'y', 6), **CHR) for d in (-.06, .06)] if not bench else 0
+        if not bench: [s.bag.add(s.sp_, *rbox((x + d, y - .05, z + .02), (.03, .035, .46), .006), **DARK) for d in (-.15, .15)]; s.bag.add(s.sp_, *cyl((x + (.25 if x > 0 else -.25) * W / .5, y + .06, z - .22), .028, .02, 'x', 12, .004), **BLK); s.bag.add(s.sp_, *rbox((x - (.26 if x > 0 else -.26), y + .10, z - .2), (.025, .09, .03), .008), **trim('a01c1c', .4))
     def gauge(s, i, c, r, R, kind):
         """kind: speed, rpm, small. Needle objects needle<kind>."""
         F = trim('0c0c0e', .3); W = trim('f0efe6', .3, 0, 0, 4); O = trim('ff5a1e', .3, 0, 0, 4); s.bag.add('shell.trim', *lathe(c, [(0, 0), (r, 0), (r * 1.06, -.008), (r * 1.10, 0)], 'z', 28, R), **F); n = {'speed': 11, 'rpm': 9}.get(kind, 3); a0, a1 = (225, -45) if n > 3 else (150, 30); c = A(c)
@@ -94,29 +99,34 @@ class Auto(Body):
             if big and n > 3: s.bag.add('shell.trim', *text(str(j * 10 if kind == 'speed' else j // 2), r * .2, c + R @ A([math.cos(a) * r * .66, math.sin(a) * r * .66, -.002]), R @ rot(180, 'y'), .001), **W)
         nm = 'needle' + kind; s.bag.pivot[nm] = tuple(c + R @ A([0, 0, -.005])); p = A(s.bag.pivot[nm]); s.bag.add(nm + '.trim', *move(rbox((0, r * .36, 0), (.0035, r * .95, .0015), .0005), p), **O); s.bag.add(nm + '.trim', *move(cyl((0, 0, -.001), r * .11, .006, 'z', 10), p), **BLK)
     def interior(s):
-        c = s.C; sp = s.sp; sh = s.sh; van = sp.get('van'); p5 = sp['p5']; H = sp.get('hcab', sh.H); st = c.get('seat', 'head'); col = c.get('cloth', '3d3b40'); dc = PEB(c.get('dash', '232326')); dc2 = PEB(c.get('dash2', '2e2d31')); sill = .24 + sp.get('uy', 0); fl = sill + .06; top = float(sh.deck(p5)); w = s.Wi * .8; dz = p5 - (.32 if van else .16); dy = top - .07; sy = .72 if van else H - 1.06; sz = p5 - (1.0 if van else c.get('sz', .98)); T = 'shell.trim'; add = lambda m, k: s.bag.add(T, *m, **k); s.dy = dy; s.dz = dz; z0, z1 = sp['cabz']; car = CLOTH(c.get('carpet', '2a2726')); fy = .62 if van else fl
+        c = s.C; sp = s.sp; sh = s.sh; van = sp.get('van'); p5 = sp['p5']; H = sp.get('hcab', sh.H); st = c.get('seat', 'head'); col = c.get('cloth', '3d3b40'); dc = PEB(c.get('dash', '232326')); dc2 = PEB(c.get('dash2', '2e2d31')); sill = .24 + sp.get('uy', 0); fl = sill + .06; top = float(sh.deck(p5)); w = s.Wi * .8; dz = p5 - (.32 if van else .16); dy = top - .07 + sp.get('ddy', 0); sy = .72 if van else H - 1.06; sz = p5 - (1.0 if van else c.get('sz', .98)); T = 'shell.trim'; add = lambda m, k: s.bag.add(T, *m, **k); s.dy = dy; s.dz = dz; z0, z1 = sp['cabz']; car = CLOTH(c.get('carpet', '2a2726')); fy = .62 if van else fl
         # floor, firewall, bulkhead, shelf
         wf = s.Wi - .055; add(rbox((0, fl, (z0 + z1) / 2), (wf * 2, .03, z0 - z1), .004), car); add(rbox((0, fl + .06, (z0 + z1) / 2 + .1), (.24, .14, z0 - z1 - .3), .05), car) if not van else 0
         if van: add(rbox((0, .60 - .15, z0 - .62), (wf * 2, .32, .75), .02), car); add(rbox((0, .55, z1 + .2), (wf * 2, .5, .4), .02), car)
         else: add(rbox((0, (fl + top) / 2, z0 - .01), (wf * 2, top - fl - .03, .02), .004), DARK); add(rbox((0, (fl + top) / 2 - .02, z1 + .01), (wf * 2 * sp.get('bw', 1), top - fl - .06, .02), .004), DARK)
         if sp.get('shelf'): a, b = sp['shelf']; add(rbox((0, top - .015, (a + b) / 2), (wf * 1.86, .025, a - b), .006), CLOTH(c.get('door', '54493f'))); [add(lathe((x, top, (a + b) / 2), [(.07, 0), (.075, .008), (.06, .012), (0, .008)], 'y', 18), BLK) for x in (-.42, .42)]
         # dashboard
-        ds = c.get('style', '80'); wd = s.Wi * 2 - .16; e = lambda poly, a, b, k, bev=.012: add(extr([(dz + u, dy + v) for u, v in poly], 'x', a, b, bev, 35), k)
-        if ds == '70': e([(.17, .05), (-.02, .075), (-.10, .055), (-.115, .03), (-.10, .015), (.17, .0)], -wd / 2, wd / 2, dc); m = extr([(dz - .085, dy + .02), (dz - .07, dy - .13), (dz - .02, dy - .15), (dz + .1, dy + .02)], 'x', -wd / 2, wd / 2, .006, 35); add(m, trim(c.get('metal', '2e2d31'), .75, .1) if c.get('metal') != 'paint' else dc2); [s.bag.add('shell.paint', *m, col=(1, 0, 0, 1)) if c.get('metal') == 'paint' else 0]
+        ds = c.get('style', '80'); wd = s.Wi * 2 - .16; e1 = lambda poly, a, b, k, bev=.012: add(extr([(dz + u, dy + v) for u, v in poly], 'x', a, b, bev, 35), k)
+        def e(poly, a, b, k, bev=.012):
+            # the instruments sit in a hollow of the dashboard: lower front edge between gx - hw and gx + hw
+            if c.get('one'): e1(poly, a, b, k, bev); return
+            i = max(j for j, q in enumerate(poly) if q[1] > .045 and q[0] > -.09); low = poly[:i + 1]; low[-1] = (-.052, low[-1][1]) if low[-1][0] < -.052 else low[-1]; rest = [q for q in poly[i + 1:] if q[1] < -.045] ; rest = rest or [(.17, -.05)]; fx = min(q[0] for q in poly); mid = low + [(-.052, -.040), (fx + .012, -.040)] + rest; e1(poly, a, gx - hw + .004, k, bev); e1(mid, gx - hw, gx + hw, k, .004); e1(poly, gx + hw - .004, b, k, bev)
+        gx = -.36; hw = .235
+        if ds == '70': e([(.17, .05), (-.02, .075), (-.10, .055), (-.115, .03), (-.10, .015), (.17, .0)], -wd / 2, wd / 2, dc); m = extr([(dz - .085, dy + (.02 if c.get('one') else -.045)), (dz - .07, dy - .13), (dz - .02, dy - .15), (dz + .1, dy + (.02 if c.get('one') else -.045))], 'x', -wd / 2, wd / 2, .006, 35); add(m, trim(c.get('metal', '2e2d31'), .75, .1) if c.get('metal') != 'paint' else dc2); (add(extr([(dz - .087, dy + .02), (dz - .083, dy - .046), (dz + .1, dy - .046), (dz + .1, dy + .02)], 'x', gx + hw, wd / 2, .004, 35), trim(c.get('metal', '2e2d31'), .75, .1) if c.get('metal') != 'paint' else dc2) if not c.get('one') else 0); [s.bag.add('shell.paint', *m, col=(1, 0, 0, 1)) if c.get('metal') == 'paint' else 0]
         elif ds == '90': e([(.17, .06), (.05, .085), (-.06, .075), (-.13, .03), (-.15, -.04), (-.12, -.13), (-.05, -.2), (.1, -.2)], -wd / 2, wd / 2, dc, .02)
         else: e([(.17, .055), (-.05, .065), (-.13, .045), (-.145, .02), (-.125, -.03), (-.10, -.09), (-.13, -.12), (-.12, -.17), (.05, -.19)], -wd / 2, wd / 2, dc)
         # cluster in front of the driver
-        gx = -.36; tilt = rot(-20, 'x'); gc = A([gx, dy + .065, dz - .10])
-        if ds == '70' and c.get('one'): add(lathe(gc + A([0, 0, .0]), [(.0, .0), (.075, 0), (.082, -.012), (.09, 0), (.088, .06)], 'z', 28, tilt), CHR); s.gauge(0, gc + tilt @ A([0, 0, -.003]), .066, tilt, 'speed')
+        tilt = rot(-20, 'x'); gc = A([gx, dy + .065, dz - .10])
+        if ds == '70' and c.get('one'): add(lathe(gc + A([0, 0, .0]), [(.0, .0), (.075, 0), (.082, -.012), (.09, 0), (.088, .06)], 'z', 28, tilt), CHR); s.gauge(0, gc + tilt @ A([0, 0, -.003]), .066, tilt, 'speed'); q = A([gx + .155, dy + .055, dz - .125]); add(rbox(q + A([0, -.012, .008]), (.115, .125, .012), .005, tilt), trim('0c0c0e', .4)); PN.drum(s.bag, add, q + tilt @ A([0, .030, -.001]), tilt); PN.lamp(add, 'left', q + tilt @ A([-.034, .030, -.001]), .009, tilt); PN.lamp(add, 'right', q + tilt @ A([.034, .030, -.001]), .009, tilt); PN.grid9(add, q + tilt @ A([0, -.004, -.001]), tilt, .031, .0255)
         else:
-            hood = [(gx - .19, dy - .03), (gx - .19, dy + .10), (gx - .165, dy + .135), (gx + .165, dy + .135), (gx + .19, dy + .10), (gx + .19, dy - .03)]; add(extr(hood, 'z', dz - .06, dz + .05, .012), dc); add(sweep([(a, b, dz - .062) for a, b in hood], (0, 0, -1), [(-.012, -.03), (-.012, .03), (-.004, .04), (.006, .04), (.012, .03), (.012, -.03)], False), dc); add(rbox((gx, dy + .045, dz - .066), (.35, .15, .012), .003), trim('0c0c0e', .4))
-            R = rot(-4, 'x'); s.gauge(0, (gx - .085, dy + .05, dz - .076), .062, R, 'speed'); s.gauge(1, (gx + .085, dy + .05, dz - .076), .062, R, 'rpm')
-            for i, q in enumerate(('ff3020', 'ffb020', '30ff50', '3080ff')): add(rbox((gx - .03 + i * .02, dy - .012, dz - .074), (.010, .006, .002), .0005), trim(q, .3, 0, 0, 5 + i))
-            s.gauge(2, (gx - .005, dy + .088, dz - .076), .024, R, 'temp'); s.gauge(3, (gx - .005, dy + .03, dz - .076), .024, R, 'fuel')
+            hood = [(gx - hw, dy - .035), (gx - hw, dy + .095), (gx - hw + .03, dy + .13), (gx + hw - .03, dy + .13), (gx + hw, dy + .095), (gx + hw, dy - .035)]; add(extr(hood, 'z', dz - .06, dz + .05, .012), dc); add(sweep([(a, b, dz - .062) for a, b in hood], (0, 0, -1), [(-.012, -.03), (-.012, .03), (-.004, .04), (.006, .04), (.012, .03), (.012, -.03)], False), dc); add(rbox((gx, dy + .042, dz - .066), (hw * 2 - .03, .15, .012), .003), trim('0c0c0e', .4))
+            R = rot(-4, 'x'); s.gauge(0, (gx - .110, dy + .048, dz - .076), .061, R, 'speed'); s.gauge(1, (gx + .110, dy + .048, dz - .076), .061, R, 'rpm'); cc = A([gx, dy + .088, dz - .0745]); PN.drum(s.bag, add, cc, R); PN.lamp(add, 'left', cc + A([-.034, 0, 0]), .009, R); PN.lamp(add, 'right', cc + A([.034, 0, 0]), .009, R); PN.grid9(add, (gx, dy + .054, dz - .0745), R, .030, .0255)
+            s.gauge(2, (gx - .196, dy - .001, dz - .076), .020, R, 'temp'); s.gauge(3, (gx + .196, dy - .001, dz - .076), .020, R, 'fuel'); [add(text(t, .009, (gx + x, dy + .029, dz - .0745), R @ PN.BACK, .001), PN.LIT) for t, x in (('TEMP', -.196), ('GAS', .196))]
         # centre: vents, radio, heater, glovebox
         zc = dz - (.135 if ds != '70' else .085); cy = dy - .03; ra = rot(-8, 'x')
-        for x in (-.07, .07, -.66 * wd / 1.45, .62 * wd / 1.45) if ds != '70' else ():
+        for x in (.0, .125, -.66 * wd / 1.45, .62 * wd / 1.45) if ds != '70' else ():
             yy = dy + .012 if ds == '80' else dy - .02; add(rbox((x, yy, zc - .004), (.12, .05, .02), .006, ra), BLK); [add(rbox((x, yy - .014 + j * .009, zc - .015), (.11, .003, .012), .001, ra), GREY) for j in range(4)]
+        PN.key(s.bag, add, (-.106 if ds != '70' else -.135, dy + (.030 if ds != '70' else -.05), zc - (.006 if ds != '70' else .002)), rot(-4, 'x'))
         ry = dy - (.075 if ds != '70' else .06); add(rbox((0, ry, zc + (.012 if ds == '80' else -.004)), (.19, .055, .03), .005), BLK); add(rbox((0, ry + .008, zc - (.004 if ds == '80' else .02)), (.10, .018, .004), .001), trim('203a30', .7, 0, 0, 4)); [add(cyl((x, ry, zc - (.008 if ds == '80' else .024)), .012, .02, 'z', 14, .003), CHR) for x in (-.078, .078)]; [add(rbox((-.04 + j * .02, ry - .015, zc - (.004 if ds == '80' else .02)), (.015, .008, .005), .0015), GREY) for j in range(5)]
         if ds != '70': add(rbox((0, ry - .07, zc + .012), (.19, .055, .03), .005), dc2); [add(cyl((x, ry - .07, zc - .008), .014, .016, 'z', 14, .003), BLK) for x in (-.055, 0, .055)]
         add(rbox((.38, dy - .085, zc + (.015 if ds == '80' else 0)), (.34, .10, .02), .008), dc2); add(rbox((.38, dy - .055, zc + (.003 if ds == '80' else -.012)), (.05, .012, .008), .002), CHR if ds == '70' else BLK)
@@ -124,24 +134,24 @@ class Auto(Body):
         # steering wheel (own object, local axis z towards the front)
         sw = A([gx, dy + (.02 if not van else .05), dz - (.29 if not van else .22)]); s.bag.pivot['steer'] = tuple(sw); r = c.get('swr', .185); sc = BLK if ds != '70' else trim(c.get('wheelcol', '1b1b1e'), .55); W = lambda m, k: s.bag.add('steer.trim', *move(m, sw), **k); W(lathe((0, 0, 0), [(r + .013 * math.cos(t), .013 * math.sin(t)) for t in np.linspace(math.pi, -math.pi, 9)], 'z', 36, None, 180), sc); sk = c.get('spokes', 2)
         for a in {2: (8, 172), 3: (0, 180, 270), 4: (15, 165, 235, 305)}[sk]: d = rot(a, 'z'); W(move(rbox((r * .52, 0, .012), (r * .98, .035, .012), .005, rot(4, 'y')), (0, 0, 0), d), ALU if c.get('swalu') else sc)
-        W(rbox((0, 0, .008), (.13 if sk != 3 else .09, .075 if sk != 3 else .09, .035), .015, None, 2), sc if sk != 3 else BLK); W(lathe((0, 0, -.011), [(0, 0), (.02, 0), (.022, .006)], 'z', 16), CHR); R = rot(48 if van else 22, 'x'); add(cyl(sw + R @ A([0, 0, .10]), .025, .19, 'z', 14, 0, R), BLK); add(cyl(sw + R @ A([0, 0, .06]), .034, .06, 'z', 14, .005, R), BLK); [add(tube([sw + R @ A([q * .03, 0, .06]), sw + R @ A([q * .12, .012, .05]), sw + R @ A([q * .16, .015, .04])], .006, 6), BLK) for q in (-1, 1)]
+        W(rbox((0, 0, .008), (.13 if sk != 3 else .09, .075 if sk != 3 else .09, .035), .015, None, 2), sc if sk != 3 else BLK); W(lathe((0, 0, -.011), [(.017, .004), (.018, -.0005), (.021, -.0005), (.022, .006)], 'z', 20), CHR); W(extr([(.0125 * math.sin(t) ** 3, .0125 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 16 + .001) for t in np.linspace(3.1, -3.1, 19)], 'z', -.0125, -.006), CHR); R = rot(48 if van else 22, 'x'); add(cyl(sw + R @ A([0, 0, .10]), .025, .19, 'z', 14, 0, R), BLK); add(cyl(sw + R @ A([0, 0, .06]), .034, .06, 'z', 14, .005, R), BLK); [add(tube([sw + R @ A([q * .03, 0, .06]), sw + R @ A([q * .12, .012, .05]), sw + R @ A([q * .16, .015, .04])], .006, 6), BLK) for q in (-1, 1)]
         # lever, handbrake, pedals
-        lz = dz - (.42 if not van else .30); ly = fy + .10; s.bag.pivot['lever'] = (0, ly, lz); add(lathe((0, ly - .01, lz), [(.07, 0), (.045, .03), (.02, .07), (0, .07)], 'y', 16), RUB); s.bag.add('lever.trim', *tube([(0, ly, lz), (0, ly + .12, lz - .01), (0, ly + .23, lz - .05)], .007, 8), **CHR); s.bag.add('lever.trim', *ball((0, ly + .25, lz - .055), .05, 16), **trim(c.get('knob', '1b1b1e'), .7)); add(rbox((0, fy + .12, lz - .42), (.035, .04, .26), .012, rot(-14, 'x')), BLK) if not van else 0
+        lz = dz - (.42 if not van else .30); ly = fy + .10; s.bag.pivot['lever'] = (0, ly, lz); add(lathe((0, ly - .01, lz), [(.07, 0), (.045, .03), (.02, .07), (0, .07)], 'y', 16), RUB); s.bag.add('lever.trim', *tube([(0, ly, lz), (0, ly + .12, lz - .01), (0, ly + .23, lz - .05)], .007, 8), **CHR); PN.knob(s.bag, A([0, ly + .25, lz - .055]), c.get('knob', '1b1b1e'), c.get('six')); PN.handbrake(s.bag, add, (0, fy + .135, lz - .42) if not van else (-.085, fy + .11, lz - .16))
         for i, x in enumerate((-.50, -.38, -.25)): add(rbox((x, fy + .13, z0 - (.08 if not van else .02)), (.06, .07 if i < 2 else .13, .012), .003, rot(-35, 'x')), RUB); add(tube([(x, fy + .13, z0 - .07), (x, fy + .28, z0 - .03)], .006, 6), STEEL)
         # seats
-        [s.seat(x, sy, sz, st, col) for x in (-.36, .36)]
+        s.sp_ = 'seats.trim'; [s.seat(x, sy, sz, st, col) for x in (-.36, .36)]; s.sp_ = 'bench.trim'
         for zz in sp.get('bench', []): s.seat(0, sy + .02, zz, sp.get('benchst') or (st if st != 'sport' else 'low'), col, .47, w * 1.62)
         # belts, door furniture
         for q in (-1, 1): add(sweep([(q * (s.Wi - .10), H - .30, sz - .30), (q * (s.Wi - .13), sy + .35, sz - .36), (q * (s.Wi - .12), sy - .05, sz - .28)], (-q, 0, 0), [(-.022, 0), (-.022, .003), (.022, .003), (.022, 0)]), trim('19191b', .2)) if H > 1.25 else 0
         zd = sz + .32; X = s.sh.at('side', zd, .62 if not van else .9)[0][0] - .03; yb = sp['belt']; D = lambda m, k: s.put('door.trim', m, k, True, 'side'); D(rbox((X - .035, yb - .24, zd - .02), (.06, .045, .36), .015), dc); D(rbox((X - .012, yb - .11, zd + .16), (.02, .03, .10), .006), CHR if ds == '70' else BLK); D(cyl((X - .02, yb - .30, zd + .22), .018, .03, 'x', 12, .003), BLK); D(rbox((X - .045, yb - .33, zd + .24), (.012, .09, .016), .005, rot(40, 'x')), CHR if ds == '70' else BLK); D(rbox((X - .03, yb - .52, zd - .05), (.05, .14, .5), .015), dc2)
         # inside mirror and visors
-        P, N = s.sh.at('front', 0, sp.get('wstop', H - .10) - .045); m = P - N * .06 + A([0, -.012, -.03]); s.bag.pivot['mirIn'] = tuple(m); g = rpoly([(-.105, -.027), (.105, -.027), (.105, .027), (-.105, .027)], .012, 1); add(rbox(m + A([0, 0, .013]), (.23, .07, .022), .010, None, 2), BLK); add(tube([m + A([0, .0, .02]), m + A([0, .03, .035]), P - N * .02], .007, 6), BLK); s.glassquad('mirIn', m, g, .105, .027)
-        for q in (-1, 1): P, N = s.sh.at('front', q * .33, sp.get('wstop', H - .10) - .01); add(rbox(P - N * .05 + A([0, .0, -.06]), (.34, .012, .10), .005, rot(4, 'x')), PEB('b9ad99', .1)) if not sp.get('open') else 0
+        P, N = s.sh.at('front', 0, sp.get('wstop', H - .10) - .045); m = P - N * .06 + A([0, -.012, -.03]); s.bag.pivot['mirIn'] = tuple(m); m = m + A([-.02, -.012, 0]); s.bag.pivot['mirIn'] = tuple(m); g = rpoly([(-.145, -.036), (.145, -.036), (.145, .036), (-.145, .036)], .014, 1); add(rbox(m + A([0, 0, .013]), (.312, .092, .022), .012, None, 2), BLK); add(tube([m + A([0, .0, .02]), m + A([0, .03, .035]), P - N * .02], .007, 6), BLK); s.glassquad('mirIn', m, g, .145, .036)
+        for q in (-1, 1): P, N = s.sh.at('front', q * .33, sp.get('wstop', H - .10) - .01); add(rbox(P - N * .03 + A([0, .030, -.055]), (.34, .010, .075), .004, rot(12, 'x')), PEB('b9ad99', .1)) if not sp.get('open') else 0
     def under(s):
         f = 'shell.trim'; add = lambda m, k=UNDER: s.bag.add(f, *m, **k); z0, z1 = s.sp['cabz']; W = s.Wi; rear = s.sp.get('rear'); L = s.Lh; zr = z0; z0 = min(z0, L - .55) if s.sp.get('van') else z0
         u = s.sp.get('uy', 0); z1 = max(z1, -L + .5) if s.sp.get('van') else z1; s.wells(); add(rbox((0, .235 + u, (z0 + z1) / 2), (W * 2 - .16, .05, z0 - z1), .01))
         for x in (-.36, .36): add(rbox((x, .20 + u, (z0 + z1) / 2), (.07, .05, z0 - z1 - .1), .01))
-        a, b = z0, L - .07
+        a, b = z0, min(L - .07, float(s.sh.nose(.33)) - s.sh.bowF * .3 - .05)
         if not rear:
             for x in (-.42, .42): add(rbox((x, .34 + u, (a + b) / 2), (.065, .09, b - a), .012)); add(cyl((x * 1.12, .60, s.xz[0]), .085, .26, 'y', 18, .01)); add(cyl((x * 1.12, .735, s.xz[0]), .05, .02, 'y', 14, .004), BLK)
             add(rbox((0, .36 + u, b - .09), (1.0, .07, .06), .012)); add(rbox((0, min(.715 + u, float(s.sh.deck(L - .22)) - .075), L - .22), (1.0, .035, .05), .008))
@@ -154,19 +164,45 @@ class Auto(Body):
         r = s.wr; T = part + '.trim'; add = lambda m, k: s.bag.add(T, *m, **k); L = s.lod; sd = 40 if not L else 16; h = w / 2; ty = trim('1a1a1c', .22, 0, .25)
         if L: add(lathe((0, 0, 0), [(r * rr, -h * .9), (r * .95, -h), (r, -h * .6), (r, h * .6), (r * .95, h), (r * rr, h * .9)], 'x', sd), ty); add(lathe((0, 0, 0), [(0, h * .55), (r * rr, h * .75)], 'x', sd), trim(col, .6, .6)); add(lathe((0, 0, 0), [(r * rr, -h * .8), (0, -h * .6)], 'x', sd), DARK); return
         g = .006; add(lathe((0, 0, 0), [(r * rr, -h * .80), (r * rr + .012, -h * .94), (r * .82, -h), (r * .93, -h * .95), (r * .975, -h * .82), (r * .995, -h * .66), (r, -h * .5), (r, -h * .45), (r - g, -h * .43), (r - g, -h * .37), (r, -h * .35), (r + .001, -h * .06), (r - g, -h * .04), (r - g, h * .04), (r + .001, h * .06), (r, h * .35), (r - g, h * .37), (r - g, h * .43), (r, h * .45), (r, h * .5), (r * .995, h * .66), (r * .975, h * .82), (r * .93, h * .95), (r * .82, h), (r * rr + .012, h * .94), (r * rr, h * .80)], 'x', 32, None, 32), ty)
+        for i in range(26):
+            for q in (-1, 1): add(move(extr([(q * h * .47, -.0075), (q * h * .70, -.010), (q * h * .70, .003), (q * h * .47, .0070)][::q], 'y', r - .012, r + .0002), (0, 0, 0), rot((i + q * .25) * 360 / 26, 'x')), ty)
         R = r * rr; rim = trim(col, .72, .85) if style not in ('steel', 'fusca') else trim(col, .6, .35); add(lathe((0, 0, 0), [(R - .012, -h * .80), (R + .004, -h * .86), (R + .006, -h * .78), (R - .02, -h * .6), (R - .035, 0), (R - .02, h * .55), (R + .004, h * .78), (R + .008, h * .86), (R - .004, h * .90), (R - .012, h * .80), (R - .028, h * .55), (R - .045, h * .2)], 'x', 32, None, 50), rim); add(lathe((0, 0, 0), [(R - .04, -h * .1), (0, -h * .1)], 'x', 24), DARK); f = h * .62; hub = .045
+        if style == 'none': return
         if style in ('steel', 'fusca'):
             add(lathe((0, 0, 0), [(0, f * .9), (hub * 1.7, f * .95), (R * .62, f * 1.12), (R * .80, f * .75), (R - .03, f * .55), (R - .03, f * .4)], 'x', 32, None, 60), rim)
             for i in range(n or 12): a = i * 360 / (n or 12); add(move(rbox((f * .80, R * .80, 0), (.006, R * .13, R * .16), .002), (0, 0, 0), rot(a, 'x')), DARK)
             if style == 'fusca': add(lathe((0, 0, 0), [(R * .60, f * 1.05), (R * .56, f * 1.30), (R * .35, f * 1.62), (R * .15, f * 1.75), (0, f * 1.78)], 'x', 32, None, 60), cap)
             else: add(lathe((0, 0, 0), [(R * .30, f * .9), (R * .27, f * 1.35), (R * .18, f * 1.5), (0, f * 1.52)], 'x', 24, None, 60), cap if cap else BLK)
         else:
-            sp = {'five': 5, 'multi': 10, 'mesh': 14, 'three': 3, 'eight': 8, 'orig': 4}.get(style, 5); add(lathe((0, 0, 0), [(R * .25, f * .4), (R * .25, f * 1.02), (R * .20, f * 1.12), (0, f * 1.12)], 'x', 24, None, 40), rim); add(lathe((0, 0, 0), [(R * .13, f * 1.1), (R * .12, f * 1.22), (0, f * 1.24)], 'x', 20), cap or BLK); wd = {5: .30, 10: .11, 14: .07, 3: .5, 8: .16, 4: .42}[sp] * R
+            if style in WHEELS: WHEELS[style](s, add, R, f, h, rim, cap)
+            sp = 0 if style in WHEELS else {'five': 5, 'multi': 10, 'mesh': 14, 'three': 3, 'eight': 8, 'orig': 4}.get(style, 5)
+            if sp: add(lathe((0, 0, 0), [(R * .25, f * .4), (R * .25, f * 1.02), (R * .20, f * 1.12), (0, f * 1.12)], 'x', 24, None, 40), rim); add(lathe((0, 0, 0), [(R * .13, f * 1.1), (R * .12, f * 1.22), (0, f * 1.24)], 'x', 20), cap or BLK); wd = {5: .30, 10: .11, 14: .07, 3: .5, 8: .16, 4: .42}.get(sp, .1) * R
             for i in range(sp):
                 a = i * 360 / sp
                 for tw in ((-14, 14) if sp == 14 else (0,)): add(move(extr([(R * .16, -wd * .5), (R * .97, -wd * (.42 if sp != 5 else .62)), (R * .97, wd * (.42 if sp != 5 else .62)), (R * .16, wd * .5)], 'x', f * .55, f * (1.0 if sp != 14 else .95), .006), (0, 0, 0), rot(a + tw, 'x')), rim)
-        for i in range(5 if style in ('five', 'multi') else 4): a = 2 * math.pi * i / (5 if style in ('five', 'multi') else 4) + .3; add(cyl((f * 1.08, math.cos(a) * R * .36, math.sin(a) * R * .36), .0095, .02, 'x', 6), CHR)
+        for i in range(0 if style in WHEELS else 5 if style in ('five', 'multi') else 4): a = 2 * math.pi * i / (5 if style in ('five', 'multi') else 4) + .3; add(cyl((f * 1.08, math.cos(a) * R * .36, math.sin(a) * R * .36), .0095, .02, 'x', 6), CHR)
         add(cyl((h * .72, R - .03, 0), .003, .03, 'x', 6), BLK)
+# ---- wheels of the sports cars: spoke = (angle, half width inside, half width outside, sideways shift outside)
+def spokes(add, R, f, rim, L, r0=.16, r1=.98, d0=.55, d1=1.04, bev=.005):
+    for a, w0, w1, sh in L: add(move(extr([(R * r0, -R * w0), (R * r1, R * (sh - w1)), (R * r1, R * (sh + w1)), (R * r0, R * w0)], 'x', f * d0, f * d1, bev), (0, 0, 0), rot(a, 'x')), rim)
+def hub(add, R, f, rim, cap, r=.24, n=5, rb=.17, face=1.08):
+    add(lathe((0, 0, 0), [(R * r, f * .4), (R * r, f * (face - .06)), (R * (r - .03), f * face), (0, f * face)], 'x', 28, None, 40), rim); add(lathe((0, 0, 0), [(R * .10, f * (face - .02)), (R * .09, f * (face + .10)), (0, f * (face + .12))], 'x', 20), cap or BLK)
+    for i in range(n): a = 2 * math.pi * i / n + .3; add(cyl((f * face, math.cos(a) * R * rb, math.sin(a) * R * rb), .0075, .016, 'x', 6), CHR)
+def w_dbl(s, add, R, f, h, rim, cap): spokes(add, R, f, rim, [(i * 72 + q * 10, .060, .062, q * -.015) for i in range(5) for q in (-1, 1)]); hub(add, R, f, rim, cap)
+def w_seven(s, add, R, f, h, rim, cap): spokes(add, R, f, rim, [(i * 360 / 7 + q * 7, .038, .040, 0) for i in range(7) for q in (-1, 1)], .16, .985, .62, .96, .004); hub(add, R, f, rim, cap, .22)
+def w_six(s, add, R, f, h, rim, cap): spokes(add, R, f, rim, [(i * 60, .13, .095, 0) for i in range(6)], .16, .97, .30, .98, .007); hub(add, R, f, rim, cap, .23, 5); add(lathe((0, 0, 0), [(R * .86, f * .7), (R * .90, f * 1.02), (R * .97, f * 1.10), (R * .99, f * .8)], 'x', 40), rim)
+def w_gt3(s, add, R, f, h, rim, cap): spokes(add, R, f, rim, [(i * 72 + q * 7, .045, .040, q * .085) for i in range(5) for q in (-1, 1)], .14, .985, .55, 1.0, .005); hub(add, R, f, rim, trim('d02020', .6, .3), .21, 0, .1, 1.02); add(lathe((0, 0, 0), [(R * .13, f * .95), (R * .13, f * 1.14), (R * .09, f * 1.18), (0, f * 1.18)], 'x', 6), trim('d02020', .6, .4))
+def w_magnum(s, add, R, f, h, rim, cap):
+    add(lathe((0, 0, 0), [(R * .20, f * .55), (R * .90, f * .55)], 'x', 30), BLK); spokes(add, R, f, CHR, [(i * 72, .20, .125, 0) for i in range(5)], .10, .90, .5, 1.05, .012); add(lathe((0, 0, 0), [(R * .84, f * .5), (R * .86, f * 1.0), (R * .97, f * 1.15), (R, f * .9)], 'x', 40), CHR); hub(add, R, f, CHR, CHR, .27, 5, .18, 1.12); add(lathe((0, 0, 0), [(R * .15, f * 1.1), (R * .15, f * 1.45), (R * .10, f * 1.55), (0, f * 1.55)], 'x', 24), CHR)
+def w_wire(s, add, R, f, h, rim, cap):
+    for i in range(24):
+        for q, z0, z1 in ((-1, 1.35, .75), (1, 1.05, 1.0), (1, .35, .55)): a = math.radians(i * 15 + (7 if z0 < 1 else 0)); b = a + q * .42; add(tube([(f * z0, R * .15 * math.cos(b), R * .15 * math.sin(b)), (f * z1, R * .95 * math.cos(a), R * .95 * math.sin(a))], .0021, 4, k=1, caps=False), CHR)
+    add(lathe((0, 0, 0), [(R * .17, -f * .1), (R * .17, f * 1.4), (R * .13, f * 1.5), (0, f * 1.52)], 'x', 24), CHR); [add(move(rbox((f * 1.52, R * .15, 0), (.016, R * .22, .030), .005), (0, 0, 0), rot(q, 'x')), CHR) for q in (30, 150, 270)]
+def w_fuchs(s, add, R, f, h, rim, cap):
+    add(lathe((0, 0, 0), [(R * .12, f * .60), (R * .95, f * .50)], 'x', 30), BLK)
+    for i in range(5): add(move(extr(rpoly([(R * .16, -R * .10), (R * .42, -R * .20), (R * .72, -R * .16), (R * .97, -R * .30), (R * .97, R * .30), (R * .72, R * .16), (R * .42, R * .20), (R * .16, R * .10)], .008, .03), 'x', f * .55, f * .98, .007), (0, 0, 0), rot(i * 72, 'x')), rim); add(move(rbox((f * .985, R * .52, 0), (.003, R * .30, R * .12), .001), (0, 0, 0), rot(i * 72, 'x')), BLK)
+    hub(add, R, f, BLK, CHR, .20, 5, .15, .98)
+WHEELS = dict(dbl=w_dbl, seven=w_seven, six=w_six, gt3=w_gt3, magnum=w_magnum, wire=w_wire, fuchs=w_fuchs)
 def wall(xs, zs, y0, y1): n = len(xs); P = np.concatenate([np.stack([xs, np.full(n, y0), zs], 1), np.stack([xs, np.full(n, y1), zs], 1)]); return P, np.tile([0, 0, 1.], (2 * n, 1)), grid(2, n)
 def trimset(sp): return {}
 # ---------- standard openings from the cabin shape

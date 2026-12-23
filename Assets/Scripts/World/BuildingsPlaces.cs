@@ -19,7 +19,7 @@ public static partial class Buildings
 
     public static void All(Transform st, Transform dyn)
     {
-        Home(st, dyn); Bakery(st, dyn); Boteco(st, dyn); Gas(st, dyn); Junkyard(st, dyn); Akemi(st, dyn); Borracharia(st, dyn); CarWash(st, dyn); Feira(st, dyn); Church(st); Campinho(st, dyn);
+        Home(st, dyn); Garage(st, dyn); Toys.Plan(dyn); Bakery(st, dyn); Boteco(st, dyn); Gas(st, dyn); Junkyard(st, dyn); Akemi(st, dyn); Borracharia(st, dyn); CarWash(st, dyn); Feira(st, dyn); Church(st); Campinho(st, dyn);
         // main street, north side
         House(st, -122, 8, 0, 10, 10, 1, "f2a65a", "8c3b2a", 0); House(st, -48, 8, 0, 9.4f, 9, 1, "9fd0c0", "2f6f66", 0, true); House(st, 55, 8, 0, 10.4f, 10, 1, "e89aa8", "8c2f4f", 1, true); House(st, 124, 8, 0, 11, 10, 2, "f4efe2", "2f8f83", 1);
         Barber(Shop(st, -75, 8, 0, 7, 9, 5, "e9eef2", "b32d2d", "Barbearia do Nelson", "corte • barba • fofoca", "1f3f77", "ffffff"));

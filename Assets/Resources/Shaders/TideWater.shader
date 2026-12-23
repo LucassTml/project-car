@@ -17,6 +17,8 @@ Shader "BR/Water" {
   float2 u=IN.wuv; float fl=n31(float3(u.x*5,u.y*1.1-t*2.4,1))*.6+n31(float3(u.x*13,u.y*3-t*4.5,3))*.4; g=lerp(g,float2(fl-.5,0)*.5,flow);
   o.Normal=normalize(float3(-g.x,g.y,1)); float fres=pow(1-saturate(dot(normalize(IN.viewDir),float3(0,0,1))),4);
   float3 c=lerp(_Shallow.rgb,_Deep.rgb,saturate(d/4.5)); float sw=sin(t*.75+p.x*.06+n31(float3(p*.12,0))*5)*.16+.2; float line1=smoothstep(.12,0,abs(d-sw)-.03)+smoothstep(.10,0,abs(d-sw*2.6-.35)-.02)*.7; float fn=n31(float3(p*2.2,t*.35))*.6+n31(float3(p*6.5,t*.6))*.4; float foam=saturate(line1*smoothstep(.3,.62,fn)*1.4*(1-flow)+IN.color.b*smoothstep(.36,.66,fl)+(1-flow)*IN.color.b*smoothstep(.45,.7,fn));
+  // light nets on the shallow bottom, a turquoise band before the deep, small sparkles close by
+  float n1=n31(float3(q*.9,t*.45)),n2=n31(float3(q*1.7+13,t*.6)); float net=pow(saturate(1-abs(n1+n2-1)*2.6),5)*exp(-d*.55)*saturate(d*3); float sea=1-flow; c=lerp(c,float3(.10,.50,.50),exp(-(d-1.9)*(d-1.9)*.7)*.45*sea*_Wave); c+=net*.30*sea; float sp=smoothstep(.90,.99,n31(float3(p*7.5,t*1.9)))*calm*calm*sea; c+=sp*.55;
   o.Albedo=lerp(c,float3(.93,.97,.97),foam); o.Smoothness=lerp(.93,.3,foam); o.Metallic=0; o.Alpha=saturate(lerp(.42+saturate(d*.5)*.5+fres*.4,1,foam))*lerp(saturate(d*9+.05),1,flow);
  }
  ENDCG }

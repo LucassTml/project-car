@@ -36,7 +36,8 @@ public class PartItem : Carryable
         slot = s; held = false; if (rb) { DestroyImmediate(rb); rb = null; } transform.SetParent(s.anchor, false); transform.localPosition = Vector3.zero; transform.localRotation = Quaternion.identity; transform.localScale = Vector3.one;
         BuildVisual(s); var b = Kit.LocalBounds(gameObject); var c = GetComponent<BoxCollider>(); c.center = b.center; c.size = Vector3.Max(b.size, Vector3.one * .05f); c.isTrigger = true; c.enabled = true; gameObject.layer = 9; vis.SetActive(true);
     }
-    public void Detach() { slot = null; transform.SetParent(null, true); BuildVisual(null); gameObject.layer = 0; MakePhysical(def.mass); }
+    /// The player has had it in the hand and seen its condition.
+    public bool seen; public void Detach() { slot = null; seen = true; transform.SetParent(null, true); BuildVisual(null); gameObject.layer = 0; MakePhysical(def.mass); }
     public void Refresh() { BuildVisual(slot); } public Transform Vis { get { return vis.transform; } }
     public static string Word(float c) { return c > .9f ? "como nova" : c > .7f ? "boa" : c > .5f ? "usada" : c > .3f ? "gasta" : c > .08f ? "muito gasta" : "destruída"; }
     public override string Title { get { return def.name + "  <color=#e5daed>(" + Word(cond) + ")</color>"; } }
