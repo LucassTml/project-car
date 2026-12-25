@@ -70,7 +70,7 @@ public class Folk : MonoBehaviour
     /// The nearest free standing place, and the real floor under it.
     static Vector3 Free(Vector3 p, bool seat)
     {
-        const int mask = 1; RaycastHit h; for (int k = 0; k < 50; k++) { int i = k % 25; float a = i * 45 * Mathf.Deg2Rad, r = i == 0 ? 0 : i < 9 ? .4f : i < 17 ? .8f : 1.25f; var q = p + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); if (seat) return q; if (Physics.Raycast(q + Vector3.up * 1.2f, Vector3.down, out h, 1.9f, mask, QueryTriggerInteraction.Ignore)) { if (h.point.y > p.y + (k < 25 ? .16f : .62f)) continue; q.y = h.point.y; } if (Physics.OverlapCapsuleNonAlloc(q + Vector3.up * .5f, q + Vector3.up * 1.4f, .2f, hit, mask, QueryTriggerInteraction.Ignore) == 0) return q; } return p;
+        const int mask = 1; RaycastHit h; for (int k = 0; k < 50; k++) { int i = k % 25; float a = i * 45 * Mathf.Deg2Rad, r = i == 0 ? 0 : i < 9 ? .4f : i < 17 ? .8f : 1.25f; var q = p + new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r); if (seat) return q; if (Physics.Raycast(q + Vector3.up * 1.2f, Vector3.down, out h, 1.9f, mask, QueryTriggerInteraction.Ignore)) { if (h.point.y > p.y + (k < 25 ? .16f : .62f)) continue; q.y = Mathf.Max(h.point.y, p.y - .06f); /* a shop that is switched off far away has no floor yet: never sink below the place itself */ } if (Physics.OverlapCapsuleNonAlloc(q + Vector3.up * .5f, q + Vector3.up * 1.4f, .2f, hit, mask, QueryTriggerInteraction.Ignore) == 0) return q; } return p;
     }
     static void Put(Who w, Shift s)
     {

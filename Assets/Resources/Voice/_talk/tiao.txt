@@ -2,7 +2,7 @@
 %hi happy*: Olha só, a neta do homem. Entra, entra.
 %bye n*: Vai com Deus. E leva um parafuso, que sempre falta um.
 %idle think: Esse para-lama aí é de 1968. Já esteve em casamento, enterro e carnaval.
-%idle n: Não é bagunça. É um arquivo.
+%idle n: Você não acha nada aí porque não é você que procura. Pergunta. Vai, pergunta.
 %gift3 surprised*: Chá do Japão... Menina, faz trinta anos que ninguém me dá isso.
 %gift2 happy: Vou pôr no fogareiro agora mesmo. Senta aí nesse banco de Kombi.
 %gift1 n: Aqui nada se joga fora. Muito menos presente.
@@ -21,7 +21,7 @@ n: Tem uma porta amarela ali atrás, no meio da sucata. Acha ela primeiro. Quem 
 @tiao_q2!
 sad*: É essa. A porta esquerda. Fui eu que pintei esse número. De noite, com um pincel de parede.
 ? Por que só sobrou a porta? {+1}
-  think: Ele arrancou para sair mais depressa do carro. Naquele dia. O resto está bem guardado, mas não é comigo.
+  think: Ele arrancou a porta para sair depressa do carro. Naquele dia. O resto está guardado, mas não comigo. Pergunta para quem tem chave de garagem.
 ? O que aconteceu naquele dia? {+1}
   n: Eu prometi que não contava. Mas ele também me deu uma fita, para o dia em que você perguntasse do jeito certo.
 -
@@ -48,12 +48,12 @@ happy*: Hmm. Sente esse cheiro. Isso sim é moeda forte.
 = add:g_cafe=-1, give:rodbearing.ap, give:oilfilter.uni
 n: Aqui estão: bronzinas de biela e um filtro. Novos, na graxa ainda. A Duda leva para você.
 ? Muito obrigada, Seu Tião! {+2}
-  n: Agradece montando direito. Bronzina é que nem palavra: põe no lugar errado e não tem volta.
+  n: Agradece montando direito. Bronzina ao contrário tampa o furo do óleo. Aí você vai me ver aqui de novo, comprando virabrequim.
 ? Tem mais alguma coisa na lata? {+1}
   laugh*: Biscoito. De 2010. Esse eu não recomendo.
 
 @tiao_01
-n: Sabe o que mata um carro? Não é ferrugem. É dono que desiste.
+n: Ferrugem eu lixo. Agora, dono que para o carro "só até o mês que vem"... olha em volta. Isto aqui é tudo mês que vem.
 ? Eu não desisto {+2}
   happy*: Eu sei. Teimosia é de família. É o melhor óleo que existe.
 ? E o que salva? {+1}
@@ -78,7 +78,7 @@ n: Tem quem diga que isto aqui é um cemitério. Eu digo que é um banco de órg
 ? Gostei {+1}
   happy: Metade dos carros dessa cidade anda com um pedacinho daqui. É bonito, se você pensar.
 ? E de onde vem a peça que ninguém quer? {+1}
-  laugh: Essa vira cinzeiro. Todo mundo tem o seu lugar.
+  laugh: Essa biela vira cinzeiro. Aquela ali já é porta-guardanapo. Vai escolhendo.
 
 @tiao_05 [h>=2]
 think: Eu nunca aprendi a ler direito. Seu avô lia os manuais em voz alta para mim. Todo dia, depois do almoço.

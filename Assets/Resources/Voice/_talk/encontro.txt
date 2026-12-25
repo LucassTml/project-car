@@ -50,14 +50,14 @@ happy: O meu Miata tem suspensão esportiva: cinco centímetros mais baixo, mola
 -
 
 @bel_2 [seen=bel_1]
-n: Quer o melhor negócio desta rua inteira? Não é turbo. É pneu macio.
+n: Quer andar mais rápido gastando pouco? Esquece turbo. Compra pneu macio e me agradece na curva.
 surprised: Dezesseis por cento a mais de aderência. Em qualquer piso! E custa um quarto de um turbo.
 ? Eu ia comprar o turbo primeiro...
-  laugh: Todo mundo ia. Aí a força chega no chão e o chão diz "não, obrigado".
+  laugh: O povo põe trezentos cavalos e o mesmo pneu de sempre. Aí acelera e fica no lugar, fazendo fumaça para o vizinho.
 ? Pneu ajuda a frear também? {+1}
   happy: Tudo passa pelo pneu: andar, virar, parar. O resto do carro é decoração.
 -
-think: E olha: roda solta samba. Se o volante tremer, não é estilo, é parafuso. Aperta no torque.
+think: E se o volante tremer, para e olha a roda. Quase sempre é parafuso frouxo. Quase sempre a pessoa jura que apertou.
 = diary:dica_curva, item:chaveiro
 
 @bel_3 [seen=bel_2, day>=4]
@@ -87,7 +87,7 @@ n: Boa noite. Fecha os olhos e escuta. ... Isso é um dó sustenido. É o meu es
 fun: O escape esportivo ronca bonito e solta uns 6% de potência. O motor respira: entra ar, sai ar. Se a saída está entupida, não adianta soprar na entrada.
 
 @theo_2 [seen=theo_1]
-think: Todo mundo aqui fala em turbo. Eu sou aspirado. Sem sopro. Só carinho.
+think: Aqui é turbo pra lá, turbo pra cá. O meu respira sozinho. Escuta: dá para ouvir ele pensando.
 n: Kit de admissão e acerto: em carro antigo é uma dupla de Weber, em carro com injeção é remapeamento. Doze por cento, na faixa toda. Sem esperar o turbo acordar.
 ? E tem algum risco? {+1}
   n: Quase nenhum. Não cozinha a junta. Só pede acerto: ponto certo, mistura certa, filtro limpo.
@@ -144,7 +144,7 @@ laugh: Ah, a mecânica! Prazer, Guga: professor de coisa errada. Se der para est
 ? Qual foi a mais barata?
   laugh: Esqueci o torque da biela. Ela saiu pela lateral do bloco para tomar ar. "Barata" é modo de dizer.
 -
-n: Moral da história: torquímetro. Aquele número do livro não é sugestão. É pedido de socorro do parafuso.
+n: Moral da história: comprei um torquímetro. Aquele número do livro existe porque alguém, antes de mim, espanou um parafuso e chorou.
 
 @guga_2 [seen=guga_1]
 think: Teve a do combustível também. Motor a etanol, alta compressão... e eu pus gasolina porque estava com pressa.
@@ -197,7 +197,7 @@ fun: Perguntam muito de câmbio curto e diferencial. Aqui na vila ninguém vende
 ? Rezar?
   laugh: Também. O padre benze câmbio às quintas.
 -
-n: E deixa o giro cair antes de reduzir. Embreagem não é freio.
+n: E espera o giro cair antes de reduzir. Já vi gente usar a embreagem para parar o carro. Uma vez. Depois foi de guincho.
 
 %hi fun: Oi, oi! Tira os sapatos, estou pesando tudo hoje.
 %hi love: Esse {carro} está de dieta! Eu notei na suspensão. [mod_leve]
@@ -216,7 +216,7 @@ fun: Dez mil giros, Hana. Dez mil. O coração desse bicho bate mais rápido que
 n: Em moto cabem escape, admissão, pneu macio, freio e alívio de peso. Turbo não. Eu perguntei. Duas vezes.
 
 @kiko_2 [seen=kiko_1]
-think: Todo mundo fala de força, ninguém fala de calor. Calor é o que sobra da força. E alguém tem que levar embora.
+think: Você faz força, sobra calor. Aí o calor quer ir para algum lugar. Se você não escolher o lugar, ele escolhe.
 ? O radiador? {+1}
   happy: O time todo! Bomba empurra, termostato abre lá pelos oitenta e poucos, radiador solta, ventoinha ajuda quando você para.
 ? A água?
@@ -232,7 +232,7 @@ n: Ferve andando? Olha água, bomba e termostato. Ferve só parado? Ventoinha. I
 %bye happy: Falou! Dois dedos na embreagem e um sorriso.
 
 @vick_1 [seen=dani_1]
-happy: Está gostando? Todo mundo aqui adora explicar. O difícil é fazer parar.
+happy: Está gostando? Se quiser que alguém explique alguma coisa, é só chegar perto de um capô. Agora, sair de perto... boa sorte.
 n: Dica de organizador: a Dani sabe de turbo, a Bel de curva, o Theo de escape e carburador, o Otávio de V8, a Nanda de peso e freio, o Kiko de óleo e temperatura.
 ? E o Guga?
   laugh: O Guga sabe de tudo que explode. Ouça ele antes de gastar dinheiro.

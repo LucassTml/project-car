@@ -8,8 +8,8 @@ public class Minis : MonoBehaviour
 {
     static Minis me; static Minis I { get { if (!me) me = new GameObject("Minis").AddComponent<Minis>(); return me; } }
     static readonly Dictionary<string, Car> loans = new Dictionary<string, Car>(); static readonly Dictionary<string, GameObject> things = new Dictionary<string, GameObject>();
-    static List<Vector3> route; static int ri; static float left, full; static string routeFlag, routeText; static bool routeCar; static float cake = -1; static Vector3 lastV; static float shake; public static float Cake { get { return cake; } }
-    public static void Reset() { foreach (var c in loans.Values) if (c) { if (c.motor) Destroy(c.motor.gameObject); Destroy(c.gameObject); } loans.Clear(); foreach (var t in things.Values) if (t) Destroy(t); things.Clear(); route = null; cake = -1; }
+    static List<Vector3> route; static int ri; static float left, full; static string routeFlag, routeText; static bool routeCar;
+    public static void Reset() { foreach (var c in loans.Values) if (c) { if (c.motor) Destroy(c.motor.gameObject); Destroy(c.gameObject); } loans.Clear(); foreach (var t in things.Values) if (t) Destroy(t); things.Clear(); route = null; }
 
     // ---- borrowed cars (not saved: the quest step puts them back when loading)
     public static CarDef Def(params string[] ids) { foreach (var i in ids) { var d = PartDB.Cars.Find(c => c.id == i) ?? (i == "van" ? PartDB.Cars.Find(c => c.kind == Kind.Van) : i == "moto" ? PartDB.Cars.Find(c => c.kind == Kind.Moto) : null); if (d != null) return d; } return PartDB.Cars[0]; }
@@ -19,7 +19,7 @@ public class Minis : MonoBehaviour
     }
     public static Car Get(string key) { Car c; return loans.TryGetValue(key, out c) ? c : null; }
     /// Gives the car back: it disappears when nobody is looking.
-    public static void Return(string key) { Car c; if (!loans.TryGetValue(key, out c)) return; loans.Remove(key); if (c) I.gone.Add(c); }
+    public static bool Keep; /* a failed try starts again: the borrowed car stays where it is */ public static void Return(string key) { Car c; if (Keep || !loans.TryGetValue(key, out c)) return; loans.Remove(key); if (c) I.gone.Add(c); }
     readonly List<Car> gone = new List<Car>();
     public static bool IsLoan(Car c) { return loans.ContainsValue(c); }
     public static bool Driving(string key) { var c = Get(key); return c && Game.I.player.car == c; }
@@ -38,19 +38,11 @@ public class Minis : MonoBehaviour
     public static Vector3? RouteAt() { return route != null && ri < route.Count ? route[ri] + Vector3.up * 1.5f : (Vector3?)null; }
     public static string RouteText() { return route == null ? null : routeText + "  " + (ri + 1) + "/" + route.Count + (started ? "   " + Mathf.CeilToInt(left) + " s" : ""); } static bool started { get { return ri > 0; } }
 
-    // ---- the cake on the passenger seat
-    public static void CakeOn() { cake = 100; lastV = Vector3.zero; shake = 0; } public static void CakeOff() { cake = -1; }
-
-    void FixedUpdate()
-    {
-        if (cake <= 0) return; var p = Game.I.player; var v = p.Driving ? p.car.rb.linearVelocity : p.cc.velocity; var a = (v - lastV) / Time.fixedDeltaTime; lastV = v; a.y *= .6f; shake = Mathf.Lerp(shake, a.magnitude, .12f); float lim = p.Driving ? 6.2f : 26; if (shake > lim) { cake = Mathf.Max(0, cake - (shake - lim) * Time.fixedDeltaTime * 3.2f); if (cake <= 0) { Game.I.Say("O bolo virou... pudim. Volte e pegue outro com a Yuki.", UI.Pink); Sfx.Play("lose"); Story.Set("cakefail"); } }
-    }
     void Update()
     {
         var g = Game.I; if (g.title || !g.player) return; for (int i = 0; i < gone.Count; i++) { var c = gone[i]; if (!c) { gone.RemoveAt(i--); continue; } if (c.driver || Vector3.Distance(c.transform.position, g.player.transform.position) < 45) continue; if (c.motor) Destroy(c.motor.gameObject); Destroy(c.gameObject); gone.RemoveAt(i--); }
         if (route != null && !g.paused) { if (started) { left -= Time.deltaTime; if (left <= 0) { g.Say("Tempo esgotado! Volte ao começo e tente de novo.", UI.Pink); Sfx.Play("lose"); ri = 0; left = full; Gate(); return; } } if (Quests.Near(route[ri], 4.2f) && (!routeCar || g.player.Driving)) { ri++; Sfx.Play("coin"); if (ri >= route.Count) { Story.Set(routeFlag, Mathf.Max(1, Mathf.Ceil(left))); route = null; if (gate) Destroy(gate); Sfx.Play("win"); } else Gate(); } }
     }
-    void OnGUI() { if (cake < 0 || Game.I.panel != null || Game.I.title) return; UI.Begin(); var r = new Rect(810, 36, 300, 58); Skin.Box(r, new Color(.10f, .065f, .14f, .85f), 18); GUI.Label(new Rect(r.x + 18, r.y + 4, 200, 28), "Bolo da Yuki", UI.Small); UI.Bar(new Rect(r.x + 18, r.y + 34, 264, 14), cake / 100, cake > 50 ? UI.Pink : Color.red); }
 
     // ---- a photograph on the screen, with a flash
     public static void Photo(string caption, Action done) { I.StartCoroutine(I.Snap(caption, done)); }

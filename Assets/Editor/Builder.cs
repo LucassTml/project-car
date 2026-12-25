@@ -9,7 +9,7 @@ public static class Builder
     const string Scene = "Assets/Main.unity";
     [MenuItem("Oficina/Set up project")] public static void Setup()
     {
-        PlayerSettings.colorSpace = ColorSpace.Linear; PlayerSettings.companyName = "Oficina Kawaii"; PlayerSettings.productName = "Oficina Kawaii"; PlayerSettings.bundleVersion = "5.0"; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080; PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.resizableWindow = true; PlayerSettings.runInBackground = true; PlayerSettings.gpuSkinning = true; PlayerSettings.enableFrameTimingStats = true;
+        PlayerSettings.colorSpace = ColorSpace.Linear; PlayerSettings.companyName = "Oficina Kawaii"; PlayerSettings.productName = "Oficina Kawaii"; PlayerSettings.bundleVersion = "6.0"; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080; PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.resizableWindow = true; PlayerSettings.runInBackground = true; PlayerSettings.gpuSkinning = true; PlayerSettings.enableFrameTimingStats = true;
         // DirectX 11 only: Unity 6000.3 crashes in D3D12ScratchAllocator::DestroyScratch when it presents a frame (built-in pipeline).
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64, false); PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64, new[] { UnityEngine.Rendering.GraphicsDeviceType.Direct3D11 });
         var ps = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]); var h = ps.FindProperty("activeInputHandler"); if (h != null) h.intValue = 0; ps.ApplyModifiedPropertiesWithoutUndo();

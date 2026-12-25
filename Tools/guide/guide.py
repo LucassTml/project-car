@@ -55,6 +55,7 @@ MAIN=len(re.findall(r'^### ',raw[raw.index('## Missões principais'):raw.index('
 raw=re.sub(r'^####( )([A-Z0-9_]+)\. ',r'#### ',raw,flags=re.M); cnt=[0]
 def row(m): cnt[0]+=1; return '| %d |'%cnt[0]
 raw=re.sub(r'^\| [a-z]{1,3}\d+ \|',row,raw,flags=re.M); raw=re.sub(r'R\$ (\d)(\d{3})\b',r'R$ \1.\2',raw).replace('R$ ','R$\u00a0').replace('| Mão de obra |','| Valor |')
+raw=raw.replace('; won_any','; ter vencido uma corrida'); raw=re.sub(r'^(\d+\. )([a-zà-ú])',lambda m:m.group(1)+m.group(2).upper(),raw,flags=re.M)
 body=md(raw,1); tech=md(open(os.path.join(here,'motor.md'),encoding='utf-8').read().replace('@@MODS@@',mods).replace('@@CARS@@',cars),2)
 def url(p): return 'file:///'+os.path.abspath(p).replace('\\','/')
 f=os.path.join(root,'Assets','Resources','Fonts'); fonts={n.lower():n for n in os.listdir(f)}

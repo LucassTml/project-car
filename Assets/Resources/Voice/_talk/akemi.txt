@@ -9,7 +9,7 @@
 %idle fun: O Caramelo dorme em cima dos filtros de ar. Virou controle de qualidade.
 %gift3 surprised*: Café da serra... Torra média. Você prestou atenção. Que perigo.
 %gift2 shy: Isso é... atencioso. Vou pôr atrás do balcão, onde ninguém mexe.
-%gift1 n: Obrigada. Vou catalogar em "coisas que a Hana me deu".
+%gift1 n: Ah. Para mim? Espera, vou abrir uma pasta nova: "coisas que a Hana me deu".
 
 @akemi_q1!
 n*: Então você é a neta do Tanaka. Achei que fosse mais alta.
@@ -22,7 +22,7 @@ n*: Akemi. Vendo peças. As certas. As erradas você acha na internet, com frete
 ? Eu sou alta sim {+1, set:akemi_alta}
   laugh*: Pff. Certo. Alta. Vou anotar no cadastro.
 -
-n: Regras da casa: leia a etiqueta antes de comprar. Confira o motor. Vela quente não é vela fria. E nunca, nunca diga "serviu, então está certo".
+n: Aqui a regra é ler a etiqueta. Vela quente num motor que pede fria derrete pistão, e depois a pessoa volta dizendo "mas serviu".
 happy: Dona Tereza já contou da bobina para a rua inteira. A Yuki da padaria mandou um e-mail. O computador fica no escritório. Vai.
 
 @akemi_q2!
@@ -56,7 +56,7 @@ surprised*: Ela disse isso?
 ? Ela sente sua falta {+2, set:akemi_jo}
   shy: Isso não consta no recado. Mas... anotado.
 -
-happy: Obrigada, Hana. Qualquer dia eu mesma levo a próxima caixa. Qualquer dia.
+happy: Valeu, Hana. A próxima caixa eu levo. Até a esquina, pelo menos. Já é um começo.
 
 @akemi_01
 n: Sabe qual é a peça que eu mais vendo?
@@ -81,7 +81,7 @@ fun: Um rapaz entrou aqui pedindo "o parafuso que segura tudo".
 @akemi_03 [day>=2]
 n: Você tem cara de quem não tomou café.
 ? Tomei três {+0}
-  think: Três não é café. É combustível. Coma alguma coisa.
+  think: Três cafés e nenhum almoço? Tem biscoito na gaveta das juntas. Come.
 ? Você tem? {+2, set:akemi_cafe}
   shy*: Tenho. Sem açúcar. Quer dizer... hoje pus um pouquinho. Se contar para alguém, eu nego.
 ? Está preocupada comigo? {+1}
@@ -134,7 +134,7 @@ think: O tal defeito que eu achei. Três anos depois fizeram recall. Mandaram um
   laugh*: Está calçando a perna daquela prateleira. Finalmente útil.
 
 @akemi_09 [h>=3]
-shy: Tem uma coisa embaixo do balcão. Um caderno azul. Não é nada.
+shy: Embaixo do balcão tem um caderno azul. Você não viu. Eu também não falei.
 ? Posso ver? {+2, set:akemi_dream}
   think*: ...É um motor. Meu. Três cilindros, simples de consertar. Qualquer pessoa com uma chave e um domingo.
 ? Nada com capa dura? {+2, set:akemi_dream}

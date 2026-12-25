@@ -34,7 +34,7 @@ public class Creative : MonoBehaviour
     }
     void Update()
     {
-        var g = Game.I; if (!On || g.title) return; g.money = 999999; g.hunger = g.fatigue = 0; if (Input.GetKeyDown(KeyCode.Y)) { if (g.panel is CreativePanel) g.Close(); else if (g.panel == null && !g.paused) g.Open(new CreativePanel()); }
+        var g = Game.I; if (!On || g.title) return; g.money = 999999; g.hunger = g.fatigue = 0; if (In.GetKeyDown(KeyCode.Y)) { if (g.panel is CreativePanel) g.Close(); else if (g.panel == null && !g.paused) g.Open(new CreativePanel()); }
         discA += Time.deltaTime * 9; if (disc) disc.localRotation = Quaternion.Euler(0, discA, 0); foreach (var c in Car.All) if (c && !c.driver && c.rb.isKinematic && !c.lifted && (c.transform.position - (Home + Spots[0])).sqrMagnitude < .6f && Vector3.Distance(g.player.transform.position, c.transform.position) > 4.4f) { c.transform.rotation = Quaternion.Euler(0, c.transform.eulerAngles.y + Time.deltaTime * 9, 0); c.rb.rotation = c.transform.rotation; }
     }
     static bool Free(Vector3 p) { return !Car.All.Any(c => c && Vector3.Distance(c.transform.position, p) < 3.4f); }

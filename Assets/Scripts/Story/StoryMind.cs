@@ -15,7 +15,7 @@ public class StoryMind : MonoBehaviour
     void Update()
     {
         var g = Game.I; if (g.title || !g.player) return; var tp = TalkPanel.Cur; if (tp != null && g.panel == tp) tp.Tick();
-        if (In.GetKeyDown(KeyCode.J) && !g.paused && !(g.panel is TalkPanel) && GUIUtility.keyboardControl == 0) { if (g.panel is Notebook) g.Close(); else if (g.panel == null) g.Open(new Notebook()); }
+        if (In.GetKeyDown(KeyCode.J) && !g.paused && !(g.panel is TalkPanel) && !UI.Typing) { if (g.panel is Notebook) g.Close(); else if (g.panel == null) g.Open(new Notebook()); }
         if (g.panel == null && !g.paused) { Phone.Update(); if (In.GetKeyDown(KeyCode.C)) Phone.Answer(); }
         if (g.player.Driving) Story.LastCar = g.player.car.def.id;
         tick -= Time.deltaTime; if (tick < 0) { tick = .4f; Quests.Tick(); Batteries(); FirstStart(); }

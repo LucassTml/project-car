@@ -32,7 +32,7 @@ public class ComputerPanel : IPanel, IEscape
     }
     public static bool A_(Rect r, string t, int size = 18) { float h = UI.Hover(r); T(r, h > .3f ? "<color=#d0402c>" + t + "</color>" : t, size, Link); UI.Rect(new Rect(r.x, r.y + size + 5, Mathf.Min(r.width, Wd(t, size)), 1.2f), h > .3f ? Kit.Hex("d0402c") : Link); return UI.Hit(r); }
     static void Group(Rect r, string t) { P(r, "group"); float w = Wd(t, 17) + 10; UI.Rect(new Rect(r.x + 14, r.y - 9, w, 18), Face); T(new Rect(r.x + 19, r.y - 12, w, 24), t, 17, Link); }
-    static string Fld(Rect r, string v, string hint) { P(r, "field"); GUI.SetNextControlName("fld"); var s = new GUIStyle(tx) { fontSize = 18, alignment = TextAnchor.MiddleLeft, wordWrap = false, padding = new RectOffset(8, 8, 0, 0) }; v = GUI.TextField(r, v, 30, s); if (string.IsNullOrEmpty(v)) T(new Rect(r.x + 8, r.y, r.width, r.height), hint, 17, Kit.Hex("9a9a9a"), TextAnchor.MiddleLeft); return v; }
+    static string Fld(Rect r, string v, string hint) { P(r, "field"); GUI.SetNextControlName("fld"); var s = new GUIStyle(tx) { fontSize = 18, alignment = TextAnchor.MiddleLeft, wordWrap = false, padding = new RectOffset(8, 8, 0, 0) }; v = GUI.TextField(r, v, 30, s); UI.MarkTyping("fld"); if (string.IsNullOrEmpty(v)) T(new Rect(r.x + 8, r.y, r.width, r.height), hint, 17, Kit.Hex("9a9a9a"), TextAnchor.MiddleLeft); return v; }
     static void Banner(Rect r, string t, string sub, string a, string b) { UI.Rect(r, Kit.Hex(a)); UI.Img(new Rect(r.x, r.y, r.width, r.height), "fade", Kit.Hex(b)); T(new Rect(r.x + 24, r.y + 10, r.width, 46), t, 32, Color.white, TextAnchor.UpperLeft, true); T(new Rect(r.x + 26, r.y + 52, r.width - 40, 26), sub, 17, new Color(1, 1, 1, .92f)); }
 
     public void Draw()
@@ -84,7 +84,7 @@ public class ComputerPanel : IPanel, IEscape
 
     // ---------------- parts
     static readonly Dictionary<string, HashSet<string>> fits = new Dictionary<string, HashSet<string>>();
-    static HashSet<string> Fits(CarDef d) { HashSet<string> h; if (!fits.TryGetValue(d.id, out h)) fits[d.id] = h = new HashSet<string>(PartDB.Engines[d.engine].slots.Concat(PartDB.CarSlots(d)).Select(s => s.fam + "." + s.cls)); return h; }
+    internal static HashSet<string> Fits(CarDef d) { HashSet<string> h; if (!fits.TryGetValue(d.id, out h)) fits[d.id] = h = new HashSet<string>(PartDB.Engines[d.engine].slots.Concat(PartDB.CarSlots(d)).Select(s => s.fam + "." + s.cls)); return h; }
     static List<CarDef> Mine_() { var l = new List<CarDef>(); if (Jobs.I.cur != null) l.Add(PartDB.Car(Jobs.I.cur.car)); foreach (var c in Car.All) if (c && c.owned && !l.Contains(c.def)) l.Add(c.def); return l; }
     void Store(Rect W)
     {
@@ -103,7 +103,7 @@ public class ComputerPanel : IPanel, IEscape
         float tot = cart.Sum(c => ShopStock.Price(c)); float disc = 1 - Story.PriceFactor(null); T(new Rect(k.x + 16, k.yMax - 238, 326, 36), "Total: " + Game.Brl(tot), 24, Ink, TextAnchor.UpperLeft, true); if (disc > .01f) T(new Rect(k.x + 16, k.yMax - 202, 326, 26), "Desconto de amiga: " + Mathf.RoundToInt(disc * 100) + "%", 16, Money);
         if (Btn(new Rect(k.x + 14, k.yMax - 156, k.width - 28, 62), "Pedir (chega em 1 hora)", true, cart.Count > 0, 19, "local_shipping") && Game.I.Pay(tot, "Pedido de peças")) { Deliveries.I.Add(new List<string>(cart), false); cart.Clear(); Game.I.Say("Pedido feito. A Duda já vem trazer."); } if (Btn(new Rect(k.x + 14, k.yMax - 84, k.width - 28, 62), "Moto expressa (+ R$ 35)", false, cart.Count > 0, 19, "two_wheeler") && Game.I.Pay(tot + 35, "Pedido de peças, expresso")) { Deliveries.I.Add(new List<string>(cart), true); cart.Clear(); Game.I.Say("A Duda já está de capacete!"); }
     }
-    static string Plain(string s) { var n = s.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD); return new string(n.Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray()); }
+    internal static string Plain(string s) { var n = s.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD); return new string(n.Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray()); }
 
     // ---------------- "Doutora do Motor": somebody who looks at your car for money, or sells a hint about the customer's
     static Car docCar;
@@ -171,7 +171,7 @@ public class ComputerPanel : IPanel, IEscape
     static Vector3 FreeSpot() { for (int i = 0; i < 9; i++) { var p = new Vector3(-13 - i * 6, .05f, 5.9f); if (!Car.All.Any(c => c && Vector3.Distance(c.transform.position, p) < 4.5f)) return p; } return new Vector3(16, .05f, 5.9f); }
 
     // ---------------- garage: what you own. It does not say what is wrong with it: listen, look, or pay the Doutora do Motor.
-    static float Value(Car c) { int n = c.Faults().Count; return Mathf.Round(c.def.price * Mathf.Clamp(n == 0 ? .92f : .72f - n * .05f, .2f, 1) * (1 - c.burnt * .5f) / 100) * 100; }
+    static float Value(Car c) { int n = c.Faults().Count; return Mathf.Round(c.def.price * Mathf.Clamp(n == 0 ? .92f : .72f - n * .05f, .2f, 1) * (1 - c.burnt * .5f) * (Story.Has("projdone_" + c.def.id) ? 1.1f : 1) / 100) * 100; }
     static string sellAsk; float gT; readonly Dictionary<Car, float> info = new Dictionary<Car, float>();
     void Garage(Rect W)
     {

@@ -1,0 +1,70 @@
+@neide_o1!
+sad: Menina, o Gol do sítio ferveu com quarenta caixas de quiabo em cima. Eu continuei, porque quiabo não espera.
+? E a junta queimou {+1}
+  think: O rapaz do trator disse isso. Falou "junta" e foi embora correndo. Já mandei o motor para o seu cavalete.
+? Agora eu não consigo {act:recusar}
+  n: Então o quiabo vai de carroça. A mula já está ciente.
+-
+@neide_o2!
+happy: Já ficou bom? Eu nem terminei de brigar com o rapaz do trator!
+? Olha o ponteiro da água antes de sair {+2}
+  love: Vou olhar. E você vai levar quiabo. Não é convite, é pagamento.
+? Quiabo não é combustível, tá?
+  n: Fale isso para a mula.
+-
+@nelson_o1!
+sad: Sabe manchete ruim? "Homem dirige trovão". O homem sou eu. Bate grave, lá embaixo, e piora na subida.
+? Deve ser a parte de baixo do motor {+1}
+  surprised: Tem parte de baixo? Eu achava que aquilo era só o chão do motor. Está na frente da sua oficina.
+? Hoje não dá {act:recusar}
+  n: Fica para a edição de amanhã, então.
+-
+@nelson_o2!
+surprised: Liguei o rádio e ouvi o rádio! Fazia dois anos que eu só ouvia o motor.
+? Óleo em dia, e ele fica assim {+2}
+  happy: Vou recortar e colar no painel. Assinado: a mecânica.
+? O que tocava no rádio?
+  n: Propaganda. Eu chorei mesmo assim.
+-
+@caio_o1!
+shy: Então. Eu troquei a correia dentada. Sozinho. Não conta para ninguém que eu trabalho numa loja de peças.
+? Você marcou o ponto antes de tirar? {+1}
+  think: ... Tinha que marcar? Ela ficou bonita. Só que o carro anda como se estivesse pedindo desculpa.
+? Procura outra pessoa, Caio {act:recusar}
+  sad: Justo. Eu também não me atenderia.
+-
+@caio_o2!
+happy: Ele voltou a empurrar as costas no banco! Quantos dentes eram?
+? Dois. Mais um e a válvula beijava o pistão {+2}
+  surprised: Dois dentes. Vou pôr um aviso na prateleira: "marque antes". Com a sua foto? Sem a sua foto. Tá.
+? O suficiente para você não tentar de novo
+  shy: Mensagem recebida.
+-
+@tiao_o1!
+n: Ô menina. Lembra daquele motor que eu ia só limpar? Limpei. Está brilhando. Em vinte e duas peças.
+? O senhor anotou a ordem? {+1}
+  think: Anotei num papel. O papel eu guardei tão bem que ele também virou sucata. Mandei tudo para o seu cavalete.
+? Vinte e duas? Hoje não {act:recusar}
+  n: Ele esperou dez anos. É um motor calmo.
+-
+@tiao_o2!
+surprised: Inteiro?! E sobrou parafuso?
+? Não sobrou nenhum {+2}
+  happy: Nenhum! Comigo sempre sobram três. Eu chamo de reserva. Seu avô chamava de outra coisa.
+? Sobrou a sua reputação
+  n: Essa é usada. Mas roda.
+-
+@theo_o1!
+think: Eu dei uma esticada no Opala. A temperatura subiu, a embreagem patinou, e eu fingi que era o plano.
+? Cabeçote e embreagem, então {+1}
+  shy: Os dois. O motor já está fora. O meu orgulho também. Mando tudo para a oficina?
+? Estou sem tempo {act:recusar}
+  n: Tranquilo. Vou ficar aqui, encostado num capô vazio, com cara de quem escolheu isso.
+-
+@theo_o2!
+happy: A Dani ouviu falar que o motor ficou pronto. Ela disse "hm". Da Dani, isso é uma festa.
+? Troca marcha sem raiva desta vez {+2}
+  love: Sem raiva. Só com vontade. Obrigado, Hana. De verdade.
+? E da próxima vez, olha a água
+  think: Olho a água, olho o óleo. Só não me peça para olhar a Flora.
+-

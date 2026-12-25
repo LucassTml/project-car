@@ -17,7 +17,6 @@ static class QuestData
     }
     static void Tape(string convo, string label) { if (Story.WasSeen(convo)) return; Minis.Remove("fita"); Minis.Thing("fita", Rest(-5.4f, 21.3f), () => "[E] Tocar a fita: " + label, () => { Sfx.Play("tick"); TalkPanel.Start(convo); }, Recorder, 2.6f); }
     static bool Sys(string l) { int a, b; Campaign.Progress(Campaign.Lesson(l), out a, out b); return b > 0 && a >= b; }
-    static string SysText(string head, params string[] ls) { int a = 0, b = 0; foreach (var l in ls) { int x, y; Campaign.Progress(Campaign.Lesson(l), out x, out y); a += x; b += y; } return head + "  (" + a + "/" + b + " peças prontas)"; }
     static Vector3? Stand() { return Workshop.Stand ? Workshop.Stand.position + Vector3.up * .6f : (Vector3?)null; }
     static Vector3? GolAt() { var g = Campaign.Gol; return g ? g.transform.position + Vector3.up * 1.6f : (Vector3?)null; }
     static Vector3? Above(string loan) { var c = Minis.Get(loan); return c ? c.transform.position + Vector3.up * 1.8f : (Vector3?)null; }
@@ -38,11 +37,11 @@ static class QuestData
         Last.end = () => Story.Set("chapter", 1);
 
         Quests.Q("gol", "O Gol do Vovô", null, "done=c1a", "Ele desmontou o motor em 2009 para trocar uma junta. A cada cliente você entende mais uma parte. Um dia, tudo volta para o lugar.");
-        Quests.S("", () => Sys("bottom"), Stand).live = () => SysText("Motor do Gol, a parte de baixo: bronzinas, virabrequim, pistões.", "bottom");
-        Quests.S("", () => Sys("head") && Sys("oil"), Stand).live = () => SysText("Motor do Gol: bomba, cárter, junta 1.8 e cabeçote.", "oil", "head");
-        Quests.S("", () => Sys("timing") && Sys("belts"), Stand).live = () => SysText("Motor do Gol: comando, polias, correia dentada no ponto, correia V.", "timing", "belts");
-        Quests.S("", () => Sys("clutch") && Sys("plugs"), Stand).live = () => SysText("Motor do Gol: volante, embreagem, câmbio e velas frias.", "clutch", "plugs");
-        Quests.S("Use a girafa para pôr o motor no Gol.", () => { var g = Campaign.Gol; return g && g.motor; }, GolAt);
+        Quests.S("", () => Sys("bottom"), Stand).live = () => EngineGuide.Text("Gol: parte de baixo do motor", EngineGuide.Slots("bottom"));
+        Quests.S("", () => Sys("head") && Sys("oil"), Stand, () => EngineGuide.Learned("bottom")).live = () => EngineGuide.Text("Gol: óleo e parte de cima", EngineGuide.Slots("oil", "head"));
+        Quests.S("", () => Sys("timing") && Sys("belts"), Stand, () => EngineGuide.Learned("oil", "head")).live = () => EngineGuide.Text("Gol: sincronismo e correias", EngineGuide.Slots("timing", "belts"));
+        Quests.S("", () => Sys("clutch") && Sys("plugs"), Stand, () => EngineGuide.Learned("timing", "belts")).live = () => EngineGuide.Text("Gol: embreagem, câmbio e velas", EngineGuide.Slots("clutch", "plugs"));
+        Quests.S("Use a girafa para pôr o motor no Gol.", () => { var g = Campaign.Gol; return g && g.motor; }, GolAt, () => EngineGuide.Learned("clutch", "plugs"));
         Quests.S("", () => { var g = Campaign.Gol; return g && g.motor && g.Faults().Count <= 1; }, GolAt).live = () => { var g = Campaign.Gol; var f = g ? g.Faults() : null; return f == null || f.Count == 0 ? "O Gol está completo!" : "Termine o Gol: faltam " + f.Count + " acertos. O próximo: " + f[0] + "."; };
         Quests.On("first_start:gol", "Óleo, água, etanol. Entre no Gol e dê a primeira partida.", null, GolAt).done = () => Has("golruns");
         Last.rep = 10; Last.note = "primeira_partida";
@@ -112,8 +111,8 @@ static class QuestData
         var bakery = Layout.Bakery + new Vector3(0, .1f, -3);
         Quests.Q("bolo", "Bolo não gosta de freada", "yuki", "job_s01, sj>=3", "Um bolo de três andares, uma Kombi emprestada e muitas lombadas.", true);
         Quests.TalkTo("yuki", "yuki_s1", "A Yuki precisa de uma mãozinha na padaria.");
-        Quests.S("", () => Minis.Cake > 0 && Quests.Near(Layout.Casino + Vector3.forward * 4, 9), () => Minis.Cake <= 0 ? bakery + Vector3.up * 2 : Minis.Driving("bolo") || Quests.Near(Layout.Casino, 30) ? Layout.Casino + new Vector3(0, 2, 3) : Above("bolo"), () => { Minis.Loan("bolo", Minis.Def("kombi", "van"), new Vector3(Layout.Bakery.x + 9, .05f, 5.9f), 90); Minis.CakeOn(); }).live = () => { if (Minis.Cake <= 0 && Quests.Near(bakery, 8)) { Minis.CakeOn(); Game.I.Say("A Yuki trouxe outro bolo. Ela não ficou brava. Isso é pior."); } return Minis.Cake <= 0 ? "Volte à padaria e pegue outro bolo com a Yuki." : "Leve o bolo até o cassino, com a Kombi da padaria. Sem freada brusca!"; };
-        Quests.TalkTo("sakura", "sakura_s1", "Entregue o bolo para a Sakura."); Last.end = () => { Minis.CakeOff(); Minis.Return("bolo"); }; Last.money = 150; Last.love = 4;
+        Last.retry = 1; Missions.Do("", () => new Haul { Loan = Minis.Loan("bolo", Minis.Def("kombi", "van"), new Vector3(Layout.Bakery.x + 7, .05f, 5.7f), 90), car = c => false, load = "Bolo da Yuki", fragile = 3.2f, broken = "O bolo virou... pudim. A Yuki não ficou brava. Isso é pior.", carText = "Use a Kombi da padaria, parada na porta." }.Add("o", "bolo", Haul.At_("padaria.porta", 2), "na mesinha, na porta da padaria", () => Layout.Casino + new Vector3(0, .1f, 3.4f), "para a Sakura, no cassino", Haul.Cake, null, false, "sakura"));
+        Quests.TalkTo("sakura", "sakura_s1", "Entregue o bolo para a Sakura."); Last.clean = () => Minis.Return("bolo"); Last.money = 150; Last.love = 4;
 
         Quests.Q("caramelo", "Procura-se: Caramelo", "carol", "sj>=5", "O cachorro mais famoso da rua sumiu bem no dia do banho.", true);
         Quests.TalkTo("carol", "carol_s1", "A Carol está preocupada com o Caramelo.");
@@ -139,7 +138,7 @@ static class QuestData
 
         Quests.Q("entregas", "Um dia de Duda", "duda", "sj>=10", "A Duda torceu o pé. As encomendas não torceram.", true);
         Quests.TalkTo("duda", "duda_s1", "A Duda está sentada, com o pé para cima. Isso nunca acontece.");
-        Quests.S("Entregue as caixas da Duda.", () => Has("rota_duda"), () => Minis.Driving("duda") ? Minis.RouteAt() : Above("duda"), () => { Minis.Loan("duda", Minis.Def("cg", "moto", "uno"), new Vector3(13, .05f, 5.9f), 270); Minis.Route("rota_duda", "Entregue as caixas da Duda", 170, true, new Vector3(-34, .05f, -5.4f), new Vector3(-62, .05f, 5.4f), new Vector3(-125, .05f, 2.2f), new Vector3(20, .05f, 5.4f), new Vector3(48, .05f, -5.4f), new Vector3(100, .05f, -9)); }).live = Minis.RouteText;
+        Last.retry = 1; Missions.Do("", () => new Haul { Loan = Minis.Loan("duda", Minis.Def("cg", "moto", "uno"), new Vector3(13, .05f, 5.9f), 270), car = c => false, load = "Encomendas", fragile = 1.6f, broken = "A caixa fez 'crec'. A Duda ouviu daqui.", seconds = 210, clock = "Prazo da Duda", late = "Passou do prazo. A Duda já está mancando atrás de você.", carText = "Use a moto da Duda, na porta da oficina." }.Add("a", "encomenda do Zé", Haul.At_(new Vector3(10.6f, .1f, 6.6f)), "ao lado da moto", Haul.At_("boteco.porta"), "no Bar do Zé", Haul.Parcel, "Zé: \"Pode deixar no balcão. Ou no chão. Ou no coração.\"").Add("a", "encomenda da Yuki", Haul.At_(new Vector3(10.6f, .1f, 6.6f)), "ao lado da moto", Haul.At_("padaria.porta"), "na padaria", Haul.Parcel, "Yuki: \"São as forminhas! Obrigada, obrigada, desculpa!\"").Add("a", "encomenda da Sakura", Haul.At_(new Vector3(10.6f, .1f, 6.6f)), "ao lado da moto", () => Layout.Casino + new Vector3(0, .1f, 3.4f), "na porta do cassino", Haul.Parcel, "\"Baralhos novos.\" Só isso, no recibo.")); Last.clean = () => Minis.Return("duda");
         Quests.TalkTo("duda", "duda_s2", "Conte para a Duda como foi."); Last.end = () => Minis.Return("duda"); Last.love = 5; Last.money = 260;
 
         Quests.Q("recorde", "Três letras na tela", "malu", "done=pastel, sj>=9", "O recorde da máquina do fundo é de um tal de 'TNK'. Desde 1987.", true);

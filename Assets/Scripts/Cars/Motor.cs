@@ -65,7 +65,7 @@ public class Motor : Assembly
     float KL(string id) { var s = this[id]; return s == null ? 1 : K(id) * (1 - .75f * s.Loose); }
     Slot HeadOf(int i) { return spec.arch == "B" ? this[i < 2 ? "headR" : "headL"] : this["head"]; }
     /// What reaches the ignition: the battery through its (tight?) clamps, or the alternator while it charges. A running engine survives without a battery only as long as the alternator does.
-    public float Volts { get { if (!car) return 0; var b = car["battery"]; float v = b == null ? car.charge : b.part ? car.charge * (1 - .55f * b.Loose) : 0; if (running && Charging > .5f) v = Mathf.Max(v, .45f); return v; } }
+    public float Volts { get { if (!car) return 0; var b = car["battery"]; float v = b == null ? car.charge : b.part ? car.charge * (1 - .55f * b.Loose) : 0; if (!running && rpm > 220 && b != null && b.part && Charging > .15f) v = Mathf.Max(v, .3f); /* rolling in gear: the alternator is turned by the wheels */ if (running && Charging > .5f) v = Mathf.Max(v, .45f); return v; } }
     /// 0..1 how well the alternator charges right now.
     public float Charging { get { if (this["alternator"] == null) return Small ? 1 : 0; return Has("alternator") && belt > .25f && this["alternator"].Tight ? K("alternator") * belt * Mathf.Clamp01(rpm / 1100) : 0; } }
     /// 0 = healthy .. 1 = finished, for one part. Below 45 % condition a part starts to misbehave in its own way.
@@ -112,7 +112,7 @@ public class Motor : Assembly
         belt = this["vbelt"] == null ? 1 : Has("vbelt") && Has("crankpulley") ? Mathf.Clamp01((beltTen - .08f) * 3.4f) * K("vbelt") : 0;
     }
     float lean, rich, adv, det, belt, tuneQ = 1; public float Belt { get { return belt; } }
-    public float Det { get { return det; } }
+    public float Det { get { return det; } } public string Dbg { get { return "rpm " + rpm.ToString("F0") + " catch " + catchT.ToString("F2") + " fire " + FirePower.ToString("F2") + " fuel " + fuelOK.ToString("F2") + " eff " + eff.ToString("F2") + " volts " + Volts.ToString("F2") + " charging " + Charging.ToString("F2") + " bowl " + bowl.ToString("F2"); } }
     public bool AirCooled { get { return !spec.water; } }
 
     // ---------------- simulation, called by the car at fixed step
@@ -134,14 +134,14 @@ public class Motor : Assembly
         if (rotates && rpm > 90 && Mathf.Abs(camTeeth) >= 3 && Has(Drive) && Has("camshaft") && (Has("piston1"))) { foreach (var h in slots.Where(s => s.def.fam == "head" && s.part && s.part.cond > .05f)) { h.part.cond = .04f; h.part.Refresh(); Sfx.At("snap", transform.position); Sfx.At("clunk", transform.position); Death("TLEC-TLEC-TLEC... Era metal encontrando metal em cada subida. Adeus, compressão.", "válvulas bateram nos pistões: comando " + Mathf.Abs(camTeeth) + " dentes fora do ponto"); } running = false; }
         float fp = FirePower, need = .30f; float cold = car && car.fuelType == "etanol" && temp < 35 ? .5f : 1; // ethanol hates cold starts
         // pushed or rolling in gear with the key on, an engine starts without any starter
-        bool dragged = !cranking && car && car.ignitionOn && clutchTorque < -.5f && rpm > 380;
+        bool dragged = !cranking && car && car.ignitionOn && !running && clutchTorque < 1.5f && rpm > 230; /* only the wheels can still turn a dead engine this fast */
         if (!running && (cranking && rpm > 110 || dragged))
         {
-            if (fp * fuelOK * eff > need * .75f) { catchT += dt * cold * fp * fuelOK * (throttle > .15f && !spec.efi ? 1.6f : 1); if (catchT > 1.1f) { running = true; catchT = 0; rpm = Mathf.Max(rpm, 600); } }
+            if (fp * fuelOK * eff > need * .75f) { catchT += dt * cold * fp * fuelOK * (throttle > .15f && !spec.efi ? 1.6f : 1); if (catchT > (dragged ? .35f : 1.1f)) { running = true; catchT = 0; rpm = Mathf.Max(rpm, 600); } }
             // crossed wires / silly timing: backfire
             bool crossed = Has("wires") && wires.Any(x => x > 0) && spark.Any(x => x <= 0) && fuelOK > .2f; bfT -= dt; if ((crossed || Mathf.Abs(adv) > 13 && fp > .2f) && bfT <= 0) { bfT = Random.Range(.5f, 1.6f); Backfire(); }
         }
-        else if (!cranking && !dragged) catchT = 0;
+        else if (!cranking && !dragged) catchT = rpm > 200 ? Mathf.Max(0, catchT - dt * .3f) : 0;
         if (running && (fp * fuelOK * eff < need * .55f || !car || !car.ignitionOn)) { running = false; if (car && car.ignitionOn) { Game.I.Say("O motor tosse e morre."); if (car.driver) Voice.React("hana", "stall"); } }
         missLevel = Mathf.Clamp01(1 - fp * 1.15f); knockLevel = 0;
         if (running)

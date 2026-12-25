@@ -6,7 +6,7 @@
 %idle n: Estou esperando um cliente. Ele está três minutos atrasado. Eu estou calmo. Muito calmo.
 %idle think: Já reparou que todo buraco desta rua tem exatamente o tamanho da minha roda?
 %gift3 surprised*: Este disco... Meu pai tinha um igual. Não diga nada. Só... obrigado.
-%gift2 shy: Para mim? Não é meu aniversário. É? Não. Bem. Aceito.
+%gift2 shy: Para mim? Mas nem é meu... Hoje é que dia? Bem. Aceito.
 %gift1 n: Agradeço. Vou declarar no imposto.
 
 @kenji_q1!
@@ -100,7 +100,7 @@ n: Você apertou as minhas rodas com cento e dez newton-metro. Exatos. Eu confer
 @kenji_07 [h>=2]
 sad: Meu pai nunca riu falando de corrida. Nem uma vez. Eu achava que correr era triste.
 ? E por que você corre? {+2, set:kenji_pai}
-  think: Para ver se era. Não é. Então eu não entendo a cara dele. Nunca entendi.
+  think: Para ver o que tinha de tão triste. Não achei. Corri de volta para contar, e ele desligou a TV e foi dormir.
 ? E o que ele dizia? {+1, set:kenji_pai}
   sad: "Nunca confie num Tanaka." Olha a ironia: eu confio o meu M3 a você.
 

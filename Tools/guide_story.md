@@ -72,12 +72,14 @@ Cada capítulo começa sozinho quando a condição é cumprida. O objetivo apare
 
 *Ele desmontou o motor em 2009 para trocar uma junta. A cada cliente você entende mais uma parte. Um dia, tudo volta para o lugar.*
 
-1. Motor no suporte da oficina, parte de baixo: bronzinas, virabrequim e pistões.
-2. Bomba de óleo, cárter, junta 1.8 e cabeçote.
-3. Comando, polias, correia dentada no ponto e correia V.
-4. Volante, embreagem, câmbio e velas frias (o motor é a etanol).
-5. Use a girafa para pôr o motor no Gol.
-6. Termine o que a lista na tela pedir, ponha óleo, água e etanol, e dê a primeira partida.
+1. Dicas: perto do motor, a tarefa diz que tipo de peça falta. [T] pede a próxima dica: tipo, nome, depois o motivo e a página do manual.
+2. Atenção: as bronzinas de mancal da prateleira estão gastas (22%) e as de biela não vieram. Compre as duas antes de fechar o virabrequim e os pistões.
+3. Motor no suporte da oficina, parte de baixo: bronzinas, virabrequim e pistões.
+4. Bomba de óleo, cárter, junta 1.8 e cabeçote.
+5. Comando, polias, correia dentada no ponto e correia V.
+6. Volante, embreagem, câmbio e velas frias (o motor é a etanol).
+7. Use a girafa para pôr o motor no Gol.
+8. Termine o que a lista na tela pedir, ponha óleo, água e etanol, e dê a primeira partida.
 
 **Recompensa:** +10 de reputação, o Gol do Vovô funcionando.
 
@@ -302,7 +304,7 @@ Eles correm ao lado da história, um de cada vez. Num jogo salvo antigo, começa
 *Todo ano, no mesmo dia, o Vovô encomendava girassóis. Este ano a encomenda chegou pelo correio.*
 
 1. A Flora recebeu uma encomenda do seu avô. Vá à Floricultura Bem-me-quer, no Centro.
-2. Pare na porta da floricultura para carregar as flores. → Leve os girassóis até a igreja. Com carinho! (carga frágil: Girassóis; dirija macio) Pegue um carro seu e pare na porta da floricultura.
+2. pegar o vaso de girassóis na porta da floricultura, pôr no carro e entregar na porta da igreja. Com carinho [carga frágil] Pegue um carro seu e pare na porta da floricultura.
 3. Entregue os girassóis ao Padre Anselmo.
 4. Coloque as flores embaixo da plaquinha da Vovó.
 5. A Dona Tereza conheceu a Glória. Pergunte a ela.
@@ -316,7 +318,7 @@ Eles correm ao lado da história, um de cada vez. Num jogo salvo antigo, começa
 
 1. O Padre Anselmo está organizando uma quermesse.
 2. Peça cadeiras emprestadas ao Rogério, na Móveis Bom Gosto.
-3. Encoste na loja de móveis para carregar. → Leve as cadeiras até a igreja. (carga frágil: Cadeiras do Rogério; dirija macio) Pegue um carro de carga seu, ou o furgão emprestado na porta da loja de móveis.
+3. pegar a primeira pilha de cadeiras na porta da loja de móveis, pôr no carro e entregar na porta da igreja → pegar a segunda pilha de cadeiras na porta da loja de móveis, pôr no carro e entregar na porta da igreja [carga frágil] [carro de carga] Pegue um carro de carga seu, ou o furgão emprestado na porta da loja de móveis.
 4. Convença a Nonna Ivete a cozinhar para a vila inteira.
 5. Falta o som. Chame a Jade.
 6. Conte ao padre que está tudo pronto.
@@ -415,8 +417,10 @@ Também começam sozinhas, no máximo três ao mesmo tempo.
 *Um bolo de três andares, uma Kombi emprestada e muitas lombadas.*
 
 1. Fale com a Yuki na padaria.
-2. Leve o bolo até o cassino com a Kombi emprestada, sem freada brusca. Se cair, volte à padaria e pegue outro.
-3. Entregue o bolo para a Sakura.
+2. Pegue o bolo na mesinha, na porta da padaria, e ponha na Kombi pelo lado do passageiro (E).
+3. Dirija até o cassino sem freada brusca. Se o bolo quebrar, tem outro esperando na padaria.
+4. Pare perto do cassino, tire o bolo da Kombi e entregue para a Sakura.
+5. Converse com a Sakura.
 
 **Recompensa:** R$ 150, +4 de amizade.
 
@@ -483,8 +487,9 @@ Também começam sozinhas, no máximo três ao mesmo tempo.
 *A Duda torceu o pé. As encomendas não torceram.*
 
 1. Fale com a Duda.
-2. Entregue as seis caixas com a moto dela, em até 170 segundos.
-3. Conte para ela como foi.
+2. Ponha as três encomendas no bagageiro da moto dela.
+3. Entregue no Bar do Zé, na padaria e no cassino antes do fim do prazo.
+4. Conte para a Duda.
 
 **Recompensa:** R$ 260, +5 de amizade.
 
@@ -672,7 +677,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Doze potes de vidro, uma serra cheia de curvas e uma mãe de olho no relógio.*
 
 1. Converse com Dona Neide.
-2. Encoste no portão do sítio para carregar os potes. → Leve os doces ao quiosque da praia, sem freada nem buraco. (carga frágil: Doce de leite; dirija macio) Pegue um carro seu e encoste no portão do sítio.
+2. pegar a caixa de doce de leite no portão do sítio, pôr no carro e entregar no quiosque da Marina, na praia [carga frágil] Pegue um carro seu e encoste no portão do sítio.
 3. Entregue os doces para a Marina.
 
 **Recompensa:** R$ 220, +2 de reputação, +4 de amizade.
@@ -685,7 +690,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 1. Converse com Dona Tereza.
 2. Saia da rua principal com um carro seu. → Corra até a Farmácia Vida Longa, no Centro. (tempo: 105 segundos)
 3. Peça o remédio na farmácia.
-4. Leve o remédio para a Dona Tereza.
+4. pegar o remédio na mesinha da farmácia, pôr no carro e entregar na mão da Dona Tereza Pegue um carro seu e volte para a vila.
 5. Entregue o remédio.
 
 **Recompensa:** R$ 120, +3 de reputação, +5 de amizade.
@@ -707,8 +712,8 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Um sofá, uma estante, um ring light e uma planta chamada Cleiton.*
 
 1. Converse com Nina.
-2. Encoste na casa da Nina, na rua principal. → Pare na loja de móveis: falta o sofá. → Leve tudo para o prédio novo, no Centro. (carga frágil: Móveis da Nina; dirija macio) Isso pede picape, furgão ou Kombi. Sem uma? O Depósito Entrega Já, no Centro, empresta o Fiorino.
-3. Suba as caixas.
+2. pegar a caixa "FRÁGIL (de verdade)" na calçada da Nina, pôr no carro e entregar na portaria do prédio novo, no Centro → pegar o Cleiton, a planta, na calçada da Nina, pôr no carro e entregar na portaria do prédio novo, no Centro → pegar o sofá da Nina na porta da loja de móveis, no Centro, pôr no carro e entregar na portaria do prédio novo, no Centro [carga frágil] [carro de carga] Isso pede picape, furgão ou Kombi. Sem uma? O Depósito Entrega Já, no Centro, empresta o Fiorino.
+3. 
 4. Conte para a Nina que o Cleiton chegou bem.
 
 **Recompensa:** R$ 380, +3 de reputação, +5 de amizade.
@@ -730,8 +735,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Dez quilos de robalo, um isopor rachado e um restaurante no outro lado do mapa.*
 
 1. Converse com Seu Batista.
-2. Encoste na entrada do píer para carregar o isopor. → Voe até a Cantina da Nonna Ivete, no Centro, antes que o gelo derreta! (tempo: 150 segundos)
-3. Entregue o isopor na cantina.
+2. pegar o isopor do peixe na entrada do píer, pôr no carro e entregar na porta da Cantina da Nonna Ivete, no Centro (tempo: 185 segundos) Pare um carro seu na entrada do píer.
 
 **Recompensa:** R$ 260, +3 de reputação, +4 de amizade.
 
@@ -741,7 +745,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Três marmitas, três endereços e uma Nonna com o rolo de macarrão na mão.*
 
 1. Converse com Nonna Ivete.
-2. Encoste na cantina para carregar as marmitas. → Marmita do Felipe, no karaokê! → Marmita da Paula, no depósito! → Marmita da Renata, no banco! (tempo: 150 segundos)
+2. pegar a marmita do Felipe na mesinha da cantina, pôr no carro e entregar na porta do karaokê → pegar a marmita da Paula na mesinha da cantina, pôr no carro e entregar no depósito → pegar a marmita da Renata na mesinha da cantina, pôr no carro e entregar na porta do banco (tempo: 210 segundos) Pare um carro seu na porta da cantina.
 3. Volte e conte para a Nonna.
 
 **Recompensa:** R$ 240, +2 de reputação, +4 de amizade.
@@ -752,7 +756,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Três lugares, dois metros e dez, e uma cliente que mora numa casa com porta de um metro.*
 
 1. Converse com Rogério.
-2. Encoste na loja para carregar o sofá. → Leve o sofá até a casa da Dona Tereza. (carga frágil: Sofá de três lugares; dirija macio) Pegue um carro de carga seu, ou o furgão emprestado na porta da loja.
+2. pegar o sofá na porta da loja, pôr no carro e entregar na calçada da Dona Tereza [carga frágil] [carro de carga] Pegue um carro de carga seu, ou o furgão emprestado na porta da loja.
 3. Entregue o sofá para a Dona Tereza.
 4. Dê a notícia ao Rogério.
 
@@ -764,8 +768,8 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Um casamento na areia, um buquê de rosas e uma noiva que não atende o telefone.*
 
 1. Converse com Flora.
-2. Pare na floricultura para pegar o buquê. → Leve o buquê até a praia antes do casamento! (tempo: 210 segundos) (carga frágil: Buquê da noiva; dirija macio)
-3. Entregue o buquê no altar da areia.
+2. pegar o buquê na porta da floricultura, pôr no carro e entregar no altar da areia, na praia (tempo: 235 segundos) [carga frágil] Pare um carro seu na porta da floricultura.
+3. 
 4. Conte para a Flora como foi.
 
 **Recompensa:** R$ 300, +3 de reputação, +4 de amizade.
@@ -776,7 +780,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *De noite a cidade tosse. A farmacêutica precisa de rodas, e discretas.*
 
 1. Converse com Vick.
-2. De noite, pare na porta da farmácia. → Xarope para a rua de trás! → Pastilhas para a padaria. A Yuki acorda às quatro! → Colírio para o último endereço! (tempo: 190 segundos) (só depois das 19h)
+2. pegar o xarope na mesinha da farmácia, pôr no carro e entregar na rua de trás → pegar as pastilhas da Yuki na mesinha da farmácia, pôr no carro e entregar na porta da padaria. A Yuki acorda às quatro → pegar o colírio na mesinha da farmácia, pôr no carro e entregar no último endereço, na rua principal (tempo: 240 segundos) (só depois das 19h) Pare um carro seu na porta da farmácia.
 3. Volte à farmácia.
 
 **Recompensa:** R$ 320, +4 de reputação, +4 de amizade.
@@ -787,7 +791,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *O entregador do Nelson fugiu com o circo. Não é figura de linguagem.*
 
 1. Converse com Nelson.
-2. Padaria! → Bar do Zé! → Fliperama! → Cassino! → Posto! → Volte à banca! (tempo: 170 segundos) Suba numa moto. A do Nelson está perto da banca.
+2. pegar o maço de jornais na banca do Nelson e pôr na moto Traga uma moto. A do Nelson está perto da banca.
 3. Devolva a moto ao Nelson.
 
 **Recompensa:** R$ 230, +2 de reputação, +4 de amizade.
@@ -809,7 +813,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *A Ninja do Kiko bebeu o próprio óleo. Ele não quer dar partida. Desta vez, ele aprendeu.*
 
 1. Converse com Kiko.
-2. Busque o óleo no Posto Ipê, na vila. → Leve o óleo até o Encontro! (tempo: 170 segundos)
+2. pegar o óleo do Kiko no Posto Ipê, na vila, pôr no carro e entregar para o Kiko, no Encontro (tempo: 195 segundos) Vá com um carro seu até o Posto Ipê, na vila.
 3. Entregue o óleo ao Kiko.
 
 **Recompensa:** R$ 210, +2 de reputação, +4 de amizade.
@@ -907,8 +911,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 
 1. Converse com Dona Neide.
 2. Com a suspensão de fábrica, vira omelete. Instale a esportiva num carro seu.
-3. Encoste no portão do sítio para carregar os ovos. → Siga pela Estrada Velha até o Centro. → Entregue na Cantina da Nonna Ivete. (carga frágil: Ovos caipiras; dirija macio) Entre num carro seu com suspensão esportiva.
-4. Deixe os ovos na cantina.
+3. pegar a bandeja de ovos no portão do sítio, pôr no carro e entregar na porta da Cantina da Nonna Ivete. Vá pela Estrada Velha [carga frágil] Leve um carro seu com suspensão esportiva.
 
 **Recompensa:** R$ 320, +2 de reputação, +5 de amizade.
 
@@ -953,7 +956,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 *Dez jornais, duas rodas e nenhum guidão a perder.*
 
 1. Converse com Duda.
-2. Comece na frente da oficina. → Jornal da padaria! → Rua de trás! → Avenida! → Entrada do Centro! → Praça! → Rua do Comércio! → Volte pela avenida! → Ferro-velho, última! (tempo: 200 segundos) Suba numa moto. A da Duda está na porta da oficina.
+2. pegar o maço de jornais na porta da oficina, ao lado da moto e pôr na moto Traga uma moto. A da Duda está na porta da oficina.
 3. Devolva a moto e o troco.
 
 **Recompensa:** R$ 240, +2 de reputação, +4 de amizade.
@@ -1041,6 +1044,63 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 4. Devolva o Chevette ao Guga.
 
 **Recompensa:** R$ 1.150, +5 de reputação, +5 de amizade.
+
+#### O_JUNTA. Cabeça quente
+**Quem:** Dona Neide (no Sítio da Lara). **Quando:** o Gol já deu a primeira partida; 10 serviços da campanha feitos.
+
+*O Gol do sítio ferveu no meio da colheita. O motor chegou antes do carro.*
+
+1. Converse com Dona Neide.
+2. Motor da Neide: refaça a parte de cima (motor no cavalete)
+3. Avise a Dona Neide que o motor ficou pronto.
+
+**Recompensa:** R$ 1.250, +4 de reputação, +4 de amizade.
+
+#### O_FUNDO. O trovão do Nelson
+**Quem:** Nelson (na banca de jornal). **Quando:** o Gol já deu a primeira partida; 13 serviços da campanha feitos.
+
+*O Chevette do Nelson faz um barulho que assusta até manchete.*
+
+1. Converse com Nelson.
+2. O Chevette do Nelson está na frente da oficina, com barulho grave lá embaixo. Descubra o que está gasto e troque.
+3. Leve o Chevette até a banca. Entre no carro consertado, na frente da oficina.
+4. Entregue a chave ao Nelson.
+
+**Recompensa:** R$ 2.150, +4 de reputação, +4 de amizade.
+
+#### O_PONTO. Dois dentes fora
+**Quem:** Caio (na Turbo & Cia, no Centro). **Quando:** o Gol já deu a primeira partida; 15 serviços da campanha feitos.
+
+*O Caio trocou uma correia ouvindo rádio. A música era boa. A correia, nem tanto.*
+
+1. Converse com Caio.
+2. O Escort do Caio está na frente da oficina. Pega mal e não tem força: alguma coisa perdeu o ponto.
+3. Leve o Escort até a Turbo & Cia. Entre no carro consertado, na frente da oficina.
+4. Entregue a chave ao Caio.
+
+**Recompensa:** R$ 1.050, +3 de reputação, +4 de amizade.
+
+#### O_CAIXA. Motor numa caixa
+**Quem:** Seu Tião (no ferro-velho). **Quando:** o Gol já deu a primeira partida; 18 serviços da campanha feitos; depois de "Cabeça quente".
+
+*O Seu Tião desmontou um motor para limpar. Isso foi em março. De 2016.*
+
+1. Converse com Seu Tião.
+2. Motor do Tião: do bloco até o ponto (motor no cavalete)
+3. Conte para o Seu Tião.
+
+**Recompensa:** R$ 3.400, +5 de reputação, +5 de amizade.
+
+#### O_OPALA. Seis em linha
+**Quem:** Theo (no Encontro, das 19h às 4h). **Quando:** o Gol já deu a primeira partida; 22 serviços da campanha feitos; depois de "O trovão do Nelson".
+
+*O Theo quer o motor do Opala com embreagem nova. A cabeça dele também esquentou, mas isso você não conserta.*
+
+1. Converse com Theo.
+2. Motor do Opala do Theo: cabeçote e embreagem (motor no cavalete)
+3. Conte para o Theo, no Encontro.
+
+**Recompensa:** R$ 2.600, +5 de reputação, +5 de amizade.
 
 ### A pé e curiosas
 
@@ -1211,7 +1271,7 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 
 *Pegue no quadro do Depósito Entrega Já ou no quadro da oficina. Paga por distância e por pressa.*
 
-1. Pegue a encomenda no Depósito Entrega Já. → Bico: levar três vasos de samambaia até Bar do Zé. (carga frágil: Três vasos de samambaia; dirija macio)
+1. pegar os três vasos de samambaia no Depósito Entrega Já, pôr no carro e entregar no endereço: Bar do Zé [carga frágil] Pegue um carro seu e vá ao Depósito Entrega Já, no Centro.
 
 **Recompensa:** a história continua.
 
@@ -1261,7 +1321,7 @@ Chegam por e-mail no computador da oficina. Aceite, espere o carro, converse, co
 | s29 | Lara | Trovão debaixo da Kombi | bronzinas de mancal gastas | R$ 1700 | 18 serviços da campanha feitos |
 | s30 | Dona Tereza | O fumacê sou eu | pistão e anéis gastos; tampa de válvulas vazando: junta nova | R$ 1850 | 19 serviços da campanha feitos |
 | s31 | Íris | Tese prática: toc-toc-toc | bronzina de biela batendo | R$ 1700 | 20 serviços da campanha feitos |
-| s32 | Aya | O Supra | junta do cabeçote queimada; bobina múltipla fraca: troque | R$ 2600 | 21 serviços da campanha feitos; ter vencido uma corrida |
+| s32 | Aya | O Supra | junta do cabeçote queimada; bobina múltipla fraca: troque | R$ 2600 | 21 serviços da campanha feitos; won_any |
 | s33 | Mika | tlim tlim tlim TLIM | uma moeda na roda: tire | R$ 110 | 11 serviços da campanha feitos |
 | s34 | Duda | revisão da guerreira | óleo velho: troque óleo e filtro; pastilhas da frente gastas | R$ 340 | 9 serviços da campanha feitos |
 | s35 | Malu | BOSS FIGHT: O Superaquecimento | radiador entupido; ventoinha queimada | R$ 720 | 13 serviços da campanha feitos |

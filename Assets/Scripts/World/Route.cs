@@ -1,17 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// The way to a place: right click on a map. Shortest path over the roads (and the track), drawn on both maps and as arrows on the ground in front of the player.
+/// The way to a place: right click on a map. Shortest path over the roads (and the track), drawn on both maps.
 public class Route : MonoBehaviour
 {
     public static Route I; public static bool On; public static Vector3 Goal; public static float Left; public static readonly List<Vector3> Path = new List<Vector3>();
     struct Node { public Vector3 p; public List<int> to; } static readonly List<Node> net = new List<Node>(); static Texture2D sheet; static Color32[] px; const int W = 1024, H = 715;
-    readonly List<Transform> marks = new List<Transform>(); static Material mat; static Mesh arrow; float think, drawnAt = 1e9f; int at;
+    float think, drawnAt = 1e9f; int at;
 
     static Vector3 Me { get { var p = Game.I.player; return p.Driving ? p.car.transform.position : p.transform.position; } }
     public static void To(Vector3 w) { if (!I) I = new GameObject("Route").AddComponent<Route>(); Goal = w; Goal.y = 0; On = true; I.Find(); Sfx.Play("tick"); }
-    public static void Clear() { On = false; Path.Clear(); if (I) I.Hide(); }
-    void Hide() { foreach (var m in marks) if (m) m.gameObject.SetActive(false); }
+    public static void Clear() { On = false; Path.Clear(); }
     void OnDestroy() { if (I == this) { I = null; On = false; Path.Clear(); net.Clear(); } }
 
     static void Line(System.Func<int, Vector3> P, int n, bool closed)
@@ -43,15 +42,7 @@ public class Route : MonoBehaviour
     void Update()
     {
         if (!On || !Game.I || Game.I.title || !Game.I.player) { return; } if ((think -= Time.deltaTime) > 0) return; think = .15f; var me = Me; if (Flat(me, Goal) < 13) { Clear(); Sfx.Play("coin"); Game.I.Say("Você chegou.", UI.Green); return; }
-        Measure(me); if (off > 26 && Path.Count > 2) { Find(); } else if (drawnAt - Left > 40) Paint(); Trail(me);
-    }
-    /// Arrows lying on the road, from a few metres in front of the player.
-    void Trail(Vector3 me)
-    {
-        if (!Settings.Trail) { Hide(); return; } if (!arrow) { arrow = Kit.Make(new List<Vector3> { new Vector3(0, 0, .75f), new Vector3(.85f, 0, -.35f), new Vector3(.85f, 0, -.85f), new Vector3(0, 0, .2f), new Vector3(-.85f, 0, -.85f), new Vector3(-.85f, 0, -.35f) }, new List<int> { 0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5 }, new List<Vector2> { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero }); mat = Kit.Glow(Kit.Hex("ff3f97"), 2.4f); }
-        while (marks.Count < 14) { var r = Kit.MeshObj(transform, arrow, mat, Vector3.zero, null, null, "seta").GetComponent<MeshRenderer>(); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; marks.Add(r.transform); }
-        float first = Game.I.player.Driving ? 9 : 3, want = first, gap = Game.I.player.Driving ? 7 : 3.5f, run = 0; int k = 0; var a = me; for (int i = at + 1; i < Path.Count && k < marks.Count; i++) { var b = Path[i]; float d = Flat(a, b); while (k < marks.Count && want <= run + d) { var p = Vector3.Lerp(a, b, (want - run) / Mathf.Max(.01f, d)); RaycastHit h; var nrm = Vector3.up; if (Physics.Raycast(new Vector3(p.x, Mathf.Max(a.y, b.y) + 3, p.z), Vector3.down, out h, 9, 1, QueryTriggerInteraction.Ignore)) { p.y = h.point.y; nrm = h.normal; } var f = Vector3.ProjectOnPlane(b - a, nrm); if (f.sqrMagnitude > 1e-4f && nrm.y > .7f) { marks[k].gameObject.SetActive(true); marks[k].SetPositionAndRotation(p + nrm * .07f, Quaternion.LookRotation(f, nrm)); marks[k].localScale = Game.I.player.Driving ? new Vector3(1.05f, 1, 2.3f) : new Vector3(.45f, 1, .6f); k++; } want += gap; } run += d; a = b; }
-        for (; k < marks.Count; k++) marks[k].gameObject.SetActive(false);
+        Measure(me); if (off > 26 && Path.Count > 2) { Find(); } else if (drawnAt - Left > 40) Paint();
     }
     /// The line as a see-through sheet of the same size as the map's paper.
     void Paint()

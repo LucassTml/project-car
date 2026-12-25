@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class Paper { public string id, title, text; }
 public static class Papers_
 {
-    static readonly List<Paper> all = new List<Paper>(); static void P(string id, string title, string text) { all.Add(new Paper { id = id, title = title, text = text }); } public static Paper Get(string id) { return all.Find(p => p.id == id); }
+    static readonly List<Paper> all = new List<Paper>(); static void P(string id, string title, string text) { all.Add(new Paper { id = id, title = title, text = text }); } public static IEnumerable<string> Ids { get { foreach (var p in all) yield return p.id; } } public static Paper Get(string id) { return all.Find(p => p.id == id); }
     static Papers_()
     {
         P("carta1", "A carta no balcão", "Hana,\n\nse você está lendo isto, é porque achou a chave embaixo do vaso. Eu sabia que você ia olhar embaixo do vaso.\n\nFui ver o mar. Não precisa se preocupar, eu levei casaco.\n\nA oficina é sua. O Gol também, só que ele está um pouco desmontado. Não conserte com pressa. Pressa é a mãe do parafuso que sobra.\n\nA vizinhança é boa. Deixe que ela te ensine o resto.\n\nCom amor e um pouco de graxa,\nVovô\n\nP.S.: o café bom está atrás da lata de óleo.");

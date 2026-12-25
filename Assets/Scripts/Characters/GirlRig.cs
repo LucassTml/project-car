@@ -6,4 +6,4 @@ using UnityEngine;
 
 /// Baked onto the prefab by the editor script (GirlBaker).
 public class GirlRig : MonoBehaviour { public string[] boneNames; public Transform[] bones; public SpringGroup[] springs; public SpringCollider[] colliders; public ExprBind[] exprs; public float height = 1.6f, age = 25, sleepy; public bool male; }
-// cache key 1798031193: a new text makes Unity import this script afresh
+// cache key 1798230842: a new text makes Unity import this script afresh

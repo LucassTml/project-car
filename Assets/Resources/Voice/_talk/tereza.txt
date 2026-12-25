@@ -8,7 +8,7 @@
 %idle happy: Ensinei a tabuada para metade dessa cidade. A outra metade usa calculadora.
 %gift3 surprised*: Girassóis! Ai, minha filha... Fazia tempo que eu não ganhava flor de alguém vivo.
 %gift2 happy: Que delicadeza! Vou dividir com as visitas. Mentira, vou esconder.
-%gift1 fun: Obrigada, meu bem! Presente é como nota: o que vale é o esforço.
+%gift1 fun: Ô, meu bem! Vou pôr na estante, do lado da taça de 1974. Pode tirar a poeira da taça, se quiser.
 %tut_lid think*: Isso, a tampa é atrás! O motor do Fusca fica atrás. Todo mundo procura na frente.
 %tut_book happy*: Ah, o livro do seu avô! Ele dizia: quem lê, desmonta uma vez só.
 %tut_old surprised*: Nossa, está pretinha! Até eu, que não entendo, entendo que isso não está bom.
@@ -52,7 +52,7 @@ sad*: É, minha filha. Seu avô escondia as cartas da prefeitura dentro do forno
 ? Eu vou pagar. Tudo {+2}
   happy*: Assim que se fala! Dívida é igual lição de casa: um pouco por dia e ninguém chora no domingo.
 ? E esse Kenji? É confiável? {+1}
-  think: Foi meu aluno. Quieto. Desenhava carro no caderno inteiro. Não é mau menino. Só esqueceu disso.
+  think: Foi meu aluno. Sentava no fundo e desenhava carro no caderno de matemática. Tirou cinco. Os carros mereciam dez.
 -
 n: Paga a primeira parcela no banco do seu computador. Mil reais. O resto vem com o tempo e com os clientes.
 
@@ -132,7 +132,7 @@ think: Você tem namorado? Namorada? Planta?
 ? Tenho muito serviço {+1}
   think: Serviço não segura a mão da gente no cinema. Mas também não ronca. É, tem vantagens.
 ? Uma planta, sim {+1}
-  happy: Ótimo começo! Se ela passar de seis meses, você está pronta para um peixe.
+  happy: Viva? Então já é meio caminho andado! O meu último peixe durou uma novela, e das curtas.
 
 @tereza_08 [h>=2, done=c1b]
 sad: O pai do Kenji também foi meu vizinho. Seu avô e ele eram unha e carne. Até 89.

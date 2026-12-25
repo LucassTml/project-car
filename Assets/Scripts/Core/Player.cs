@@ -105,7 +105,7 @@ public partial class Player : MonoBehaviour
             int m = Physics.SphereCastNonAlloc(ray, .09f, hits, Mathf.Min(2.4f + extra, stop + .05f), ~((1 << 2) | (1 << 10)), QueryTriggerInteraction.Collide); float ba = 9;
             for (int i = 0; i < m; i++) { var it = hits[i].collider.GetComponentInParent<Interactable>(); if (!it || it is PartItem && ((PartItem)it).slot != null || held && it == (Interactable)held || string.IsNullOrEmpty(it.Prompt(this))) continue; var cp = hits[i].collider.bounds.ClosestPoint(ray.GetPoint(hits[i].distance)); var v = cp - ray.origin; if (v.magnitude - extra > it.Range) continue; float an = Vector3.Angle(ray.direction, v); if (an < ba) { ba = an; other = it; od = v.magnitude; } }
         }
-        bool preferZone = other != null && (held is FluidItem || other is Zone && bp == null); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
+        bool preferZone = other != null && (held is FluidItem || other is CargoDoor || other is Zone && bp == null); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
         if (target is PartItem && ((PartItem)target).slot != null) targetSlot = ((PartItem)target).slot;
         // wrench / screwdriver
         bool ratch = false; if (targetSlot != null && tool == Tool.Wrench && !held) { wrenchNm = targetSlot.torque; if (In.GetMouseButton(0)) { targetSlot.asm.Wrench(targetSlot, 1, Time.deltaTime); ratch = true; ratchDir = 1; } else if (In.GetMouseButton(1)) { targetSlot.asm.Wrench(targetSlot, -1, Time.deltaTime); ratch = true; ratchDir = -1; } } if (!ratch) ratchDir = 0;
@@ -161,8 +161,9 @@ public partial class Player : MonoBehaviour
 public static class In
 {
     public static bool fake; public static readonly HashSet<KeyCode> held = new HashSet<KeyCode>(), down = new HashSet<KeyCode>(); public static readonly bool[] mb = new bool[3], mbd = new bool[3];
-    public static bool GetKey(KeyCode k) { return fake ? held.Contains(k) : Input.GetKey(k); }
-    public static bool GetKeyDown(KeyCode k) { return fake ? down.Contains(k) : Input.GetKeyDown(k); }
+    static bool Mine(KeyCode k) { return UI.Typing && (k >= KeyCode.A && k <= KeyCode.Z || k >= KeyCode.Alpha0 && k <= KeyCode.Alpha9 || k == KeyCode.Space || k == KeyCode.Backspace || k == KeyCode.Tab || k == KeyCode.LeftShift); }
+    public static bool GetKey(KeyCode k) { return fake ? held.Contains(k) : !Mine(k) && Input.GetKey(k); }
+    public static bool GetKeyDown(KeyCode k) { return fake ? !Mine(k) && down.Contains(k) : !Mine(k) && Input.GetKeyDown(k); }
     public static bool GetMouseButton(int b) { return fake ? mb[b] : Input.GetMouseButton(b); }
     public static bool GetMouseButtonDown(int b) { return fake ? mbd[b] : Input.GetMouseButtonDown(b); }
     public static float GetAxis(string a) { return fake ? 0 : Input.GetAxis(a); }

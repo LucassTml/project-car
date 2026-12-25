@@ -16,7 +16,7 @@ public class Boot : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void First() { if (!I) { Application.quitting += () => { PlayerPrefs.Save(); if (!Application.isEditor) System.Diagnostics.Process.GetCurrentProcess().Kill(); }; /* leave at once: engine teardown sometimes crashed after a long session */ TakeSnapshot(); SceneManager.sceneLoaded += (s, m) => { if (!I) { ResetStatics(); new GameObject("Boot").AddComponent<Boot>(); } }; new GameObject("Boot").AddComponent<Boot>(); } }
 
     // ---------- start over (back to the menu, or into another save) ----------
-    public static void Restart(Go what) { Pending = what; if (what == Go.Menu) Creative.Leave(); Ready = false; Time.timeScale = 1; if (I) I.StartCoroutine(I.Leave()); }
+    public static void Restart(Go what) { Pending = what; if (what == Go.Menu) Creative.Leave(); Ready = false; Time.timeScale = 1; AudioListener.pause = false; if (I) I.StartCoroutine(I.Leave()); }
     IEnumerator Leave()
     {
         progress = 0; doing = "Guardando as ferramentas..."; tip = Random.Range(0, Tips.Length); if (Game.I) Game.I.title = true; yield return null; yield return null; I = null; SceneManager.LoadScene(0);

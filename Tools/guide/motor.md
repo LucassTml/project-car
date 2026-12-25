@@ -26,6 +26,14 @@ O motor do jogo segue as regras de um motor de verdade. Para ele pegar e ficar v
 O manual do jogo (tecla **B**) tem uma página para cada peça, com o torque, o número de parafusos e o que vem antes. No botão **Carro** você escolhe o seu carro numa grade com fotos, e os números mudam para ele.
 :::
 
+## Onde comprar as peças
+- **Na hora:** no balcão da AutoPeças Akemi, ao lado da oficina. Em *O que falta* aparece o que está faltando ou gasto no carro escolhido, na versão certa. Rodas e freios também no Rafa, óleos no Posto Ipê, kits na Turbo & Cia.
+- **Pelo computador:** 5 a 10% mais barato, mas chega em 1 hora de jogo (ou de moto expressa).
+- **Do zero:** o Seu Tião vende carros sem motor ou em pedaços. É o jeito de montar outro carro inteiro quando você quiser.
+
+## Quebrou longe de casa?
+No para-choque, **E** solta o freio de mão e põe em ponto morto. Depois, segure **E** para empurrar (**A** e **D** viram as rodas). Com a bateria fraca, empurre, entre, ligue a chave e engate a segunda: ele pega no tranco.
+
 ## Torque: por que tanto?
 - **Pouco torque:** a peça vaza, bate ou se solta andando. Roda com pouco torque vai embora sozinha.
 - **Torque demais:** espana a rosca, e a peça precisa ser trocada.

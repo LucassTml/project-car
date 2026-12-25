@@ -29,7 +29,7 @@ public static class Quests
     /// Give a mission back ("agora não"): it can be picked up again later.
     public static void Drop(string id) { var r = Active.Find(x => x.def.id == id); if (r == null || !r.def.offer) return; Active.Remove(r); Missions.Stop(id); if (r.def.clean != null) r.def.clean(); Forget(r.def); if (pinned == id) pinned = null; Refresh(); }
     /// Something went wrong: back to the last checkpoint, everything set up again.
-    public static void Fail(string id, string why) { var r = Active.Find(x => x.def.id == id); if (r == null) return; Game.I.Say(why + "  Dá para tentar de novo!", UI.Pink); Sfx.Play("lose"); Missions.Stop(id); if (r.def.clean != null) r.def.clean(); Story.ClearPrefix("mf_" + id + "_"); r.step = r.def.retry; r.latch = false; Missions.Current = id; if (r.S != null && r.S.start != null) r.S.start(); StoryBus.Fire("mission_fail:" + id); }
+    public static void Fail(string id, string why) { var r = Active.Find(x => x.def.id == id); if (r == null) return; Game.I.Say(why + "  Dá para tentar de novo!", UI.Pink); Sfx.Play("lose"); Missions.Stop(id); Minis.Keep = true; if (r.def.clean != null) r.def.clean(); Minis.Keep = false; Story.ClearPrefix("mf_" + id + "_"); r.step = r.def.retry; r.latch = false; Missions.Current = id; if (r.S != null && r.S.start != null) r.S.start(); StoryBus.Fire("mission_fail:" + id); }
     static Run ghost;
     /// What is left of the council tax debt.
     public static float Debt { get { return Mathf.Max(0, 15000 - Story.V("debtpaid")); } }

@@ -70,7 +70,7 @@ public class Game : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Escape) && !title) { if (WorldMap.Over != null && !paused) WorldMap.Over = null; else if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
         bool free = Busy || WorldMap.Over != null || WorldMap.Point; Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; Cursor.visible = free;
-        Time.timeScale = paused ? 0 : 1;
+        Time.timeScale = paused ? 0 : 1; AudioListener.pause = paused; /* engines, rain and voices used to hang on their last note */
         if (fade > 0) fade = Mathf.Max(0, fade - Time.unscaledDeltaTime * .8f);
     }
     void NextDay() { day++; if (OnNewDay != null) OnNewDay(); Say("Dia " + day + " — bom dia!", Kit.Hex("ffe08a")); }

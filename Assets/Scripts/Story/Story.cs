@@ -24,7 +24,7 @@ public static class Story
     }
     static void MakeServices()
     {
-        Services.Add("akemi", "Quero ver as peças", () => { ComputerPanel.SetTab(1); Game.I.Open(new ComputerPanel()); });
+        CounterPanel.Owners();
         Services.Add("rafa", "Tem roda usada? (R$ 90)", () => { if (Game.I.Pay(90, "Roda usada da Rafa")) { PartItem.Make(PartDB.Parts["wheel.uni"], UnityEngine.Random.Range(.55f, .85f), Game.I.player.transform.position + Game.I.player.transform.forward + Vector3.up * .5f); Game.I.Say("Uma roda usada, escolhida que nem melancia."); } }, () => PartDB.Parts.ContainsKey("wheel.uni"));
         Services.Add("duda", "Dá pra adiantar minha entrega?", () => { foreach (var o in Deliveries.I.orders) o.left = Mathf.Min(o.left, 6); Game.I.Say("A Duda piscou. Já está chegando!"); }, () => Deliveries.I.orders.Count > 0 && HeartLevel("duda") >= 1);
     }
@@ -109,7 +109,7 @@ public static class Story
 
     static void OnBus(string e, float v)
     {
-        if (e.StartsWith("first_start:")) { Set("ran_" + e.Substring(12)); if (e == "first_start:gol") Set("golruns"); }
+        if (e.StartsWith("fit:")) EngineGuide.Fitted(e.Substring(4)); if (e.StartsWith("first_start:")) { Set("ran_" + e.Substring(12)); if (e == "first_start:gol") Set("golruns"); }
         else if (e.StartsWith("race_finish:")) { Add("races", 1); if (v == 1) { Add("wins", 1); Set("won_" + e.Substring(12)); } if (v <= 3) Set("podium"); Set("lastpos", v); } else if (e.StartsWith("race_best:")) Set("best_" + e.Substring(10), v); else if (e.StartsWith("arcade:")) { string k = "arc_" + e.Substring(7); if (v > V(k)) Set(k, v); Add("arcades", 1); } else if (e == "blackjack_win") { Add("bjwins", 1); if (v > V("bjbest")) Set("bjbest", v); } else if (e == "dog_sit") Set("dogsit"); else if (e == "slot_jackpot") Set("jackpot"); else if (e.StartsWith("car_bought")) Add("bought", 1);
         Quests.OnBus(e, v);
     }

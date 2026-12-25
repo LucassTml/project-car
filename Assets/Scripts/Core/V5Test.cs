@@ -6,7 +6,7 @@ using UnityEngine;
 /// Checks added in version 5: "heat" (hard and normal driving of every car), "mirrors" (what the driver sees in each mirror).
 public partial class SelfTest
 {
-    Dictionary<string, System.Func<IEnumerator>> Modes() { return new Dictionary<string, System.Func<IEnumerator>> { { "heat", Heat }, { "mirrors", MirrorSheet }, { "mirfit", MirFit }, { "v5", V5 }, { "leak", Leak }, { "dump", Dump }, { "tris", Tris } }; }
+    Dictionary<string, System.Func<IEnumerator>> Modes() { return new Dictionary<string, System.Func<IEnumerator>> { { "heat", Heat }, { "mirrors", MirrorSheet }, { "mirfit", MirFit }, { "v5", V5 }, { "v6", V6 }, { "leak", Leak }, { "dump", Dump }, { "tris", Tris }, { "bookpics", BookPics }, { "bookshots", BookShots } }; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] static void V5Do()
     {
@@ -65,7 +65,7 @@ public partial class SelfTest
     }
     static Dictionary<string, int> Census()
     {
-        var d = new Dictionary<string, int>(); System.Action<string, Object[]> A = (k, l) => { foreach (var o in l) { string n = k + " " + (o.name == "" && o is Mesh ? "unnamed v" + ((Mesh)o).vertexCount.ToString().Aggregate("", (s, c) => s + (char)(c + 17)) : "") + System.Text.RegularExpressions.Regex.Replace(o.name, "[0-9]+", "#"); int c; d.TryGetValue(n, out c); d[n] = c + 1; } d["TOTAL " + k] = l.Length; };
+        var d = new Dictionary<string, int>(); System.Action<string, Object[]> A = (k, l) => { foreach (var o in l) { var go = o as GameObject; if (go && (go.GetComponentInParent<Traffic>(true) || go.GetComponentInParent<Girl>(true))) continue; /* drivers come and go with the player */ string n = k + " " + (o.name == "" && o is Mesh ? "unnamed v" + ((Mesh)o).vertexCount.ToString().Aggregate("", (s, c) => s + (char)(c + 17)) : "") + System.Text.RegularExpressions.Regex.Replace(o.name, "[0-9]+", "#"); int c; d.TryGetValue(n, out c); d[n] = c + 1; } d["TOTAL " + k] = l.Length; };
         A("Mesh", Resources.FindObjectsOfTypeAll<Mesh>()); A("Material", Resources.FindObjectsOfTypeAll<Material>()); A("Texture", Resources.FindObjectsOfTypeAll<Texture>()); A("GameObject", Resources.FindObjectsOfTypeAll<GameObject>()); A("AudioClip", Resources.FindObjectsOfTypeAll<AudioClip>()); return d;
     }
     /// Repeats each activity and counts what stays behind in memory. The first rounds may fill caches; later rounds must not grow.
@@ -81,7 +81,7 @@ public partial class SelfTest
     IEnumerator LeakCar(int k) { var ids = new[] { "gol", "m3", "maverick", "cg" }; foreach (var id in ids) { var c = Car.Create(PartDB.Car(id), new Vector3(-120, .2f, -2.2f), 90); c.Complete(.9f); foreach (var m in Car.Mods) if (c.ModBlocked(m.id) == null && m.id != "blower") c.AddMod(m.id, false); Game.I.player.Enter(c); c.ignitionOn = true; c.motor.running = true; yield return new WaitForSeconds(.5f); foreach (var s in c.motor.slots.Take(5).ToList()) if (s.part) Destroy(c.motor.Remove(s).gameObject); Game.I.player.Leave(); Creative.Remove(c); yield return null; } }
     IEnumerator LeakPanels(int k) { var g = Game.I; foreach (var pn in new System.Func<IPanel>[] { () => new ComputerPanel(), () => new WorldMap(), () => new Notebook() }) { g.Open(pn()); for (int i = 0; i < 12; i++) yield return null; g.Close(); yield return null; } Route.To(new Vector3(-530 + k * 9, 0, 222)); yield return new WaitForSeconds(.3f); Route.Clear(); }
     IEnumerator LeakSfx(int k) { foreach (var n in new[] { "clunk", "coin", "horn", "splash", "explode", "door", "bolt" }) { Sfx.At(n, Game.I.player.transform.position + Vector3.forward * 3); Sfx.Play(n, .3f, 1.1f); yield return new WaitForSeconds(.06f); } Fx.Steam(null, Game.I.player.transform.position); yield return new WaitForSeconds(.2f); foreach (var ps in FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None)) if (!ps.transform.parent) Destroy(ps.gameObject); }
-    IEnumerator LeakBook(int k) { var g = Game.I; g.Open(new BookPanel()); foreach (var t in new[] { "piston", "crank", "radiator", "gearbox", "carb" }) { BookPanel.GoTo(t); yield return new WaitForSeconds(.15f); } g.Close(); yield return null; }
+    IEnumerator LeakBook(int k) { var g = Game.I; g.Open(new BookPanel()); foreach (var t in new[] { "piston", "crank", "radiator", "gearbox", "carb", "@gol", "#ap", "Fumaça tem cor, cheiro tem dono", "O carro não pega", "Trabalhando para os outros", "*" }) { BookPanel.GoTo(t); yield return new WaitForSeconds(.15f); } g.Close(); yield return null; }
 
     IEnumerator MirFit()
     {

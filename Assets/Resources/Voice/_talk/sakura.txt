@@ -41,7 +41,7 @@ fun: Todos acham que eu ganho dinheiro com a sorte. Eu ganho com a impaciência.
 @sakura_02
 think: Você já jogou aqui?
 ? Já. Perdi {+1} [money<3000]
-  happy: Ótimo. Quem perde cedo aprende barato.
+  happy: Perdeu? Ainda bem que foi logo na primeira ficha. Teve gente que ganhou a primeira e saiu daqui a pé.
 ? Prefiro gastar em peças {+2}
   happy*: Seu avô dizia igual. Entrava, tomava um chá, consertava a roleta e ia embora sem apostar.
 ? A roleta é honesta? {+1}
@@ -85,7 +85,7 @@ sad: Em 89 eu apostei tudo na corrida dele. A única aposta da minha vida.
   laugh*: Pega na mentira. Ninguém nunca tinha juntado as duas histórias. Você presta atenção, menina.
 
 @sakura_08 [h>=2, night]
-think: Sabe o que eu vejo daqui? Todo mundo entra de queixo erguido e sai olhando para o sapato.
+think: Sabe o que eu vejo daqui? A pessoa entra contando o que vai comprar. Sai contando quanto tem para o ônibus.
 ? E isso não te incomoda? {+2}
   sad: Todas as noites. Por isso eu mando fechar às duas, e o café da saída é forte e de graça.
 ? Alguns saem dançando {+1}

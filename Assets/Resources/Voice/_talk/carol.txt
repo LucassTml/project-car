@@ -5,21 +5,21 @@
 %idle fun: Não tenho paciente favorito. É o Caramelo. Esquece que eu disse.
 %gift3 surprised*: Uma CAPIVARA! Olha essa carinha de paz! Ela vai atender comigo!
 %gift2 happy: Que gentileza! Vou pôr na recepção, longe da cabra.
-%gift1 happy: Obrigada! Hoje eu ganhei uma lambida e um presente. Dia bom!
+%gift1 happy: Pra mim?! Hoje um poodle me lambeu, um gato me mordeu e você me deu presente. Dois a um!
 
 @carol_s1!
 sad*: Hana, você viu o Caramelo? Hoje era dia de banho e vacina. Ele leu a minha agenda, eu tenho certeza!
 ? Cachorro não lê, Carol {+1}
   think: Ele sumiu cinco minutos depois de eu escrever "BANHO" em letra maiúscula. Explica!
 ? Eu procuro por ele {+2}
-  happy: Obrigada! Ele sempre deixa pistas. Acho que é de propósito. Começa pela padaria!
+  happy: Ai, obrigada! Começa pela padaria: ele passa lá às sete, porque a Yuki não sabe dizer não.
 
 @carol_s2!
 laugh*: Embaixo do cassino?! Comendo torresmo?! Ele tem uma vida social melhor que a minha!
 ? Ele está ótimo. E fedido {+1}
   happy: Então remarcamos o banho. Eu vou escrever em código. "Reunião com espuma".
 ? Acho que ele queria companhia {+2}
-  sad: Ele foi deixado na estrada, sabia? Pequenininho. Por isso ele fica onde tem gente. Todo mundo é a casa dele.
+  sad: Largaram ele na estrada, pequenininho. Aí ele escolheu a rua inteira. Dorme cada noite numa porta.
 
 @carol_01
 fun: Bicho e carro são parecidos. Nenhum dos dois diz onde dói. A gente tem que escutar.

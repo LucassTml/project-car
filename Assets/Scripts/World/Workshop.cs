@@ -112,6 +112,7 @@ public static class Workshop
         Deco.Prop("Barrel_01", st, new Vector3(2.15f, .01f, 21.45f), 20, 1, true); Deco.Prop("barrel_03", st, new Vector3(2.85f, .01f, 21.4f), 130, .95f, true); Deco.Prop("oil_tin", st, 2.15f, .89f, 21.45f, 30); Deco.Prop("can_rusted", st, 2.95f, .9f, 21.4f); Deco.Prop("plastic_jerrycan", st, 2.55f, .01f, 20.85f, 30); Deco.Prop("ladder_sectioned_01", st, 3.6f, .01f, 21.72f, 0).transform.localEulerAngles = new Vector3(5, 0, 0);
         Deco.Poster(st, "bia", 1, new Vector3(2.15f, 2.1f, 21.89f), 1.25f, 0, 2); Deco.Poster(st, "luna", 0, new Vector3(3.05f, 2.15f, 21.89f), 1.2f, 0, -2); Deco.Pic("w_signs/hexa", st, new Vector3(1.15f, 2.72f, 21.88f), .9f, .3f);
         Deco.Prop("korean_fire_extinguisher_01", st, 4.0f, .9f, 21.8f, 0, .8f); Deco.Prop("plastic_broom", st, -.42f, .01f, 21.6f, 100);
+        Bin.Make(dyn, new Vector3(.5f, .01f, 20.85f), 0);
         Npc.Place("iris", dyn, new Vector3(2.5f, .01f, 19.9f), 215, Pose.Idle);
     }
     static void Shelving()
