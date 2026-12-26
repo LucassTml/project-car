@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 /// The engine: slots + fluids + adjustments + simulation. Every failure here comes from something the player did or forgot.
-public class Motor : Assembly
+public partial class Motor : Assembly
 {
     public EngineSpec spec; public Car car; public Transform stand;
     // fluids and adjustments
@@ -16,7 +16,7 @@ public class Motor : Assembly
 
     public static Motor Create(EngineSpec s, Transform parent, Vector3 pos)
     {
-        var g = Kit.Node(parent, pos, "motor_" + s.id); var m = g.AddComponent<Motor>(); m.spec = s; m.AddSlots(s.slots); m.wires = new int[s.n]; m.comp = new float[s.n]; m.spark = new float[s.n]; m.camTeeth = Random.Range(0, 2) == 0 ? -Random.Range(2, 6) : Random.Range(2, 6); m.ign = Random.Range(0, 2) == 0 ? 0 : 26; m.mix = Random.Range(.3f, 1f); m.beltTen = .1f; if (s.arch == "S") { m.ign = s.ign; m.beltTen = .5f; m.camTeeth = Random.Range(0, 3) - 1; for (int i = 0; i < s.n; i++) m.wires[i] = s.firing[i]; } return m;
+        var g = Kit.Node(parent, pos, "motor_" + s.id); var m = g.AddComponent<Motor>(); m.spec = s; m.AddSlots(s.slots); m.wires = new int[s.n]; m.comp = new float[s.n]; m.spark = new float[s.n]; m.camTeeth = Random.Range(0, 2) == 0 ? -Random.Range(2, 6) : Random.Range(2, 6); m.ign = Random.Range(0, 2) == 0 ? 0 : 26; m.mix = Random.Range(.3f, 1f); m.beltTen = .1f; if (s.arch == "S") { m.ign = s.ign; m.beltTen = .5f; m.camTeeth = Random.Range(0, 3) - 1; for (int i = 0; i < s.n; i++) m.wires[i] = s.firing[i]; } OilPlug.On(m); return m;
     }
     /// Factory-correct settings and fluids.
     public void Tune() { camTeeth = 0; ign = spec.ign; mix = spec.mix; beltTen = .5f; for (int i = 0; i < spec.n; i++) wires[i] = spec.firing[i]; oil = spec.oilCap; oilType = spec.oil; coolant = spec.coolCap; coolMix = 1; oilDirt = .15f; }
@@ -47,13 +47,13 @@ public class Motor : Assembly
             case "carb": return "[E] abrir a regulagem    <b>" + mix.ToString("F2") + " voltas abertas</b>";
             case "vbelt": return "[E] abrir a regulagem    <b>" + (beltTen < .2f ? "caindo de frouxa" : beltTen < .38f ? "frouxa" : beltTen < .65f ? "firme, cede um pouquinho" : beltTen < .85f ? "esticada demais" : "corda de violão") + "</b>";
             case "wires": return "[E] ligar os cabos um por um";
-            case "oilpan": return "[E] bujão do cárter    óleo: " + (oil < .1f ? "vazio" : oil.ToString("F1") + " L, " + (oilDirt > .6f ? "uma borra preta" : oilDirt > .3f ? "escuro" : "cor de mel"));
+            case "oilpan": return (plugOut ? "[E] recolocar o bujão    óleo: " : "[E] soltar o bujão    óleo: ") + (oil < .1f ? "vazio" : oil.ToString("F1") + " L, " + (oilDirt > .6f ? "uma borra preta" : oilDirt > .3f ? "escuro" : "cor de mel"));
         }
         return null;
     }
     public override void Adjust(Slot s, int dir)
     {
-        string f = s.def.fam; if (dir == 0) { if (AdjustPanel.Has(f)) Game.I.Open(new AdjustPanel(this, s)); else if (f == "wires") Game.I.Open(new WirePanel(this)); else if (f == "oilpan" && oil > .05f) { oil = 0; oilDirt = 0; Puddle(Kit.Hex("1a120a"), .8f); Sfx.At("splash", transform.position, .5f); Game.I.Say("Óleo escorrido."); } return; }
+        string f = s.def.fam; if (dir == 0) { if (AdjustPanel.Has(f)) Game.I.Open(new AdjustPanel(this, s)); else if (f == "wires") Game.I.Open(new WirePanel(this)); else if (f == "oilpan" && plug) { if (plugOut) { if (oil <= .05f) plug.Shut(); } else if (!plug.Near) Game.I.Say("O bujão fica embaixo. Suba o carro no elevador."); else plug.Open(); } return; }
         if (f == "timingbelt" || f == "timingchain") { if (spec.arch == "B" && Has("crankpulley")) { Game.I.Say("As engrenagens estão escondidas atrás da polia do virabrequim."); return; } camTeeth = Mathf.Clamp(camTeeth + dir, -9, 9); Sfx.At("clunk", transform.position, .4f, 1.6f); }
         else if (f == "distributor") { if (s.torque > s.def.nm * .5f) { Game.I.Say("A trava está apertada, o corpo não gira. Afrouxe um pouco."); return; } ign = Mathf.Clamp(ign + dir * .5f, -10, 45); Sfx.Play("tick", .4f); }
         else if (f == "carb") { mix = Mathf.Clamp(mix + dir * .25f, 0, 7); Sfx.Play("tick", .5f); }
@@ -129,7 +129,7 @@ public class Motor : Assembly
             if (turn && rotates) { float target = 250 * Mathf.Clamp01(Volts * 2.1f) * (.45f + .55f * K("starter")) * (1 - .35f * Mathf.Clamp01((15 - temp) / 40)); if (rpm < target) { tq += (target - rpm) * Mathf.Min(.9f, inertia * 4); cranking = true; } car.charge = Mathf.Max(0, car.charge - dt * .010f); this["starter"].Hurt(dt * .00022f); }
             else if (clickT <= 0) { Sfx.At(Volts > .1f && !seized ? "start_click" : "clunk", transform.position, Volts < .03f ? 0 : .7f, seized ? .6f : 1); clickT = Volts < .25f ? .16f : .5f; if (seized) Game.I.Say("CLAQUE. Não gira nem um pouquinho."); }
         }
-        clickT -= dt; if (aCrank) aCrank.volume = cranking && !running ? .3f * Settings.SfxVol : 0; if (aCrank && cranking) aCrank.pitch = .6f + rpm / 400;
+        clickT -= dt; Cranking(cranking, dt);
         // valves meet pistons
         if (rotates && rpm > 90 && Mathf.Abs(camTeeth) >= 3 && Has(Drive) && Has("camshaft") && (Has("piston1"))) { foreach (var h in slots.Where(s => s.def.fam == "head" && s.part && s.part.cond > .05f)) { h.part.cond = .04f; h.part.Refresh(); Sfx.At("snap", transform.position); Sfx.At("clunk", transform.position); Death("TLEC-TLEC-TLEC... Era metal encontrando metal em cada subida. Adeus, compressão.", "válvulas bateram nos pistões: comando " + Mathf.Abs(camTeeth) + " dentes fora do ponto"); } running = false; }
         float fp = FirePower, need = .30f; float cold = car && car.fuelType == "etanol" && temp < 35 ? .5f : 1; // ethanol hates cold starts
@@ -137,7 +137,7 @@ public class Motor : Assembly
         bool dragged = !cranking && car && car.ignitionOn && !running && clutchTorque < 1.5f && rpm > 230; /* only the wheels can still turn a dead engine this fast */
         if (!running && (cranking && rpm > 110 || dragged))
         {
-            if (fp * fuelOK * eff > need * .75f) { catchT += dt * cold * fp * fuelOK * (throttle > .15f && !spec.efi ? 1.6f : 1); if (catchT > (dragged ? .35f : 1.1f)) { running = true; catchT = 0; rpm = Mathf.Max(rpm, 600); } }
+            if (fp * fuelOK * eff > need * .75f) { catchT += dt * cold * fp * fuelOK * (throttle > .15f && !spec.efi ? 1.6f : 1); if (catchT > (dragged ? .35f : 1.1f)) { running = true; catchT = 0; Caught(); } }
             // crossed wires / silly timing: backfire
             bool crossed = Has("wires") && wires.Any(x => x > 0) && spark.Any(x => x <= 0) && fuelOK > .2f; bfT -= dt; if ((crossed || Mathf.Abs(adv) > 13 && fp > .2f) && bfT <= 0) { bfT = Random.Range(.5f, 1.6f); Backfire(); }
         }
@@ -178,7 +178,7 @@ public class Motor : Assembly
         float amb = 28, heat = running ? Mathf.Max(1.2f, rpm / spec.redline * 6) * (.55f + .8f * Mathf.Min(power, 1.15f) * (car ? Mathf.Abs(car.throttle) : 0)) * (1 + lean * .25f + Mathf.Max(0, -adv) * .03f) * 1.25f : 0; float air = Mathf.Clamp01((car ? Mathf.Abs(car.speed) : 0) / 13f); float cool;
         if (spec.water) { float wl = Mathf.Clamp01(coolant / (spec.coolCap * .7f)); float pumpOk = K("waterpump") * belt; float th = !Has("thermostat") ? 1 : this["thermostat"].Cond < .2f ? .1f : Mathf.Clamp01((temp - 80) / 12); float fan = car && car.Has("fan") && Volts > .1f && temp > 92 ? car.K("fan") * car.K("fan") : 0; cool = .004f + th * wl * pumpOk * (car ? car.K("radiator") * car["radiator"].part_q() : 0) * (.007f + .135f * Mathf.Max(air, fan * .78f)); }
         else { float sh = H("fanshroud") ? K("fanshroud") * belt : 0; cool = .004f + sh * Mathf.Clamp01((temp - 66) / 18) * (.05f + rpm / spec.redline * .07f) * (K("oilcooler") * .4f + .6f) + air * .005f; /* the flap in the shroud is the thermostat of an air-cooled engine */ }
-        temp += (heat - (temp - amb) * cool * 1.6f) * dt * .9f; if (temp > 170) temp = 170;
+        temp += (heat - (temp - amb) * cool * 1.6f * (car ? car.CoolK : 1)) * dt * .9f; if (temp > 170) temp = 170;
     }
     void Wear(float dt, float throttle)
     {
@@ -240,7 +240,7 @@ public class Motor : Assembly
 
     void Sounds(float dt, float throttle)
     {
-        if (!aIdle) { aIdle = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aHigh = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aIdle.clip = EngineTone.Get(spec, false); aHigh.clip = EngineTone.Get(spec, true); aIdle.Play(); aHigh.Play(); lpLow = aIdle.gameObject.AddComponent<AudioLowPassFilter>(); lpHigh = aHigh.gameObject.AddComponent<AudioLowPassFilter>(); aKnock = Sfx.Loop("knock", transform, Vector3.zero, 0, 40); aCrank = Sfx.Loop("crank", transform, Vector3.zero, 0, 30); aFire = Sfx.Loop("fire", transform, Vector3.zero, 0, 30); aBelt = Sfx.Loop("skid", transform, Vector3.zero, 0, 25); }
+        if (!aIdle) { aIdle = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aHigh = Sfx.Loop("idle", transform, Vector3.zero, 0, 90); aIdle.clip = EngineTone.Get(spec, false); aHigh.clip = EngineTone.Get(spec, true); aIdle.Play(); aHigh.Play(); lpLow = aIdle.gameObject.AddComponent<AudioLowPassFilter>(); lpHigh = aHigh.gameObject.AddComponent<AudioLowPassFilter>(); aKnock = Sfx.Loop("knock", transform, Vector3.zero, 0, 40); aCrank = Sfx.Loop(CrankClip, transform, Vector3.zero, 0, 30); aFire = Sfx.Loop("fire", transform, Vector3.zero, 0, 30); aBelt = Sfx.Loop("skid", transform, Vector3.zero, 0, 25); }
         float loud = car && car.Mod("escape") ? .62f : car && car.Has("exhaust") ? .42f + (1 - car.K("exhaust")) * .4f : 1; if (!H("exmanifold")) loud = 1; float miss = missLevel > .15f && Random.value < missLevel * .35f ? .25f : 1; load = Mathf.Lerp(load, throttle, dt * 9); float mix = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(EngineTone.Low * 1.5f, EngineTone.High * .8f, rpm * EngineTone.Scale(spec))), v = running ? loud * (.34f + .60f * load) * miss : 0; bool inside = car && car.driver && !car.driver.third && !car.Moto; if (!car || !car.driver) v *= Gfx.Inside(transform.position) == (Sfx.Street < .5f) ? 1 : .22f; v *= .72f * Settings.SfxVol; float cut = (inside ? 900 : 2200) + load * (inside ? 3600 : 9000) + (car && !car.Has("exhaust") ? 6000 : 0);
         aIdle.volume = Mathf.Lerp(aIdle.volume, v * Mathf.Sqrt(1 - mix), .4f); aHigh.volume = Mathf.Lerp(aHigh.volume, v * Mathf.Sqrt(mix) * .9f, .4f); float k = miss < 1 ? .94f : 1; aIdle.pitch = Mathf.Clamp(rpm * EngineTone.Scale(spec) / EngineTone.Low, .2f, 4) * k; aHigh.pitch = Mathf.Clamp(rpm * EngineTone.Scale(spec) / EngineTone.High, .2f, 3) * k; lpLow.cutoffFrequency = lpHigh.cutoffFrequency = Mathf.Lerp(lpLow.cutoffFrequency, Mathf.Clamp(cut, 500, 20000), .25f);
         aKnock.volume = Mathf.Clamp01(knockLevel) * .45f * Settings.SfxVol; aKnock.pitch = Mathf.Clamp(rpm / 750f, .2f, 4); if (aFire) aFire.volume = onFire ? .55f * Settings.SfxVol : 0; aBelt.volume = running && Has("vbelt") && belt < .6f ? (.6f - belt) * .22f : 0; aBelt.pitch = 1.5f;

@@ -18,7 +18,7 @@ public static class Workshop
         Wall = Kit.Pbr("painted_plaster_wall", 3, Kit.Hex("fff3df") * 1.6f, .7f, 1.2f, .1f); Low = Kit.Pbr("painted_plaster_wall", 2.4f, Kit.Hex("4fb0bc") * 1.15f, 1.5f, 1, 0); Trim = M("ffd84d", .35f); Brick = Kit.Pbr("painted_brick", 2.2f, Kit.Hex("fff0da") * 1.5f, .8f, 1.2f, .12f); Steel = M("59626b", .45f, .45f); Wood = Kit.Pbr("wood_table_001", 1.6f, null, .8f);
         Shell(); Roof(); Front(); Lights();
         foreach (var bay in new[] { HeroBay, Jobs.BayPos }) Lift(bay);
-        Bench(); Shelving(); LeftSide(); Reception(); Office(); StandAndHoist();
+        Bench(); Shelving(); LeftSide(); Reception(); Office(); StandAndHoist(); SwapWorld.Build(dyn);
         Town.Merge(st, 0); Restyle.Learn("ofloor", st, floorM); Restyle.Learn("olow", st, Low); Cosmetica.Register(dyn); dyn.gameObject.AddComponent<WorkshopFx>().Init(panels, dyn);
         Gfx.AddRoom(new Vector3(-9.1f, 0, 8), new Vector3(9.1f, 6.4f, 22), .72f, 5, .12f, .12f); Gfx.Probe(new Vector3(-1, 2, 14.8f), new Vector3(18.2f, 6.2f, 14.2f), 128, true, 2);
         SelfTest.Do["novsync"] = () => { Gfx.VSync = false; Gfx.Apply(); };
@@ -91,7 +91,8 @@ public static class Workshop
     {
         var arm = new Transform[2]; int i = 0; foreach (var s in new[] { -1f, 1f }) { Deco.Put("lift_post", st, new Vector3(bay.x + s * 1.5f, .01f, bay.z), s < 0 ? 0 : 180); Deco.Col(st, new Vector3(bay.x + s * 1.53f, 1.5f, bay.z), new Vector3(.24f, 3, .32f)); var a = Kit.Node(dyn, new Vector3(bay.x + s * 1.38f, .1f, bay.z), "arm").transform; Deco.Put("lift_arms", a, Vector3.zero, s < 0 ? 0 : 180); arm[i++] = a; }
         var lf = dyn.gameObject.AddComponent<LiftCtl>(); lf.bay = bay; lf.arms = arm; Deco.Pic("w_signs/atencao", st, new Vector3(bay.x + 1.51f, 1.62f, bay.z - .167f), .19f, .07f);
-        var b = Kit.Node(dyn, new Vector3(bay.x + 1.5f, 1.3f, bay.z - .19f), "liftbtn"); Kit.Box(b.transform, Vector3.zero, new Vector3(.15f, .26f, .07f), M("e6d23a", .4f)); Kit.Cyl(b.transform, new Vector3(0, .06f, -.04f), .03f, .03f, M("30b050", .5f), new Vector3(90, 0, 0)); Kit.Cyl(b.transform, new Vector3(0, -.05f, -.04f), .034f, .03f, M("d8322c", .5f), new Vector3(90, 0, 0)); Kit.Pipe(b.transform, new[] { new Vector3(0, .13f, 0), new Vector3(.0f, .9f, .05f), new Vector3(0, 1.7f, .1f) }, .012f, M("222222"), 6); Simple.On(b, () => lf.up ? "[E] Baixar o elevador" : "[E] Subir o elevador", p => lf.Toggle());
+        var b = Kit.Node(dyn, new Vector3(bay.x + 1.5f, 1.3f, bay.z - .19f), "liftbtn"); Kit.Box(b.transform, Vector3.zero, new Vector3(.19f, .36f, .07f), M("e6d23a", .4f), false); Kit.Pipe(b.transform, new[] { new Vector3(0, .18f, 0), new Vector3(.0f, .9f, .05f), new Vector3(0, 1.7f, .1f) }, .012f, M("222222"), 6);
+        foreach (int k in new[] { 1, -1 }) { int q = k; var z = Kit.Node(b.transform, new Vector3(0, k * .085f, -.045f), k > 0 ? "sobe" : "desce"); Kit.Cyl(z.transform, Vector3.zero, .055f, .03f, M(k > 0 ? "30b050" : "d8322c", .5f), new Vector3(90, 0, 0)); Kit.Text(z.transform, new Vector3(0, 0, -.018f), k > 0 ? "SOBE" : "DESCE", .028f, Color.white); var bc = z.AddComponent<BoxCollider>(); bc.size = new Vector3(.19f, .165f, .06f); Simple.On(z, () => q > 0 ? lf.level == 0 ? "[E] Subir o elevador" : lf.level == 1 ? "[E] Subir mais, para ficar em pé embaixo" : "Elevador no alto" : lf.level > 0 ? "[E] Baixar o elevador" : "Elevador no chão", p => { if (q > 0) lf.Go(lf.level + 1); else lf.Go(0); }); }
     }
 
     // ---------- the bench wall ----------
@@ -170,10 +171,10 @@ public static class Workshop
         var h = Kit.Node(dyn, new Vector3(3.9f, .01f, 18.6f), "hoist", new Vector3(0, 200, 0)); Deco.Put("engine_crane", h.transform, Vector3.zero, 180); Deco.Col(h.transform, new Vector3(0, .9f, -.4f), new Vector3(.3f, 1.8f, .2f)); foreach (float x in new[] { -.4f, .4f }) Deco.Col(h.transform, new Vector3(x, .09f, .3f), new Vector3(.09f, .16f, 1.5f)); Deco.Col(h.transform, new Vector3(0, 1.82f, .2f), new Vector3(.1f, .14f, 1.4f)); Simple.On(h, HoistText, p => Hoist(), 3);
     }
     static Car HoistCar() { return Car.All.Where(c => c && c.transform.position.z > 8 && c.transform.position.z < 22 && Mathf.Abs(c.transform.position.x) < 9 && !c.lifted).OrderBy(c => OnStand ? (c.motor ? 100 : 0) : (c.motor && c.motor["block"].torque < 1 ? 0 : 100)).ThenBy(c => c.owned ? 0 : 1).FirstOrDefault(); }
-    static string HoistText() { var c = HoistCar(); if (OnStand) { if (!c || c.motor) return "Girafa (guincho de motor)\nNenhum carro sem motor nos boxes"; return c.hoodOpen ? "[E] Descer o motor no " + c.def.name : "Girafa: abra antes o capô do " + c.def.name; } if (!c || !c.motor) return "Girafa (guincho de motor)"; if (!c.hoodOpen) return "Girafa: abra antes o capô do " + c.def.name; return c.motor["block"].torque < 1 ? "[E] Tirar o motor do " + c.def.name : "Girafa: os coxins do motor do " + c.def.name + " ainda estão parafusados"; }
+    static string HoistText() { var c = HoistCar(); if (OnStand) { if (!c || c.motor) return "Girafa (guincho de motor)\nNenhum carro sem motor nos boxes"; var sw = Swap.HoistText(c, OnStand); if (sw != null) return sw; return c.BayOpen ? "[E] Descer o motor no " + c.def.name : "Girafa: abra antes o capô do " + c.def.name; } if (!c || !c.motor) return "Girafa (guincho de motor)"; if (!c.BayOpen) return "Girafa: abra antes o capô do " + c.def.name; return c.motor["block"].torque < 1 ? "[E] Tirar o motor do " + c.def.name : "Girafa: os coxins do motor do " + c.def.name + " ainda estão parafusados"; }
     static void Hoist()
     {
-        var c = HoistCar(); if (!c || !c.hoodOpen) { Sfx.Play("error"); return; } if (OnStand) { if (c.motor) return; var m = OnStand; if (!m.Has("block")) { Game.I.Say("Não tem motor nenhum para levantar."); return; } if (m.spec.id != c.def.engine) { Game.I.Say("Esse motor não é desse carro. Os coxins nem encaixam."); return; } OnStand = null; m["block"].torque = 0; c.MountMotor(m); Sfx.At("shutter", c.transform.position); Game.I.fade = 1; Game.I.Say("O motor está no cofre. Os parafusos dos coxins (no bloco) estão soltos."); }
+        var c = HoistCar(); if (!c || !c.BayOpen) { Sfx.Play("error"); return; } if (OnStand) { if (c.motor) return; var m = OnStand; if (!m.Has("block")) { Game.I.Say("Não tem motor nenhum para levantar."); return; } if (!Swap.Ready(c, m)) return; OnStand = null; m["block"].torque = 0; c.MountMotor(m); Sfx.At("shutter", c.transform.position); Game.I.fade = 1; Game.I.Say("O motor está no cofre. Os parafusos dos coxins (no bloco) estão soltos."); }
         else if (c.motor && c.motor["block"].torque < 1) { foreach (var id in new[] { "hoses", "fuelline", "exhaust" }) if (c.Has(id) && c[id].torque > 1) { Game.I.Say("Ainda prende o motor no carro: " + c.Label(c[id]).ToLower() + "."); return; } PutOnStand(c.UnmountMotor()); Sfx.At("shutter", c.transform.position); Game.I.fade = 1; }
     }
     public static void PutOnStand(Motor m) { OnStand = m; m.car = null; m.stand = Stand; m.transform.SetParent(Stand, false); m.transform.localPosition = Vector3.zero; m.transform.localRotation = Quaternion.identity; m.transform.localScale = Vector3.one; }
@@ -197,9 +198,23 @@ public static class Workshop
         it.transform.position = new Vector3(Random.Range(5.6f, 7.4f), .4f, Random.Range(12.6f, 14f)); return it;
     }
 }
+/// Two-post lift with three heights: on the floor, working height, and high enough to stand underneath.
 public class LiftCtl : MonoBehaviour
 {
-    public Vector3 bay; public Transform[] arms; public bool up; float y; Car c; const float H = 1.45f;
-    public void Toggle() { if (!up) { c = Car.All.FirstOrDefault(x => x && Mathf.Abs(x.transform.position.x - bay.x) < .9f && Mathf.Abs(x.transform.position.z - bay.z) < 1.8f); if (c && (c.driver || !c.rb.isKinematic && Mathf.Abs(c.speed) > .2f)) { Game.I.Say("Com alguém dentro, não!"); return; } if (!c) Game.I.Say("Os braços sobem, todos orgulhosos, sem nada em cima. O carro precisa ficar entre as colunas."); else c.rb.isKinematic = true; } up = !up; if (c) c.SetLift(up, H); Sfx.At("shutter", bay, .7f, .7f); }
-    void Update() { y = Mathf.MoveTowards(y, up ? H : 0, Time.deltaTime * .5f); foreach (var a in arms) { var p = a.localPosition; p.y = .1f + y; a.localPosition = p; } }
+    public Vector3 bay; public Transform[] arms; public bool up { get { return level > 0; } } public int level; float y, want, warn; Car c; public const float H = 1.45f, Top = 1.95f, Ceiling = 3.62f;
+    public Car Car { get { return c; } }
+    void Find() { c = Car.All.FirstOrDefault(x => x && Mathf.Abs(x.transform.position.x - bay.x) < .9f && Mathf.Abs(x.transform.position.z - bay.z) < 1.8f); }
+    /// Tall vans stop earlier, before the roof touches the lamps.
+    float Height(int l) { return l == 0 ? 0 : l == 1 ? H : c ? Mathf.Clamp(Ceiling - c.def.hgt, H, Top) : Top; }
+    public void Go(int l)
+    {
+        l = Mathf.Clamp(l, 0, 2); if (l == level) { Game.I.Say(l == 0 ? "O elevador já está no chão." : "Já está lá no alto."); return; }
+        if (level == 0) { Find(); if (c && (c.driver || !c.rb.isKinematic && Mathf.Abs(c.speed) > .2f)) { Game.I.Say("Com alguém dentro, não!"); return; } if (!c) Game.I.Say("Os braços sobem, todos orgulhosos, sem nada em cima. O carro precisa ficar entre as colunas."); else c.rb.isKinematic = true; }
+        level = l; want = Height(l); if (c) c.SetLift(l > 0, want); Sfx.At("shutter", bay, .7f, .7f);
+    }
+    public void Toggle() { Go(up ? 0 : 1); }
+    void Update()
+    {
+        warn -= Time.deltaTime; float n = Mathf.MoveTowards(y, want, Time.deltaTime * .5f); if (c && n < y && c.Squash(n)) { n = y; if (warn < 0) { warn = 2.5f; Sfx.At("error", bay, .5f); Game.I.Say("O elevador parou: tem alguém embaixo do carro. Esse alguém é você."); } } if (n == y && y == want) return; y = n; foreach (var a in arms) { var p = a.localPosition; p.y = .1f + y; a.localPosition = p; }
+    }
 }

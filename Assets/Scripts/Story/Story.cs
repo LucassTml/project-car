@@ -24,7 +24,7 @@ public static class Story
     }
     static void MakeServices()
     {
-        CounterPanel.Owners();
+        CounterPanel.Owners(); FestDirector.Init();
         Services.Add("rafa", "Tem roda usada? (R$ 90)", () => { if (Game.I.Pay(90, "Roda usada da Rafa")) { PartItem.Make(PartDB.Parts["wheel.uni"], UnityEngine.Random.Range(.55f, .85f), Game.I.player.transform.position + Game.I.player.transform.forward + Vector3.up * .5f); Game.I.Say("Uma roda usada, escolhida que nem melancia."); } }, () => PartDB.Parts.ContainsKey("wheel.uni"));
         Services.Add("duda", "Dá pra adiantar minha entrega?", () => { foreach (var o in Deliveries.I.orders) o.left = Mathf.Min(o.left, 6); Game.I.Say("A Duda piscou. Já está chegando!"); }, () => Deliveries.I.orders.Count > 0 && HeartLevel("duda") >= 1);
     }

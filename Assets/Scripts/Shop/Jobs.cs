@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum JobState { Offered, Coming, Waiting, Working, Done }
 [System.Serializable]
-public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; }
+public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; /* v7: wrong hand-overs */ public int tries; }
 
 /// Customers: offers, their car in the bay, the talk at the counter, payment. Arrival.cs does the driving in and out.
 public class Jobs : MonoBehaviour
@@ -48,6 +48,8 @@ public class Jobs : MonoBehaviour
     public bool BayBlocked() { return Car.All.Any(c => c && c != car && (arrival == null || c != arrival.car) && Mathf.Abs(c.transform.position.x - BayPos.x) < 2 && c.transform.position.z > 6.5f && c.transform.position.z < 20); }
     public Car Build(Job j) { var d = PartDB.Cars.Find(c => c.id == j.car) ?? PartDB.Cars[0]; var c = Car.Create(d, BayPos, 0, Kit.Hex(Cols[(int)(j.colorH * Cols.Length) % Cols.Length])); c.Complete(.82f); c.job = j; Faults.Make(c, j); Quirk.Attach(c, j); return c; }
     /// Everything standing where it should, without any driving (tests, far away players).
+    /// A customer with one given fault, at once (tests).
+    public void TestJob(string girl, string def, string fault) { if (arrival) { arrival.Kill(); arrival = null; } cur = null; car = null; var j = Make(); if (j == null) j = new Job(); j.girl = girl; j.who = Cast.All[girl].name; j.car = def; j.faults = new[] { fault }; j.story = ""; j.labour = 160; cur = j; Arrive(); }
     public void Arrive() { cur.state = JobState.Waiting; if (!car) car = Build(cur); Sfx.At("horn", BayPos); SpawnNpc(); Game.I.Say(cur.who + " chegou na oficina.", UI.Yellow); StoryBus.Fire("customer:" + cur.girl); }
     public void SpawnNpc()
     {
@@ -81,7 +83,7 @@ public class Jobs : MonoBehaviour
     void Counterside()
     {
         if (cur == null || !car) return; var j = cur; string id = j.girl; Story.Set("met_" + id); var sj = Campaign.Job(j.story); if (Tutorial.Talk(j, npcGo, npc)) return; var fs = j.faults.Select(Faults.Get).Where(f => f != null).ToList(); string dn = car.def.name; var a = Story.Acts;
-        a["_take"] = () => { Game.I.Close(); j.state = JobState.Working; StoryBus.Fire("job_taken:" + j.story); }; a["_refuse"] = () => { Game.I.Close(); Refuse(); }; a["_done"] = () => { Game.I.Close(); Finish(); }; a["_chat"] = () => { var g = npc; Game.I.Close(); Npc.Chat(id, null, g); }; a["_quest"] = () => { var g = npc; Game.I.Close(); TalkPanel.Start(Quests.TalkFor(id), id, null, g); };
+        a["_take"] = () => { Game.I.Close(); j.state = JobState.Working; StoryBus.Fire("job_taken:" + j.story); }; a["_refuse"] = () => { Game.I.Close(); Refuse(); }; a["_done"] = () => { Game.I.Close(); HandOver(); }; a["_giveup"] = () => { Game.I.Close(); Finish(true); }; a["_chat"] = () => { var g = npc; Game.I.Close(); Npc.Chat(id, null, g); }; a["_quest"] = () => { var g = npc; Game.I.Close(); TalkPanel.Start(Quests.TalkFor(id), id, null, g); };
         var c = new Convo { id = "_counter", npc = id };
         if (j.state == JobState.Waiting)
         {
@@ -105,15 +107,31 @@ public class Jobs : MonoBehaviour
         float t = 0; if (car) foreach (var id in cur.faults) { var kf = Faults.Get(id); if (kf != null && kf.kit != null && car.Mod(kf.kit)) t += ShopStock.Price("mod:" + kf.kit) * 1.15f; } if (car) foreach (var id in cur.bad) foreach (var a in new Assembly[] { car.motor, car }) if (a) { var s = a[id]; if (s != null && s.part && s.part.cond > .75f && s.RightTag) t += PartDB.Right(s.def).price * 1.15f; } return Mathf.Round(t);
     }
     public bool Near { get { return car && Vector2.Distance(new Vector2(car.transform.position.x, car.transform.position.z), new Vector2(BayPos.x, 10)) < 13; } }
-    /// The keys go back to the owner. Pays by what was really done.
-    public void Finish()
+    /// What the owner still notices, in their words. null = the car is fine.
+    string Complaint(out bool dead)
+    {
+        var bad = car.Faults(); var left = cur.faults.Select(Faults.Get).FirstOrDefault(f => f != null && (f.quirk && !cur.quirkDone || f.kit != null && !car.Mod(f.kit))); dead = !car.motor || car.motor.seized || car.motor.slots.Any(s => !s.part); if (dead) return Pick("Virei a chave e... nada. Ele chegou aqui andando! Assim eu não levo.", "Ué. Ele não está inteiro. Tem coisa faltando aí dentro, não tem?");
+        if (bad.Count == 0 && left == null) return null; var still = left ?? cur.faults.Select(Faults.Get).FirstOrDefault(f => f != null && Faults.Still(f, car, cur)); if (still != null) return still.after; return cur.tries < 2 ? Pick("Dei uma volta no quarteirão. O que eu pedi melhorou, mas agora tem outra coisa esquisita.", "Hmm. Aquilo sumiu, mas ele não está cem por cento. Sente só.") : "Pedi para um amigo olhar. Ele falou: " + bad[0] + ".";
+    }
+    /// "It is ready!": the owner tries the car first. When something is still wrong they say so, and the player decides: have another look, or give the job up.
+    public void HandOver()
+    {
+        var g = Game.I; if (cur == null || !car) return; if (!Near) { g.Say("Traga o carro de volta para a oficina primeiro."); return; } if (g.player.car == car) { g.Say("Saia do carro para entregar as chaves."); return; } if (car.lifted) { g.Say("Desça o elevador antes de entregar o carro."); return; }
+        bool dead; var bad = Complaint(out dead); if (bad == null) { Finish(); return; } var j = cur; string id = j.girl; j.tries++; if (j.tries > 1) g.rep = Mathf.Max(0, g.rep - .5f); var fs = j.faults.Select(Faults.Get).Where(f => f != null).ToList(); var sj = Campaign.Job(j.story); StoryBus.Fire("job_wrong:" + j.car, j.tries);
+        var c = new Convo { id = "_wrong", npc = id }; c.lines.Add(new Line { who = id, emo = "n", text = Pick("Deixa eu ligar e dar uma voltinha antes...", "Posso testar? Rapidinho.", "Vou só ouvir ele um pouco.") }); c.lines.Add(new Line { who = id, emo = dead ? "surprised" : "sad", text = bad, voiced = true }); c.lines.Add(new Line { who = id, emo = "think", text = j.tries > 2 ? "Já é a " + j.tries + "ª vez... Você quer continuar tentando, ou prefere parar por aqui?" : "Ainda está com problema. O que a gente faz?" });
+        var o = new Line { choices = new List<Choice>() }; c.lines.Add(o); o.choices.Add(new Choice { text = "Desculpa! Vou olhar de novo" }); var again = new Choice { text = "Me explica de novo o que você sente" }; foreach (var f in fs) again.then.Add(new Line { who = id, emo = "think", text = sj != null && sj.more != null && f == fs[0] ? sj.more : f.more, voiced = true }); again.then.Add(new Line { who = "hana", emo = "n", text = "Entendi. Volto para o carro." }); o.choices.Add(again);
+        var quit = new Choice { text = "Não estou conseguindo. Quero desistir deste serviço" }; quit.then.Add(new Line { who = id, emo = "sad", text = dead ? "Desistir, com ele assim? Então você vai ter que me pagar o prejuízo." : "Certo. Eu pago só uma parte das peças, sem mão de obra. É isso mesmo?" }); var sure = new Line { choices = new List<Choice>() }; sure.choices.Add(new Choice { text = "É. Pode levar", cmd = "act:_giveup" }); sure.choices.Add(new Choice { text = "Espera, vou tentar mais uma vez" }); quit.then.Add(sure); o.choices.Add(quit); Story.Acts["_giveup"] = () => { Game.I.Close(); Finish(true); }; TalkPanel.Start(c, id, null, npc);
+    }
+    /// The keys go back to the owner. Pays by what was really done. giveUp: the player gives the job back unfinished.
+    public void Finish(bool giveUp = false)
     {
         var g = Game.I; if (!Near) { g.Say("Traga o carro de volta para a oficina primeiro."); return; } if (g.player.car == car) return; if (car.lifted) { g.Say("Desça o elevador antes de entregar o carro."); return; }
         var bad = car.Faults(); var left = cur.faults.Select(Faults.Get).FirstOrDefault(f => f != null && (f.quirk && !cur.quirkDone || f.kit != null && !car.Mod(f.kit))); float parts = PartsBill(); string line, emo; bool dead = !car.motor || car.motor.seized || car.motor.slots.Any(s => !s.part), good = false; var sj = Campaign.Job(cur.story); string id = cur.girl; int love = 0;
         if (dead) { float fee = Mathf.Min(g.money, cur.labour); if (fee > 0) { g.money -= fee; g.ledger.Insert(0, "Dia " + g.day + "  -" + Game.Brl(fee) + "   Indenização para " + cur.who); } g.rep = Mathf.Max(0, g.rep - 8); line = "Ele chegou aqui andando e vai embora de guincho?! Quem paga isso é você!"; emo = "angry"; love = -2; }
+        else if (giveUp) { float pay = Mathf.Round(parts * .7f); if (pay > 0) g.Earn(pay, "Peças do serviço que ficou pela metade: " + cur.who); g.rep = Mathf.Max(0, g.rep - 3); line = Pick("Tudo bem. Melhor falar a verdade do que devolver quebrado. Pago as peças que você usou.", "Acontece. Eu acerto as peças e procuro outra pessoa. Sem mágoa.", "Obrigada pela sinceridade. As peças eu pago."); emo = "sad"; love = -1; }
         else if (bad.Count == 0 && left == null)
         {
-            good = true; float tip = Mathf.Round(cur.labour * Random.Range(.08f, .2f) / 5) * 5; g.Earn(cur.labour + parts + tip, "Serviço: " + cur.who + ", " + car.def.name + " (gorjeta " + Game.Brl(tip) + ")"); g.rep = Mathf.Min(100, g.rep + (cur.story != "" ? 2.5f : 2) + cur.faults.Length * 1.2f); g.jobsDone++; line = sj != null && sj.thanks != null ? sj.thanks : Pick("Está ronronando! Você é um anjo com uma chave de boca!", "Nossa, ele nunca andou assim! Obrigada!", "Perfeito! Vou contar pra padaria inteira.", "Olha só! Parece que ele rejuvenesceu dez anos."); emo = "happy"; love = 2;
+            good = true; float tip = Mathf.Round(cur.labour * Random.Range(.08f, .2f) * Mathf.Max(0, 1 - cur.tries * .4f) / 5) * 5; g.Earn(cur.labour + parts + tip, "Serviço: " + cur.who + ", " + car.def.name + " (gorjeta " + Game.Brl(tip) + ")"); g.rep = Mathf.Min(100, g.rep + (cur.story != "" ? 2.5f : 2) + cur.faults.Length * 1.2f); g.jobsDone++; line = sj != null && sj.thanks != null ? sj.thanks : Pick("Está ronronando! Você é um anjo com uma chave de boca!", "Nossa, ele nunca andou assim! Obrigada!", "Perfeito! Vou contar pra padaria inteira.", "Olha só! Parece que ele rejuvenesceu dez anos."); emo = "happy"; love = 2;
         }
         else { float pay = Mathf.Round(cur.labour * Mathf.Max(0, 1 - Mathf.Max(1, bad.Count) * .35f) + parts * .7f); if (pay > 0) g.Earn(pay, "Serviço (com reclamação): " + cur.who); g.rep = Mathf.Max(0, g.rep - 2 * Mathf.Clamp(bad.Count, 1, 3)); var still = left ?? cur.faults.Select(Faults.Get).FirstOrDefault(f => f != null && Faults.Still(f, car, cur)); line = still != null ? still.after + " Desse jeito eu não pago o preço cheio." : "Hmm. Pedi pra um amigo olhar: " + bad[0] + ". Metade do preço, querida."; emo = "sad"; love = -1; }
         var job = cur; var body = npc; var c = car; var go = npcGo; car = null; cur = null; npcGo = null; npc = null; c.job = null; idle = 0;

@@ -43,7 +43,7 @@ public static class Talk
             }
             if (s[0] == '%')
             {
-                int sp = s.IndexOf(' '); string k = file + "/" + s.Substring(1, sp - 1); List<Line> l; if (!pools.TryGetValue(k, out l)) pools[k] = l = new List<Line>(); l.Add(Say(s.Substring(sp + 1).Trim(), file, file + " line " + ln)); continue;
+                int sp = s.IndexOf(' '); string who = Cast.All.ContainsKey(file) ? file : npc, k = who + "/" + s.Substring(1, sp - 1); /* files with several people: the pool belongs to the person above */ List<Line> l; if (!pools.TryGetValue(k, out l)) pools[k] = l = new List<Line>(); l.Add(Say(s.Substring(sp + 1).Trim(), who, file + " line " + ln)); continue;
             }
             if (c == null) { Problems.Add(file + ":" + ln + " text outside a conversation"); continue; }
             if (s[0] == '?')

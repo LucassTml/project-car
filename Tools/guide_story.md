@@ -39,6 +39,28 @@ Quando Kenji ouve a verdade, retira a proposta. O Gol volta a funcionar depois d
 | Móveis | Coisas para a casa e a oficina |
 | Igreja | Uma vela (R$ 5): +1 de reputação por dia e um pouco de descanso |
 
+## Troca de motor
+
+Depois da primeira partida do Gol, qualquer carro seu pode ganhar outro motor.
+
+- **Plano:** o Caio, na Turbo & Cia, mostra o que cabe em cada carro, o que não cabe e por quê, e vende os kits. A Duda entrega.
+- **Motor doador:** Seu Tião tem cinco motores usados por semana, só o motor ou com agregados. Também serve o motor de outro carro seu.
+- **Kits:** coxins e flange (obrigatório), kit de água (motor a água em carro que era a ar), radiador de três fileiras e embreagem reforçada. No carrinho de solda da oficina dá para fazer coxins caseiros: baratos, mas tremem e soltam parafuso.
+- **Trabalho:** solte coxins, mangueiras, escapamento e mangueira de combustível, tire o motor com a girafa e guarde nos paletes, no fundo da oficina. Ponha o doador no cavalete, desça com a girafa e ligue o que ele pede em volta: radiador, mangueiras, módulo. Óleo, água e regulagem por último.
+- **O preço da força:** peso, calor, embreagem e freios. Carro leve com motor grande ferve no radiador original.
+
+## Peças raras
+
+Existem doze. Uma aparece mais ou menos a cada duas semanas, em algum canto, e some em poucos dias: ferro-velho, celeiro do sítio, paiol da serra, rancho da praia, banca de antiguidades (sábado e domingo, perto da feira), lote fechado do leilão ou como agradecimento de cliente. Às vezes alguém comenta. A página "Raridades" do caderno [J] guarda a coleção e os boatos. A Helena compra ou troca por um motor inteiro.
+
+## No dia a dia da oficina
+
+- **Trocar o óleo:** suba o carro (botão verde do elevador; apertando de novo, ele sobe mais). Embaixo, segure `E` no bujão dourado e o óleo cai na bacia. `E` recoloca o bujão. Troque o filtro, desça o carro e complete por cima até a vareta dizer "entre as marcas".
+- **Lojas com estoque de verdade:** no balcão, cada peça tem quantidade. Chega mercadoria na segunda e na quinta. Esgotou? Reserve para a próxima chegada, ou peça no computador, que tem de tudo.
+- **Entregar um conserto:** a pessoa testa o carro antes. Se algo ainda está errado, ela conta o que sentiu e você escolhe: olhar de novo ou desistir do serviço. Quem desiste recebe só parte das peças.
+- **Luzes do carro:** `L` passa por lanterna, farol baixo e apagado (segurando, neblina). `Q` liga o farol alto ou dá uma piscada.
+- **Atualizar o jogo:** no menu principal, o botão Atualizar baixa só o que mudou.
+
 ## Missões principais, em ordem
 
 Cada capítulo começa sozinho quando a condição é cumprida. O objetivo aparece na tela e no mapa. Os "serviços da campanha" são os consertos que chegam por e-mail ou pela porta (lista no fim).
@@ -669,6 +691,19 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 
 **Recompensa:** +4 de reputação, +5 de amizade.
 
+#### S_CHEVETTE. O Chevette de 1991
+**Quem:** Seu Tião (no ferro-velho). **Quando:** o Gol já deu a primeira partida; depois de "A moça da fotografia"; 20 serviços da campanha feitos.
+
+*O Vovô prometeu a si mesmo pôr um seis cilindros num Chevette. O carro ficou trinta anos embaixo de uma lona, no fundo do ferro-velho. O desenho dos coxins também.*
+
+1. Converse com Seu Tião.
+2. O Chevette do Vovô está na frente da oficina.
+3. Leve o Chevette até o pé da serra. → Suba até o Mirante sem deixar ferver. Entre no Chevette, na oficina.
+4. Conte ao Seu Tião que ele subiu a serra.
+5. Vovô Tanaka vai ligar. [C] atende o celular.
+
+**Recompensa:** +10 de reputação, +8 de amizade.
+
 ### Entregas e caronas
 
 #### E_DOCE. Doce de leite não capota
@@ -1102,6 +1137,54 @@ Quem tem uma missão fica com um "!" em cima da cabeça. Elas também estão no 
 
 **Recompensa:** R$ 2.600, +5 de reputação, +5 de amizade.
 
+#### S_BIZ. A Biz que queria subir
+**Quem:** Duda (na rua, de moto). **Quando:** o Gol já deu a primeira partida; 9 serviços da campanha feitos.
+
+*A Biz da Duda para no meio da ladeira com duas pizzas na garupa. Ela achou um motor de CG e já comprou os coxins.*
+
+1. Converse com Duda.
+2. A Biz da Duda está na frente da oficina. O motor de CG espera no palete.
+3. Leve a Biz até a padaria, onde a Duda espera. Entre no carro com o motor novo, na oficina.
+4. Entregue a chave: Duda.
+
+**Recompensa:** R$ 950, +3 de reputação, +5 de amizade.
+
+#### S_UNO. Jornal não espera
+**Quem:** Nelson (na banca de jornal). **Quando:** o Gol já deu a primeira partida; 14 serviços da campanha feitos.
+
+*O Uno do Nelson leva quatrocentos quilos de jornal com um motor de liquidificador. Ele arranjou o de uma Fiorino batida.*
+
+1. Converse com Nelson.
+2. O Uno do Nelson está na frente da oficina. O motor da Fiorino e o que ele usa em volta já chegaram. Os coxins são por sua conta.
+3. Leve o Uno até a banca. Entre no carro com o motor novo, na oficina.
+4. Entregue a chave: Nelson.
+
+**Recompensa:** R$ 3.900, +4 de reputação, +5 de amizade.
+
+#### S_KOMBI. Manga gelada, motor nem tanto
+**Quem:** Lara (na feira). **Quando:** o Gol já deu a primeira partida; 17 serviços da campanha feitos.
+
+*A Kombi da Lara cozinha na serra com a carga cheia. Ela quer um motor com água, e que a manga chegue antes de virar suco.*
+
+1. Converse com Lara.
+2. A Kombi da Lara está na frente da oficina. O motor AP e o radiador dela já chegaram. Kit de água e coxins são por sua conta.
+3. Leve a Kombi até o sítio, na beira da serra. Entre no carro com o motor novo, na oficina.
+4. Entregue a chave: Lara.
+
+**Recompensa:** R$ 5.400, +5 de reputação, +6 de amizade.
+
+#### S_OPALA. Seis em linha, dois sotaques
+**Quem:** Theo (no Encontro, das 19h às 4h). **Quando:** o Gol já deu a primeira partida; 26 serviços da campanha feitos; depois de "Seis em linha".
+
+*O Theo quer um 2JZ no Opala dele. A Dani, dona de um Supra, disse que ele não teria coragem.*
+
+1. Converse com Theo.
+2. O Opala do Theo está na frente da oficina e o 2JZ, no palete. O resto é com você. Pense no calor e na embreagem.
+3. Leve o Opala até o Encontro sem deixar ferver. Entre no carro com o motor novo, na oficina.
+4. Entregue a chave: Theo.
+
+**Recompensa:** R$ 8.800, +6 de reputação, +6 de amizade.
+
 ### A pé e curiosas
 
 #### A_PESCA. Paciência, isca e papo
@@ -1344,3 +1427,25 @@ Chegam por e-mail no computador da oficina. Aceite, espere o carro, converse, co
 | s38 | Helena | O alemão está com febre | radiador de óleo sujo ou vazando; tampa de válvulas vazando: junta nova | R$ 1900 | depois de "Quatro minutos e onze"; 27 serviços da campanha feitos |
 | s39 | Jade | grita mas não anda (igual meu ex) | escapamento furado; disco de embreagem gasto | R$ 1100 | 24 serviços da campanha feitos |
 | s40 | Rin | antes da subida | correia dentada fora do ponto: alinhe as marcas; bobina fraca: troque | R$ 1700 | depois de "O número na mureta"; 28 serviços da campanha feitos |
+
+## O calendário da Vila (novo na versão 7)
+
+O mês da Vila tem 28 dias e se repete. O calendário fica no caderno [J], no computador da oficina, na parede da oficina e nos cartazes das festas. A Rádio Vila FM avisa na véspera, e o mapa [Tab] mostra o lugar. Perdeu? Volta no próximo sábado, ou no próximo mês.
+
+### Exposição de Carros: todo sábado, das 9h às 17h, na Praça do Centro
+
+1. Entre com um carro ou uma moto seus pelo portal da Rua do Comércio e pare em **SUA VAGA**.
+2. No balcão de inscrições, escolha a categoria: Originalidade, Preparação, Ronco, Visual (R$ 60) ou Melhor da Praça (R$ 120, prêmio em dobro).
+3. No mesmo balcão, chame os jurados. Segure [Enter] para acelerar a rodada.
+4. Leia o que eles anotaram. As notas vêm do estado real do carro: peças, torque, regulagem, cor de fábrica, kits, sujeira, ferrugem, enfeites e o que o motor rende.
+
+Dicas: lave o carro antes. Kit tira ponto em Originalidade e dá ponto em Preparação. Em Ronco, deixe o motor ligado e acelere quando pedirem. Os rivais melhoram a cada vitória sua. As taças vão para uma prateleira na oficina.
+
+### Festas no Largo da Igreja (das 10h à meia-noite)
+
+- **Festa do Fusca** (dias 3 e 4): quiz, empurra-empurra (alterne [A] e [D]), pastel. Missão: *A Kombi do pastel*, com o Padre Anselmo.
+- **Carnaval** (dias 10 e 11): dance a marchinha com as setas, encha os bolsos de confete e acerte seis foliões. Missão: *Som para o trio*, com a Jade.
+- **Festa Junina** (dias 17 e 18): pescaria, quadrilha e correio elegante, que aumenta a amizade. Missão: *Milho para a pamonha*, com a Lara.
+- **Natal** (dias 24 e 25): ache os seis enfeites perdidos, ajude no embrulho e espere o Papai Noel chegar de Opala às 17h do primeiro dia. Missão: *O trenó tem seis cilindros*, com o Padre Anselmo.
+
+Duas brincadeiras diferentes, ou a missão, rendem a lembrança da festa, que fica na mesma prateleira das taças. As missões das festas voltam todo mês.

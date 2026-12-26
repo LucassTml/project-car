@@ -22,6 +22,8 @@ public abstract class Assembly : MonoBehaviour
     public Slot this[string id] { get { Slot s; return map.TryGetValue(id, out s) ? s : null; } }
     public bool Has(string id) { var s = this[id]; return s != null && s.part; }
     protected void AddSlots(IEnumerable<SlotDef> defs) { foreach (var d in defs) { var s = new Slot { def = d, asm = this, anchor = Kit.Node(transform, d.pos, "slot_" + d.id, d.euler).transform }; slots.Add(s); map[d.id] = s; } }
+    /// Take a slot away again (engine swaps). It must be empty.
+    protected void Unslot(Slot s) { slots.Remove(s); map.Remove(s.def.id); if (s.anchor) Destroy(s.anchor.gameObject); }
     public virtual string Label(Slot s) { var f = PartDB.Fam[s.def.fam]; string t = f.title; if (s.def.fam == "piston" || s.def.fam == "plug") t += " nº " + (s.def.idx + 1); return t; }
     /// Can parts be reached at all right now?
     public abstract bool Reachable { get; }

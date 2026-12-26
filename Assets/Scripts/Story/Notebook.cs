@@ -5,14 +5,14 @@ using UnityEngine;
 /// Hana's notebook [J]: objectives, lessons and the Gol, people, papers.
 public partial class Notebook : IPanel
 {
-    static int tab; static string sel = ""; Vector2 scrL, scrR; readonly float t0 = Time.unscaledTime; static readonly string[] Tabs = { "Objetivos", "Lições e o Gol", "Pessoas", "Papéis" }, Ic = { "flag", "build", "favorite", "mail" };
+    static int tab; static string sel = ""; Vector2 scrL, scrR; readonly float t0 = Time.unscaledTime; static readonly string[] Tabs = { "Objetivos", "Lições e o Gol", "Pessoas", "Papéis", "Raridades", "Calendário" }, Ic = { "flag", "build", "favorite", "mail", "diamond", "calendar_month" };
     public Notebook(int t = -1, string s = null) { if (t >= 0) tab = t; if (s != null) sel = s; }
     public void OnClose() { BookStage.Hide(); }
     static readonly Rect L = new Rect(270, 206, 520, 740), R = new Rect(850, 206, 790, 740);
     public void Draw()
     {
-        UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.05f, .02f, .07f, .55f)); float k = UI.Pop(t0); var o = GUI.color; GUI.color = new Color(1, 1, 1, k); var p = new Rect(210, 60 + (1 - k) * 40, 1500, 940); UI.CreamPanel(p); UI.T(new Rect(p.x + 60, p.y + 24, 420, 56), "Caderno da Hana", UI.PaperH, 40); UI.Rect(new Rect(818, 200, 2, 740), new Color(.35f, .2f, .15f, .25f)); int nt = UI.Tabs(new Rect(700, 82, 850, 62), Tabs, tab, null); if (nt != tab) { tab = nt; BookStage.Hide(); sel = ""; scrL = scrR = Vector2.zero; } if (UI.Close(p)) { Game.I.Close(); return; }
-        switch (tab) { case 0: Goals(); break; case 1: Learned(); break; case 2: People(); break; default: Papers(); break; } GUI.color = o;
+        UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.05f, .02f, .07f, .55f)); float k = UI.Pop(t0); var o = GUI.color; GUI.color = new Color(1, 1, 1, k); var p = new Rect(210, 60 + (1 - k) * 40, 1500, 940); UI.CreamPanel(p); UI.T(new Rect(p.x + 60, p.y + 24, 420, 56), "Caderno da Hana", UI.PaperH, 40); if (tab != 5) UI.Rect(new Rect(818, 200, 2, 740), new Color(.35f, .2f, .15f, .25f)); int nt = UI.Tabs(new Rect(660, 82, 960, 62), Tabs, tab, null); if (nt != tab) { tab = nt; BookStage.Hide(); sel = ""; scrL = scrR = Vector2.zero; } if (UI.Close(p)) { Game.I.Close(); return; }
+        switch (tab) { case 0: Goals(); break; case 1: Learned(); break; case 2: People(); break; case 4: Rares(); break; case 5: Fest.Page(new Rect(264, 160, 1400, 800)); break; default: Papers(); break; } GUI.color = o;
     }
     static bool Row(Rect r, string t, bool on, string right = null, string who = null) { if (who != null && Cast.All.ContainsKey(who)) { bool o = RowIn(new Rect(r.x, r.y, r.width, r.height), t, on, right, 48); UI.Chip(new Rect(r.x + 5, r.y + 2, r.height - 4, r.height - 4), Cast.Get(who).color, 10); var f = Cast.Face(who); if (f) UI.Img(new Rect(r.x + 7, r.y + 4, r.height - 8, r.height - 8), f, null, ScaleMode.ScaleAndCrop); return o; } return RowIn(r, t, on, right, 16); }
     static bool RowIn(Rect r, string t, bool on, string right, float pad) { float h = UI.Hover(r); if (on || h > 0) UI.Chip(r, on ? new Color(1, .5f, .71f, .45f) : new Color(1, .5f, .71f, .18f * h)); UI.T(new Rect(r.x + pad, r.y, r.width - pad - 94, r.height), t, UI.PaperS, UI.Width(t, UI.PaperS) * 21 / Mathf.Max(1, UI.PaperS.fontSize) > r.width - pad - (right != null ? 94 : 8) ? 17 : 21, TextAnchor.MiddleLeft); if (right != null) UI.T(new Rect(r.xMax - 100, r.y, 88, r.height), right, UI.PaperS, 19, TextAnchor.MiddleRight); return UI.Hit(r); }

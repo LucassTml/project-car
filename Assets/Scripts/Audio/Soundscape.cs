@@ -50,7 +50,7 @@ public class Jukebox : MonoBehaviour
     static Mood Find(string id) { foreach (var m in moods) if (m.id == id) return m; return null; }
     Mood Want()
     {
-        var g = Game.I; door = 1; if (!g || !Boot.Ready || g.title || !g.player || !g.player.cam) return null; var pl = g.player; var p = pl.cam.transform.position; if (pl.car && pl.car.radio >= 0) return null; if (Race.I && Race.I.Racing) return Find("race"); if (pl.Driving) return null;
+        var g = Game.I; door = 1; if (!g || !Boot.Ready || g.title || !g.player || !g.player.cam) return null; var pl = g.player; var p = pl.cam.transform.position; if (pl.car && pl.car.radio >= 0) return null; if (Race.I && Race.I.Racing) return Find("race"); if (pl.Driving || FestDirector.Loud) return null;
         if (Soundscape.InCasino(p)) return Find("casino"); if (Soundscape.InArcade(p)) return Find("arcade"); float dc = new Vector2(p.x - 48, p.z + 8).magnitude; if (dc < 13 && !Gfx.Inside(p)) { door = Mathf.Lerp(.5f, .1f, dc / 13); return Find("casino"); } // the band can be heard through the open door
         if (Soundscape.InHouse(p)) return Find("home"); if (Gfx.Inside(p)) return null; if (Soundscape.Sea(p) > .35f) return Find("beach"); return Find(Soundscape.Night(g.hour) > .5f ? "night" : "day");
     }

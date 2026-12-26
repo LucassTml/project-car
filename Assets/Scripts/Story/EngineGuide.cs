@@ -82,7 +82,7 @@ public static class Projects
     static float t; public static bool Is(Car c) { return c && c.owned && Story.Has("proj_" + c.def.id) && !Story.Has("projdone_" + c.def.id); } public static Car Cur { get { return Car.All.Find(Is); } }
     public static void Init() { Services.Add("tiao", "Carros para montar", () => Game.I.Open(new ProjectPanel()), () => Story.Has("golruns")); }
     /// Four shells a week.
-    public static List<CarDef> Week() { var r = new System.Random(Game.I.day / 7 * 71 + 5); return PartDB.Cars.Where(c => c.id != "gol" && c.kind != Kind.Moto && c.price < 70000 && !Car.All.Any(o => o && o.owned && o.def == c)).OrderBy(c => r.Next()).Take(4).OrderBy(c => c.price).ToList(); }
+    public static List<CarDef> Week() { var r = new System.Random(Game.I.day / 7 * 71 + 5); return PartDB.Cars.Where(c => c.id != "gol" && c.kind != Kind.Moto && c.price < 70000 && !Car.All.Any(o => o && o.owned && o.def.Stock == c)).OrderBy(c => r.Next()).Take(4).OrderBy(c => c.price).ToList(); }
     public static float Price(CarDef d, bool bits) { return Mathf.Round(d.price * (bits ? .32f : .45f) / 50) * 50; }
     public static readonly Vector3 Spot = new Vector3(-13, .05f, 5.9f);
     public static Car Buy(CarDef d, bool bits)

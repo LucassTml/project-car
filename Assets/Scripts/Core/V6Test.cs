@@ -6,7 +6,7 @@ using UnityEngine;
 /// Checks added in version 6: typing, pause, shop counters, pushing, bin, ducks, dev page.
 public partial class SelfTest
 {
-    class Typist : MonoBehaviour { public int step; string v = "teste"; void OnGUI() { UI.Begin(); v = UI.Field(new Rect(400, 400, 400, 50), v, 30); if (step == 1) GUI.FocusControl("box400_400"); if (step == 2) GUI.FocusControl(null); } }
+    class Typist : MonoBehaviour { public int step; string v = "teste"; void OnGUI() { UI.Begin(); v = TextBox.Do("v6", new Rect(400, 400, 400, 50), v, 30, UI.Label, false); if (step == 1) { step = 0; TextBox.Focus("v6"); } if (step == 2) { step = 0; TextBox.Blur(); } } }
     IEnumerator V6()
     {
         var g = Game.I; var p = g.player; Story.Set("q_tutorial"); g.hour = 10; g.money = 50000; yield return new WaitForSeconds(1);

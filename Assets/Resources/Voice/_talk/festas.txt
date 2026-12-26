@@ -1,0 +1,315 @@
+# People of the town festivals (FestTalk.cs) and of the car show (ShowTalk.cs). "!" = only started by missions.
+
+# ---------- missions of the festivals ----------
+@padre_festa1!
+think: Hana! A Festa do Fusca está de pé, o povo está de pé, e a Kombi do pastel... está deitada. A bateria morreu na esquina.
+? E o pastel?
+  sad: Dentro. Com o recheio. E com a Dona Zefa olhando para mim como se fosse culpa minha.
+? Eu dou um jeito
+  happy: Eu sabia. O Vovô Tanaka dizia que festa sem pastel é reunião.
+-
+n: Empurraram até a frente da sua oficina. Bateria nova, terminais apertados, e traga até a igreja. Eu benzo o cabo se for preciso.
+@padre_festa2!
+sad: Hana, temos uma emergência natalina. O Papai Noel não vem.
+? Como assim, não vem?
+  think: O Opala dele treme tanto na lenta que derrubou o saco de presentes. Duas vezes.
+? O trenó quebrou?
+  laugh: O trenó tem seis cilindros e só quatro estão trabalhando.
+-
+n: Está na frente da sua oficina. Veja as velas. E traga até a igreja sem buzinar, que as crianças reconhecem a buzina.
+@lara_festa1!
+surprised: Hana do céu! Eu vendi quarenta pamonhas e tenho milho para seis!
+? Onde está o resto do milho?
+  shy: No sítio. Colhido, bonito, em três balaios. Eu saí de casa com as palhas e esqueci do principal.
+? Você vendeu antes de fazer?
+  laugh: Isso se chama confiança no fornecedor. O fornecedor sou eu.
+-
+happy: Busca para mim? Tem um furgão emprestado na frente da igreja, se o seu carro não quiser cheirar a milho até o Natal. Vai macio nas curvas!
+@jade_festa1!
+fun: Hana! Escuta esse trio elétrico.
+nar: Vocês escutam. Não se ouve nada.
+? Está... minimalista
+  laugh: Está sem caixa de som! O Seu Faísca consertou as três e eu vim de moto.
+? Cadê o som?
+  sad: Na porta da eletrônica, no Centro. Prontinhas. A vinte quarteirões daqui.
+-
+happy: Traz para cá? O furgão na frente da igreja está liberado. Caixa de som não gosta de buraco, e o bloco sai com ou sem música. Melhor com.
+
+# ---------- Dona Zefa ----------
+@zefa_1
+happy: Chega mais, minha filha! Aqui o pastel é grande e a conversa é maior.
+? Há quanto tempo a senhora faz pastel? {+1}
+  fun: Desde que o tacho era novo. Hoje o tacho é mais velho que o prefeito. E trabalha mais.
+? Qual é o segredo?
+  think: Óleo limpo. Você também não troca o do motor? Pois então.
+-
+@zefa_2 [seen=zefa_1]
+think: Seu avô comia dois de queijo e levava um embrulhado. Dizia que era para o Caramelo.
+? E era? {+1}
+  laugh: O Caramelo nunca viu esse pastel na vida.
+? Ele era bom cliente?
+  love: Pagava com conserto. Meu fogão até hoje pega de primeira.
+-
+%hi happy: Hana! Come alguma coisa, que saco vazio não aperta parafuso.
+%hi fun: Olha ela! Hoje tem fila, mas mecânica passa na frente. [on_junina]
+%idle n: Festa boa é a que acaba a comida antes da música.
+%idle laugh: Já me pediram a receita. Eu dei. Errada.
+%bye happy: Vai com Deus e com guardanapo!
+
+# ---------- Festa do Fusca ----------
+@valdemar_1
+happy: Bem-vinda ao Clube do Fusca da Vila! Fundado em 1986, com três Fuscas e um guarda-chuva.
+? E o guarda-chuva? {+1}
+  laugh: Era para o Fusca que não tinha teto. Longa história. Acabou em muita água.
+? Quantos sócios?
+  think: Quarenta e dois carros. Pessoas eu nunca contei.
+-
+n: Faz o quiz! Quem acerta duas ganha o meu respeito. Quem acerta três ganha a minha desconfiança.
+@valdemar_2 [seen=valdemar_1]
+think: Sabe por que Fusca não morre?
+? Motor simples? {+1}
+  happy: Simples, a ar, e quatro parafusos seguram tudo. Já tirei motor em vinte minutos. Pôr de volta foi outra tarde.
+? Porque o dono não deixa? {+2}
+  love: Isso. Isso aí. Vou anotar para o discurso.
+-
+%hi happy: Salve, colega de graxa! O dedo preto não mente.
+%idle fun: Barulho de Fusca é igual sino: você sabe a hora e sabe quem vem.
+%idle think: O pessoal pergunta do porta-malas. Eu pergunto: para quê tanta mala?
+%bye happy: Vai pela sombra. Refrigerado a ar!
+
+# ---------- Carnaval ----------
+@jurema_1
+laugh: Ô abre-alas que a Kombi quer passar! E não passa, porque está sem freio de mão e eu calcei com um tijolo.
+? Isso é seguro? {+1}
+  happy: O tijolo é de confiança. Está no bloco há nove anos.
+? Como surgiu o bloco?
+  fun: Um escapamento caiu no meio da rua, fez um barulho danado e alguém sambou. O resto é história.
+-
+fun: Entra na dança! É só acertar o passo. Ou errar com convicção.
+%hi laugh: Chegou a ala das mecânicas! Que por enquanto é só você.
+%idle happy: Marchinha boa é a que gruda. A nossa gruda igual graxa.
+%idle think: O estandarte desse ano é um abafador bordado. Ficou lindo. Ficou pesado.
+%bye laugh: Até a quarta-feira de cinzas! Ou de fumaça.
+
+# ---------- Festa Junina ----------
+@juca_1
+happy: Anarriê! Falta gente na quadrilha! Falta par, falta ímpar, falta tudo!
+? O que quer dizer "anarriê"? {+1}
+  think: É francês. Quer dizer "para trás". Ou "cuidado com a fogueira". Nunca tive certeza.
+? Eu danço mal
+  laugh: Perfeito. Quem dança bem atrapalha os outros.
+-
+%hi happy: Olha a mecânica! ...É verdade!
+%idle fun: Olha a chuva! ...Pronto, já fiz a piada de hoje.
+%idle n: Faço o casamento caipira há vinte anos. O noivo foge todo ano. Mesmo noivo.
+%bye happy: Alavantú, menina!
+@zulmira_1
+shy: Correio elegante, cinco reais. Sigilo absoluto. Eu só leio para conferir a vírgula.
+? E conta para alguém? {+1}
+  laugh: Jamais! Só para a Neide. E a Neide só para a rua.
+? Já recebeu algum?
+  love: Todo ano, do mesmo moço. Letra tremida, cheiro de querosene. Um dia ele assina.
+-
+%hi fun: Quer mandar ou veio ver se chegou algum?
+%idle think: O bilhete mais bonito desse ano foi para um cachorro. Mereceu.
+%bye shy: Vai, vai. Quem fica muito perto da barraca levanta suspeita.
+
+# ---------- Natal ----------
+@nicolau_1
+laugh: Ho, ho... cof... ho. Desculpe. O Opala solta um pouquinho de fumaça.
+? O senhor é o Papai Noel de verdade? {+1}
+  fun: Tenho a barba, tenho o saco e tenho multa por estacionar na calçada. O que mais você quer?
+? E as renas?
+  think: Aposentadas. O Opala come menos. Mentira, come mais.
+-
+happy: Essa cidade pede cada coisa... Um menino pediu um virabrequim. Esse vai longe.
+%hi happy: Olha a moça da oficina! Esse motor nunca esteve tão redondo. Quase tanto quanto eu.
+%idle think: Descer pela chaminé é fácil. Difícil é achar vaga.
+%bye laugh: Feliz Natal! E calibre os pneus!
+@clarice_1
+happy: Embrulho solidário! Cada presente aqui vai para o abrigo da serra. Falta fita, falta mão e sobra vontade.
+? Posso ajudar? {+1}
+  love: Pode! Dobra a ponta, passa a fita, puxa o laço. Se o dedo ficar preso, faz parte do presente.
+? O que tem nas caixas?
+  think: Brinquedo, livro, meia. E uma chave de fenda, que veio de alguém da sua rua, imagino.
+-
+%hi happy: Chegou reforço! Mão de graxa aqui não, viu? Tem pia ali atrás.
+%idle fun: Embrulhei um guarda-chuva. Ninguém vai adivinhar. É só ver que parece um guarda-chuva.
+%bye happy: Boas festas, Hana!
+
+# ---------- neighbours at the parties ----------
+@tereza_festa1 [on_fusca]
+love: Quarenta e tantos anos com o meu Fusca, e é a primeira vez que ele tem companhia para conversar.
+? Ele está gostando? {+1}
+  happy: Está! Pegou de primeira hoje. Se arrumou todo.
+? A senhora vai participar do empurra-empurra?
+  laugh: Eu já empurrei esse carro o suficiente, minha filha. Década de oitenta inteira.
+-
+@lara_festa2 [on_junina]
+happy: Pamonha doce ou salgada? Escolhe bem, que aqui isso é assunto de família.
+? Doce {+1}
+  love: Eu sabia que você era das nossas!
+? Salgada {+1}
+  surprised: Corajosa! Falou alto e tudo. Respeito.
+-
+@jade_festa2 [on_carnaval]
+fun: Regra do trio: se a janela da igreja não tremer, está baixo.
+? E o padre? {+1}
+  laugh: Pediu para aumentar. Juro!
+? Não é perigoso para a Kombi?
+  think: Ela já perdeu dois parafusos. Nenhum importante. Eu acho.
+-
+@yuki_festa1 [on_natal]
+shy: Eu... fiz duzentos biscoitos em forma de chave de boca. Para enfeitar a árvore. As crianças comeram cento e noventa.
+? Sobraram dez! {+1}
+  happy: Sobraram. Eu guardei um para você. Tamanho treze.
+? Você fica linda de gorro {+1}
+  shy: O-obrigada! Ele coça um pouquinho. Mas eu não vou tirar.
+-
+
+# ---------- the car show ----------
+@cida_1
+n: Nome, carro, categoria, assinatura. Nessa ordem e sem pingar óleo na ficha.
+? Como funciona? {+1}
+  happy: Estaciona na vaga marcada, escolhe a categoria aqui no balcão e chama os jurados. Eles olham o carro de verdade: peça, tinta, sujeira, tudo.
+? Vale subornar os jurados?
+  laugh: Já tentaram com pastel. O Ataíde comeu e deu seis.
+-
+n: E se perder, leia o que eles anotaram. Sábado que vem tem de novo.
+%hi n: Hana Tanaka. Está na lista. Está sempre na lista.
+%hi happy: Olha a campeã! Ficha nova, caneta nova. [show_wins>0]
+%idle think: Teve um que inscreveu a mulher. Foi desclassificado. Pelos dois lados.
+%idle n: O carro lavado ganha um ponto antes de abrir a boca.
+%bye n: Próximo!
+@ataide_1
+think: Trinta e um anos julgando. Dei nota dez duas vezes. Numa delas eu estava com febre.
+? O que o senhor mais olha? {+1}
+  n: O parafuso que ninguém acha que eu vou olhar. Se está lá, original e inteiro, o resto do carro também está.
+? Kit de preparação tira ponto?
+  angry: Na minha categoria? Cada um deles, um golpe no peito.
+-
+%hi think: Hum. Tanaka. Seu avô trouxe um Gol aqui em 89. Dei oito. Hoje daria nove.
+%idle n: Cor de fábrica não é teimosia. É memória.
+%bye think: Vou tomar um café. Original.
+@odete_1
+happy: Prazer! Trinta anos de retífica. Eu escuto um tucho batendo a um quarteirão.
+? O que derruba a nota? {+1}
+  n: Peça faltando, parafuso frouxo, motor fora de ponto. Potência no papel não me interessa: quero ver o que o motor entrega.
+? Vale mais turbo ou capricho?
+  think: Turbo em motor cansado é batom em defunto. Primeiro o motor, depois o fogo.
+-
+%hi happy: Deixa eu ver a mão. Graxa nova! Muito bem.
+%idle fun: Quer ganhar em Ronco? Deixa ligado. Motor desligado tem um som muito tímido.
+%bye happy: Bom torque para você!
+@bibi_1
+fun: Oi! Fica aí, não mexe, a luz está perfeita. Pronto. Você piscou, mas o carro não.
+? O que você procura num carro? {+1}
+  love: Vontade! Roda bonita, uma faixa, um bichinho no painel. E lavado, pelo amor de Deus.
+? Rosa ajuda?
+  laugh: Não posso responder isso oficialmente. Ajuda.
+-
+%hi happy: Hana! Trouxe carro ou trouxe desculpa?
+%idle fun: Neon de dia não aparece, mas eu sei que está lá.
+%bye fun: Me marca na foto!
+
+@amaro_1
+think: Tudo nele é de 78. O rádio, o tapete, o cheiro.
+? Nunca trocou nada? {+1}
+  sad: A tampa do cinzeiro. Em 1998. Não gosto de falar sobre isso.
+? Vende?
+  angry: Moça.
+-
+%hi n: Pode olhar. Com as mãos para trás.
+%idle think: Seis cilindros, e eu conheço cada um pelo nome.
+%bye n: Obrigado por não encostar.
+@lurdes_1
+happy: Comprei zero, em 1975, com o dinheiro das costuras. Meu marido queria uma televisão.
+? E a televisão? {+1}
+  laugh: Ele comprou depois. Já queimou três. O Fusca está aí.
+? A senhora dirige muito?
+  n: Missa, feira e, uma vez por ano, a praia. Ele conhece o caminho.
+-
+%hi happy: Senta um pouquinho, filha. No banco da praça, no do carro não, que amassa o plástico.
+%idle fun: O manual está no porta-luvas. Com a minha assinatura de solteira.
+%bye happy: Vai com calma na embreagem!
+@tonho_1
+fun: Turbo montado em casa! Minha mãe segurou a lanterna. Ela diz que o turbo é meio dela.
+? Quanto está dando de pressão? {+1}
+  happy: Zero vírgula oito. Um quilo se a minha mãe não estiver olhando.
+? O motor aguenta?
+  think: Aguentou até aqui. Troco o óleo antes dele pedir. Esse é o segredo.
+-
+%hi happy: Chega mais! O capô está aberto e eu também.
+%idle fun: O "tchiu" da válvula é a minha parte favorita do dia.
+%bye happy: Tchiu!
+@marta_1
+happy: Subi a serra hoje cedo, sem capota. Tem folha de árvore no banco de trás. Que nem existe.
+? E quando chove? {+1}
+  laugh: Acelero. Acima de oitenta a chuva passa por cima. Embaixo de oitenta eu tomo banho.
+? Curva ou reta?
+  love: Reta é só o intervalo entre as curvas.
+-
+%hi fun: Hana! Olha a cor dele hoje, com esse sol!
+%idle happy: Carro leve perdoa. Carro pesado cobra.
+%bye happy: Te vejo na serra!
+@dirceu_1
+n: ...
+? É um V8? {+1}
+  happy: É.
+? O blower é de verdade?
+  fun: É.
+-
+think: Quer ouvir? Daqui a pouco. Senão a Dona Cida briga.
+%hi n: Opa.
+%idle fun: Ele faz quatro por litro. Eu faço dois.
+%bye n: Falou.
+@cleo_1
+laugh: Kombi de sorvete! Uma é para vender, a outra metade é para amar.
+? Qual é o sabor da casa? {+1}
+  love: Pistache com brigadeiro. Parece graxa. Você ia adorar.
+? O freezer não descarrega a bateria?
+  sad: Descarrega. Já vendi sorvete no escuro, empurrando.
+-
+%hi happy: Hana! Hoje a Kombi está de laço!
+%idle fun: A buzina toca musiquinha. Meus vizinhos sabem a letra. Não tem letra.
+%bye happy: Volta quando derreter!
+@ivan_1
+fun: Quatro cilindros, quatro carburadores, quatro escapes. Sincronizar isso é meditação.
+? Quanto tempo leva? {+1}
+  think: A primeira vez, um fim de semana. Hoje, um café. Sem açúcar, para não tremer.
+? Não dá medo na chuva?
+  laugh: Dá respeito. Medo eu tenho de pombo.
+-
+%hi happy: Moto também é gente. Quer dizer, também é carro. Você entendeu.
+%idle n: Corrente limpa, mente limpa.
+%bye fun: Duas rodas, um abraço!
+@sol_1
+happy: Quer ver a planilha? Tem uma aba só para arruelas.
+? Quero! {+2}
+  love: Sério?! Ninguém nunca quis! Aba um: arruelas lisas. Aba dois: arruelas tristes.
+? Quanto você já gastou nele?
+  shy: Essa célula eu deixei escondida.
+-
+%hi happy: Oi! Atualizei a suspensão desde sábado. Versão 4.2.
+%idle think: Aerofólio serve para duas coisas. A segunda é apoiar o copo.
+%bye happy: Salvei a conversa. Brincadeira. Ou não.
+@horacio_1
+n: Por favor, não respire na pintura. Brincadeira. Respire de lado.
+? É um E-Type mesmo? {+1}
+  love: O carro mais bonito do mundo. Não sou eu que digo. Foi um senhor italiano que fazia os concorrentes.
+? Ele anda?
+  shy: Andou em março. Foi emocionante para todos.
+-
+%hi n: Bom dia. As luvas são de algodão. As suas são de graxa.
+%idle think: Eu escuto o motor aos domingos. Com fones, de casa, gravado.
+%bye n: Passar bem. A dois metros.
+@pri_1
+laugh: Ouve isso! ...Ouviu? Não? Então eu não liguei ainda. Quando eu ligar, você vai saber.
+? A Dona Cida deixa? {+1}
+  fun: Ela me dá quinze segundos. Eu treinei a semana inteira para esses quinze segundos.
+? A suspensão raspa na lombada?
+  think: Raspa, canta e solta faísca. À noite é lindo.
+-
+%hi happy: Vizinha! Trouxe tampão de ouvido? Brincadeira. Trouxe?
+%idle fun: Três quarteirões. É a minha marca pessoal.
+%bye laugh: O QUÊ? Ah, tchau!

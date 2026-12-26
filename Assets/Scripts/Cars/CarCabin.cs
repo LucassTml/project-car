@@ -15,9 +15,9 @@ public partial class Car
     }
     void Cabin()
     {
-        float dt = Time.deltaTime; bool power = charge > .05f && Has("battery"), night = lights && power; foreach (var l in beams) if (l.enabled != night) l.enabled = night; if (night && !(motor && motor.running)) charge = Mathf.Max(0, charge - dt * .002f);
+        float dt = Time.deltaTime; bool power = charge > .05f && Has("battery"), night = lightMode > 0 && power; Beams(power); if (night && !(motor && motor.running)) charge = Mathf.Max(0, charge - dt * .002f);
         bool br = driver && driver.brakeIn > .1f && power && gear >= 0; brakeGlow = Mathf.MoveTowards(brakeGlow, br ? 1.6f : 0, dt * 14); blinkT = indicate != 0 && power ? blinkT + dt : 0; bool bl = indicate != 0 && power && Mathf.Repeat(blinkT, .72f) < .38f; if (driver && bl != wasBl) Sfx.Play("tick", .22f); wasBl = bl; if (indicate == 1 && steer > .5f || indicate == -1 && steer < -.5f) turned = true; if (turned && Mathf.Abs(steer) < .08f && indicate != 2) { indicate = 0; turned = false; }
-        body.Lamps(night ? 1 : 0, Mathf.Max(brakeGlow, night ? .4f : 0), bl && indicate > 0 ? 1.3f : 0, bl && (indicate < 0 || indicate == 2) ? 1.3f : 0, gear == -1 && power && ignitionOn ? 1 : 0, night ? .8f : 0, power && ignitionOn ? (night ? 1 : .25f) : 0);
+        body.Lamps(power ? FrontGlow : 0, Mathf.Max(brakeGlow, night ? .4f : 0), bl && indicate > 0 ? 1.3f : 0, bl && (indicate < 0 || indicate == 2) ? 1.3f : 0, gear == -1 && power && ignitionOn ? 1 : 0, night ? .8f : 0, power && ignitionOn ? (night ? 1 : .25f) : 0);
         bool on = ignitionOn && power, run = motor && motor.running; bulbT = on ? bulbT + dt : 0; float test = on && bulbT < 1.7f ? 1 : 0; /* every lamp lights for a moment when the key is turned, like in a real car */
         for (int i = 0; i < 8; i++) { var id = CarBody.LampIds[i]; body.AutoLamp(id, Mathf.Max(LampState(id), i > 1 && i != 5 && i != 7 ? test : 0)); } body.AutoLamp("abs", test); body.AutoLamp("left", bl && indicate != 1 ? 1 : 0); body.AutoLamp("right", bl && indicate > 0 ? 1 : 0); body.Levers(gear, hand01, KeyPos, def.ratios != null && def.ratios.Length > 5, dt);
         if (!driver && radio < 0 && !(motor && motor.running)) { if (needleS + needleR + needleF > .002f) Needles(0, 0, 0, 0, dt); return; }

@@ -88,7 +88,7 @@ public static class Faults
         foreach (var q in Quirk.Kinds) { L(q.id, q.pay, 0, "", q.need, q.say, q.more, q.after, c => { }).quirk = true; }
     }
     public static Fault Get(string id) { return All.Find(f => f.id == id); }
-    static HashSet<string> SlotsOf(CarDef d) { HashSet<string> h; if (slotsOf.TryGetValue(d.id, out h)) return h; h = new HashSet<string>(); foreach (var s in PartDB.Engines[d.engine].slots.Concat(PartDB.CarSlots(d))) { h.Add(s.id); h.Add(s.fam); } return slotsOf[d.id] = h; }
+    static HashSet<string> SlotsOf(CarDef d) { HashSet<string> h; if (slotsOf.TryGetValue(d.id + d.engine, out h)) return h; h = new HashSet<string>(); foreach (var s in PartDB.Engines[d.engine].slots.Concat(PartDB.CarSlots(d))) { h.Add(s.id); h.Add(s.fam); } return slotsOf[d.id + d.engine] = h; }
     public static bool Fits(Fault f, CarDef d) { if (f == null) return false; var h = SlotsOf(d); return f.need.All(h.Contains) && (f.can == null || f.can(d, PartDB.Engines[d.engine])); }
     /// Applies the faults and notes which slots went bad, for the bill.
     public static void Make(Car c, Job j)

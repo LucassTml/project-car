@@ -38,3 +38,26 @@ Quando Kenji ouve a verdade, retira a proposta. O Gol volta a funcionar depois d
 | Karaokê | Cantar (R$ 10); com 80 pontos, prêmio de R$ 40 por dia |
 | Móveis | Coisas para a casa e a oficina |
 | Igreja | Uma vela (R$ 5): +1 de reputação por dia e um pouco de descanso |
+
+## Troca de motor
+
+Depois da primeira partida do Gol, qualquer carro seu pode ganhar outro motor.
+
+- **Plano:** o Caio, na Turbo & Cia, mostra o que cabe em cada carro, o que não cabe e por quê, e vende os kits. A Duda entrega.
+- **Motor doador:** Seu Tião tem cinco motores usados por semana, só o motor ou com agregados. Também serve o motor de outro carro seu.
+- **Kits:** coxins e flange (obrigatório), kit de água (motor a água em carro que era a ar), radiador de três fileiras e embreagem reforçada. No carrinho de solda da oficina dá para fazer coxins caseiros: baratos, mas tremem e soltam parafuso.
+- **Trabalho:** solte coxins, mangueiras, escapamento e mangueira de combustível, tire o motor com a girafa e guarde nos paletes, no fundo da oficina. Ponha o doador no cavalete, desça com a girafa e ligue o que ele pede em volta: radiador, mangueiras, módulo. Óleo, água e regulagem por último.
+- **O preço da força:** peso, calor, embreagem e freios. Carro leve com motor grande ferve no radiador original.
+
+## Peças raras
+
+Existem doze. Uma aparece mais ou menos a cada duas semanas, em algum canto, e some em poucos dias: ferro-velho, celeiro do sítio, paiol da serra, rancho da praia, banca de antiguidades (sábado e domingo, perto da feira), lote fechado do leilão ou como agradecimento de cliente. Às vezes alguém comenta. A página "Raridades" do caderno [J] guarda a coleção e os boatos. A Helena compra ou troca por um motor inteiro.
+
+## No dia a dia da oficina
+
+- **Trocar o óleo:** suba o carro (botão verde do elevador; apertando de novo, ele sobe mais). Embaixo, segure `E` no bujão dourado e o óleo cai na bacia. `E` recoloca o bujão. Troque o filtro, desça o carro e complete por cima até a vareta dizer "entre as marcas".
+- **Lojas com estoque de verdade:** no balcão, cada peça tem quantidade. Chega mercadoria na segunda e na quinta. Esgotou? Reserve para a próxima chegada, ou peça no computador, que tem de tudo.
+- **Entregar um conserto:** a pessoa testa o carro antes. Se algo ainda está errado, ela conta o que sentiu e você escolhe: olhar de novo ou desistir do serviço. Quem desiste recebe só parte das peças.
+- **Luzes do carro:** `L` passa por lanterna, farol baixo e apagado (segurando, neblina). `Q` liga o farol alto ou dá uma piscada.
+- **Atualizar o jogo:** no menu principal, o botão Atualizar baixa só o que mudou.
+

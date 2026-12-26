@@ -111,6 +111,9 @@ public class MeetCar : MonoBehaviour
     static readonly string[] Show = { "0:supra:f4f4f0:turbo,intercooler,escape,freios", "3:maverick:1a1a1e:blower,escape,pneus", "5:gol:2f6fb0:leve,gaiola,bancos,weber,suspensao" };
     public static bool Is(int i) { return Show.Any(s => s.StartsWith(i + ":")); }
     public static void Make(int i, Transform parent, Vector3 p, float yaw) { var q = Show.First(s => s.StartsWith(i + ":")).Split(':'); var n = Kit.Node(parent, Vector3.zero, "c"); var m = n.AddComponent<MeetCar>(); m.Begin(q, p, yaw); }
+    /// Any car with its kits shown, hood open: "maverick:e05a1e:blower,escape" (car show).
+    public static void Put(string spec, Transform parent, Vector3 p, float yaw) { Kit.Node(parent, Vector3.zero, "c").AddComponent<MeetCar>().Begin(("0:" + spec).Split(':'), p, yaw); }
+    void OnDestroy() { if (!c) return; if (c.motor) Destroy(c.motor.gameObject); Destroy(c.gameObject); }
     Car c; void Begin(string[] q, Vector3 p, float yaw) { c = Car.Create(PartDB.Car(q[1]), p, yaw, Kit.Hex(q[2])); c.Complete(.95f, .02f); c.rb.isKinematic = true; foreach (var m in q[3].Split(',')) c.mods.Add(m); c.hoodOpen = true; Folk.I.StartCoroutine(Freeze()); }
     IEnumerator Freeze()
     {

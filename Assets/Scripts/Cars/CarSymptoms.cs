@@ -29,7 +29,7 @@ public partial class Car
             float bc = this["brakesF"] != null && Has("brakesF") ? this["brakesF"].part.cond : 1; float bi = driver ? driver.brakeIn : 0; Noise("brake_squeal", v > 1.5f && bc < .36f && bc >= .13f ? bi * .5f * Mathf.InverseLerp(.4f, .15f, bc) : 0, .9f + v * .01f, new Vector3(0, .3f, def.wb / 2)); Noise("brake_grind", v > 1 && bc < .13f ? .12f + bi * .7f : 0, .7f + v * .02f, new Vector3(0, .3f, def.wb / 2));
             Noise("gear_whine", v > 2 && gear != 0 ? Fl("gearbox") * .45f : 0, .6f + v * .045f, new Vector3(0, .3f, 0)); Noise("wheel_hum", v > 4 ? (1 - Mathf.Min(K("wheelFL"), K("wheelRL")) ) * .35f : 0, .5f + v * .03f, new Vector3(0, .25f, 0));
             // a weak or loose generator: lamp flickers, headlights breathe
-            lampFlick = run && (Fl("alternator") > .15f || Ls("alternator") > .4f || m.Belt < .6f) ? Random.value : 0; float glow = Mathf.Clamp01(run ? .35f + m.Charging * .9f + charge * .3f : charge * 1.15f); foreach (var l in beams) if (l) l.intensity = 2.2f * Mathf.Clamp(glow, .12f, 1);
+            lampFlick = run && (Fl("alternator") > .15f || Ls("alternator") > .4f || m.Belt < .6f) ? Random.value : 0; float glow = Mathf.Clamp01(run ? .35f + m.Charging * .9f + charge * .3f : charge * 1.15f); foreach (var l in beams) if (l) l.intensity = beamI * Mathf.Clamp(glow, .12f, 1);
             // oil from a leaking cover burns on the exhaust: thin smoke under the bonnet
             float burn = run && m.temp > 65 ? Mathf.Clamp01(Mathf.Max(Mathf.Max(Ls("valvecover"), Fl("valvecover") * .9f), Mathf.Max(Ls("valvecoverL"), Ls("valvecoverR"))) - .35f) + burnt * 0 : 0; if (burn > 0 && !drip) drip = Fx.Steam(bay, new Vector3(0, .35f, 0)); if (drip) { var em = drip.emission; em.rateOverTime = burn * 9; }
         }

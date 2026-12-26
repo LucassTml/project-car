@@ -1,0 +1,85 @@
+@duda_t1!
+sad: Hana, a Biz morreu na ladeira da igreja. De novo. Eu empurrei com o pé, de capacete, com duas pizzas. O padre me abençoou.
+? Ela tem nove cavalos, Duda. Nove {+1}
+  think: E se ela tivesse doze? Achei um motor de CG. Já comprei os coxins e tudo. Só falta alguém que saiba.
+  n: Vou deixar ela na sua porta. O motor também. Eu vou a pé hoje. A pé, Hana.
+? Hoje não consigo {act:recusar}
+  sad: Tá. Eu e a ladeira vamos conversar mais uma vez.
+-
+@duda_t2!
+surprised: Subiu! Em segunda! Eu cheguei antes do cheiro da pizza!
+? Cuidado que agora ela também corre na descida {+2}
+  love: Eu também corro na descida. Obrigada. Pizza grátis até o Natal. Este Natal. Talvez o outro.
+? E o óleo é igual, não esquece
+  happy: Óleo eu nunca esqueço. Eu esqueço troco.
+-
+@nelson_t1!
+sad: O Uno carrega a edição de domingo. Quatrocentos quilos de notícia, cinquenta cavalos. Na subida, as notícias chegam velhas.
+? O senhor tem outro motor? {+1}
+  happy: De uma Fiorino que bateu num poste. O poste passa bem. É carburado, vem com tudo em volta. Coxim não veio.
+  think: Ouvi dizer que o módulo do Uno vai sobrar. Posso ficar com ele de peso de papel?
+? Semana que vem, Nelson {act:recusar}
+  n: Fica em "aguarde os próximos capítulos".
+-
+@nelson_t2!
+surprised: Eu cheguei antes da concorrência. A concorrência é um menino de bicicleta, mas ele é rápido.
+? Vela quente e óleo 20W50, hein {+2}
+  happy: Vou publicar: "Uno passa a andar". Coluna social, com foto.
+? O módulo está no porta-luvas
+  n: Peso de papel de luxo. Meus boletos nunca mais voam.
+-
+@lara_t1!
+sad: Flor, a Kombi ferveu a manga. Não o motor. A manga. O motor também, mas esse eu não vendo.
+? Um motor com água resolve {+1}
+  surprised: Água? Numa Kombi? O fabricante fez isso no fim da vida dela, sabia? Meu primo jura.
+  happy: Já arranjei o motor e o radiador. Agora, por onde a água passa daqui até lá na frente, aí é contigo.
+? Não dá esta semana {act:recusar}
+  n: Então vendo suco. Suco quente. Vou chamar de chá.
+-
+@lara_t2!
+happy: Subi a serra cantando! Cantando, Hana! Antes eu subia rezando!
+? Olhe a água toda semana. Agora ela tem {+2}
+  love: Vou regar o motor igual planta. Toma, manga. Está fria. Ela chegou FRIA.
+? Não é para beber a água do radiador, tá?
+  think: Rosa daquele jeito, parecia groselha. Mas anotado.
+-
+@theo_t1!
+think: A Dani me olhou e disse: "seu Opala é bonito, para um móvel". Ela tem um Supra. Então eu comprei um motor de Supra.
+? Theo. Você pensou nisso por quanto tempo? {+1}
+  shy: Uns quatro minutos. Mas foram quatro minutos bem intensos. Os coxins eu já comprei. O calor eu não pensei.
+  n: O carro e o motor vão para a sua oficina. A minha dignidade vai junto, no porta-malas.
+? Eu não vou participar disso {act:recusar}
+  sad: Justo. Vou pôr um adesivo e dizer que é edição especial.
+-
+@theo_t2!
+surprised: Ele não ronca. Ele assobia, respira e some. A Dani está encostada nele há dez minutos. Nele. No carro.
+? E o ponteiro da água, ficou quieto? {+2}
+  love: Quieto. Eu é que não. Obrigado, Hana. Ela pediu para dirigir. Eu disse que sim antes de ela terminar a frase.
+? Troca de pneu é por sua conta
+  n: Pneu, freio, multa. Já fiz a planilha. Tenho uma planilha agora.
+-
+@tiao_t1!
+n: Ô menina. Vem cá no fundo. Embaixo daquela lona tem um Chevette. Ele está esperando desde 1991.
+think: Seu avô ia pôr um seis cilindros nele. Seis! Num Chevette! Desenhou os coxins num saco de pão. Aí nasceu a sua mãe com febre, veio o Collor, veio a vida, e a lona ficou.
+? O desenho ainda existe? {+2}
+  happy: Plastifiquei. Tem mancha de manteiga e as medidas certas. E o motor de um Opala, que eu nunca vendi para ninguém. Sempre dizia que tinha dono.
+  n: Ele tinha medo de uma coisa só: o calor. "Tião, onde eu enfio um radiador desse tamanho?" Nunca me respondeu.
+? Um seis cilindros aí dentro... preciso pensar {act:recusar}
+  n: Ele também pensou. Trinta anos. A lona aguenta mais um pouco.
+-
+@tiao_t2!
+surprised: Subiu a serra inteira? Sem ferver? Eu ouvi daqui. Achei que era trovão. Aí o trovão trocou de marcha.
+? Ele tinha acertado as medidas todas {+3}
+  sad: Todas. O velho acertou tudo e nunca soube. Espera. Caiu um cisco. Dois ciscos.
+  happy: Leva o carro. Lona não é lugar de promessa. Mas liga para ele antes, que isso ele tem que ouvir de você.
+? Quem vai contar para o Vovô?
+  love: Você. Ele me pediu para guardar o carro até aparecer alguém teimoso. Demorou, mas apareceu.
+-
+@vo_t1!
+n: Alô? Hana? Que barulho é esse aí atrás? Espera. Não fala. Deixa eu ouvir.
+think: São seis. Seis em linha, num cofre pequeno, com a embreagem firme. ... O Tião te mostrou o saco de pão.
+? As medidas estavam certas, Vô {+2}
+  love: Trinta anos eu achei que tinha errado o suporte da esquerda. Era ele que não me deixava dormir. Era só ele.
+? Onde é que você ia pôr o radiador?
+  happy: Eu não sabia! Por isso eu parei! Você perguntou para o calor aonde ele queria ir, não foi? É isso. É só isso. Foi isso que eu esqueci de fazer.
+-

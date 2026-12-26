@@ -10,7 +10,7 @@ public class Family
 /// A concrete thing you can buy.
 public class PartDef
 {
-    public string id, fam, cls, tag, name, note; public int price; public float quality = 1, mass = 1; public int n = 4;
+    public string id, fam, cls, tag, name, note; public bool rare; /* see Shop/Rare.cs: never in a shop */ public int price; public float quality = 1, mass = 1; public int n = 4;
     public Family F { get { return PartDB.Fam[fam]; } }
 }
 public class SlotDef
@@ -27,6 +27,8 @@ public class CarDef
 { public Kind kind = Kind.Car;
     public string id, name, year, engine, drive, body, blurb; public int price; public float len, wid, hgt, wb, mass, gr, wr = .29f, ax, top, flake = .25f, rake = 26, wing, eyeY; /* wing: 1 = the model already has a big rear wing */ public Color color, color2 = new Color(.93f, .91f, .85f); public bool rear, trans;
     public float[] prof; // see CarBody
+    /// Set on the copy that a car gets when another engine is fitted: the car as it left the factory (see Cars/Swap.cs).
+    public CarDef stock; public CarDef Stock { get { return stock ?? this; } } public CarDef Copy() { return (CarDef)MemberwiseClone(); }
     /// Own gear ratios (up to 6 gears), null = Car.Ratios.
     public float[] ratios; public float[] Ratios { get { return ratios ?? Car.Ratios; } }
 }
@@ -131,7 +133,7 @@ public static partial class PartDB
         E(new EngineSpec { id = "m250", title = "Trail 250 (XT)", arch = "S", cam = "chain", n = 1, disp = .25f, hp = 21, torque = 23, redline = 8500, oil = "20W50", oilCap = 1.4f, fuel = "gasolina", ign = 12, mix = 2.25f, firing = new[] { 1 }, pf = .8f });
         E(new EngineSpec { id = "m400", title = "Bicilíndrica 400 (CB)", arch = "S", cam = "chain", n = 2, disp = .4f, hp = 42, torque = 35, redline = 9500, oil = "20W50", oilCap = 2.6f, fuel = "gasolina", ign = 14, mix = 2.25f, firing = new[] { 1, 2 }, pf = 1f });
         E(new EngineSpec { id = "m600", title = "Quatro em linha 600 (esportiva)", arch = "S", cam = "chain", n = 4, disp = .6f, hp = 98, torque = 64, redline = 12500, oil = "5W30", oilCap = 3.4f, fuel = "gasolina", ign = 16, mix = 2.5f, firing = new[] { 1, 2, 4, 3 }, pf = 2f });
-        ExtraEngines(); BuildParts(); BuildCars();
+        ExtraEngines(); BuildParts(); BuildCars(); Rare.Register();
     }
     static void E(EngineSpec s) { s.slots = s.arch == "B" ? Boxer(s) : s.arch == "V" ? Vee(s) : s.arch == "F" ? Flat(s) : s.arch == "S" ? Small(s) : Inline(s); Engines[s.id] = s; }
     static SlotDef S(EngineSpec e, string id, string fam, Vector3 p, float nm, int bolts, string needs = "", string cover = "", string want = null)
@@ -271,7 +273,7 @@ public static partial class PartDB
             M("coil", "coil", new Vector3(.05f, st - .06f, .30f), 8, 2, "", "fueltank"); M("battery", "battery", new Vector3(-.10f, st - .24f, -.20f), 5, 2, "", ""); M("fueltank", "fueltank", new Vector3(0, c.prof[0], c.prof[1]), 12, 2, "", ""); M("exhaust", "exhaust", new Vector3(.15f, r + .02f, -.30f), 22, 3, "", "");
             M("shocksF", "shocksF", new Vector3(0, r, hf), 30, 4, "", "wheelFL"); M("shocksR", "shocksR", new Vector3(0, r + .20f, -hf + .10f), 35, 4, "", ""); M("brakesF", "brakesF", new Vector3(-.075f, r, hf), 25, 2, "", ""); M("brakesR", "brakesR", new Vector3(.07f, r, -hf), 25, 2, "", "wheelRL"); M("chain", "chain", new Vector3(-.10f, r, -hf), 45, 4, "wheelRL", ""); M("wheelFL", "wheel", Vector3.zero, 60, 1, "", "brakesF"); M("wheelRL", "wheel", Vector3.zero, 80, 1, "", "chain"); return L;
         }
-        System.Action<string, string, Vector3, float, int, string, string> A = (id, fam, p, nm, b, needs, cover) => L.Add(new SlotDef { id = id, fam = fam, cls = CarCls(fam, e.id), pos = p, nm = nm, bolts = b, needs = Sp(needs), cover = Sp(cover) });
+        System.Action<string, string, Vector3, float, int, string, string> A = (id, fam, p, nm, b, needs, cover) => L.Add(new SlotDef { id = id, fam = fam, cls = CarCls(fam, e.arch == "S" || c.rear && fam == "exhaust" ? c.Stock.engine : e.id) /* behind the axle the silencer is the one of the body */, pos = p, nm = nm, bolts = b, needs = Sp(needs), cover = Sp(cover) });
         bool low = c.id == "miata" || c.id == "supra" || c.id == "rx7" || c.id == "etype" || c.id == "gt3"; float ry = low ? .435f : .52f, rz = low ? fz - .34f : fz; /* low noses: the radiator stands further back and lower, under the bonnet */
         if (e.water) { A("radiator", "radiator", new Vector3(0, ry, rz), 10, 4, "", "fan"); A("hoses", "hoses", new Vector3(-.12f, ry + .14f, rz - .1f), 5, 4, "radiator", ""); A("fan", "fan", new Vector3(.05f, ry, rz - .07f), 10, 4, "radiator", ""); }
         if (e.efi) { A("ecu", "ecu", new Vector3(.3f, .8f, fire), 10, 2, "", ""); A("fuelpump", "fuelpump", new Vector3(.35f, .25f, -c.wb / 2 + .25f + ax), 10, 2, "fueltank", ""); L[L.Count - 1].cls = e.id; if (!Parts.ContainsKey("fuelpump." + e.id)) { Add("fuelpump", e.id, null, " elétrica " + Short(e.id), 1, "Bomba elétrica.", "", e.pf); Add("fuelpump", e.id, null, " elétrica " + Short(e.id) + " paralela", .55f, "Bomba elétrica paralela.", "eco", e.pf); } }

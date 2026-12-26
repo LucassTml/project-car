@@ -6,7 +6,7 @@ using UnityEngine;
 /// Checks added in version 5: "heat" (hard and normal driving of every car), "mirrors" (what the driver sees in each mirror).
 public partial class SelfTest
 {
-    Dictionary<string, System.Func<IEnumerator>> Modes() { return new Dictionary<string, System.Func<IEnumerator>> { { "heat", Heat }, { "mirrors", MirrorSheet }, { "mirfit", MirFit }, { "v5", V5 }, { "v6", V6 }, { "leak", Leak }, { "dump", Dump }, { "tris", Tris }, { "bookpics", BookPics }, { "bookshots", BookShots } }; }
+    Dictionary<string, System.Func<IEnumerator>> Modes() { return new Dictionary<string, System.Func<IEnumerator>> { { "heat", Heat }, { "mirrors", MirrorSheet }, { "mirfit", MirFit }, { "v5", V5 }, { "v6", V6 }, { "swap", V7Swap }, { "v7", V7 }, { "v7b", V7b }, { "plugs", Plugs }, { "update", UpdateRun }, { "fest", V7Fest }, { "leak", Leak }, { "dump", Dump }, { "tris", Tris }, { "bookpics", BookPics }, { "bookshots", BookShots } }; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] static void V5Do()
     {

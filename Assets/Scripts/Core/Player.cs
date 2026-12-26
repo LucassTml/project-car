@@ -18,6 +18,8 @@ public partial class Player : MonoBehaviour
         var c = new GameObject("Cam"); c.tag = "MainCamera"; p.cam = c.AddComponent<Camera>(); p.cam.nearClipPlane = .05f; p.cam.farClipPlane = 900; p.cam.fieldOfView = 68; p.cam.allowHDR = true; c.AddComponent<AudioListener>(); Gfx.Setup(p.cam); p.torch = Kit.Lamp(c.transform, new Vector3(.1f, -.1f, .1f), Kit.Hex("fff4dc"), 16, 1.8f); p.torch.type = LightType.Spot; p.torch.spotAngle = 55; p.torch.enabled = false;
         p.body = Girl.Spawn("hana", g.transform, Vector3.zero, 0, Pose.Idle); if (p.body) { p.body.lookAtPlayer = false; p.body.isPlayer = true; } p.hands = Hands.Create(p); p.ApplyView(); return p;
     }
+    /// Turns the head towards a point (tests).
+    public void LookAt(Vector3 at) { var d = at - (transform.position + Vector3.up * (cc.height - .12f)); yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; pitch = Mathf.Clamp(-Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg, -85, 85); transform.rotation = Quaternion.Euler(0, yaw, 0); }
     public void Teleport(Vector3 pos, float y) { cc.enabled = false; transform.position = pos; yaw = y; pitch = 0; transform.rotation = Quaternion.Euler(0, y, 0); cc.enabled = true; }
     /// 0..1 while the right button zooms in.
     public float Zoom; public float charge; public bool charging; public float WantFov { get { return Mathf.Lerp(Settings.Fov, Settings.Fov * .36f, Mathf.SmoothStep(0, 1, Zoom)); } }
@@ -47,10 +49,12 @@ public partial class Player : MonoBehaviour
         float zs = Mathf.Lerp(1, .38f, Zoom), mx = In.GetAxisRaw("Mouse X") * 1.9f * Settings.Sens * zs, my = In.GetAxisRaw("Mouse Y") * 1.9f * Settings.Sens * zs * (Settings.InvertY ? -1 : 1); if (WorldMap.Over != null || WorldMap.Point) return; if (Driving) { if (MirrorHand(mx, my)) return; bool alt = In.GetKey(KeyCode.LeftAlt); if (alt && !freeLook) { keepYaw = lookYaw; keepPitch = lookPitch; } if (!alt && freeLook) goBack = .5f; freeLook = alt; if (goBack > 0 && !alt) { goBack -= Time.deltaTime; float bk = 1 - Mathf.Exp(-Time.deltaTime * 12); lookYaw = Mathf.Lerp(lookYaw, keepYaw, bk); lookPitch = Mathf.Lerp(lookPitch, keepPitch, bk); if (Mathf.Abs(mx) + Mathf.Abs(my) > .4f) goBack = 0; } float lim = third ? 720 : 165; lookYaw = Mathf.Clamp(lookYaw + mx, -lim, lim); lookPitch = Mathf.Clamp(lookPitch - my, alt ? -60 : -40, alt ? 70 : 50); if (third && !alt) { if (Mathf.Abs(lookYaw) > 190) lookYaw = Mathf.DeltaAngle(0, lookYaw); if (Mathf.Abs(mx) + Mathf.Abs(my) < .01f && Mathf.Abs(car.speed) > 3) { lookYaw = Mathf.Lerp(lookYaw, 0, Time.deltaTime * 1.4f); lookPitch = Mathf.Lerp(lookPitch, 8, Time.deltaTime); } } }
         else { yaw += mx; pitch = Mathf.Clamp(pitch - my, -85, 85); transform.rotation = Quaternion.Euler(0, yaw, 0); }
     }
+    /// Is there no room to stand up here (under a car, a table, a shelf)?
+    bool LowCeiling() { var f = transform.position; return Physics.CheckCapsule(f + Vector3.up * (cc.height - .20f), f + Vector3.up * (1.66f - .24f), .24f, ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore); }
     void Walk(bool busy)
     {
         Vector3 mv = Vector3.zero; bool run = false; if (!busy) { mv = transform.right * In.GetAxisRaw("Horizontal") + transform.forward * In.GetAxisRaw("Vertical"); mv = Vector3.ClampMagnitude(mv, 1); run = In.GetKey(KeyCode.LeftShift); }
-        bool crouch = !busy && In.GetKey(KeyCode.LeftControl); cc.height = Mathf.MoveTowards(cc.height, crouch ? .8f : 1.6f, Time.deltaTime * 4); cc.center = new Vector3(0, cc.height / 2 + .02f, 0);
+        bool crouch = !busy && In.GetKey(KeyCode.LeftControl); if (!crouch && cc.height < 1.58f && LowCeiling()) crouch = true; /* something is right above the head: stay down */ cc.height = Mathf.MoveTowards(cc.height, crouch ? .8f : 1.6f, Time.deltaTime * 4); cc.center = new Vector3(0, cc.height / 2 + .02f, 0);
         float sp = (crouch ? 1.3f : run ? 5.4f : 2.9f) * Mathf.Lerp(1, .7f, Mathf.Clamp01((Game.I.hunger - 80) / 20)) * (held && held.rb && held.rb.mass > 15 ? .7f : 1); vel = Vector3.MoveTowards(vel, mv * sp, Time.deltaTime * (cc.isGrounded ? mv.sqrMagnitude > .01f ? 26 : 32 : 7)); if (cc.isGrounded) { if (fallV < -3.4f) { dipV -= Mathf.Min(1.6f, -fallV * .16f); Sfx.Play("step", 1, .8f); if (hands) hands.Kick(Vector3.down * .5f, new Vector3(60, 0, 0)); } fallV = 0; vy = -2; if (!busy && In.GetKeyDown(KeyCode.Space) && !crouch) vy = 4.4f; } vy -= 13.5f * Time.deltaTime; if (!cc.isGrounded) fallV = Mathf.Min(fallV, vy); if (cc.enabled) cc.Move((vel + Vector3.up * vy) * Time.deltaTime); dipV += (-dip * 150 - dipV * 17) * Time.deltaTime; dip += dipV * Time.deltaTime; if (transform.position.y < -10) Teleport(Layout.Workshop + new Vector3(0, .3f, -3), 0);
         float v = new Vector2(vel.x, vel.z).magnitude; bob += v * Time.deltaTime; if (cc.isGrounded && v > .4f) { stepD += v * Time.deltaTime; if (stepD > (run ? 1.55f : crouch ? .85f : 1.05f)) { stepD = 0; Sfx.Play("step", (run ? 1 : crouch ? .35f : .7f), Random.Range(.93f, 1.07f)); } } if (body) { body.speed = v; body.crouch = crouch; if (photo == null) body.pose = held ? Pose.Carry : Pose.Idle; if (third && v > .1f) { var ld = transform.InverseTransformDirection(mv); body.transform.localRotation = Quaternion.Slerp(body.transform.localRotation, Quaternion.LookRotation(ld), Time.deltaTime * 10); } else if (third) body.transform.localRotation = Quaternion.Slerp(body.transform.localRotation, Quaternion.identity, Time.deltaTime * 2); }
         if (In.GetKeyDown(KeyCode.F) && !busy) { torch.enabled = !torch.enabled; Sfx.Play("click"); }
@@ -64,7 +68,7 @@ public partial class Player : MonoBehaviour
         }
         else
         {
-            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, WantFov, 1 - Mathf.Exp(-Time.deltaTime * 14)); var eye = transform.position + Vector3.up * (cc.height - .12f + (Settings.HeadBob ? Mathf.Sin(bob * 4.4f) * .014f : 0) + dip * .12f); var q = Quaternion.Euler(pitch, yaw, 0); if (third) { var c = eye + q * new Vector3(.38f, 0, 0); Vector3 want = c - q * Vector3.forward * 2.3f; RaycastHit h; if (Physics.SphereCast(c, .12f, (want - c).normalized, out h, 2.3f, ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore)) want = c + (want - c).normalized * Mathf.Max(.2f, h.distance); cam.transform.position = want; } else cam.transform.position = eye; cam.transform.rotation = q * Quaternion.Euler(sh);
+            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, WantFov, 1 - Mathf.Exp(-Time.deltaTime * 14)); var eye = transform.position + Vector3.up * (cc.height - .12f + (Settings.HeadBob ? Mathf.Sin(bob * 4.4f) * .014f : 0) + dip * .12f); var q = Quaternion.Euler(pitch, yaw, 0); if (third) { var c = eye + q * new Vector3(.38f, 0, 0); Vector3 want = c - q * Vector3.forward * 2.3f; RaycastHit h; if (Physics.SphereCast(c, .12f, (want - c).normalized, out h, 2.3f, ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore)) want = c + (want - c).normalized * Mathf.Max(.2f, h.distance); cam.transform.position = want; } else cam.transform.position = eye; Vector3 rr, ro; RumbleNow(out rr, out ro); cam.transform.position += q * ro; cam.transform.rotation = q * Quaternion.Euler(sh + rr);
         }
         if (held)
         {
@@ -105,7 +109,7 @@ public partial class Player : MonoBehaviour
             int m = Physics.SphereCastNonAlloc(ray, .09f, hits, Mathf.Min(2.4f + extra, stop + .05f), ~((1 << 2) | (1 << 10)), QueryTriggerInteraction.Collide); float ba = 9;
             for (int i = 0; i < m; i++) { var it = hits[i].collider.GetComponentInParent<Interactable>(); if (!it || it is PartItem && ((PartItem)it).slot != null || held && it == (Interactable)held || string.IsNullOrEmpty(it.Prompt(this))) continue; var cp = hits[i].collider.bounds.ClosestPoint(ray.GetPoint(hits[i].distance)); var v = cp - ray.origin; if (v.magnitude - extra > it.Range) continue; float an = Vector3.Angle(ray.direction, v); if (an < ba) { ba = an; other = it; od = v.magnitude; } }
         }
-        bool preferZone = other != null && (held is FluidItem || other is CargoDoor || other is Zone && bp == null); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
+        bool preferZone = other != null && (held is FluidItem || other is CargoDoor || other is OilPlug || other is Zone && bp == null); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
         if (target is PartItem && ((PartItem)target).slot != null) targetSlot = ((PartItem)target).slot;
         // wrench / screwdriver
         bool ratch = false; if (targetSlot != null && tool == Tool.Wrench && !held) { wrenchNm = targetSlot.torque; if (In.GetMouseButton(0)) { targetSlot.asm.Wrench(targetSlot, 1, Time.deltaTime); ratch = true; ratchDir = 1; } else if (In.GetMouseButton(1)) { targetSlot.asm.Wrench(targetSlot, -1, Time.deltaTime); ratch = true; ratchDir = -1; } } if (!ratch) ratchDir = 0;
@@ -161,13 +165,13 @@ public partial class Player : MonoBehaviour
 public static class In
 {
     public static bool fake; public static readonly HashSet<KeyCode> held = new HashSet<KeyCode>(), down = new HashSet<KeyCode>(); public static readonly bool[] mb = new bool[3], mbd = new bool[3];
-    static bool Mine(KeyCode k) { return UI.Typing && (k >= KeyCode.A && k <= KeyCode.Z || k >= KeyCode.Alpha0 && k <= KeyCode.Alpha9 || k == KeyCode.Space || k == KeyCode.Backspace || k == KeyCode.Tab || k == KeyCode.LeftShift); }
-    public static bool GetKey(KeyCode k) { return fake ? held.Contains(k) : !Mine(k) && Input.GetKey(k); }
+    static bool Mine(KeyCode k) { return UI.Typing && k != KeyCode.Escape && k < KeyCode.Mouse0 && !(k >= KeyCode.F1 && k <= KeyCode.F15); }
+    public static bool GetKey(KeyCode k) { return !Mine(k) && (fake ? held.Contains(k) : Input.GetKey(k)); }
     public static bool GetKeyDown(KeyCode k) { return fake ? !Mine(k) && down.Contains(k) : !Mine(k) && Input.GetKeyDown(k); }
     public static bool GetMouseButton(int b) { return fake ? mb[b] : Input.GetMouseButton(b); }
     public static bool GetMouseButtonDown(int b) { return fake ? mbd[b] : Input.GetMouseButtonDown(b); }
     public static float GetAxis(string a) { return fake ? 0 : Input.GetAxis(a); }
-    public static float GetAxisRaw(string a) { return fake ? (a == "Vertical" ? (held.Contains(KeyCode.W) ? 1 : 0) - (held.Contains(KeyCode.S) ? 1 : 0) : a == "Horizontal" ? (held.Contains(KeyCode.D) ? 1 : 0) - (held.Contains(KeyCode.A) ? 1 : 0) : 0) : Input.GetAxisRaw(a); }
+    public static float GetAxisRaw(string a) { if (UI.Typing && !a.StartsWith("Mouse")) return 0; return fake ? (a == "Vertical" ? (held.Contains(KeyCode.W) ? 1 : 0) - (held.Contains(KeyCode.S) ? 1 : 0) : a == "Horizontal" ? (held.Contains(KeyCode.D) ? 1 : 0) - (held.Contains(KeyCode.A) ? 1 : 0) : 0) : Input.GetAxisRaw(a); }
 }
 
 /// A part that was just fitted settles in with a small bounce.

@@ -11,7 +11,7 @@ public class Traffic : MonoBehaviour
 
     public static void SpawnAll(Transform root)
     {
-        Car.Persist(); Cosmetics.Persist(); Dealer.Persist(); Doc.Persist(); Zap.Persist(); all.Clear(); int n = Fleet.Length; for (int i = 0; i < n; i++) { var a = Fleet[i].Split(':'); Spawn(root, a[0], a[1], 40 + i * Town.PathLength / n, int.Parse(a[3]), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)); }
+        Car.Persist(); Cosmetics.Persist(); Dealer.Persist(); Shelf.Persist(); Doc.Persist(); Zap.Persist(); all.Clear(); int n = Fleet.Length; for (int i = 0; i < n; i++) { var a = Fleet[i].Split(':'); Spawn(root, a[0], a[1], 40 + i * Town.PathLength / n, int.Parse(a[3]), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)); }
     }
     static void Spawn(Transform root, string id, string col, float s, int dir, float cruise)
     {
