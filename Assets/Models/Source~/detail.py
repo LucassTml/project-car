@@ -11,7 +11,22 @@ def dress_up(p,t,seam=.62,edge=.80,fade=.84,st=None):
     y=P[...,1]; lo,hi=y[a].min(),y[a].max(); g=sstep(lo,lo+.55*(hi-lo),y); tint=mix(np.array([.80,.76,.90],F),np.ones(3,F),g[...,None]); tint=mix(np.ones(3,F),tint,(1-fade)/.2)
     f=(edge+(1-edge)*sstep(.0,.0045,d))*(1-(1-seam)*np.exp(-((d-.0062)/max(.0007,mpp*.8))**2)); dash=np.sin((P[...,0]+P[...,1]*1.3+P[...,2]*.7)*1150)>-.25; s=np.exp(-((d-.0085)/max(.00055,mpp*.7))**2)*dash*a
     l=float(lum(c[a]).mean()); sc=hexc(st) if st else np.clip(c*(1.28 if l<.72 else .80)+(.07 if l<.72 else 0),0,1); q=c*tint*f[...,None]; q=mix(q,sc,(s*.55)[...,None]); x=p.tex.copy(); x[...,:3]=np.where(a[...,None],q.clip(0,1),c); p.tex=x; return p
-def _under(s,under): return [q for q in (under or (s.over+[s.b])) if len(q.P) and not isinstance(q,list)]
+_TR={}
+def _cut(q):
+    """the garment without the parts its texture hides (cut sleeves, the rest of a shell): straps must not be fitted around those"""
+    if q.kind!='cloth' or len(q.T)==0: return q
+    k=(id(q),id(q.tex),len(q.T)); 
+    if k not in _TR: _TR[k]=(trim(q.copy()),q.tex)
+    return _TR[k][0]
+def _cross(ps,c,n):
+    """points where the surfaces cut the plane exactly: coarse limbs have hardly any vertex near it"""
+    out=[np.zeros((0,3))]
+    for p in ps:
+        h=(p.P-c)@n
+        for a,b in((0,1),(1,2),(2,0)):
+            i,j=p.T[:,a],p.T[:,b]; k=h[i]*h[j]<0; i,j=i[k],j[k]; f=(h[i]/(h[i]-h[j]))[:,None]; out.append(p.P[i]*(1-f)+p.P[j]*f)
+    return np.concatenate(out)
+def _under(s,under): return [q for q in (_cut(q) for q in (under or (s.over+[s.b])) if len(q.P) and not isinstance(q,list)) if len(q.P)]
 def _near(parts,Q,lim=.09):
     """skin weights of the closest vertex: (JN,J,W)"""
     V=np.concatenate([p.P for p in parts]); I=np.concatenate([np.stack([np.full(len(p.P),i),np.arange(len(p.P))],1) for i,p in enumerate(parts)]); JN=['J_Bip_C_Hips']; J=np.zeros((len(Q),4),int); W=np.zeros((len(Q),4))
@@ -24,9 +39,11 @@ def _near(parts,Q,lim=.09):
     return JN,J,W
 def loop(s,c,n,w,col,under=None,off=.0045,th=.0035,lim=None,gloss=.55,kind='cloth',nu=44,arc=None,line=None,slack=1.08,frame=False):
     """strap around whatever lies in the plane through c with normal n: belts, garters, chokers, cuffs, bag straps. arc=(a0,a1) degrees for an open one, 0 = front"""
-    ps=_under(s,under); c=np.array(c,float); n=norm(np.array(n,float)); z=np.array([0,0,1.]) if abs(n[2])<.9 else np.array([0,1.,0]); a=norm(z-n*(z@n)); b=np.cross(n,a); V=np.concatenate([p.P for p in ps])-c
+    ps=_under(s,under); c=np.array(c,float); n=norm(np.array(n,float)); z=np.array([0,0,1.]) if abs(n[2])<.9 else np.array([0,1.,0]); a=norm(z-n*(z@n)); b=np.cross(n,a); V=np.concatenate([p.P for p in ps]+[_cross(ps,c,n)])-c
     if lim is not None: V=V[lim(V+c)]
-    h=V@n; V=V[np.abs(h)<max(w*.75,.012)]; an=np.arctan2(V@b,V@a); r=np.hypot(V@a,V@b); A=np.linspace(-math.pi,math.pi,nu,endpoint=False) if not arc else np.radians(np.linspace(arc[0],arc[1],nu)); R=np.zeros(nu)
+    h=V@n; sl=max(w*.75,.012)
+    while (np.abs(h)<sl).sum()<min(12,len(h)): sl*=1.4      # few points along a forearm
+    V=V[np.abs(h)<sl]; an=np.arctan2(V@b,V@a); r=np.hypot(V@a,V@b); A=np.linspace(-math.pi,math.pi,nu,endpoint=False) if not arc else np.radians(np.linspace(arc[0],arc[1],nu)); R=np.zeros(nu)
     for i,x in enumerate(A):
         d=np.abs((an-x+math.pi)%(2*math.pi)-math.pi); q=d<.16; R[i]=np.percentile(r[q],97) if q.sum()>1 else 0
     if (R==0).any(): g=np.where(R>0)[0]; R=np.interp(np.arange(nu),g,R[g],period=nu)

@@ -10,7 +10,7 @@ public class Folk : MonoBehaviour
 {
     public class Shift { public float a, b; public string at; public Vector3 pos; public float yaw; public Pose pose; public bool seat, sunday; public bool Now { get { if (sunday && Game.I.day % 7 != 0) return false; float h = Game.I.hour; return a <= b ? h >= a && h < b : h >= a || h < b; } } }
     public class Who { public string id, model, name; public int dye; public readonly List<Shift> shifts = new List<Shift>(); public string[] lines; public Shift cur; public Npc n; public Girl g; public GameObject go; public bool made; public Vector3 home; public Quaternion homeQ; public Transform homeP; public Pose homePose; public float t; public bool dance; }
-    public static readonly List<Who> All = new List<Who>(); public static Folk I; public static string Test; static readonly Dictionary<string, Who> named = new Dictionary<string, Who>(); public const int MaxExtras = 9;
+    public static readonly List<Who> All = new List<Who>(); public static Folk I; public static string Test; static readonly Dictionary<string, Who> named = new Dictionary<string, Who>(); public static int MaxExtras { get { return Gfx.Guests; } }
     public static readonly Color[] Dyes = { Color.white, new Color(.86f, .62f, .95f), new Color(.70f, .86f, .72f), new Color(1.05f, .74f, .62f), new Color(.66f, .84f, 1.06f), new Color(1.04f, .92f, .60f), new Color(.62f, .60f, .70f) };
 
     // ---------- data helpers (FolkData) ----------

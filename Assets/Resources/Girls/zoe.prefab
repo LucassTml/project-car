@@ -1458,9 +1458,9 @@ Transform:
   m_Children:
   - {fileID: 4664329768867876485}
   - {fileID: 5789367265107073075}
+  - {fileID: 4647777624139840918}
   - {fileID: 3987312249465340091}
   - {fileID: 2321248375421814252}
-  - {fileID: 4647777624139840918}
   m_Father: {fileID: 2097288802673183278}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5244799605342710926
@@ -1686,8 +1686,8 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1063592093399781031, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
-  - {fileID: 5308989760777139294, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
+  - {fileID: -3443507475119867558, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
+  - {fileID: -6342771347964977096, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1714,7 +1714,7 @@ SkinnedMeshRenderer:
   m_Quality: 4
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 0
-  m_Mesh: {fileID: 6449382196843949638, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
+  m_Mesh: {fileID: 1927448960532453105, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
   m_Bones:
   - {fileID: 3120487774744141924}
   - {fileID: 4664329768867876485}
@@ -2699,7 +2699,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2458484972222225217, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
+  - {fileID: 6054805156818096831, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2726,7 +2726,7 @@ SkinnedMeshRenderer:
   m_Quality: 4
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 0
-  m_Mesh: {fileID: 4527768692613612476, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
+  m_Mesh: {fileID: 2610132221615809428, guid: d85077c910db95446a5e95c61ba964bd, type: 2}
   m_Bones:
   - {fileID: 869524645645475760}
   - {fileID: 7662402225805674527}
@@ -2780,9 +2780,9 @@ SkinnedMeshRenderer:
   - {fileID: 1770759667987745984}
   - {fileID: 7595145244119824443}
   - {fileID: 2158947509956980599}
+  - {fileID: 4647777624139840918}
   - {fileID: 3987312249465340091}
   - {fileID: 2321248375421814252}
-  - {fileID: 4647777624139840918}
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 869524645645475760}
   m_AABB:

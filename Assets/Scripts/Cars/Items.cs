@@ -4,7 +4,7 @@ using UnityEngine;
 /// Anything the player can pick up.
 public abstract class Carryable : Interactable
 {
-    public Rigidbody rb; public Vector3 holdOffset; public bool held;
+    public Rigidbody rb; public Vector3 holdOffset; public bool held; /* rides in a car */ [System.NonSerialized] public bool stowed;
     public abstract string Title { get; }
     protected void MakePhysical(float mass)
     {
@@ -13,8 +13,8 @@ public abstract class Carryable : Interactable
         if (!rb) { rb = gameObject.AddComponent<Rigidbody>(); rb.mass = Mathf.Clamp(mass, .5f, 40); rb.linearDamping = .3f; rb.angularDamping = 2f; rb.maxDepenetrationVelocity = 2; } rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic; rb.linearDamping = .05f; rb.angularDamping = .6f; c.sharedMaterial = Phys;
     }
     static PhysicsMaterial phys; static PhysicsMaterial Phys { get { if (!phys) phys = new PhysicsMaterial("part") { dynamicFriction = .55f, staticFriction = .65f, bounciness = .12f }; return phys; } }
-    public override string Prompt(Player p) { return p.held ? null : "[E] Pegar  " + Title; }
-    public override void Use(Player p) { if (!p.held) p.Pick(this); }
+    public override string Prompt(Player p) { return p.held || stowed ? null : "[E] Pegar  " + Title; }
+    public override void Use(Player p) { if (!p.held && !stowed) p.Pick(this); }
     protected virtual void Awake() { PartWatch.All.Add(this); }
     void OnCollisionEnter(Collision c) { float v = c.relativeVelocity.magnitude; if (Time.timeSinceLevelLoad < 4 || v < 1.1f) return; bool metal = this is PartItem && ((PartItem)this).def.fam != "wheel" && ((PartItem)this).def.fam != "wires" && ((PartItem)this).def.fam != "hoses"; Sfx.At(metal ? "drop" : "dropsoft", transform.position, Mathf.Clamp01(v / 7) * .8f + .08f, rb && rb.mass > 8 ? .75f : 1.1f); }
 }

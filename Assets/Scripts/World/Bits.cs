@@ -41,8 +41,8 @@ public static class Bits
     /// Cheap tree for the woods: k 0..3 round crowns, 4..5 araucária.
     public static void Wild(Transform p, Vector3 at, int k, float s, bool solid)
     {
-        if (mata == null || !mata[0]) { mata = Array.ConvertAll(new[] { "4f8a34", "3f7a30", "6a9a3c", "35682f", "2f5f3a", "3a6b3e" }, c => { var m = Kit.TexMat(Kit.Tex("folhas", 128, 128, (u, v) => Color.white), .1f, null, Kit.Hex(c)); Town.Planar[m] = 1.3f; return m; }); bark = Kit.Mat(Kit.Hex("5b4836"), .1f); }
-        var e = new Vector3(0, Town.R(0, 360), 0); var z = new Vector3(s, s * Town.R(.85f, 1.15f), s); Kit.MeshObj(p, TreeMesh(k, false), mata[k], at, e, z, "mata"); if (leaves == null || !leaves[0]) leaves = Array.ConvertAll(new[] { "e8f0c8", "cfe6c0", "fff4c0", "bcd8b4", "a8c8b0", "b4d0b0" }, c => { var m = Kit.ModelMat("T=w_leaf_gen;cut=.35;wind=.35;s=.25;c=" + c); m.SetFloat("_Cull", 0); return m; }); Kit.MeshObj(p, LeafMesh(k), leaves[k], at, e, z, "folha"); var g = Kit.MeshObj(p, TreeMesh(k, true), bark, at, e, z, "tronco"); if (solid) { var c = g.AddComponent<BoxCollider>(); c.center = new Vector3(0, 1.5f, 0); c.size = new Vector3(.5f, 3, .5f); }
+        if (mata == null || !mata[0]) { mata = Array.ConvertAll(new[] { "4f8a34", "3f7a30", "6a9a3c", "35682f", "2f5f3a", "3a6b3e" }, c => Kit.Mat(Kit.Hex(c), .1f)) /* plain colours: a whole wood becomes one mesh per cell */; bark = Kit.Mat(Kit.Hex("5b4836"), .1f); }
+        var e = new Vector3(0, Town.R(0, 360), 0); var z = new Vector3(s, s * Town.R(.85f, 1.15f), s); Kit.MeshObj(p, TreeMesh(k, false), mata[k], at, e, z, "mata"); if (leaves == null || !leaves[0]) leaves = Array.ConvertAll(new[] { "dcecc4", "fff4c0", "b2d0b0" }, c => { var m = Kit.ModelMat("T=w_leaf_gen;cut=.35;wind=.35;s=.25;c=" + c); m.SetFloat("_Cull", 0); return m; }); Kit.MeshObj(p, LeafMesh(k), leaves[k % 3], at, e, z, "folha"); var g = Kit.MeshObj(p, TreeMesh(k, true), bark, at, e, z, "tronco"); if (solid) { var c = g.AddComponent<BoxCollider>(); c.center = new Vector3(0, 1.5f, 0); c.size = new Vector3(.5f, 3, .5f); }
     }
 
     // ---------- street things ----------

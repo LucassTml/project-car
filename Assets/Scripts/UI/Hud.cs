@@ -15,7 +15,7 @@ public static class Hud
         {
             bool hot = p.target || p.ghostSlot != null; if (!p.Driving) { float cs = hot ? 13 : 7; UI.Img(new Rect(960 - cs / 2 - 1.5f, 540 - cs / 2 - 1.5f, cs + 3, cs + 3), "dot", new Color(.15f, .05f, .15f, .55f)); UI.Img(new Rect(960 - cs / 2, 540 - cs / 2, cs, cs), "dot", hot ? UI.Pink : Color.white); }
             if (!string.IsNullOrEmpty(p.prompt)) UI.Prompt(960, p.Driving ? 800 : 604, p.prompt); if (p.Driving && p.aimMirror >= 0 && !p.third) UI.Prompt(960, 700, p.MirrorHeld ? "Mova o mouse para ajustar o espelho" : "Segure o clique para ajustar o espelho   (botão do meio: volta ao normal)"); if (p.Driving && p.car && Settings.DriveHints && Settings.Hints) DriveKeys(p, p.car);
-            if (!p.Driving) { ToolBar(p); PartWatch.Draw(p); FitBox(p); if (p.charging) Throw(p); }
+            if (!p.Driving) { Plate(p); ToolBar(p); PartWatch.Draw(p); FitBox(p); if (p.charging) Throw(p); }
             if (p.wrenchNm >= 0) Dial(p.wrenchNm, p.targetSlot);
         }
         // status card
@@ -26,6 +26,17 @@ public static class Hud
         Need(1716, 98, "restaurant", g.hunger / 100, Kit.Hex("ff9f43"), g.hunger > 80); Need(1778, 98, "bedtime", g.fatigue / 100, Kit.Hex("7d8bff"), g.fatigue > 80); Need(1840, 98, "star", g.rep / 100, UI.Pink, false);
         if (p.Driving && p.car && p.car.Mod("nitro")) { var nr = new Rect(1400, 1010, 220, 40); UI.Icon(new Rect(nr.x + 8, nr.y, 34, 40), "bolt", p.car.nitroOn ? UI.Yellow : UI.Blue, 28); UI.Bar(new Rect(nr.x + 46, nr.y + 13, 160, 14), p.car.nitro / 5, p.car.nitroOn ? UI.Yellow : UI.Blue); }
         if (p.Driving && p.car && (p.third || p.car.def.kind == Kind.Moto)) Dash(p.car); // cars have real gauges in first person
+    }
+    static Car plate; static float plateK, plateT; static string plateSub = "", plateName = "";
+    /// A number plate at the lower left: which car is this, and whose.
+    static void Plate(Player p)
+    {
+        if (Time.unscaledTime > plateT)
+        {
+            plateT = Time.unscaledTime + .25f; var at = p.transform.position; Car b = null; float bd = 1; if (Mathf.Abs(at.x) < 10 && at.z > 6.5f && at.z < 23) foreach (var c in Car.All) { if (!c || !c.owned && c.job == null) continue; var q = c.transform.InverseTransformPoint(at); q.y = 0; float dx = Mathf.Max(0, Mathf.Abs(q.x) - c.def.wid / 2), dz = Mathf.Max(0, Mathf.Abs(q.z) - c.def.len / 2), d = Mathf.Sqrt(dx * dx + dz * dz) / 1.9f; if (d < bd) { bd = d; b = c; } } var ts = p.targetSlot; var tc = ts == null ? null : ts.asm as Car ?? (ts.asm is Motor ? ((Motor)ts.asm).car : null); if (tc) b = tc; plate = b;
+            if (b) { plateName = b.def.name; var j = b.job; plateSub = j != null ? "serviço de " + j.who : b.def.id == "gol" ? "o Gol do Vovô" : (Haul.Fem(b) ? "sua" : "seu") + (b.lifted ? ", no elevador" : ""); }
+        }
+        plateK = Mathf.MoveTowards(plateK, plate ? 1 : 0, Time.unscaledDeltaTime * 4); if (plateK <= 0) return; float w = Mathf.Max(230, UI.Width(plateName, UI.H3) * 24 / Mathf.Max(1, UI.H3.fontSize) + 44), a = 1 - (1 - plateK) * (1 - plateK); var r = new Rect(28 - (1 - a) * 60, 968, w, 84); var o = GUI.color; GUI.color = new Color(1, 1, 1, a); UI.Chip(new Rect(r.x + 2, r.y + 4, r.width, r.height), new Color(0, 0, 0, .35f), 12); UI.Chip(r, Kit.Hex("f6f4ee"), 12); UI.Chip(new Rect(r.x, r.y, r.width, 22), Kit.Hex("2a4fa8"), 11); UI.Rect(new Rect(r.x, r.y + 11, r.width, 11), Kit.Hex("2a4fa8")); UI.T(new Rect(r.x, r.y - 1, r.width, 23), "OFICINA KAWAII", UI.Bold, 14, TextAnchor.MiddleCenter, Color.white); UI.T(new Rect(r.x + 8, r.y + 22, r.width - 16, 36), plateName, UI.H3, 24, TextAnchor.MiddleCenter, Kit.Hex("1c1a20")); UI.T(new Rect(r.x + 8, r.y + 55, r.width - 16, 24), plateSub, UI.Bold, 15, TextAnchor.MiddleCenter, Kit.Hex("c03a78")); GUI.color = o;
     }
     static float mV = -1; static string mS; static string Money(float v) { if (v != mV) { mV = v; mS = Game.Brl(v); } return mS; } static int cK = -1; static string cS; static string Clock(int d, int h, int m) { int k = d * 10000 + h * 100 + m; if (k != cK) { cK = k; cS = "Dia " + d + "   " + h.ToString("00") + ":" + m.ToString("00"); } return cS; }
     static void Need(float x, float y, string ic, float v, Color c, bool warn) { float a = warn ? .6f + .4f * Mathf.PingPong(Time.unscaledTime * 2, 1) : .8f; UI.Icon(new Rect(x, y - 3, 18, 18), ic, new Color(c.r, c.g, c.b, a), 17); UI.Bar(new Rect(x + 21, y + 4, 31, 4), v, warn ? UI.Red : c); }

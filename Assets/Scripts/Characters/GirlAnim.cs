@@ -53,9 +53,11 @@ public partial class Girl
         }
         idle = home; idleT = 5 + seed % 6;
     }
+    /// Wide skirts: the arms hang further out, or the fingers come through the cloth.
+    float skirtW; static float Skirt(string m) { switch (m) { case "ivete": case "ped03": case "tereza": return 15; case "iris": return 13; case "ligia": case "mika": case "sakura": case "hana_verao": return 10; default: return 0; } }
     void Bones()
     {
-        for (int i = 0; i < NB; i++) B[i] = Bone(BN[i]); for (int s = 0; s < 2; s++) for (int f = 0; f < 5; f++) for (int k = 0; k < 3; k++) fing[s * 15 + f * 3 + k] = Bone((s == 0 ? "left" : "right") + FN[f] + FS[k]); eyeL = Bone("leftEye"); eyeR = Bone("rightEye"); if (eyeL) { eyeL0 = eyeL.localPosition; eyeR0 = eyeR.localPosition; }
+        skirtW = Skirt(id == "hana" ? Look.model : id); for (int i = 0; i < NB; i++) B[i] = Bone(BN[i]); for (int s = 0; s < 2; s++) for (int f = 0; f < 5; f++) for (int k = 0; k < 3; k++) fing[s * 15 + f * 3 + k] = Bone((s == 0 ? "left" : "right") + FN[f] + FS[k]); eyeL = Bone("leftEye"); eyeR = Bone("rightEye"); if (eyeL) { eyeL0 = eyeL.localPosition; eyeR0 = eyeR.localPosition; }
         for (int i = 0; i < NB; i++) { T[i] = C1[i] = C2[i] = Quaternion.identity; off[i] = B[i] ? B[i].localPosition : Vector3.zero; } U = rig.height / 1.6f; hipRest = hipT = hipS = off[Hips]; upL = -off[LLL].y; loL = -off[LFo].y; legLen = Mathf.Sqrt(off[LLL].sqrMagnitude) + Mathf.Sqrt(off[LFo].sqrMagnitude); armU = off[LLA].magnitude; armL = off[LHa].magnitude; ankle = hipRest.y + off[LUL].y + off[LLL].y + off[LFo].y; lastRoot = rootWas = transform.position; yawWas = transform.eulerAngles.y; GaitStyle();
     }
 
@@ -117,7 +119,7 @@ public partial class Girl
                 default:
                     {
                         hipT = new Vector3(0, .53f * Mathf.Lerp(1, U, .5f), .0f); float cross = !rig.male && ((int)seed & 1) == 0 && p != Pose.Type ? 1 : 0, open = rig.male ? .115f : .055f; T[Hips] = E(-4, slow * 3, 0);
-                        if (cross > 0 && sitT > 1.1f) { crossed = true; LegFK(false, 98, 62, -15); T[RFo] = E(18, 0, 0); } restP[0] = new Vector3(-open - .01f, 0, .38f * U); restP[1] = new Vector3(open + .01f, 0, .36f * U); restYaw[0] = -5; restYaw[1] = 5; restPitch[0] = restPitch[1] = 0; kneeOut = .2f; sx = 4 + br; sy = slow * 4;
+                        if (cross > 0 && legMode == 1 && sitT > 1.1f) { crossed = true; LegFK(false, 98, 62, -15); T[RFo] = E(18, 0, 0); } restP[0] = new Vector3(-open - .01f, 0, .38f * U); restP[1] = new Vector3(open + .01f, 0, .36f * U); restYaw[0] = -5; restYaw[1] = 5; restPitch[0] = restPitch[1] = 0; kneeOut = .2f; sx = 4 + br; sy = slow * 4;
                         if (p == Pose.Sit) { ArmIK(true, new Vector3(.055f, -.245f, .19f), new Vector3(1, -.6f, -.3f), new Vector3(-.5f, -.1f, .9f), new Vector3(0, -1, 0)); ArmIK(false, new Vector3(.045f, -.225f, .21f), new Vector3(1, -.6f, -.3f), new Vector3(-.6f, -.1f, .8f), new Vector3(0, -1, 0)); Fingers(true, 14); Fingers(false, 14); if (talking > .05f) Gesture(t, talking); } else { float q = 0; Arms(p, t, br, 0, ref sx, ref sy, ref q); }
                         break;
                     }
@@ -133,7 +135,7 @@ public partial class Girl
     float bodyPitch, bodyYaw, lookX, lookY, talking, hop; bool crossed, crossWas; Vector3 gaitOff; void Snap8() { for (int i = 0; i < 8; i++) legSnap[i] = C2[LUL + i]; legX = 0; }
     void CarryArms() { ArmIK(true, new Vector3(.12f, -.13f, .27f), new Vector3(.7f, -1, -.4f), new Vector3(-.35f, .1f, 1), new Vector3(-.6f, .8f, 0)); ArmIK(false, new Vector3(.12f, -.13f, .27f), new Vector3(.7f, -1, -.4f), new Vector3(-.35f, .1f, 1), new Vector3(-.6f, .8f, 0)); Fingers(true, 38); Fingers(false, 38); }
     void WheelArms(float half, float y, float z, float t) { half *= .62f; ArmIK(true, new Vector3(half, y, z), new Vector3(.8f, -1, 0), new Vector3(-.25f, .35f, 1), new Vector3(-.5f, -.6f, .3f)); ArmIK(false, new Vector3(half, y, z), new Vector3(.8f, -1, 0), new Vector3(-.25f, .35f, 1), new Vector3(-.5f, -.6f, .3f)); Fingers(true, 58, 30); Fingers(false, 58, 30); }
-    void Hang(bool left, float br, float slow, float k) { float s = left ? 1 : -1; ArmFK(left, (rig.male ? 72 : 75) + br * .8f + s * k * 1.5f, 3 + slow * 3, 13, left ? 10 : 10, 5); }
+    void Hang(bool left, float br, float slow, float k) { float s = left ? 1 : -1; ArmFK(left, (rig.male ? 72 : 75) - skirtW + br * .8f + s * k * 1.5f, 3 + slow * 3, 13, left ? 10 : 10, 5); }
     void PhoneArms(float t) { ArmIK(false, new Vector3(.045f, -.02f, .235f), new Vector3(.5f, -1, .1f), new Vector3(-.35f, .75f, .55f), new Vector3(-.15f, .35f, -1)); Fingers(false, 34, 22); lookX = 24; lookY = 3; }
     void CallArm() { ArmIK(false, new Vector3(.108f, .185f, .055f), new Vector3(.9f, -.8f, .35f), new Vector3(-.12f, .95f, -.2f), new Vector3(-1, -.1f, .1f)); Fingers(false, 42, 12); lookY = 5; }
     /// Hands talk along: amount 0..1
@@ -203,20 +205,23 @@ public partial class Girl
             case 10: HipHand(true); HipHand(false); break;
             case 11: ArmIK(true, new Vector3(.16f, -.20f + br * .01f, .10f), new Vector3(1, -.4f, -.7f), new Vector3(.2f, -.5f, .8f), new Vector3(-.4f, -.6f, -.2f)); ArmIK(false, new Vector3(.16f, -.20f - br * .01f, .10f), new Vector3(1, -.4f, -.7f), new Vector3(.2f, -.5f, .8f), new Vector3(-.4f, -.6f, -.2f)); Fingers(true, 46); Fingers(false, 46); break;
             case 12: ArmIK(true, new Vector3(-.045f, -.125f, .155f), new Vector3(1, -1, -.2f), new Vector3(-1, .1f, .15f), new Vector3(0, .4f, -.8f)); ArmIK(false, new Vector3(.022f, .098f, .150f), new Vector3(.4f, -1, .4f), new Vector3(-.45f, .9f, -.05f), new Vector3(-.3f, -.2f, -1)); Fingers(false, 48, 6); curl[6] = 12; lookX = -4; lookY = 9; break;
-            case 13: ArmIK(true, new Vector3(.150f, -.300f, .055f), new Vector3(1, -.1f, -.8f), new Vector3(-.35f, -1, .25f), new Vector3(-1, 0, 0)); ArmIK(false, new Vector3(.150f, -.300f, .055f), new Vector3(1, -.1f, -.8f), new Vector3(-.35f, -1, .25f), new Vector3(-1, 0, 0)); Fingers(true, 34); Fingers(false, 34); break;
+            case 13: { float px = rig.male ? .158f : .150f, pz = rig.male ? -.08f : .02f; ArmIK(true, new Vector3(px, -.285f, rig.male ? -.006f : .004f), new Vector3(1, .05f, -.8f), new Vector3(-.10f, -1, pz), new Vector3(-1, 0, .1f)); ArmIK(false, new Vector3(px, -.285f, rig.male ? -.006f : .004f), new Vector3(1, .05f, -.8f), new Vector3(-.10f, -1, pz), new Vector3(-1, 0, .1f)); } Fingers(true, 34); Fingers(false, 34); break;
             case 14: Hang(true, br, slow, k); { float d = Ease(Mathf.Sin((t - idleAt) * .8f) * 2); Hang(false, br, slow, k); Quaternion a = T[RUA], b = T[RLA], c = T[RHa]; ArmIK(false, new Vector3(.072f, .175f, .165f), new Vector3(1, -.3f, .2f), new Vector3(-.95f, .15f, .1f), new Vector3(0, -1, .2f)); T[RUA] = Quaternion.Slerp(a, T[RUA], d); T[RLA] = Quaternion.Slerp(b, T[RLA], d); T[RHa] = Quaternion.Slerp(c, T[RHa], d); lookY = Mathf.Sin((t - idleAt) * .7f) * 34 * d; lookX = -4 * d; } break;   // looks down the street
             case 15: { float d = .5f + .5f * Mathf.Sin(t * 2.1f); ArmIK(true, new Vector3(-.015f, -.12f, .205f), Dn, new Vector3(-.7f, .3f, .7f), new Vector3(0, .9f, -.4f)); ArmIK(false, new Vector3(-.010f + d * .035f, -.085f, .215f), Dn, new Vector3(-.75f, -.1f, .65f), new Vector3(0, -1, .1f)); Fingers(true, 22); Fingers(false, 40); lookX = 18; lookY = -7; } break;   // pulls the gloves tight
             default: Hang(true, br, slow, k); Hang(false, br, -slow, k); break;
         }
         if (talking > .02f && idle != 8) Gesture(t, talking * .85f);
     }
-    float idleAt;
+    float idleAt; public void TestIdle(int n) { idle = home = n; idleT = 99; idleAt = Time.time + seed; }
 
     // -------- blending onto the skeleton
     static Quaternion NL(Quaternion a, Quaternion b, float k) { if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0) { b.x = -b.x; b.y = -b.y; b.z = -b.z; b.w = -b.w; } float j = 1 - k; var q = new Quaternion(a.x * j + b.x * k, a.y * j + b.y * k, a.z * j + b.z * k, a.w * j + b.w * k); float n = 1 / Mathf.Sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w); q.x *= n; q.y *= n; q.z *= n; q.w *= n; return q; }
+    int poseWas = -1; float poseT = 9;
+    /// 0 right after a change of pose, 1 half a second later: arms start slowly instead of jumping off.
+    float Soft(float dt) { int now = (int)pose * 64 + (pose == Pose.Idle ? idle : 0) + (working ? 32 : 0); if (now != poseWas) { poseWas = now; if (!isPlayer) poseT = 0; } poseT += dt; return Ease(poseT / .55f); }
     void Write(float k, float dt)
     {
-        bool snap = k >= 1; float fast = Mathf.Max(gaitW, rb_ != null ? .8f : 0), ka = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(13, 38, fast)), kb = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(17, 45, fast)); B[Hips].localPosition = hipT; HeadAim(dt, snap); float lx = Ease(legX);
+        bool snap = k >= 1; float fast = Mathf.Max(gaitW, rb_ != null ? .8f : 0), soft = Soft(dt), ka = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(Mathf.Lerp(3.5f, 13, soft), 38, fast)), kb = snap ? 1 : 1 - Mathf.Exp(-dt * Mathf.Lerp(Mathf.Lerp(9, 17, soft), 45, fast)); B[Hips].localPosition = hipT; HeadAim(dt, snap); float lx = Ease(legX);
         for (int i = 0; i < NB; i++) { if (!B[i]) continue; if (i == Hips || i == Neck || i == Head) C1[i] = C2[i] = T[i]; else if (i >= LUL) { if (lx < 1) T[i] = NL(legSnap[i - LUL], T[i], lx); C1[i] = C2[i] = T[i]; } else { C1[i] = NL(C1[i], T[i], ka); C2[i] = snap ? C1[i] : NL(C2[i], C1[i], kb); } B[i].localRotation = C2[i]; }
         if (lod > 1 && !snap) return; bool ch = snap; for (int i = 0; i < 10; i++) { float n = Mathf.Lerp(curlC[i], curl[i], ka); if (Mathf.Abs(n - curlC[i]) > .02f) ch = true; curlC[i] = n; } if (!ch) return;
         for (int s = 0; s < 2; s++) { float g = s == 0 ? 1 : -1; for (int f = 0; f < 5; f++) for (int j = 0; j < 3; j++) { var tr = fing[s * 15 + f * 3 + j]; if (!tr) continue; float c = curlC[s * 5 + f], sp = s == 0 ? thumbL : thumbR; tr.localRotation = f == 0 ? E(0, g * (j == 0 ? c * .35f - 8 : c * .7f), g * (j == 0 ? 12 : 0)) : E(0, j == 0 ? g * (f - 2.4f) * -(1.6f + sp * .5f) : 0, g * c * (j == 2 ? .65f : 1)); } }
@@ -261,7 +266,7 @@ public partial class Girl
     void AddJoint(Transform t, int parent, int gi, List<Joint> l, List<Transform> rt, List<int> rof)
     {
         var g = rig.springs[gi]; Vector3 tail = t.childCount > 0 ? t.GetChild(0).localPosition : t.localPosition.normalized * .05f; if (tail.sqrMagnitude < 1e-7f) tail = Vector3.down * .04f; int root = parent < 0 ? rt.IndexOf(t.parent) : 0; if (parent < 0 && root < 0) { rt.Add(t.parent); root = rt.Count - 1; }
-        bool cloth = g.colliders.Length > 0 && g.colliders[0] == 6; l.Add(new Joint { t = t, parent = parent, local = t.localPosition, axis = tail.normalized, len = tail.magnitude, stiff = g.stiff * (cloth ? 1.4f : 1), grav = g.gravity + (cloth ? .1f : .03f), drag = Mathf.Max(g.drag, cloth ? .35f : .25f), rad = g.radius, g = gi, rest = t.localRotation }); rof.Add(root); int me = l.Count - 1; for (int i = 0; i < t.childCount; i++) if (t.GetChild(i).childCount > 0 || t.childCount == 1 && l.Count - me < 9 && t.GetChild(i).childCount > 0) AddJoint(t.GetChild(i), me, gi, l, rt, rof);
+        bool cloth = g.colliders.Length > 0 && g.colliders[0] == 6; l.Add(new Joint { t = t, parent = parent, local = t.localPosition, axis = tail.normalized, len = tail.magnitude, stiff = g.stiff * (cloth ? 1.8f : 1), grav = g.gravity + (cloth ? .1f : .03f), drag = Mathf.Max(g.drag, cloth ? .35f : .25f), rad = g.radius + (cloth ? .024f * U : 0), g = gi, rest = t.localRotation }); rof.Add(root); int me = l.Count - 1; for (int i = 0; i < t.childCount; i++) if (t.GetChild(i).childCount > 0 || t.childCount == 1 && l.Count - me < 9 && t.GetChild(i).childCount > 0) AddJoint(t.GetChild(i), me, gi, l, rt, rof);
     }
     void SpringReset() { if (J == null) return; for (int i = 0; i < J.Length; i++) { ref Joint j = ref J[i]; j.t.localRotation = j.rest; j.tail = j.prev = j.t.TransformPoint(j.axis * j.len); } lastRoot = transform.position; springLive = true; }
     static Vector3[] rp = new Vector3[8]; static Quaternion[] rq = new Quaternion[8];
@@ -295,7 +300,7 @@ public partial class Girl
     GameObject MakeBroom() { var g = Prop(transform, Vector3.zero, "broom"); var t = g.transform; Kit.Cyl(t, new Vector3(0, -.42f, 0), .0125f, 1.35f, PM("c89a5a")); Kit.Box(t, new Vector3(0, -1.08f, 0), new Vector3(.30f, .05f, .05f), PM("c8302a"), false); Kit.Box(t, new Vector3(0, -1.15f, 0), new Vector3(.31f, .10f, .04f), PM("e8c870"), false); return Fin(g); }
     GameObject MakeBrolly() { var g = Prop(transform, Vector3.zero, "umbrella"); var t = g.transform; string c = new[] { "ff7a9a", "4aa8e0", "f0c040", "5ab87a" }[(int)seed % 4]; Kit.Cyl(t, new Vector3(0, .30f, 0), .008f, .85f, PM("5a4a44")); Kit.Cone(t, new Vector3(0, .74f, 0), .55f, .03f, .20f, PM(c)); Kit.Cyl(t, new Vector3(0, .87f, 0), .006f, .08f, PM("5a4a44")); return Fin(g); }
     GameObject MakeGlass() { var g = Prop(transform, Vector3.zero, "glass"); var t = g.transform; Kit.Cone(t, new Vector3(0, .0f, 0), .026f, .034f, .10f, PM("f0b030")); Kit.Cyl(t, new Vector3(0, .058f, 0), .033f, .018f, PM("fffaf0")); return Fin(g); }
-    GameObject Fin(GameObject g) { foreach (var c in g.GetComponentsInChildren<Collider>()) Destroy(c); Kit.SetLayer(g, gameObject.layer); return g; }
+    GameObject Fin(GameObject g) { foreach (var c in g.GetComponentsInChildren<Collider>()) Destroy(c); Kit.SetLayer(g, gameObject.layer); /* a body that only casts its shadow (first person) must not show the thing in its hand either: that was the second wrench */ if (rends != null) foreach (var r in rends) if (r && r.name != "face") { if (r.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly) foreach (var q in g.GetComponentsInChildren<Renderer>()) q.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly; break; } return g; }
 
     // -------- frame loop with level of detail
     float acc; int frame;
@@ -306,22 +311,25 @@ public partial class Girl
     {
         if (Time.timeScale == 0) return; float dt = Time.deltaTime; if ((++frame & 7) == 0 || frame < 3) Level(); Settle(dt); wSpeed = Mathf.Lerp(wSpeed, speed, 1 - Mathf.Exp(-dt * 9)); if (speed == 0 && wSpeed < .08f) wSpeed = 0;
         if (!vis) { phase = Mathf.Repeat(phase + wSpeed * dt / 1.4f, 1); springLive = false; feetOk = false; rootWas = transform.position; return; }
-        acc += dt; float step = lod < 2 || wSpeed > .1f || gaitW > 0 ? 0 : lod == 2 ? .04f : .09f; if (acc < step) return; float d = acc; acc = 0;
+        acc += dt; bool mv = wSpeed > .1f || gaitW > 0, slowPc = Gfx.Quality < 2; float step = lod < 2 ? 0 : mv ? (lod == 2 ? (slowPc ? .030f : 0) : slowPc ? .055f : .030f) : lod == 2 ? .04f : .09f; if (acc < step) return; float d = acc; acc = 0;
         if (!isPlayer && pose == Pose.Idle && wSpeed < .1f) { idleT -= d; if (idleT < 0) { idleT = Random.Range(7f, 15f); idleAt = Time.time + seed; int n = Random.value < .4f ? home : idles[Random.Range(0, idles.Length)]; idle = n; if (n == 6) idleT = 4.6f; } }
         Solve(d); Write(1 - Mathf.Exp(-d * 15), d); if (lod < 2) FaceTick(d); Props(); Lights(d); Room(d);
     }
     void Level()
     {
-        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; int n = d < 7 ? 0 : d < 15 ? 1 : d < 27 ? 2 : 3; if (cheap) n = d < 16 ? 2 : 3; if (n != lod) { if (n == 3 != (lod == 3)) Far(n == 3); lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
+        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; if (cheap) d = Mathf.Max(d * 1.7f, 16); int q = Gfx.Quality; d *= q == 0 ? 1.8f : q == 1 ? 1.3f : 1; int n = Lod(d); if (n < lod && Lod(d * 1.06f) >= lod) n = lod; if (n != lod || q != farQ) { bool fr = n == 3 || n == 2 && q == 0; if (fr != far) Far(fr); farQ = q; lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
     }
-    /// Far away: no outline pass and no shadow (both invisible there), saves two draws each.
+    static int Lod(float d) { return d < 7 ? 0 : d < 15 ? 1 : d < 27 ? 2 : 3; }
+    bool far; int farQ = -1;
+    /// Far away: no outline pass, plain shading and no shadow (both invisible there), saves two draws each.
     static readonly Dictionary<Material, Material> farMat = new Dictionary<Material, Material>(); static readonly Dictionary<Material, Material> nearMat = new Dictionary<Material, Material>();
     void Far(bool on)
     {
+        far = on; bool low = Gfx.Quality < 2;
         foreach (var r in rends)
         {
-            if (!r) continue; var m = r.sharedMaterials; for (int i = 0; i < m.Length; i++) { Material q; if (!m[i]) continue; if (on) { if (nearMat.ContainsKey(m[i])) continue; if (!farMat.TryGetValue(m[i], out q) || !q) { q = new Material(m[i]); q.SetShaderPassEnabled("Always", false); farMat[m[i]] = q; nearMat[q] = m[i]; } m[i] = q; } else if (nearMat.TryGetValue(m[i], out q)) m[i] = q; }
-            r.sharedMaterials = m; if (r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly) r.shadowCastingMode = on || r.name == "face" ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
+            if (!r) continue; var m = r.sharedMaterials; for (int i = 0; i < m.Length; i++) { Material q; if (!m[i]) continue; if (on) { if (nearMat.ContainsKey(m[i])) continue; if (!farMat.TryGetValue(m[i], out q) || !q) { q = new Material(m[i]); q.SetShaderPassEnabled("Always", false); q.SetFloat("_Far", 1); farMat[m[i]] = q; nearMat[q] = m[i]; } m[i] = q; } else if (nearMat.TryGetValue(m[i], out q)) m[i] = q; }
+            r.sharedMaterials = m; var sk = r as SkinnedMeshRenderer; if (sk) sk.quality = on && low ? SkinQuality.Bone2 : SkinQuality.Bone4; if (r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly) r.shadowCastingMode = on || r.name == "face" ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
         }
     }
     void Late() { if (Time.timeScale == 0 || Time.deltaTime <= 0 || !vis) return; if (lod < 2) { if (!springLive) SpringReset(); Springs(Mathf.Min(Time.deltaTime, .034f)); } else springLive = false; }

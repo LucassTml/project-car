@@ -8,13 +8,13 @@ public class PartWatch : MonoBehaviour
     public static readonly Vector3 Bench = new Vector3(-3.6f, 1.25f, 21.2f);
     /// A part just left a car or the hand: point at it for a while.
     public static void Dropped(Carryable c) { if (!I || !c) return; I.fresh.RemoveAll(x => !x.Key || x.Key == c); I.fresh.Add(new KeyValuePair<Carryable, float>(c, Time.time + 25)); if (I.fresh.Count > 6) I.fresh.RemoveAt(0); }
-    void Awake() { I = this; All.Clear(); Finder = 0; }
+    void Awake() { I = this; All.Clear(); Finder = 0; gameObject.AddComponent<Stow>(); }
     void Update()
     {
         var g = Game.I; if (g.title || !g.player) return; Finder = Mathf.MoveTowards(Finder, !g.Busy && !g.player.Driving && In.GetKey(KeyCode.X) ? 1 : 0, Time.deltaTime * 5); t -= Time.deltaTime; if (t > 0) return; t = .8f; int n = 0;
         for (int i = All.Count - 1; i >= 0; i--)
         {
-            var c = All[i]; if (!c) { All.RemoveAt(i); continue; } if (c.held) continue; var pi = c as PartItem; if (pi && pi.slot != null) continue; var p = c.transform.position; bool bad = float.IsNaN(p.x) || p.y < -1.5f && p.y > -60 || p.y > 200 || Mathf.Abs(p.x) > 3000; if (!bad || g.player.Yaw == float.MinValue || Time.timeSinceLevelLoad < 3) { suspects.Remove(c); continue; } if (suspects.Add(c)) continue;
+            var c = All[i]; if (!c) { All.RemoveAt(i); continue; } if (c.held || c.stowed || !c.gameObject.activeInHierarchy) continue; var pi = c as PartItem; if (pi && pi.slot != null) continue; var p = c.transform.position; bool bad = float.IsNaN(p.x) || p.y < -1.5f && p.y > -60 || p.y > 200 || p.y < -400 || Mathf.Abs(p.x) > 3000 || c.rb && !c.rb.isKinematic && c.rb.linearVelocity.y < -28; if (!bad || g.player.Yaw == float.MinValue || Time.timeSinceLevelLoad < 3) { suspects.Remove(c); continue; } if (suspects.Add(c)) continue;
             if (c.rb) { c.rb.linearVelocity = Vector3.zero; c.rb.angularVelocity = Vector3.zero; } c.transform.position = Bench + new Vector3(n++ * .3f, 0, 0); c.transform.rotation = Quaternion.identity; g.Say("Achei uma peça perdida: " + c.Title + ". Deixei na bancada da oficina.", UI.Yellow);
         }
     }
@@ -28,8 +28,8 @@ public class PartWatch : MonoBehaviour
     public static void Draw(Player p)
     {
         if (!I) return; var e = p.transform.position; if (p.held is PartItem) { foreach (var s in p.fitSlots) if (s != p.ghostSlot && s.anchor) Mark(s.ghost ? Player.GhostPos(s) : s.anchor.position, s.asm.Label(s), UI.Green, 1, true); return; }
-        for (int i = I.fresh.Count - 1; i >= 0; i--) { var c = I.fresh[i].Key; float left = I.fresh[i].Value - Time.time; if (!c || c.held || left <= 0 || c is PartItem && ((PartItem)c).slot != null) { I.fresh.RemoveAt(i); continue; } float d = Vector3.Distance(c.transform.position, e); if (d > 14 || Finder > 0) continue; Mark(c.transform.position + Vector3.up * .12f, d < 5 ? Name(c) : null, UI.Pink, Mathf.Clamp01(left / 2) * .9f, false); }
-        if (Finder > 0) { int n = 0; Carryable best = null; float ba = 16; foreach (var c in All) { if (!c || c.held || c is PartItem && ((PartItem)c).slot != null || (c.transform.position - e).sqrMagnitude > 196) continue; float an = Vector3.Angle(p.cam.transform.forward, c.transform.position - p.cam.transform.position); if (an < ba) { ba = an; best = c; } } foreach (var c in All) { if (!c || c.held || c is PartItem && ((PartItem)c).slot != null) continue; if ((c.transform.position - e).sqrMagnitude > 14 * 14) continue; if (n++ > 40) break; bool near = c == best; Mark(c.transform.position + Vector3.up * .1f, near ? Name(c) : null, c is PartItem ? UI.Yellow : UI.Blue, Finder, false); } }
+        for (int i = I.fresh.Count - 1; i >= 0; i--) { var c = I.fresh[i].Key; float left = I.fresh[i].Value - Time.time; if (!c || c.held || c.stowed || left <= 0 || c is PartItem && ((PartItem)c).slot != null) { I.fresh.RemoveAt(i); continue; } float d = Vector3.Distance(c.transform.position, e); if (d > 14 || Finder > 0) continue; Mark(c.transform.position + Vector3.up * .12f, d < 5 ? Name(c) : null, UI.Pink, Mathf.Clamp01(left / 2) * .9f, false); }
+        if (Finder > 0) { int n = 0; Carryable best = null; float ba = 16; foreach (var c in All) { if (!c || c.held || c.stowed || !c.gameObject.activeInHierarchy || c is PartItem && ((PartItem)c).slot != null || (c.transform.position - e).sqrMagnitude > 196) continue; float an = Vector3.Angle(p.cam.transform.forward, c.transform.position - p.cam.transform.position); if (an < ba) { ba = an; best = c; } } foreach (var c in All) { if (!c || c.held || c.stowed || !c.gameObject.activeInHierarchy || c is PartItem && ((PartItem)c).slot != null) continue; if ((c.transform.position - e).sqrMagnitude > 14 * 14) continue; if (n++ > 40) break; bool near = c == best; Mark(c.transform.position + Vector3.up * .1f, near ? Name(c) : null, c is PartItem ? UI.Yellow : UI.Blue, Finder, false); } }
     }
     static string Name(Carryable c) { var p = c as PartItem; return p ? p.def.name : c.Title; }
 }

@@ -87,6 +87,8 @@ public static class Barn
     public static float Value(string id) { var c = CarOf(id); if (!c) return 0; float k = 1 - Mathf.Min(.4f, c.Faults().Count * .05f) - c.rust * .2f - c.dirt * .1f; return Mathf.Round(Def(id).sell * k / 100) * 100; }
     public static IEnumerable<BarnDef> ForSale { get { return RoadTalk.Barns.Where(b => { var f = Of(b.id); return (f.st == 5 || f.st == 6) && CarOf(b.id); }); } }
     /// Tracker text: only for a find that waits to be fetched and lies close by.
+    /// Something bought still waits to be fetched: then the tow truck is lent for it.
+    public static bool Waiting { get { foreach (var f in s.f) if (f.st == 3) return true; return false; } }
     public static string Hint(out string head, out Vector3? at) { head = null; at = null; var p = Game.I.player.transform.position; foreach (var f in s.f) if (f.st == 3) { var c = CarOf(f.id); if (c && (c.transform.position - p).magnitude < 90 && TowRig.Carrying(c) == null) { head = Def(f.id).title; at = c.transform.position + Vector3.up * 1.8f; return "Leve para a oficina com o guincho, ou peça transporte no computador."; } } return null; }
 
     // ---------- pages: PC and notebook show the same

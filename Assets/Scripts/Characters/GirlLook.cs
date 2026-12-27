@@ -17,6 +17,18 @@ public partial class Girl
         rends = GetComponentsInChildren<SkinnedMeshRenderer>(true).Cast<Renderer>().Concat(worn.Select(w => (Renderer)w.GetComponent<MeshRenderer>())).ToArray();
         Color a = Color.clear, h = Color.white, gl = Color.clear; if (Look.dyeA != "") { a = Kit.Hex(Look.dyeA); a.a = 1; h = Kit.Hex(Look.dyeB); } if (Look.glove != "") { gl = Kit.Hex(Look.glove); gl.a = 1; } mpb.SetColor("_HairA", a); mpb.SetColor("_HairB", h); mpb.SetColor("_Glove", gl); foreach (var r in rends) if (r) r.SetPropertyBlock(mpb); lightDirty = true;
     }
+    // what a second person with the same model may wear, so that two of them never look like copies: slot:item
+    static readonly Dictionary<string, string> Extra = new Dictionary<string, string> {
+        { "ped01", "eyes:glasses_round,neck:scarf,hat:beret" }, { "ped02", "ears:headphones,hat:cap,eyes:glasses_round" }, { "ped03", "eyes:sunglasses,eyes:glasses_round" }, { "ped04", "hat:cap,ears:headphones,eyes:sunglasses" },
+        { "ped05", "hat:strawhat,eyes:sunglasses,hat:cap" }, { "ped06", "neck:scarf" }, { "ped07", "hat:cap,ears:headphones,back:backpack" }, { "ped08", "ears:headphones,eyes:sunglasses" }, { "ped09", "eyes:sunglasses,back:backpack" },
+        { "ped10", "eyes:glasses_round,neck:scarf,back:backpack" }, { "ped11", "eyes:sunglasses,ears:headphones" }, { "ped12", "hat:cap,eyes:sunglasses,back:backpack" } };
+    bool accent;
+    void Accent(Color c)
+    {
+        string l; if (accent || c == Color.white || !Extra.TryGetValue(id, out l)) return; accent = true; int h = Mathf.Abs(Mathf.RoundToInt(c.r * 97 + c.g * 53 + c.b * 31)); transform.localScale *= .965f + h % 8 * .01f; if (Gfx.Quality == 0) return;
+        var a = l.Split(','); var q = a[h % a.Length].Split(':'); var b = Bone(Bones_[q[0]]); var g = b ? WearItem(q[1], b) : null; if (!g) return; if (q[0] == "back") g.transform.localPosition += Vector3.back * .012f; Kit.SetLayer(g, gameObject.layer); worn.Add(g);
+        rends = rends.Concat(new[] { (Renderer)g.GetComponent<MeshRenderer>() }).ToArray(); if (far) { Far(false); Far(true); }
+    }
     string bodyIs = "hana";
     /// Same person, other clothes: takes the skeleton and meshes of another prefab into this object.
     void Remodel()

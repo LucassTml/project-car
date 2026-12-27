@@ -109,7 +109,7 @@ public partial class Player : MonoBehaviour
             int m = Physics.SphereCastNonAlloc(ray, .09f, hits, Mathf.Min(2.4f + extra, stop + .05f), ~((1 << 2) | (1 << 10)), QueryTriggerInteraction.Collide); float ba = 9;
             for (int i = 0; i < m; i++) { var it = hits[i].collider.GetComponentInParent<Interactable>(); if (!it || it is PartItem && ((PartItem)it).slot != null || held && it == (Interactable)held || string.IsNullOrEmpty(it.Prompt(this))) continue; var cp = hits[i].collider.bounds.ClosestPoint(ray.GetPoint(hits[i].distance)); var v = cp - ray.origin; if (v.magnitude - extra > it.Range) continue; float an = Vector3.Angle(ray.direction, v); if (an < ba) { ba = an; other = it; od = v.magnitude; } }
         }
-        bool preferZone = other != null && (held is FluidItem || other is CargoDoor || other is OilPlug || other is Zone && (bp == null || other.GetComponentInParent<Car>() is Car oc && oc.Flipped)); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
+        bool preferZone = other != null && (held is FluidItem || held && other is Stow.Door || other is CargoDoor || other is OilPlug || other is Zone && (bp == null || other.GetComponentInParent<Car>() is Car oc && oc.Flipped)); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
         if (target is PartItem && ((PartItem)target).slot != null) targetSlot = ((PartItem)target).slot;
         // wrench / screwdriver
         bool ratch = false; if (targetSlot != null && tool == Tool.Wrench && !held) { wrenchNm = targetSlot.torque; if (In.GetMouseButton(0)) { targetSlot.asm.Wrench(targetSlot, 1, Time.deltaTime); ratch = true; ratchDir = 1; } else if (In.GetMouseButton(1)) { targetSlot.asm.Wrench(targetSlot, -1, Time.deltaTime); ratch = true; ratchDir = -1; } } if (!ratch) ratchDir = 0;
@@ -120,7 +120,7 @@ public partial class Player : MonoBehaviour
             else if (In.GetMouseButtonDown(1)) { charging = true; charge = 0; }
             else if (charging && In.GetMouseButton(1)) charge = Mathf.Min(1, charge + Time.deltaTime / 1.15f);
             else if (charging) { var r = held; var tv = ThrowVelocity(r); if (charge > .55f) Voice.React("hana", "throw", null, .7f, 10); charging = false; charge = 0; Drop(true); if (r.rb) { r.rb.linearVelocity = tv; r.rb.angularVelocity = cam.transform.right * 3 + Random.insideUnitSphere * 2; } Sfx.Play("throw"); if (hands) hands.Kick(Vector3.forward * .6f, Vector3.zero); } } else { charging = false; charge = 0; }
-        if (held is ModItem) FitKit((ModItem)held);
+        if (held is ModItem && !(target is Stow.Door)) FitKit((ModItem)held);
         if (held is ToolItem && In.GetMouseButton(0)) Spray(); else if (foam) { var e = foam.emission; e.rateOverTime = 0; }
         if (!target && !held && n > 0 && In.GetKeyDown(KeyCode.E)) { RaycastHit h; if (Physics.Raycast(ray, out h, 3, 1, QueryTriggerInteraction.Ignore) && Fx.CleanPuddle(h.point)) { Sfx.Play("splash", .4f); Game.I.Say("Limpinho."); } }
     }
@@ -155,6 +155,8 @@ public partial class Player : MonoBehaviour
         if (!foam) { foam = Fx.PS(cam.transform, new Vector3(.2f, -.2f, .5f), false, new Color(1, 1, 1, .7f), .12f, 5, .8f, 6, .1f, 0, 8); foam.transform.localRotation = Quaternion.identity; } var e = foam.emission; e.rateOverTime = 90; PourSound(); foreach (var m in FindObjectsByType<Motor>(FindObjectsSortMode.None)) if (m.onFire && Vector3.Distance(m.transform.position, cam.transform.position) < 4 && Vector3.Angle(cam.transform.forward, m.transform.position - cam.transform.position) < 30) m.fire -= Time.deltaTime * .5f;
     }
     public void Pick(Carryable c) { if (held) return; held = c; c.held = true; if (c.rb) c.rb.isKinematic = true; foreach (var k in c.GetComponentsInChildren<Collider>()) k.enabled = false; Sfx.Play("pickup"); }
+    /// Lets go without putting it anywhere: the caller takes over.
+    public void Release() { if (!held) return; var c = held; held = null; c.held = false; charging = false; charge = 0; foreach (var a in near) if (a) a.ShowGhosts(null); foreach (var k in c.GetComponentsInChildren<Collider>()) k.enabled = true; }
     public void Drop(bool thrown = false)
     {
         if (!held) return; var c = held; held = null; c.held = false; foreach (var a in near) if (a) a.ShowGhosts(null); foreach (var k in c.GetComponentsInChildren<Collider>()) k.enabled = true; RaycastHit h; if (!thrown) { if (Physics.Raycast(cam.transform.position, cam.transform.forward, out h, 2.2f + (third ? 2.3f : 0), ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore)) { var b = c.GetComponent<BoxCollider>(); c.transform.position = h.point + h.normal * .04f + Vector3.up * (b ? b.size.y / 2 - b.center.y + .02f : .1f); } } if (c.rb) { c.rb.isKinematic = false; c.rb.position = c.transform.position; c.rb.rotation = c.transform.rotation; c.rb.interpolation = RigidbodyInterpolation.Interpolate; c.rb.linearVelocity = Vector3.zero; c.rb.angularVelocity = Vector3.zero; } PartWatch.Dropped(c);

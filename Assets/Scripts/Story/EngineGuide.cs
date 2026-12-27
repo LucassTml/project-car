@@ -7,7 +7,7 @@ using UnityEngine;
 /// Hints ripen while the player is near the engine without progress, slower from chapter to chapter. [T] asks for the next one.
 public class EngineGuide : MonoBehaviour
 {
-    public static EngineGuide I; static string focus; static float stuck; static int extra, lastHave; static float near; const float First = 50;
+    public static EngineGuide I; static string focus; static float stuck; static int extra, lastHave; static float near, asked; const float First = 170, Think = 60; /* seconds to try things out before [T] is offered, again after every hint */ static bool MayAsk { get { return stuck - asked >= Think; } }
     public static void Init() { if (!I) I = new GameObject("EngineGuide").AddComponent<EngineGuide>(); focus = null; Projects.Init(); }
     /// What a family does, for the first hint. Nobody gets the name yet.
     static readonly Dictionary<string, string> kind = new Dictionary<string, string> {
@@ -27,11 +27,11 @@ public class EngineGuide : MonoBehaviour
         var bad = slots.Where(s => Check(s) != Bad.None).ToList(); int have = slots.Count - bad.Count; string t = head + "  (" + have + "/" + slots.Count + ")"; if (bad.Count == 0) return t; var f = bad.FirstOrDefault(s => s.part || s.asm.BlockedInstall(s) == null) ?? bad[0];
         // something under it is wrong too: that comes first
         foreach (var n in f.def.needs) { var o = f.asm[n]; if (o != null && Check(o) != Bad.None && slots.Contains(o)) { f = o; break; } } var deep = bad.Find(s => s.def.cover.Any(c => s.asm.Has(c))); if (deep != null) f = deep;
-        string key = f.asm.GetInstanceID() + f.def.id + Check(f); if (key != focus || have > lastHave) { focus = key; stuck = 0; extra = 0; } lastHave = have; near = Time.time; string n2 = f.asm.Label(f); var b = Check(f); int l = light ? Mathf.Max(0, Level - 1) : Level;
+        string key = f.asm.GetInstanceID() + f.def.id + Check(f); if (key != focus || have > lastHave) { focus = key; stuck = asked = 0; extra = 0; } lastHave = have; near = Time.time; string n2 = f.asm.Label(f); var b = Check(f); int l = light ? Mathf.Max(0, Level - 1) : Level;
         string h; if (l == 0) h = b == Bad.Missing ? "Falta: " + What(f) + "." : b == Bad.Loose ? "Tem algo só encostado, sem aperto: " + What(f) + "." : b == Bad.Worn ? "Tem uma peça no lugar, mas gasta demais para confiar. Olhe o estado de cada uma." : b == Bad.Wrong ? "Uma das peças parece certa, mas é de outro motor." : "Um parafuso espanou.";
         else h = b == Bad.Missing ? "Falta: " + Low(n2) + "." : b == Bad.Loose ? Cap(n2) + ": ainda sem o aperto certo." : b == Bad.Worn ? Cap(n2) + ": gasta demais (" + Mathf.RoundToInt(f.part.cond * 100) + "%)." : b == Bad.Wrong ? Cap(n2) + ": a medida não é a deste motor." : Cap(n2) + ": o parafuso espanou.";
         if (l >= 2) { var c = f.def.cover.Where(x => f.asm.Has(x)).Select(x => Low(f.asm.Label(f.asm[x]))).ToList(); h += (b == Bad.Missing ? " Compre no computador, se não achar na oficina [X]." : b == Bad.Loose ? " Chave [2], até " + f.def.nm.ToString("F0") + " N·m." : b == Bad.Worn ? " Troque por uma acima de 30%." : b == Bad.Wrong ? " A certa é \"" + f.def.want + "\"." : " Troque a peça.") + (c.Count > 0 ? " Antes, tire: " + (c.Count > 3 ? c[0] + " e mais " + (c.Count - 1) : string.Join(", ", c)) + "." : "") + " Manual [B]: \"" + PartDB.Fam[f.def.fam].title + "\"."; }
-        t += "\n" + (bad.Count > 1 ? "Faltam " + bad.Count + ". " : "Última! ") + h; if (!light) { var ok = slots.Where(s => Check(s) == Bad.None).GroupBy(s => PartDB.Fam[s.def.fam].title).Select(g => (g.Count() > 1 ? g.Count() + "× " : "") + Low(g.Key)).ToList(); if (ok.Count > 0 && ok.Count < 6) t += "\nPronto: " + string.Join(", ", ok) + "."; } if (l < 2) t += "\n[T] mais uma dica"; return t;
+        t += "\n" + (bad.Count > 1 ? "Faltam " + bad.Count + ". " : "Última! ") + h; if (!light) { var ok = slots.Where(s => Check(s) == Bad.None).GroupBy(s => PartDB.Fam[s.def.fam].title).Select(g => (g.Count() > 1 ? g.Count() + "× " : "") + Low(g.Key)).ToList(); if (ok.Count > 0 && ok.Count < 6) t += "\nPronto: " + string.Join(", ", ok) + "."; } if (l < 2 && MayAsk) t += "\n[T] mais uma dica"; return t;
     }
     static string Cap(string s) { return char.ToUpper(s[0]) + s.Substring(1); }
     public static List<Slot> Slots(params string[] lessons) { var fams = new HashSet<string>(lessons.SelectMany(l => Campaign.Lesson(l).fams)); var g = Campaign.Gol; Motor m = g && g.motor ? g.motor : Workshop.OnStand; var r = new List<Slot>(); foreach (var a in new Assembly[] { m, g }) if (a) r.AddRange(a.slots.Where(s => fams.Contains(s.def.fam))); return r; }
@@ -40,11 +40,12 @@ public class EngineGuide : MonoBehaviour
     static readonly Dictionary<string, string> learned = new Dictionary<string, string> {
         { "bottom", "Aprendido: a parte de baixo. Agora você sabe por que o pistão sobe, desce e não bate: tudo flutua em óleo." }, { "head", "Aprendido: a parte de cima. A junta vai antes do cabeçote, e a medida dela muda de motor para motor." }, { "oil", "" }, { "timing", "Aprendido: o ponto. Uma correia só mantém pistão e válvula sem se encontrarem." }, { "belts", "" }, { "clutch", "Aprendido: do motor até as rodas. O volante guarda o embalo, a embreagem empresta." }, { "plugs", "" } };
     /// End of a phase of the Gol: one short line, and the lesson goes into the notebook.
-    public static void Learned(params string[] ls) { foreach (var l in ls) { if (Story.Has("golph_" + l)) continue; Story.Set("golph_" + l); Story.Learn(l); if (learned[l] != "") Game.I.Speak("Hana", learned[l], Cast.Face("hana")); } focus = null; stuck = 0; }
+    public static void Learned(params string[] ls) { foreach (var l in ls) { if (Story.Has("golph_" + l)) continue; Story.Set("golph_" + l); Story.Learn(l); if (learned[l] != "") Game.I.Speak("Hana", learned[l], Cast.Face("hana")); } focus = null; stuck = asked = 0; }
+    public static void TestWait() { stuck += Think + 1; }
 
     void Update()
     {
-        var g = Game.I; if (!g || g.title || !g.player || g.paused) return; Projects.Tick(); if (Time.time - near > 1.5f) return; if (!g.player.Driving && Workshop.Stand && (g.player.transform.position - Workshop.Stand.position).sqrMagnitude < 90) stuck += Time.deltaTime; if (!g.Busy && In.GetKeyDown(KeyCode.T) && Level < 2) { extra++; Sfx.Play("card"); }
+        var g = Game.I; if (!g || g.title || !g.player || g.paused) return; Projects.Tick(); if (Time.time - near > 1.5f) return; if (!g.player.Driving && Workshop.Stand && (g.player.transform.position - Workshop.Stand.position).sqrMagnitude < 90) stuck += Time.deltaTime; if (!g.Busy && In.GetKeyDown(KeyCode.T) && Level < 2 && MayAsk) { extra++; asked = stuck; Sfx.Play("card"); }
     }
     string line; float lineT; void OnGUI()
     { // the project engine: only next to the stand, only the short form

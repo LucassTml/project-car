@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum JobState { Offered, Coming, Waiting, Working, Done }
 [System.Serializable]
-public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; /* v7: wrong hand-overs */ public int tries; /* v8: sent home for now; the car exactly as it left */ public string hold = ""; public bool back; }
+public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; /* v9: help with one's own mistakes */ public int mess; /* v7: wrong hand-overs */ public int tries; /* v8: sent home for now; the car exactly as it left */ public string hold = ""; public bool back; }
 
 /// Customers: offers, their car in the bay, the talk at the counter, payment. Arrival.cs does the driving in and out.
 public class Jobs : MonoBehaviour

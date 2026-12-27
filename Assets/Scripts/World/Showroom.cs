@@ -113,9 +113,9 @@ public class ShowroomMind : MonoBehaviour
 /// Glass doors that slide away when the player comes close.
 public class SlideDoor : MonoBehaviour
 {
-    readonly List<Transform> leaf = new List<Transform>(); readonly List<Vector3> home = new List<Vector3>(), way = new List<Vector3>(); public Vector3 at; float k;
+    readonly List<Transform> leaf = new List<Transform>(); readonly List<Vector3> home = new List<Vector3>(), way = new List<Vector3>(); public Vector3 at; float k, told;
     public void Add(Transform t, Vector3 w) { leaf.Add(t); home.Add(t.position); way.Add(w); }
-    void Update() { if (!Game.I || !Game.I.player) return; float d = (Game.I.player.transform.position - at).sqrMagnitude; if (d > 900) return; float to = d < 13 ? 1 : 0; if (to == k) return; if (k == 0 || k == 1) Sfx.At("switch", at, .3f); k = Mathf.MoveTowards(k, to, Time.deltaTime * 1.8f); float s = k * k * (3 - 2 * k); for (int i = 0; i < leaf.Count; i++) leaf[i].position = home[i] + way[i] * s; }
+    void Update() { if (!Game.I || !Game.I.player) return; float d = (Game.I.player.transform.position - at).sqrMagnitude; if (d > 900) return; bool open = Creative.On || ShopHours.Open("Estrela Motors") || Showroom.N.InverseTransformPoint(Game.I.player.transform.position).z > .1f; float to = d < 13 && open ? 1 : 0; if (d < 13 && !open) { if (Time.time > told) { told = Time.time + 20; Game.I.Say("Estrela Motors: aberta das 9h às 19h. Dá para olhar pela vitrine.", UI.Yellow); } } if (to == k) return; if (k == 0 || k == 1) Sfx.At("switch", at, .3f); k = Mathf.MoveTowards(k, to, Time.deltaTime * 1.8f); float s = k * k * (3 - 2 * k); for (int i = 0; i < leaf.Count; i++) leaf[i].position = home[i] + way[i] * s; }
 }
 
 /// The small elegant contract: colour, delivery, price. The car on the turntable shows the colour at once.

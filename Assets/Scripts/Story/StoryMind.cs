@@ -16,7 +16,7 @@ public class StoryMind : MonoBehaviour
     void Update()
     {
         var g = Game.I; if (g.title || !g.player) return; var tp = TalkPanel.Cur; if (tp != null && g.panel == tp) tp.Tick();
-        if (In.GetKeyDown(KeyCode.J) && !g.paused && !(g.panel is TalkPanel) && !UI.Typing) { if (g.panel is Notebook) g.Close(); else if (g.panel == null) g.Open(new Notebook()); }
+        if (!Creative.On && !Story.Plain && !Story.Has("motinha") && g.player && !g.Busy && Time.timeSinceLevelLoad > 5) { Workshop.GiveMoped(); if (Game.I.jobsDone > 0) g.Say("A motinha velha do Vovô está na oficina, com gasolina. É sua.", UI.Pink); } if (In.GetKeyDown(KeyCode.J) && !g.paused && !(g.panel is TalkPanel) && !UI.Typing) { if (g.panel is Notebook) g.Close(); else if (g.panel == null) g.Open(new Notebook()); }
         if (g.panel == null && !g.paused) { Phone.Update(); if (In.GetKeyDown(KeyCode.C)) Phone.Answer(); }
         if (g.player.Driving) Story.LastCar = g.player.car.def.id;
         tick -= Time.deltaTime; if (tick < 0) { tick = .4f; Quests.Tick(); Batteries(); FirstStart(); }
@@ -73,6 +73,8 @@ public static class Phone
     class C { public string npc, convo; public float wait; } static readonly List<C> queue = new List<C>(); static C ring; static float t, bell; public static string Ringing { get { return ring != null ? ring.npc : null; } }
     public static void Call(string npc, string convo, float delay = 4) { if (Story.WasSeen(convo) || queue.Any(c => c.convo == convo) || ring != null && ring.convo == convo) return; queue.Add(new C { npc = npc, convo = convo, wait = delay }); }
     public static void Clear() { queue.Clear(); ring = null; }
+    /// Calls that make no sense any more.
+    public static void Forget(string part) { queue.RemoveAll(c => c.convo.Contains(part)); if (ring != null && ring.convo.Contains(part)) ring = null; }
     public static List<string> Waiting() { var l = queue.Select(c => c.npc + "|" + c.convo).ToList(); if (ring != null) l.Insert(0, ring.npc + "|" + ring.convo); return l; }
     public static void Update()
     {

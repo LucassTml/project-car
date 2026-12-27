@@ -5,7 +5,7 @@ using UnityEngine;
 /// Root at ground level, +Z forward.
 public class CarBody
 {
-    readonly CarDef d; readonly float[] p; Transform root; public Transform lid, steering, boot; public Material paint, trim, light, glass, mirror; public Renderer decal; public bool endLid, van, moto; public Vector3 seat; public CarModel model;
+    readonly CarDef d; readonly float[] p; Transform root, deck; public Transform lid, steering, boot; public Material paint, trim, light, glass, mirror; public Renderer decal; public bool endLid, van, moto; public Vector3 seat; public CarModel model;
     readonly Dictionary<string, Transform> node = new Dictionary<string, Transform>(); public LODGroup lod; readonly List<Renderer> near = new List<Renderer>(), far = new List<Renderer>();
     public static readonly string[] MirrorNames = { "mirL", "mirIn", "mirR" }; public readonly Renderer[] mirrors = new Renderer[3];
     float doorL, doorR, wantL, wantR, bootA; public bool bootOpen; float dirt = -1, rust = -1; static Material mirMat; static readonly Dictionary<string, Mesh> decals = new Dictionary<string, Mesh>();
@@ -23,7 +23,7 @@ public class CarBody
         }
         if (!moto) MirrorFix.Place(model, d.id, mirrors); foreach (var s in new[] { "L", "R" }) { var m = Part("mir" + s); var dr = Part("door" + s); if (m && dr) m.SetParent(dr, true); } if (moto) foreach (var kv in node) if (kv.Key.StartsWith("mir") || kv.Key.StartsWith("needle") || kv.Key == "gear") kv.Value.SetParent(Part("steer"), true);
         lid = Part(d.rear && !moto ? "boot" : "hood"); if (!lid) lid = Kit.Node(root, Vector3.zero, "lid").transform; boot = Part(d.rear ? "hood" : "boot"); steering = Part("steer"); Decal();
-        lod = root.gameObject.AddComponent<LODGroup>(); lod.SetLODs(new[] { new LOD(.17f, near.ToArray()), new LOD(.006f, far.ToArray()) }); lod.size = Mathf.Max(2, d.len); lod.localReferencePoint = new Vector3(0, d.hgt / 2, 0);
+        deck = CarDeck.Make(d, root, near); lod = root.gameObject.AddComponent<LODGroup>(); lod.SetLODs(new[] { new LOD(.17f, near.ToArray()), new LOD(.006f, far.ToArray()) }); lod.size = Mathf.Max(2, d.len); lod.localReferencePoint = new Vector3(0, d.hgt / 2, 0);
         seat = moto ? new Vector3(0, p[2], p[5]) : new Vector3(-.36f, van ? .72f : (d.top > 0 ? d.top : d.hgt) - 1.06f, p[5] - (van ? 1.0f : d.body == "beetle" ? .92f : d.body == "roadster" || d.body == "pickup" || d.body == "gt" ? .82f : .98f)); Eye = FindEye();
     }
     /// The driver's eyes, local to the car: as low as the roof demands, as high as the dashboard and bonnet demand. Measured once per vehicle on its own meshes.
@@ -73,7 +73,7 @@ public class CarBody
     /// Everything that moves. lidOpen 0..1.
     public void Animate(float dt, float lidOpen, float steer)
     {
-        if (!moto) lid.localEulerAngles = new Vector3((endLid ? 100 : d.rear ? 62 : -62) * lidOpen, 0, 0); if (steering) steering.localRotation = moto ? Quaternion.AngleAxis(steer * 34, Quaternion.Euler(-d.rake, 0, 0) * Vector3.up) : Quaternion.Euler(van ? 48 : 22, 0, -steer * 320);
+        if (!moto) lid.localEulerAngles = new Vector3((endLid ? 100 : d.rear ? 62 : -62) * lidOpen, 0, 0); CarDeck.Swing(deck, lidOpen); if (steering) steering.localRotation = moto ? Quaternion.AngleAxis(steer * 34, Quaternion.Euler(-d.rake, 0, 0) * Vector3.up) : Quaternion.Euler(van ? 48 : 22, 0, -steer * 320);
         if (doorL != wantL || doorR != wantR) { doorL = Mathf.MoveTowards(doorL, wantL, dt * 2.6f); doorR = Mathf.MoveTowards(doorR, wantR, dt * 2.6f); Swing("doorL", doorL, 1); Swing("doorR", doorR, -1); }
         float b = Mathf.MoveTowards(bootA, bootOpen ? 1 : 0, dt * 1.6f); if (b != bootA) { bootA = b; if (boot) boot.localEulerAngles = new Vector3(Mathf.SmoothStep(0, 1, b) * (d.rear ? -58 : 74), 0, 0); }
     }

@@ -42,10 +42,8 @@ public static partial class Town
         string[] trote = { "Tu... tu... tu... Ninguém usa este orelhão desde 2011.", "Uma gravação: \"Chamada a cobrar. Para aceitá-la, continue na linha após a identificação.\"", "Alguém atende: \"Pizzaria?\" Você desliga em pânico.", "O fone tem cheiro de infância e de cartão telefônico." }; Simple.On(o.gameObject, () => "[E] Usar o orelhão", p => { Sfx.Play("coin"); Game.I.Say(trote[UnityEngine.Random.Range(0, trote.Length)]); });
 
         // bus stop
-        var bs = Kit.Node(st, new Vector3(18, .12f, -6.7f), "ponto", new Vector3(0, 180, 0)).transform; var teal = M("1d8a86", .4f);
-        foreach (float x in new[] { -1.9f, 1.9f }) { Buildings.Bx(bs, x - .05f, x + .05f, 0, 2.5f, .5f, .6f, teal, true); Kit.Box(bs, new Vector3(x, 2.45f, -.1f), new Vector3(.08f, .08f, 1.5f), teal, false); }
-        Kit.Box(bs, new Vector3(0, 2.56f, -.15f), new Vector3(4.3f, .08f, 1.7f), teal, false, new Vector3(-4, 0, 0)); Kit.Box(bs, new Vector3(0, 1.35f, .56f), new Vector3(3.7f, 1.5f, .02f), Kit.Glass(), false); Bench(bs, new Vector3(-.4f, 0, .25f), 0);
-        Kit.Box(bs, new Vector3(2.5f, 1.3f, -.5f), new Vector3(.07f, 2.6f, .07f), steel); Kit.Box(bs, new Vector3(2.5f, 2.5f, -.56f), new Vector3(.5f, .6f, .03f), M("1f5fae", .4f), false); Kit.Text(bs, new Vector3(2.5f, 2.58f, -.59f), "ÔNIBUS", .1f, Color.white); Kit.Text(bs, new Vector3(2.5f, 2.4f, -.59f), "Linha 157\nVila Kawaii", .06f, Color.white);
+        var bs = Deco.Put("ponto", st, new Vector3(18, .12f, -6.75f), 0).transform; bs.name = "ponto"; foreach (float x in new[] { -1.95f, 1.95f }) Deco.Col(bs, new Vector3(x, 1.25f, -.62f), new Vector3(.12f, 2.5f, .12f)); { var seat = Deco.Col(bs, new Vector3(-.6f, .25f, -.24f), new Vector3(1.9f, .5f, .5f)); Toys.Bench(seat.gameObject); }
+        Kit.Box(bs, new Vector3(-2.65f, 1.35f, .55f), new Vector3(.07f, 2.7f, .07f), steel); Kit.Box(bs, new Vector3(-2.65f, 2.55f, .60f), new Vector3(.52f, .62f, .03f), M("1f5fae", .4f), false); Kit.Box(bs, new Vector3(-2.65f, 2.55f, .585f), new Vector3(.57f, .67f, .02f), M("f4f0e4", .3f), false); Kit.Text(bs, new Vector3(-2.65f, 2.66f, .62f), "ÔNIBUS", .1f, Color.white, new Vector3(0, 180, 0)); Kit.Text(bs, new Vector3(-2.65f, 2.46f, .62f), "Linha 157\nVila Kawaii", .06f, Color.white, new Vector3(0, 180, 0)); Kit.Text(bs, new Vector3(1.35f, 1.80f, -.50f), "HORÁRIOS", .075f, Color.white, new Vector3(0, 180, 0));
 
         // football bunting across the street
         var cols = new[] { Buildings.Dbl("119a4c"), Buildings.Dbl("f7d21e"), Buildings.Dbl("1c4fb0") }; var fl = new[] { new MB(), new MB(), new MB() }; float[] nx = { -69.3f, -55, -43.4f, -23.6f }, sx = { -71, -59, -41, -26.6f }; var white = M("e8e6dd");
@@ -64,7 +62,7 @@ public static partial class Town
     static void Wire(Transform p, Vector3 a, Vector3 b, float sag, float r, Material m) { var q = new Vector3[9]; for (int i = 0; i < 9; i++) { float t = i / 8f; q[i] = Vector3.Lerp(a, b, t) - Vector3.up * sag * 4 * t * (1 - t); } Kit.Pipe(p, q, r, m, 3, "fio"); }
     static void Bin(Transform st, Vector3 pos, float yaw)
     {
-        var n = Kit.Node(st, pos, "lixeira", new Vector3(0, yaw, 0)).transform; Kit.Cyl(n, new Vector3(0, .5f, 0), .035f, 1, M("5a5f63", .4f, .5f), null, false, 8); var c = Pick("f07c1c", "1f8f4d", "2467b5"); Kit.Cone(n, new Vector3(0, .72f, -.17f), .15f, .19f, .5f, M(c, .4f), null, 12); Kit.Cone(n, new Vector3(0, 1.0f, -.17f), .2f, .1f, .08f, M("33363a", .3f), null, 12); var b = n.gameObject.AddComponent<BoxCollider>(); b.center = new Vector3(0, .5f, -.1f); b.size = new Vector3(.4f, 1, .5f); Toys.BinUse(n.gameObject);
+        var n = Kit.Node(st, pos, "lixeira", new Vector3(0, yaw, 0)).transform; var c = Pick("f07c1c", "1f8f4d", "2467b5"); foreach (var r in Deco.Put("lixeira", n, Vector3.zero, 180).GetComponentsInChildren<MeshRenderer>()) if (r.sharedMaterial.color.maxColorComponent > .8f) r.sharedMaterial = M(c, .4f); var b = n.gameObject.AddComponent<BoxCollider>(); b.center = new Vector3(0, .5f, -.1f); b.size = new Vector3(.4f, 1, .5f); Toys.BinUse(n.gameObject);
     }
     public static void Bench(Transform p, Vector3 pos, float yaw)
     {

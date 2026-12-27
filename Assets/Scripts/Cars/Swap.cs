@@ -69,7 +69,15 @@ public static class Swap
     // ---------------- where it sits
     public static void Pose(CarDef d, out Vector3 p, out Vector3 rot, out float scale)
     {
-        const float K = .9f; var o = E(d.Stock.engine); var e = E(d.engine); scale = K; float z0 = d.rear ? -d.wb / 2 - .36f + d.ax : d.trans ? d.prof[5] + .42f : d.prof[5] + o.Len / 2 * K + .14f, y = d.rear ? .2f : .25f; rot = new Vector3(0, d.rear ? 180 : d.trans ? 90 : 0, 0); p = new Vector3(d.trans ? .16f : 0, y, z0); if (d.stock == null) return;
+        const float K = .9f; var o = E(d.Stock.engine); var e = E(d.engine); scale = K; float z0 = d.rear ? -d.wb / 2 - .36f + d.ax : d.trans ? d.prof[5] + .42f : d.prof[5] + o.Len / 2 * K + .14f, y = d.rear ? .2f : .25f; rot = new Vector3(0, d.rear ? 180 : d.trans ? 90 : 0, 0); p = new Vector3(d.trans ? .16f : 0, y, z0); if (d.stock != null) Settle(d, o, e, K, z0, y, ref p, ref rot); Fit(d, e, ref p, ref scale);
+    }
+    /// Bodies whose lid leaves less room than the plain rule expects: shift (up, forward) and size of the engine. Checked by the "poke" self-test.
+    static void Fit(CarDef d, EngineSpec e, ref Vector3 p, ref float scale)
+    {
+        if (d.id == "fusca") { bool flat = e.arch == "B" || e.arch == "F"; scale *= flat ? .93f : .86f; p.z += flat ? .075f : .12f; p.y -= flat ? .015f : .02f; } else if (d.rear && e.arch == "I") { bool p9 = d.id == "p911" || d.id == "gt3"; p.z += p9 ? .01f : d.id == "puma" ? .13f : .07f; scale *= p9 || d.id == "puma" ? .90f : .95f; } else if ((d.id == "brasilia" || d.id == "puma") && e.arch == "F") p.z += .04f;
+    }
+    static void Settle(CarDef d, EngineSpec o, EngineSpec e, float K, float z0, float y, ref Vector3 p, ref Vector3 rot)
+    {
         // the bell housing stays where it was; a longer engine grows away from it
         if (d.rear) { p.z = z0 + K / 2 * (o.Len - e.Len); if (e.arch == "I") { rot.z = 38; p.y = .24f; } /* laid on its side, the way the vans of the factory did it */ }
         else { if (!d.trans) p.z = d.prof[5] + e.Len / 2 * K + .14f; float hood = Mathf.Lerp(d.prof[1], d.prof[0], Mathf.Clamp01((p.z + .05f - d.prof[5]) / (d.len / 2 - d.prof[5]))); p.y = Mathf.Min(y, hood - .025f - K * Top(e)); }

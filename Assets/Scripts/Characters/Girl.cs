@@ -43,7 +43,7 @@ public enum Pose
     }
     public bool Visible { get { return vis; } }
     /// Dye the clothes (passers-by variants).
-    public void Tint(Color cloth) { mpb.SetColor("_Dye", cloth); lightDirty = true; foreach (var r in rends) if (r) r.SetPropertyBlock(mpb); }
+    public void Tint(Color cloth) { mpb.SetColor("_Dye", cloth); lightDirty = true; Accent(cloth); foreach (var r in rends) if (r) r.SetPropertyBlock(mpb); }
     public float Height { get { return rig.height; } }
     public Transform Bone(string humanName) { int i = System.Array.IndexOf(rig.boneNames, humanName); return i < 0 ? null : rig.bones[i]; }
     public void SetHidden(bool hide) { foreach (var r in GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = hide ? UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly : r.name == "face" ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On; }   // the hair already draws the shadow of the head

@@ -187,7 +187,13 @@ public static class Workshop
         // everything Vovô left on the shelves. Missing: rod bearings, timing belt, oil filter, two plugs, a decent battery and the RIGHT head gasket
         var list = new List<KeyValuePair<string, float>>(); System.Action<string, float> A = (id, c) => list.Add(new KeyValuePair<string, float>(id, c)); foreach (var s in m.slots.Concat(gol.slots)) { if (s.part) continue; string f = s.def.fam; if (f == "rodbearing" || f == "timingbelt" || f == "oilfilter" || f == "plug" || f == "headgasket" || f == "battery" || f == "exhaust" || f == "gearbox" || f == "radiator" || f == "wheel") continue; A(PartDB.Right(s.def).id, f == "distributor" ? .55f : f == "mainbearing" ? .22f : f == "vbelt" ? .3f : f == "hoses" ? .5f : Random.Range(.6f, .92f)); } A("plug.uni.hot", .8f); A("plug.uni.hot", .75f); A("plug.uni.cold", .7f); A("plug.uni.cold", .8f); A("headgasket.ap.2.0", .95f); A("battery.uni.eco", .12f); foreach (var l in list.OrderBy(x => x.Key.GetHashCode())) Shelve(PartDB.Parts[l.Key], l.Value);
         PartItem.Make(PartDB.Parts["gearbox.ap"], .8f, new Vector3(6.6f, .25f, 13.2f)); PartItem.Make(PartDB.Parts["exhaust.ap"], .7f, new Vector3(-7.6f, .2f, 16.6f), null, 4); PartItem.Make(PartDB.Parts["radiator.ap"], .72f, new Vector3(-1.9f, .22f, 20.4f), null, 10); PartItem.Make(PartDB.Parts["wheel.uni"], .7f, new Vector3(-8.2f, .4f, 12.6f), null, 80); PartItem.Make(PartDB.Parts["wheel.uni"], .65f, new Vector3(-8.2f, .4f, 13.5f), null, 95);
-        FluidItem.Make("oil:20W50", 1.2f, 4, new Vector3(-6.9f, .95f, 21.2f)); FluidItem.Make("etanol", 6, 20, new Vector3(3.2f, .05f, 20.7f)); ToolItem.Extinguisher(new Vector3(3.6f, .02f, 9)); Jobs.I.Offer(3);
+        FluidItem.Make("oil:20W50", 1.2f, 4, new Vector3(-6.9f, .95f, 21.2f)); FluidItem.Make("etanol", 6, 20, new Vector3(3.2f, .05f, 20.7f)); ToolItem.Extinguisher(new Vector3(3.6f, .02f, 9)); Jobs.I.Offer(3); GiveMoped();
+    }
+    /// The plain little motorcycle Vovô went to the bakery on: old, slow, faded, and it runs. Saves from before version 9 get it too.
+    public const string Moped = "biz"; static readonly Vector3 MopedAt = new Vector3(4.15f, .05f, 12.1f);
+    public static void GiveMoped()
+    {
+        if (Story.Has("motinha")) return; Story.Set("motinha"); if (Car.All.Any(c => c && c.owned && c.def.id == Moped)) return; var at = MopedAt; if (Physics.CheckBox(at + Vector3.up * .7f, new Vector3(.25f, .45f, .8f), Quaternion.Euler(0, 192, 0), ~((1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore)) at = new Vector3(7.9f, .15f, 6.4f); var m = Car.Create(PartDB.Car(Moped), at, 192, Kit.Hex("b7645a")); m.owned = true; m.Complete(.6f, .06f); m.fuel = 6.5f; m.rust = .3f; m.dirt = .45f; m.charge = .95f;
     }
     static int si; static readonly Dictionary<int, float> used = new Dictionary<int, float>();
     /// The body must follow at once: an interpolated rigidbody would pull the part back to where it was made (they fell out of the world like that).

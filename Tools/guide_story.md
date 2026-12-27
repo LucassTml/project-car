@@ -53,6 +53,18 @@ Depois da primeira partida do Gol, qualquer carro seu pode ganhar outro motor.
 
 Existem doze. Uma aparece mais ou menos a cada duas semanas, em algum canto, e some em poucos dias: ferro-velho, celeiro do sítio, paiol da serra, rancho da praia, banca de antiguidades (sábado e domingo, perto da feira), lote fechado do leilão ou como agradecimento de cliente. Às vezes alguém comenta. A página "Raridades" do caderno [J] guarda a coleção e os boatos. A Helena compra ou troca por um motor inteiro.
 
+## Horário das lojas (novo na versão 9)
+Fora do horário a cortina de aço fica abaixada. Faltando menos de três horas, dá para esperar na porta com [E]. Uma loja de que a sua missão precisa fica aberta.
+- **Vila:** Padaria 5h às 20h30, Mercadinho 7h às 21h, Borracharia 7h às 22h, Casa do Construtor 7h às 17h30, AutoPeças Akemi 8h às 19h, Pet Shop 8h às 18h30, Lotérica 8h às 18h, Barbearia 9h às 19h, Açaí 10h às 23h, Bar do Zé 10h às 2h.
+- **Centro:** Academia 5h30 às 23h, Farmácia 7h às 23h, Floricultura 8h às 19h, Móveis e Eletrônica 9h às 18h, Turbo & Cia e Estrela Motors 9h às 19h, Livraria 9h às 20h, Cantina 11h às 23h30, Karaokê 18h às 3h.
+- **Sempre abertos:** Posto Ipê, cassino e o computador da oficina.
+
+## Coisas no carro, motinha e Zoe (novo na versão 9)
+- **Guardar no carro:** com algo na mão, mire na porta do passageiro, no porta-malas, na caçamba ou no bagageiro da moto e aperte [E]. De mãos vazias, no porta-malas, [E] mostra a lista. Moto leva uma ou duas coisas leves, carro 9, picape 14, van 18.
+- **Motinha do Vovô:** está na oficina desde o primeiro dia, com gasolina. É velha e lenta, mas anda.
+- **Doutora Zoe:** quatro dicas por carro de cliente: o sistema, o teste, o lugar e, por fim, a peça com o torque. Se você mexeu e piorou, ela diz o que ficou fora, frouxo ou estragado.
+- **Luzes do painel:** a aba **Painel** do caderno [J] explica cada uma e mostra as que estão acesas agora.
+
 ## No dia a dia da oficina
 
 - **Trocar o óleo:** suba o carro (botão verde do elevador; apertando de novo, ele sobe mais). Embaixo, segure `E` no bujão dourado e o óleo cai na bacia. `E` recoloca o bujão. Troque o filtro, desça o carro e complete por cima até a vareta dizer "entre as marcas".
@@ -100,7 +112,7 @@ Cada capítulo começa sozinho quando a condição é cumprida. O objetivo apare
 
 *Ele desmontou o motor em 2009 para trocar uma junta. A cada cliente você entende mais uma parte. Um dia, tudo volta para o lugar.*
 
-1. Dicas: perto do motor, a tarefa diz que tipo de peça falta. [T] pede a próxima dica: tipo, nome, depois o motivo e a página do manual.
+1. Dicas: perto do motor, a tarefa diz que tipo de peça falta. Depois de um minuto tentando, [T] pede a próxima dica: tipo, nome, depois o motivo e a página do manual.
 2. Atenção: as bronzinas de mancal da prateleira estão gastas (22%) e as de biela não vieram. Compre as duas antes de fechar o virabrequim e os pistões.
 3. Motor no suporte da oficina, parte de baixo: bronzinas, virabrequim e pistões.
 4. Bomba de óleo, cárter, junta 1.8 e cabeçote.
@@ -1460,11 +1472,13 @@ Duas brincadeiras diferentes, ou a missão, rendem a lembrança da festa, que fi
 Tudo isto fica no computador da oficina, no programa **Estrada**, e na página **Estrada** do caderno [J].
 
 ### O guincho
-Depois do segundo serviço, gente parada na estrada começa a ligar. O recado chega no computador e o telefone toca. Cada chamado aluga o guincho (R$ 60, já descontados do pagamento). Você também pode alugar por um dia (R$ 120) ou comprar (R$ 46.000).
+Quando a oficina já é conhecida (uns sete serviços prontos), em algum dia qualquer o Seu Tião liga: a coluna dele não aguenta mais e o guincho fica com você. O caminhão mora na vaga ao lado do Pet Shop, de frente para a oficina, e fica **trancado** até você aceitar um chamado.
+
+O pedido toca no telefone e aparece no caderno [J] e no computador. Três respostas: já vou, agora não posso (a pessoa chama outro e pode precisar de você outro dia) ou deixe o recado. Cada chamado desconta R$ 60 de diesel. Devolver o guincho na vaga rende R$ 25; se você largar por aí, o Seu Tião busca. Para buscar um carro seu, o computador destrava o guincho por um dia (R$ 120), ou compre o caminhão (R$ 46.000). Para trazer um achado de celeiro ele também fica destravado.
 1. Pare o caminhão na frente do carro, de costas para ele, até uns doze metros.
 2. Do lado esquerdo, atrás da cabine: segure [E] na alavanca **amarela** e a plataforma desce.
 3. Pegue o gancho na ponta da plataforma, caminhe com o cabo até o para-choque e prenda com [E].
-4. Segure a alavanca **vermelha** e o cabo puxa o carro.
+4. Segure a alavanca **vermelha** e o cabo puxa o carro. Ela para sozinha quando o carro está todo em cima, na posição certa. Para descer, solte e segure de novo por um segundo.
 5. Prenda uma cinta em cada roda (moto leva duas) e recolha a plataforma.
 
 Rapidez aumenta o pagamento; freada brusca, batida e carro sem cinta diminuem. O armário do lado direito tem um galão de emergência por R$ 20. Quem pede "leve para a oficina" vira cliente assim que o box estiver livre. Carro seu quebrado longe também sobe no guincho, ou peça o do Seu Tião na aba **Pedir um guincho**.
@@ -1522,3 +1536,6 @@ Estacione no meio da sala e use o painel na mesa da Dina: *Amarrar*, *Ligar*, *F
 - **Chevette sem fôlego** (Íris): chegue a 93% da potência de fábrica sem passar de 105°. O ponto está atrasado, a mistura está rica e o filtro de ar e as velas estão gastos.
 - **Gol contra Escort** (Rafa): meça os dois como estão. O Gol ganha.
 - **Antes e depois** (Dina): meça um carro seu, mexa no motor e meça de novo. A segunda curva precisa de 25% a mais.
+
+- **Blower e capô**: em V8 com blower, o capô ganha um recorte com uma tomada de ar de três borboletas vermelhas. Ela abre junto com o capô.
+- **Motor atrás**: Fusca, Brasília, Puma, Kombi e os Porsche têm uma tampa interna sobre o motor. Ela sobe sozinha quando você abre a tampa do motor.

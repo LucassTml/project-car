@@ -3,6 +3,24 @@ using UnityEngine;
 /// The page "Estrada" of the notebook: barn finds with their photographs, the ladder of the night races, tow jobs.
 public partial class Notebook
 {
+    /// Tow calls stand between the missions: the running one first, then whoever is waiting.
+    void TowGoals(ref float y)
+    {
+        var c = TowService.Cur; int n = TowService.Offers.Count + (c != null ? 1 : 0); if (n == 0) return; if (Head(ref y, "guincho", "Guincho", "local_shipping", n))
+        {
+            if (c != null) { if (Row(new Rect(0, y, L.width - 30, 42), c.name + ", " + PartDB.Car(c.car).name, sel == "tow:0", "agora", c.who)) sel = "tow:0"; y += 45; }
+            for (int i = 0; i < TowService.Offers.Count; i++) { var o = TowService.Offers[i]; string k = "tow:" + (i + 1); if (Row(new Rect(0, y, L.width - 30, 42), o.name + ", " + PartDB.Car(o.car).name, sel == k, "novo", o.who)) sel = k; y += 45; }
+        }
+        y += 6;
+    }
+    bool TowGoal(string k)
+    {
+        int i; if (!int.TryParse(k, out i)) return false; bool now = i == 0; var c = now ? TowService.Cur : i <= TowService.Offers.Count ? TowService.Offers[i - 1] : null; if (c == null) { sel = ""; return false; } var f = RoadLife.Face(c.who, c.model, now ? "happy" : "surprised"); if (f) Glued(new Rect(R.xMax - 232, R.y + 14, 220, 220), f, c.name, 1.5f);
+        GUI.BeginGroup(R); UI.Chip(new Rect(0, 2, 150, 32), new Color(1, .5f, .71f, .4f)); UI.Icon(new Rect(8, 4, 28, 28), "local_shipping", UI.Plum, 24); UI.T(new Rect(42, 2, 300, 32), "Guincho", UI.PaperS, 18, TextAnchor.MiddleLeft); float v = Par(44, PartDB.Car(c.car).name + " de " + c.name, "\"" + c.text + "\"", R.width - 260); string h; Vector3? at; if (now) v = Par(v + 6, "Agora", TowService.Hint(out h, out at) ?? "", R.width - 260); v = Par(Mathf.Max(v, 300), "O serviço", "Buscar em: " + Region.Name(c.pos) + "\nLevar até: " + TowService.DestName(c.dest) + "\nCaminho: " + ((c.d1 + c.d2) * 1.35f / 1000).ToString("0.0") + " km\nPagamento: " + Game.Brl(TowService.Quote(c)) + ", mais um quinto se for rápida", R.width - 40);
+        if (!now) { if (UI.Button(new Rect(0, 560, 300, 60), "Atender agora", true, TowService.Cur == null, "local_shipping")) { GUI.EndGroup(); if (TowService.Accept(c)) Game.I.Close(); return true; } if (UI.Button(new Rect(320, 560, 260, 60), "Agora não posso")) { TowService.Refuse(c); sel = ""; } }
+        else { if (UI.Button(new Rect(0, 560, 260, 60), "Ver no mapa", true, true, "map")) { GUI.EndGroup(); if (TowService.Hint(out h, out at) != null && at != null) Route.To(at.Value); Game.I.Open(new WorldMap()); return true; } if (UI.Button(new Rect(280, 560, 220, 60), "Desistir")) { TowService.GiveUp(); if (TowService.Cur == null) sel = ""; } }
+        GUI.EndGroup(); return true;
+    }
     void Road()
     {
         UI.T(new Rect(L.x, L.y - 6, 480, 34), "Achados  (" + Barn.Found + "/6)", UI.PaperH, 26); float y = L.y + 36; var l = RoadTalk.Barns; bool any = false; foreach (var b in l) { var f = Barn.Of(b.id); if (f.st == 0) continue; any = true; if (sel == "" || Barn.Def(sel) == null) sel = b.id; if (Row(new Rect(L.x, y, L.width - 20, 44), f.st >= 2 ? b.title : b.place + "?", sel == b.id, Barn.StateText(f))) { sel = b.id; scrR = Vector2.zero; } y += 47; } if (!any) { UI.T(new Rect(L.x, y, 480, 70), "Dizem que tem carro esquecido em celeiro, garagem e mato por aí. Pergunte para quem mora perto.", UI.PaperS, 19); y += 76; }

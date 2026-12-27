@@ -254,7 +254,10 @@ def shell(b,tgt,off,mask,tex_size=2048,name='shell'):
 def alpha(p,fn): 
     """cut with fn(P,N)->bool keep"""
     P,N,m=p.posmap(); t=p.tex.copy(); t[...,3]*=fn(P,N)|~m; p.tex=t; return p
-def push(p,fn): d=fn(p.P,p.N); p.P=p.P+p.N*d[:,None]; p.pm=None; return p
+def onenormal(p):
+    """same direction for every copy of a corner: pushing along split normals tore the seams open"""
+    _,inv=np.unique(np.round(p.P*1e4).astype(np.int64),axis=0,return_inverse=True); inv=inv.ravel(); a=np.zeros((inv.max()+1,3)); np.add.at(a,inv,p.N); return norm(a)[inv]
+def push(p,fn): d=fn(p.P,p.N); p.P=p.P+onenormal(p)*d[:,None]; p.pm=None; return p
 # ------------------------------------------------------------------ export
 KIND={'skin':0.,'cloth':.25,'hair':.5,'metal':.75,'glow':1.,'face':0.,'eye':1.}
 def faceshell(fp,mask,off,stops,seed=1):
@@ -284,13 +287,13 @@ def export(outdir,id,tgt,parts,faceparts,height,size=2048,fsize=1024,rate=None,m
             out=norm(q*[1,1/1.05,1]); w=.66*(1-sstep(.135,.21,r))[:,None]; p.N=norm(p.N*(1-w)+out*w)
         else: p.ring=np.zeros((len(p.P),2))
         if p.name=='scalp': p.ring[:,0]=-5
-    at,f=pack(parts,size); cv2.imwrite(os.path.join(outdir,id+'_body.png'),(at[...,[2,1,0,3]]*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,6])
+    at,f=pack(parts,size); cv2.imwrite(os.path.join(outdir,id+'_body.png'),(at[...,[2,1,0,3]].clip(0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,6])
     op=[p for p in faceparts if p.name in('face','mouth','white','beard')]; ov=[p for n in('iris','hl','brow','lash','line') for p in faceparts if p.name==n]
     for g in glass: g.morph=None
     allf=op+ov+glass
     for p in allf: p.ring=np.zeros((len(p.P),2)); p.dens={'face':1.,'iris':.85,'hl':.5,'line':.7,'lash':.6,'brow':.6,'mouth':.45,'white':.3,'beard':.6}.get(p.name,1.)
     ft,_=pack(allf,fsize,7); 
-    ft[...,3]=np.where(True,ft[...,3],1); cv2.imwrite(os.path.join(outdir,id+'_face.png'),(ft[...,[2,1,0,3]]*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,6])
+    ft[...,3]=np.where(True,ft[...,3],1); cv2.imwrite(os.path.join(outdir,id+'_face.png'),(ft[...,[2,1,0,3]].clip(0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,6])
     # skeleton
     bones={}; 
     def add(n):

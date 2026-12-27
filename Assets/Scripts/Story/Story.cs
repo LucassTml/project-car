@@ -63,7 +63,7 @@ public static class Story
     {
         var g = Game.I; switch (n)
         {
-            case "h": return HeartLevel(npc); case "rep": return g.rep; case "day": return g.day; case "hour": return g.hour; case "money": return g.money; case "jobs": return g.jobsDone; case "ch": return Chapter; case "sj": return V("storyjobs"); case "night": return g.hour >= 18 || g.hour < 5.5f ? 1 : 0; case "morning": return g.hour >= 5.5f && g.hour < 12 ? 1 : 0; case "hungry": return g.hunger > 65 ? 1 : 0; case "tired": return g.fatigue > 70 ? 1 : 0; case "wheels": return Missions.Mine(null) ? 1 : 0; case "moto": { var d = PartDB.Cars.Find(c => c.id == LastCar); return d != null && d.kind == Kind.Moto ? 1 : 0; }
+            case "h": return HeartLevel(npc); case "rep": return g.rep; case "day": return g.day; case "hour": return g.hour; case "money": return g.money; case "jobs": return g.jobsDone; case "ch": return Chapter; case "sj": return V("storyjobs"); case "night": return g.hour >= 18 || g.hour < 5.5f ? 1 : 0; case "morning": return g.hour >= 5.5f && g.hour < 12 ? 1 : 0; case "hungry": return g.hunger > 65 ? 1 : 0; case "tired": return g.fatigue > 70 ? 1 : 0; case "wheels": return Missions.Mine(c => c.def.id != Workshop.Moped || V("storyjobs") >= 3) ? 1 : 0; /* the little motorcycle from day one does not open the driving missions at once */ case "moto": { var d = PartDB.Cars.Find(c => c.id == LastCar); return d != null && d.kind == Kind.Moto ? 1 : 0; }
         }
         if (n == "mods" || n == "car_here" || n.StartsWith("mod_")) return ShopWork.Val(n); if (n == "meet") return MeetNight.Open ? 1 : 0; return V(n);
     }

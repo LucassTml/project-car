@@ -110,7 +110,7 @@ public partial class Girl
     /// Puts the legs under the pelvis: lifts a trailing heel or lowers the hips when a foot would be out of reach, then solves both legs.
     void Legs(float dt, bool snap, bool rightToo)
     {
-        float R = legLen * .993f, drop = 0; Quaternion hq = T[Hips]; Vector3 a0 = Vector3.zero, a1 = Vector3.zero; float e0 = 0, e1 = 0; for (int i = 0; i < 2; i++)
+        float R = legLen * .9975f, drop = 0; Quaternion hq = T[Hips]; Vector3 a0 = Vector3.zero, a1 = Vector3.zero; float e0 = 0, e1 = 0; for (int i = 0; i < 2; i++)
         {
             if (i == 1 && !rightToo) break; ref Foot f = ref feet[i]; Vector3 S = hipT + hq * off[i == 0 ? LUL : RUL], A = Ankle(i, 0); float ex = 0; bool back = A.z < S.z; for (int k = 0; k < 5 && !f.sw && back && (A - S).sqrMagnitude > R * R && f.pitch + ex < 62; k++) { ex += 9; A = Ankle(i, ex); }
             float w = f.sw ? Smooth(.55f, 1, f.q) : 1, dx = A.x - S.x, dz = A.z - S.z, h = R * R - dx * dx - dz * dz, need = S.y - (A.y + Mathf.Sqrt(Mathf.Max(.02f, h))); if (need * w > drop) drop = need * w; if (i == 0) { a0 = A; e0 = ex; } else { a1 = A; e1 = ex; }
@@ -123,7 +123,7 @@ public partial class Girl
     void GaitBody(ref float sx, ref float sy, ref float sz, ref float hYaw, ref float hRoll)
     {
         float w = gaitW, run = gRun, amp = Mathf.Clamp01(gv / 1.1f), a = phase * 6.2832f, s = Mathf.Sin(a - .25f), c = Mathf.Cos(a - .12f), big = Mathf.Clamp(gCyc * .5f / (legLen * .76f), .3f, 1.15f), k = legLen / .78f; big *= big;
-        float yw = -.027f * big - .004f + .022f * big * gBob * Mathf.Cos(2 * a - 3.75f), yr = -.062f - .026f * gBob * Mathf.Cos(2 * a - 12.566f * gSt * .5f); hipT.y += Mathf.Lerp(yw, yr, run) * k * w; hipT.x -= s * Mathf.Lerp(.017f + gWide * .12f, .006f, run) * U * amp * w; hipT.z += (Mathf.Lerp(.004f, .02f, run) - Mathf.Cos(2 * a - 1.2f) * .006f * (1 - run)) * w;
+        float yw = -.019f * big + .001f + .020f * big * gBob * Mathf.Cos(2 * a - 3.75f), yr = -.062f - .026f * gBob * Mathf.Cos(2 * a - 12.566f * gSt * .5f); hipT.y += Mathf.Lerp(yw, yr, run) * k * w; hipT.x -= s * Mathf.Lerp(.017f + gWide * .12f, .006f, run) * U * amp * w; hipT.z += (Mathf.Lerp(.004f, .02f, run) - Mathf.Cos(2 * a - 1.2f) * .006f * (1 - run)) * w;
         float fw = Mathf.Clamp(Vector3.Dot(vel, transform.forward) / gv, -1, 1), gy = c * Mathf.Lerp(gYaw, 9, run) * amp * fw * w, gr = -s * Mathf.Lerp(gRoll, 3, run) * amp * w; hYaw = Mathf.Lerp(hYaw, 0, w) + gy; hRoll = Mathf.Lerp(hRoll, 0, w) + gr; float turn = Mathf.Clamp(-yawRate * gv * .035f, -9, 9) * w;
         gTy = -c * Mathf.Lerp(gYaw * .85f, 11, run) * amp * fw * w; gTz = (s * 1.2f * amp + turn * .5f) * w; float push = Mathf.Clamp(Vector3.Dot(accel, transform.forward) * 1.5f, -7, 8) * w; sx = Mathf.Lerp(sx, gLean + run * 10 + (crouch ? 18 : 0), w) + push + Mathf.Cos(2 * a - 1) * .9f * w; sy = Mathf.Lerp(sy, 0, w); sz = Mathf.Lerp(sz, 0, w); T[Hips] = E(run * 6 * w + push * .3f, hYaw, hRoll + turn * .5f);
     }
@@ -131,10 +131,10 @@ public partial class Girl
     {
         float run = gRun, amp = Mathf.Clamp01(gv / 1.15f), a = phase * 6.2832f - .30f; for (int i = 0; i < 2; i++)
         {
-            bool l = i == 0; float c = Mathf.Cos(a) * (l ? -1 : 1), late = Mathf.Cos(a - .5f) * (l ? -1 : 1), am = Mathf.Lerp(gArm, 40, run) * amp; int j = l ? LUA : RUA; Quaternion q0 = T[j], q1 = T[j + 1], q2 = T[j + 2]; float fwd = c * am + (c > 0 ? c * am * .12f : 0) - 5 + run * 5, elbow = Mathf.Lerp(gElbow + Mathf.Max(0, late) * am * .75f, 82 + late * 14, run);
-            ArmFK(l, 76 - gAway - run * 9 - Mathf.Abs(c) * 1.5f, fwd, elbow, 10 + run * 16, 5 + late * 5); if (w < 1) { T[j] = Quaternion.Slerp(q0, T[j], w); T[j + 1] = Quaternion.Slerp(q1, T[j + 1], w); T[j + 2] = Quaternion.Slerp(q2, T[j + 2], w); }
+            bool l = i == 0; float c = Mathf.Cos(a) * (l ? -1 : 1), late = Mathf.Cos(a - .5f) * (l ? -1 : 1), am = Mathf.Lerp(gArm, 40, run) * amp; int j = l ? LUA : RUA; Quaternion q0 = T[j], q1 = T[j + 1], q2 = T[j + 2]; float fwd = c * am * (c > 0 ? .86f : 1.08f) - 3 + run * 3, elbow = Mathf.Lerp(gElbow + 4 + (late > 0 ? late * am * 1.05f : late * 5), 82 + late * 14, run);
+            ArmFK(l, 76 - Mathf.Max(gAway, skirtW * .85f) - run * 9 - Mathf.Abs(c) * 1.5f, fwd, elbow, 14 + run * 14, 11 + late * 6); if (w < 1) { T[j] = Quaternion.Slerp(q0, T[j], w); T[j + 1] = Quaternion.Slerp(q1, T[j + 1], w); T[j + 2] = Quaternion.Slerp(q2, T[j + 2], w); }
         }
-        if (w > .5f) { Fingers(true, 30 + run * 30, 16); Fingers(false, 30 + run * 30, 16); }
+        if (w > .5f) { float cu = 48 + (seed * 7) % 8 + run * 16, sw = Mathf.Cos(a - .9f) * 5; Fingers(true, cu - sw, 20); Fingers(false, cu + sw, 20); }
     }
 
     /// Scripts sometimes put a person straight onto a chair or turn them at once: show that as a quick slide or turn (the feet then step along).

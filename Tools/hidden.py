@@ -10,6 +10,8 @@ d=u.CreateDesktopW('oficina_tests',None,None,0,0x10000000,None)
 if not d: print('no hidden desktop, not starting',C.get_last_error()); sys.exit(3)
 s=SI(); s.cb=C.sizeof(SI); s.desktop='oficina_tests'; s.flags=1; s.show=4; p=PI(); cmd=C.create_unicode_buffer(subprocess.list2cmdline(sys.argv[2:]))
 if not k.CreateProcessW(None,cmd,None,None,False,0x4000|0x08000000,None,None,C.byref(s),C.byref(p)): print('could not start',C.get_last_error()); sys.exit(4)
+import os
+if os.environ.get('AFF'): k.SetProcessAffinityMask.argtypes=[W.HANDLE,C.c_size_t]; k.SetProcessAffinityMask(p.p,int(os.environ['AFF'],0)) # AFF=0xF: only these processor threads, like a weaker PC
 r=k.WaitForSingleObject(p.p,int(float(sys.argv[1])*1000))
 if r==0x102: k.TerminateProcess(p.p,124); k.WaitForSingleObject(p.p,5000)
 c=W.DWORD(); k.GetExitCodeProcess(p.p,C.byref(c)); sys.exit(c.value if c.value<256 else 1)
