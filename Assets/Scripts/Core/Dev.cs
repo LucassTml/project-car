@@ -6,7 +6,7 @@ using UnityEngine;
 public static class Dev
 {
     const string Password = "hamstertd6";      // change it here
-    public static bool On; public static bool NoWear { get { return On && noWear; } } static bool open, fly, noWear, noNeeds, showPos; static int tab; static string find = "", evt = "", evtV = "0", amount = "10000"; static Vector2 scr; static float cond = .95f, turbo; static bool whole = true, owned = true; static float flySpeed = 9; static int kind = -1; static Vector3 mark; static bool hasMark;
+    public static bool On; public static bool NoWear { get { return On && noWear; } } public static bool Open { get { return open; } } static bool open, fly, noWear, noNeeds, showPos; static int tab; static string find = "", evt = "", evtV = "0", amount = "10000"; static Vector2 scr; static float cond = .95f, turbo; static bool whole = true, owned = true; static float flySpeed = 9; static int kind = -1; static Vector3 mark; static bool hasMark;
     public static bool Unlock(string p) { On = p.Trim().ToLowerInvariant() == Password; if (On) { Sfx.Play("win"); Game.I.Say("Modo desenvolvedor ligado. Aperte [F1] no jogo.", UI.Green); } return On; }
     class Shell : IPanel { public void Draw() { Panel(); } public void OnClose() { open = false; } } static readonly Shell shell = new Shell();
     static Vector3 Front(float d) { var g = Game.I.player; var q = Quaternion.Euler(0, g.Yaw, 0); return g.transform.position + q * Vector3.forward * d + Vector3.up * .3f; }

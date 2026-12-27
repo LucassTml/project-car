@@ -47,6 +47,7 @@ def pic(before,f,cap):
     global raw
     if before in raw: raw=raw.replace(before,'![%s](%s)\n\n%s'%(cap,f,before),1)
 pic('## Onde estão as pessoas','centro.jpg','O Centro, com a Farmácia Vida Longa e a Turbo & Cia.'); pic('## O que cada loja faz por você','encontro.jpg','O encontro de carros, todo dia das 19h às 4h.'); pic('## Missões principais, em ordem','igreja.jpg','A praça e a igreja da Vila Kawaii.'); pic('### V1. ','cantina.jpg','A Cantina da Nonna Ivete, onde a segunda metade da história se resolve à mesa.')
+pic('## Cabine de pintura e dinamômetro','cabine.jpg','A cabine: tudo aparece na hora, no carro de verdade.'); pic('### Achados','achado.jpg','Um dos seis achados, atrás do moinho velho.'); pic('### Corujas da Serra','corujas.jpg','As Corujas se encontram no Mirante, das 21h às 3h.')
 num=[0]
 def head(m):
     if m.group(2)=='TUTORIAL' or num[0]: num[0]+=1

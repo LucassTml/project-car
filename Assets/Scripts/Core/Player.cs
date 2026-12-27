@@ -27,7 +27,7 @@ public partial class Player : MonoBehaviour
     public readonly List<string> fitHelp = new List<string>(); public readonly List<Slot> fitSlots = new List<Slot>(); float fitT;
     Vector3 vel; float stepD, fallV, dip, dipV;
     public float Yaw { get { return yaw; } } public float Pitch { get { return pitch; } } public bool TorchOn { get { return torch && torch.enabled; } } public Light Torch { get { return torch; } }
-    public void Shake(float v) { shake = Mathf.Max(shake, v); }
+    public void Shake(float v) { shake = Mathf.Max(shake, v); Pad.Kick(v); }
     void ApplyView() { if (body) body.SetHidden(!third); }
     public void TestAim(Assembly a, Vector3 feet, Vector3 at, bool crouch) { near.Clear(); near.Add(a); scanT = 9; transform.position = feet; cc.height = crouch ? .8f : 1.6f; cc.center = new Vector3(0, cc.height / 2 + .02f, 0); var eye = feet + Vector3.up * (cc.height - .12f); var d = at - eye; yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; pitch = Mathf.Clamp(-Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg, -85, 85); transform.rotation = Quaternion.Euler(0, yaw, 0); cam.transform.position = eye; cam.transform.rotation = Quaternion.Euler(pitch, yaw, 0); Interact(); }
     public void ForceView() { ApplyView(); }
@@ -84,7 +84,7 @@ public partial class Player : MonoBehaviour
         for (int i = 0; i < 4; i++) if (In.GetKeyDown(KeyCode.Alpha1 + i)) { if (i == 3) { torch.enabled = !torch.enabled; Sfx.Play("click"); } else { tool = (Tool)i; Sfx.Play("tick"); } }
         if (body) body.toolInHand = held ? Tool.Hands : tool;
     }
-    void Scan() { scanT -= Time.deltaTime; if (scanT > 0) return; scanT = .4f; near.Clear(); foreach (var a in FindObjectsByType<Assembly>(FindObjectsSortMode.None)) { if (Vector3.Distance(a.transform.position, transform.position) < 5.5f) near.Add(a); else a.ShowGhosts(null); } }
+    void Scan() { scanT -= Time.deltaTime; if (scanT > 0) return; scanT = .4f; near.Clear(); foreach (var a in Assembly.On) { if (Vector3.Distance(a.transform.position, transform.position) < 5.5f) near.Add(a); else a.ShowGhosts(null); } }
     void Interact()
     {
         Scan(); var part = held as PartItem; foreach (var a in near) if (a) a.ShowGhosts(part); ghostSlot = null; target = null; targetSlot = null; prompt = ""; wrenchNm = -1; var ray = new Ray(cam.transform.position, cam.transform.forward); float extra = third ? 2.3f : 0;
@@ -109,7 +109,7 @@ public partial class Player : MonoBehaviour
             int m = Physics.SphereCastNonAlloc(ray, .09f, hits, Mathf.Min(2.4f + extra, stop + .05f), ~((1 << 2) | (1 << 10)), QueryTriggerInteraction.Collide); float ba = 9;
             for (int i = 0; i < m; i++) { var it = hits[i].collider.GetComponentInParent<Interactable>(); if (!it || it is PartItem && ((PartItem)it).slot != null || held && it == (Interactable)held || string.IsNullOrEmpty(it.Prompt(this))) continue; var cp = hits[i].collider.bounds.ClosestPoint(ray.GetPoint(hits[i].distance)); var v = cp - ray.origin; if (v.magnitude - extra > it.Range) continue; float an = Vector3.Angle(ray.direction, v); if (an < ba) { ba = an; other = it; od = v.magnitude; } }
         }
-        bool preferZone = other != null && (held is FluidItem || other is CargoDoor || other is OilPlug || other is Zone && bp == null); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
+        bool preferZone = other != null && (held is FluidItem || other is CargoDoor || other is OilPlug || other is Zone && (bp == null || other.GetComponentInParent<Car>() is Car oc && oc.Flipped)); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
         if (target is PartItem && ((PartItem)target).slot != null) targetSlot = ((PartItem)target).slot;
         // wrench / screwdriver
         bool ratch = false; if (targetSlot != null && tool == Tool.Wrench && !held) { wrenchNm = targetSlot.torque; if (In.GetMouseButton(0)) { targetSlot.asm.Wrench(targetSlot, 1, Time.deltaTime); ratch = true; ratchDir = 1; } else if (In.GetMouseButton(1)) { targetSlot.asm.Wrench(targetSlot, -1, Time.deltaTime); ratch = true; ratchDir = -1; } } if (!ratch) ratchDir = 0;

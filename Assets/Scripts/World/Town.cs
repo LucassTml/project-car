@@ -40,7 +40,7 @@ public static partial class Town
         LampMat = Kit.NewMat(Kit.Hex("f3e3bb"), .4f, 0, Color.black, 0);
         Buildings.Init(); MakePath(); Roads.Define(); Region.Reset();
         Transform ground = Kit.Node(root, Vector3.zero, "TownGround").transform, st = Kit.Node(root, Vector3.zero, "TownStatic").transform, dyn = Kit.Node(root, Vector3.zero, "TownDynamic").transform;
-        Occupy(-12, 12, 4, 26); Occupy(31, 65, -33, -4); Occupy(84, 116, -34, -4); Occupy(12, 28, 4, 21); Occupy(150, 210, 62, 78); Occupy(207, 245, 170, 196);
+        Occupy(-12, 12, 4, 26); Booth.Reserve(); Occupy(31, 65, -33, -4); Occupy(84, 116, -34, -4); Occupy(12, 28, 4, 21); Occupy(150, 210, 62, 78); Occupy(207, 245, 170, 196);
         Ground(ground); Streets(ground, st); Buildings.All(st, dyn); Furniture(st); Morro(st); TrackRoad(ground, st); Roads.Build(ground, st); Nature(st); Region.Build(root, ground, st);
         foreach (var r in ground.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         Merge(st, 64); dyn.gameObject.AddComponent<TownView>();
@@ -246,7 +246,7 @@ public static partial class Town
     static void People(Transform dyn)
     {
         // the street regulars; shops place their own people
-        Npc.Place("duda", dyn, new Vector3(10.1f, .12f, 6.5f), 205, Pose.Idle); Npc.Place("bia", dyn, new Vector3(64.6f, .12f, 6.4f), 200, Pose.Cheer); Npc.Place("tereza", dyn, new Vector3(-44.3f, .12f, 6.9f), 172, Pose.Sit); Npc.Place("cris", dyn, new Vector3(-82.4f, .12f, 6.3f), 160, Pose.Idle); Npc.Place("nina", dyn, new Vector3(68.2f, .12f, -6.3f), 60, Pose.Wave);
+        Npc.Place("duda", dyn, new Vector3(9.0f, .12f, 6.6f), 205, Pose.Idle); Npc.Place("bia", dyn, new Vector3(64.6f, .12f, 6.4f), 200, Pose.Cheer); Npc.Place("tereza", dyn, new Vector3(-44.3f, .12f, 6.9f), 172, Pose.Sit); Npc.Place("cris", dyn, new Vector3(-82.4f, .12f, 6.3f), 160, Pose.Idle); Npc.Place("nina", dyn, new Vector3(68.2f, .12f, -6.3f), 60, Pose.Wave);
     }
 }
 

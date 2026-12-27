@@ -43,7 +43,7 @@ public class Game : MonoBehaviour
     public string subtitle; float subtitleUntil; public string speaker; public Texture speakerFace;
     public float fade;
 
-    void Awake() { I = this; }
+    public static float TestSpeed = 1; void Awake() { I = this; }
     public bool Busy { get { return panel != null || paused || title; } }
 
     public static string Brl(float v) { return "R$ " + v.ToString("N2", new System.Globalization.CultureInfo("pt-BR")); }
@@ -61,7 +61,7 @@ public class Game : MonoBehaviour
 
     void Update()
     {
-        Dev.Tick(); if (!Boot.Ready && !title) return; if (!title && SaveGame.P != null) SaveGame.P.played += Time.unscaledDeltaTime;
+        useGUILayout = panel != null || paused || title || Dev.Open; /* while playing nothing on the screen can be clicked: skip the second pass over the interface */ Dev.Tick(); if (!Boot.Ready && !title) return; if (!title && SaveGame.P != null) SaveGame.P.played += Time.unscaledDeltaTime;
         if (!paused && !title)
         {
             hour += Time.deltaTime * minutesPerSecond / 60f;
@@ -70,7 +70,7 @@ public class Game : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Escape) && !title) { if (WorldMap.Over != null && !paused) WorldMap.Over = null; else if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
         bool free = Busy || WorldMap.Over != null || WorldMap.Point; Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; Cursor.visible = free;
-        Time.timeScale = paused ? 0 : 1; AudioListener.pause = paused; /* engines, rain and voices used to hang on their last note */
+        Time.timeScale = paused ? 0 : TestSpeed; AudioListener.pause = paused; /* engines, rain and voices used to hang on their last note */
         if (fade > 0) fade = Mathf.Max(0, fade - Time.unscaledDeltaTime * .8f);
     }
     void NextDay() { day++; if (OnNewDay != null) OnNewDay(); Say("Dia " + day + " — bom dia!", Kit.Hex("ffe08a")); }
@@ -83,7 +83,7 @@ public class Game : MonoBehaviour
     void OnGUI()
     {
         UI.Begin(); GUI.depth = 0; if (fade > 0 && !title) UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(0, 0, 0, fade));
-        if (title) { if (Boot.Ready) Menu.Title(); return; }
+        if (title) { if (Boot.Ready) { Menu.Title(); Pad.Keyboard(); } return; }
         if (player) Hud.Draw(this);
         float y = 28;
         for (int i = 0; i < toasts.Count; i++)
@@ -97,7 +97,7 @@ public class Game : MonoBehaviour
             float x = r.x + 190; UI.Chip(new Rect(x - 6, r.y - 18, UI.Width(speaker, UI.Bold) + 36, 38), UI.Pink, 16); UI.T(new Rect(x + 12, r.y - 19, 400, 38), speaker, UI.Bold, 22, TextAnchor.MiddleLeft, Color.white); GUI.Label(new Rect(x, r.y + 30, sw, sh), subtitle, UI.Label);
         }
         if (panel != null) panel.Draw();
-        if (paused) Menu.Pause(); Dev.Draw();
+        if (paused) Menu.Pause(); Dev.Draw(); Pad.Keyboard();
     }
 }
 

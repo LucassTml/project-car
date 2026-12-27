@@ -1,0 +1,205 @@
+# Paint booth and dynamometer (v8). Story/World: BoothJobs.cs. Dina runs the rollers.
+
+@dina_1
+surprised: Você trouxe um carro? Não? Tudo bem. As pessoas também podem entrar.
+fun: Aqui embaixo tem dois rolos. O carro anda, a sala não. O rolo sente a força e eu anoto.
+? E para que serve? {+1}
+  think: Para saber a verdade. Todo dono diz um número. O rolo diz outro. Eu fico com os dois num caderno.
+? Dá para cair do rolo?
+  laugh: Uma vez. Por isso as cintas são laranja. É para eu lembrar.
+-
+n: Entre, estacione no meio e use o painel da mesa. O resto eu amarro.
+
+@dina_2 [seen=dina_1]
+think: Duas linhas. A rosa é a potência, a azul é o torque. O torque é o empurrão. A potência é o empurrão com pressa.
+? Qual importa mais? {+1}
+  fun: Na ladeira, o torque. Na conversa de bar, a potência.
+? E a linha tracejada?
+  n: É como ele saiu da fábrica. A distância entre as duas tem nome: vida.
+-
+
+@dina_3 [seen=dina_2]
+n: Eu nunca digo qual é o defeito. Eu digo o que eu vi. Fumaça, cheiro, uma batidinha.
+? Por quê? {+1}
+  shy: Porque uma vez eu disse, e errei. O moço trocou o motor inteiro. Era uma vela.
+? Podia facilitar...
+  laugh: Podia. Mas aí a mecânica seria eu.
+-
+
+%hi happy: Hana! Cuidado com o rolo. Ele não morde, mas arrasta.
+%hi fun: Trouxe cavalos hoje? Eu trouxe a régua.
+%idle think: Medi o Gol de um senhor que jurava ter cem. Tinha sessenta e um. Ele pediu para medir de novo, com ele do lado de fora.
+%idle fun: O ventilador grande se chama Sérgio. Não lembro por quê.
+%idle n: Motor quente mente um pouco. Motor frio mente mais.
+%bye happy: Volta com mais cilindros!
+
+@dina_dprova1!
+shy: Hana, o dinamômetro está pronto. Acho. Ele ligou, pelo menos, e nada voou.
+? Você quer testar no meu carro {+1}
+  fun: Eu não ia pedir. Mas já que você ofereceu com essa cara.
+  n: Traga qualquer um seu, amarre pelo painel e faça a puxada. Eu fico atrás do vidro. Não tem vidro. Eu fico atrás da mesa.
+? Prefiro que teste no seu {act:recusar}
+  sad: O meu é uma bicicleta. Já testei. Deu Dina.
+-
+
+@dina_dprova2!
+surprised: Funcionou! Você viu o papel saindo? Era papel de verdade!
+? E o número, está certo? {+2}
+  think: Está. Conferi com a conta e com o ouvido. Os dois concordaram, o que é raro.
+? Quantas peças sobraram?
+  laugh: Três. Guardei num pote e escrevi "importante".
+-
+
+@iris_dchev1!
+sad: Hana... o carro da minha tia ficou fraco. Ela diz que ele está triste. Eu acho que é mecânico, mas não tenho prova.
+? O rolo dá a prova {+1}
+  think: Foi o que eu disse a ela. Apostei uma semana de louça. Ele precisa chegar perto do que saiu da fábrica. E sem esquentar.
+  shy: Os defeitos eu anotei: nenhum. Eu procurei e não achei nenhum. Isso é ruim, não é?
+? Agora não consigo {act:recusar}
+  sad: Vou lavar a louça de hoje, então.
+-
+
+@iris_dchev2!
+surprised: Passou da marca! Eu vi a curva! Ela subiu bonita, sem aquele tremidinho!
+? O que era, no fim? Me explica você {+2}
+  think: Três coisas pequenas puxando para o mesmo lado. Nenhuma sozinha dava para notar. Vou escrever isso na primeira página.
+  happy: E minha tia vai lavar a louça!
+? Era tristeza mesmo
+  laugh: Eu vou contar isso para ela. Ela vai ficar insuportável.
+-
+
+@rafa_dbriga1!
+angry: Hana, preciso de uma juíza. A Bia falou que o Escort dela tem mais motor que o meu Gol. Na minha cara. Comendo o meu biscoito.
+? Vamos deixar o rolo decidir {+1}
+  fun: Era isso que eu queria ouvir. Os dois estão aí nos fundos. Mede os dois e me traz o papel.
+  n: Sem ajeitar nada, hein? Do jeito que estão. Vergonha se passa de verdade.
+? Dividam o biscoito {act:recusar}
+  angry: Acabou o biscoito. É esse o problema.
+-
+
+@rafa_dbriga2!
+surprised: Deixa eu ver... O meu! O MEU! Olha essa curva, olha a dela! Vou emoldurar as duas!
+? O Escort está cansado. Uma revisão muda isso {+2}
+  think: Então não conta para ela ainda. Me dá uma semana de glória. Aí eu mesma faço a revisão. Escondida.
+? Agora faz as pazes com a Bia
+  happy: Já fiz. Convidei ela para almoçar. Embaixo do quadro.
+-
+
+@dina_dantes1!
+think: Hana, aquela parede está vazia. Eu queria pôr nela a coisa mais bonita que existe: um antes e um depois.
+? De casamento? {+1}
+  laugh: De motor! O mesmo carro, duas curvas. Mede ele hoje, faz a sua mágica e mede outra vez.
+  n: Um quarto a mais, no mínimo. Menos que isso, de longe, parece uma linha só.
+? Põe um relógio {act:recusar}
+  n: Já tem um relógio. Ele está atrasado seis minutos e eu gosto dele assim.
+-
+
+@dina_dantes2!
+love: Olha isso. A de baixo parece a de cima sentada.
+? Vai ficar bonito na parede {+2}
+  shy: Vou pôr o seu nome. Pequeno, no canto, como nos quadros de verdade.
+? Quanto custa a moldura?
+  laugh: Nada. É a porta de uma geladeira.
+-
+
+@yuki_ppao1!
+shy: Hana... o Uno da padaria. Ele é branco. Toda manhã eu lavo, e toda tarde ele está cor de rua.
+? Qual cor você queria? {+1}
+  think: Amarelo. Mas não amarelo de táxi. Amarelo de manteiga, quando ela sai da geladeira e pensa um pouco.
+  n: Sem desenho, por favor. Pão não usa gravata. A tinta eu pago, até novecentos.
+? Estou sem tempo para manteiga {act:recusar}
+  sad: Tudo bem. Desculpa. Desculpa ao Uno também.
+-
+
+@yuki_ppao2!
+surprised: É ela! É a manteiga! Hana, dá vontade de passar no pão!
+? Não passe no pão {+2}
+  laugh: Só um pouquinho. Brincadeira. Toma, este é de verdade, saiu agora.
+? Agora a sujeira aparece menos
+  think: Aparece. Mas agora ela parece casca. Casca é bom.
+-
+
+@carol_psaia1!
+happy: Hana, olha esta foto. 1979. Meu avô, o Chevette e uma bermuda que eu prefiro não comentar.
+? Duas cores! Que lindo {+1}
+  love: Saia e blusa, ele dizia. Verde em algum lugar. A foto está meio apagada, então a outra cor é você quem lembra.
+  think: E eu queria uma faixa. Na foto não tem. Mas o carro agora é meu, né?
+? Vamos deixar marrom mesmo {act:recusar}
+  sad: O Caramelo também achou melhor. Ele combina.
+-
+
+@carol_psaia2!
+surprised: Ai. Espera. Me dá um minuto. Entrou um pelo no meu olho.
+? Pelo do Caramelo? {+2}
+  love: Deve ser. Obrigada, Hana. Vou mandar a foto nova para a minha mãe, com a mesma pose. Sem a bermuda.
+? A faixa ficou boa, viu
+  happy: Ficou. Ele ia reclamar da faixa por dez minutos e depois mostrar para todo mundo.
+-
+
+@duda_pmoto1!
+angry: Me chamaram de Kelly três vezes ontem! Eu não sou a Kelly! A Kelly entrega sushi!
+? Sua moto precisa de personalidade {+1}
+  fun: Isso! Vermelha! Vermelho molho! Com baú atrás e pizza colada nela. Uma de cada lado, no mínimo.
+  n: Se alguém me chamar de Kelly depois disso, eu entrego a pizza virada.
+? A Kelly é famosa? {act:recusar}
+  angry: Não acredito que você também.
+-
+
+@duda_pmoto2!
+surprised: Dá para ver da igreja! O padre me deu tchau pelo NOME!
+? E o baú, cabe quanto? {+2}
+  happy: Quatro pizzas, ou três e um capacete, ou uma Duda se a chuva apertar.
+? Freie antes da curva
+  laugh: Eu freio. Agora eu freio com estilo.
+-
+
+@nina_pitasha1!
+fun: Gente, ops. Hana. Desculpa, reflexo. Tenho doze mil seguidores e um carro que ninguém vê.
+? O que eles precisam ver? {+1}
+  love: A Luna! Na lateral! Enorme! Com fundo lilás e o meu nome escrito. Eu perguntei para ela.
+  laugh: Ela disse "faça como quiser" e virou uma carta. A carta era a rainha. Isso é um sim!
+? Itasha dá muito trabalho {act:recusar}
+  sad: O chat vai mandar carinha triste para você. Umas nove.
+-
+
+@nina_pitasha2!
+surprised: Eu vou chorar ao vivo. Não, corta. Não corta! Deixa!
+? E a Luna, já viu? {+2}
+  happy: Passou na frente. Parou. Leu o meu nome, olhou para ela mesma e falou: "o cabelo está certo". É o maior elogio que ela já deu!
+? Buzina quando passar aqui
+  laugh: A buzina agora é um miado. Você não me perguntou, mas é.
+-
+
+@lara_pvan1!
+laugh: Flor, ontem uma senhora entrou no meu furgão e pediu para medir a pressão.
+? É que ele é branco {+1}
+  happy: Pois é! Pinta de outra cor e escreve MANGA na lateral, bem grande. E uma frase embaixo, que você escreve melhor que eu.
+  n: E um bagageiro com caixote em cima. Fruta tem que chegar antes do carro.
+? Mede a pressão dela, ué {act:recusar}
+  laugh: Eu medi! Doze por oito e meia dúzia de mangas.
+-
+
+@lara_pvan2!
+surprised: Dá para ler do outro lado da avenida! Eu testei! Atravessei só para isso!
+? E a frase? {+2}
+  love: Já teve gente que comprou só para dizer a frase em voz alta. Toma, estas estão no ponto.
+? Agora ninguém pede injeção
+  laugh: Uma criança pediu suco. É um começo.
+-
+
+@jade_pshow1!
+fun: Hana! O meu som ficou pronto. Oito alto-falantes. O problema é que ele mora num Opala marrom.
+? Marrom também dança {+1}
+  think: Eu quero que parem de falar quando ele chegar. Tinta que muda de humor, azul ou roxo. Roda nova. Mais baixo. Luz no chão.
+  n: E caixa de som atrás do banco, que é onde a música senta. Tenho cinco mil e duzentos para o material. Nem um real a mais. Eu contei as moedas.
+? É desejo demais para mim {act:recusar}
+  sad: Tá. Vou estacionar no escuro.
+-
+
+@jade_pshow2!
+love: ...
+? Jade? {+2}
+  surprised: Eu parei de falar! Funcionou em mim! Sabe há quanto tempo eu não paro de falar?
+? Vizinho vai reclamar
+  laugh: Vai. Mas vai reclamar olhando pela janela.
+-

@@ -43,7 +43,7 @@ public static class Gfx
         QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = new[] { 3, 5, 8, 10 }[q]; QualitySettings.anisotropicFiltering = q == 0 ? AnisotropicFiltering.Enable : AnisotropicFiltering.ForceEnable; QualitySettings.skinWeights = q == 0 ? SkinWeights.TwoBones : SkinWeights.FourBones; QualitySettings.lodBias = new[] { 1f, 1.5f, 2, 3 }[q]; QualitySettings.globalTextureMipmapLimit = q == 0 ? 1 : 0; QualitySettings.softParticles = q > 1;
         QualitySettings.vSyncCount = VSync ? 1 : 0; Application.targetFrameRate = VSync || FpsCap <= 0 ? -1 : FpsCap;
         int sq = Shadows < 0 ? q : Shadows; if (Shadows >= 0) { QualitySettings.shadows = sq == 0 ? UnityEngine.ShadowQuality.HardOnly : UnityEngine.ShadowQuality.All; QualitySettings.shadowResolution = sq >= 2 ? UnityEngine.ShadowResolution.VeryHigh : sq == 1 ? UnityEngine.ShadowResolution.High : UnityEngine.ShadowResolution.Medium; QualitySettings.shadowDistance = new[] { 30, 60, 90, 130 }[sq]; QualitySettings.shadowCascades = sq <= 1 ? 2 : 4; }
-        if (Textures >= 0) QualitySettings.globalTextureMipmapLimit = 2 - Textures; if (View >= 0) QualitySettings.lodBias = new[] { 1f, 2f, 3.4f }[View];
+        full = QualitySettings.shadowDistance; inRoom = false; roomT = 0; if (Textures >= 0) QualitySettings.globalTextureMipmapLimit = 2 - Textures; if (View >= 0) QualitySettings.lodBias = new[] { 1f, 2f, 3.4f }[View];
         if (!vol) return; layers.RemoveAll(l => !l); foreach (var l in layers) { l.antialiasingMode = AA == 0 ? PostProcessLayer.Antialiasing.None : AA == 1 ? PostProcessLayer.Antialiasing.FastApproximateAntialiasing : AA == 3 ? PostProcessLayer.Antialiasing.TemporalAntialiasing : PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing; l.temporalAntialiasing.jitterSpread = .75f; l.temporalAntialiasing.sharpness = .28f; l.temporalAntialiasing.stationaryBlending = .93f; l.temporalAntialiasing.motionBlending = .78f; l.subpixelMorphologicalAntialiasing.quality = SubpixelMorphologicalAntialiasing.Quality.High; l.fastApproximateAntialiasing.keepAlpha = false; RenderScale.On(l.GetComponent<Camera>()); }
         ao.enabled.Override(AO < 0 ? q > 0 : AO > 0); ssr.enabled.Override(SSR < 0 ? q >= 3 : SSR > 0); ssr.preset.Override(ScreenSpaceReflectionPreset.Medium); mb.enabled.Override(MotionBlur); bloom.enabled.Override(Bloom_); vig.enabled.Override(Vig); bloom.fastMode.Override(q < 2); grade.postExposure.Override(.18f + (Brightness - 1) * 1.5f);
     }
@@ -74,6 +74,9 @@ public static class Gfx
         if (rN >= 12) { Debug.LogWarning("too many rooms"); return; } rMin[rN] = new Vector4(min.x, min.y - .5f, min.z, ambient); rMax[rN] = max; rFade[rN] = new Vector4(xFade, .12f, zFade0, zFade1); rN++;
         Shader.SetGlobalVectorArray("_RoomMin", rMin); Shader.SetGlobalVectorArray("_RoomMax", rMax); Shader.SetGlobalVectorArray("_RoomFade", rFade); Shader.SetGlobalFloat("_RoomN", rN);
     }
+    static float full = 90, roomT; static bool inRoom;
+    /// Inside a building the sun only draws shadows of the near surroundings: about half the shadow work, and sharper ones.
+    public static void RoomShadows(Vector3 eye) { if ((roomT -= Time.unscaledDeltaTime) > 0) return; roomT = .25f; bool r = Inside(eye); if (r == inRoom) return; inRoom = r; QualitySettings.shadowDistance = r ? Mathf.Min(full, 48) : full; }
     public static bool Inside(Vector3 p) { for (int i = 0; i < rN; i++) if (p.x > rMin[i].x && p.y > rMin[i].y && p.z > rMin[i].z && p.x < rMax[i].x && p.y < rMax[i].y && p.z < rMax[i].z) return true; return false; }
     /// Warmer evenings, cooler rain.
     public static void Mood(float temperature, float saturation, float exposure) { if (!vol) return; grade.temperature.Override(temperature); grade.saturation.Override(saturation); grade.postExposure.Override(exposure + (Brightness - 1) * 1.5f); }
@@ -84,7 +87,7 @@ public static class Gfx
         var p = new GameObject("Probe").AddComponent<ReflectionProbe>(); p.transform.position = centre; p.size = size; p.boxProjection = box; p.importance = importance; p.mode = ReflectionProbeMode.Realtime; p.refreshMode = ReflectionProbeRefreshMode.ViaScripting; p.resolution = resolution; p.cullingMask = 1; p.nearClipPlane = .1f; p.farClipPlane = box ? 60 : 350; p.hdr = true; p.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces; p.shadowDistance = box ? 20 : 60; p.blendDistance = box ? .5f : 0; probes.Add(p); return p;
     }
     public static void ClearProbes() { probes.Clear(); }
-    public static void RefreshProbes(bool all = false) { probes.RemoveAll(p => !p); if (all) { foreach (var p in probes) p.RenderProbe(); return; } if (probes.Count > 0) probes[next++ % probes.Count].RenderProbe(); }
+    public static void RefreshProbes(bool all = false) { probes.RemoveAll(p => !p); if (all) { foreach (var p in probes) p.RenderProbe(); return; } if (probes.Count > 0) { Probed = Time.unscaledTime; probes[next++ % probes.Count].RenderProbe(); } } public static float Probed;
 
     /// A real mirror picture: small camera rendered on demand. Call Render only while it can be seen.
     public static Camera MirrorCam(string name, int w, int h, float fov, out RenderTexture rt)

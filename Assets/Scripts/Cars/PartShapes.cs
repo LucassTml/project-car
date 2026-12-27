@@ -33,7 +33,7 @@ public static partial class PartShapes
     {
         var cr = slot != null ? slot.asm as Car : null; var mo = slot != null ? slot.asm as Motor : null; if (d.fam == "wheel") { P = parent; Wheel(d, slot, cond); return; }
         if (d.fam == "fueltank" && cr && cr.Moto) { var cm = CarModel.Get(cr.def.id); var off = Vector3.zero; foreach (var q in new[] { "paint", "trim" }) { var tm = cm.Find("tank", q); if (tm) Kit.MeshObj(parent, tm, q == "paint" ? cr.body.paint : cr.body.trim, off, null, null, "tank"); } return; }
-        int cb = cond < .02f ? 9 : 0; /* the shape only knows whole or broken; rust is the material */ string key = d.id + "|" + cb + "|" + (slot == null ? "" : slot.def.id + (mo ? mo.spec.id : cr ? cr.def.id : "")) + KitKey(d, slot); System.Collections.Generic.List<Baked> l; bool ok = cache.TryGetValue(key, out l); if (ok) foreach (var b in l) ok &= b.mesh;
+        int cb = cond < .02f ? 9 : 0; /* the shape only knows whole or broken; rust is the material */ string key = d.id + "|" + cb + "|" + (slot == null ? "" : slot.def.id + (mo ? mo.spec.id : cr ? cr.def.id : "")) + KitKey(d, slot) + (cr && cr.Caliper ? "c" + cr.Caliper.GetInstanceID() : ""); System.Collections.Generic.List<Baked> l; bool ok = cache.TryGetValue(key, out l); if (ok) foreach (var b in l) ok &= b.mesh;
         if (!ok)
         {
             // the plug wires are laid out from the real slots, so shapes are always made in place and then baked
@@ -42,7 +42,7 @@ public static partial class PartShapes
         else if (d.fam == "battery") Label(parent);
         foreach (var b in l) { var g = Kit.MeshObj(parent, b.mesh, CarModel.Trim(cond, d.quality > 1.1f), Vector3.zero, null, null, b.spin ? "spin" : "part"); if (b.spin && mo) mo.RegisterSpin(g.transform); }
     }
-    static void Label(Transform p) { Kit.Text(p, new Vector3(0, 0, -.0825f), "TROVÃO\n12V 60Ah", .03f, Color.white); }
+    static void Label(Transform p) { Kit.Text(p, new Vector3(0, 0, -.0825f), "TROVÃO\n12V 60Ah", .034f, Kit.Hex("b3161a")); }
     static void Shape(PartDef d, Transform parent, Slot slot, float cond)
     {
         P = parent; if (slot != null && slot.asm is Motor && ((Motor)slot.asm).Small || d.cls.StartsWith("m") && PartDB.Engines.ContainsKey(d.cls) || d.cls == "moto" || d.cls == "motocarb") { Mats(d, cond); if (slot != null && KitShape(d, slot, slot.asm is Motor ? ((Motor)slot.asm).spec : null, slot.asm is Motor ? ((Motor)slot.asm).spec.n : 1)) return; if (Bike(d, slot)) return; }
@@ -95,7 +95,12 @@ public static partial class PartShapes
             case "wires": Wires(d, slot, mo, n); break;
             case "ecu": Box(0, 0, 0, .2f, .14f, .035f, Alu); for (int i = 0; i < 8; i++) Box(-.08f + i * .023f, 0, .02f, .006f, .13f, .006f, Alu); Box(0, -.085f, 0, .1f, .03f, .03f, Black); break;
             case "sensor": Cx(0, 0, 0, .009f, .05f, Black, 10); Box(.03f, 0, 0, .025f, .02f, .02f, Dark); break;
-            case "battery": Box(0, 0, 0, .23f, .17f, .16f, Black); Box(0, .09f, 0, .235f, .02f, .165f, d.quality < .7f ? Yellow : Red); Cy(-.08f, .11f, .04f, .01f, .025f, Alu); Cy(.08f, .11f, .04f, .01f, .025f, Alu); Label(P); break;
+            case "battery":
+                { // light case with a coloured lid, six caps, a carrying handle and red (+) and black (-) clamps with a piece of cable: easy to spot in a dark bay
+                    var shell = Aged("e9e6dc", cond, .4f, 0); var lidM = d.quality < .7f ? Yellow : Red; Box(0, -.005f, 0, .23f, .16f, .16f, shell); Box(0, -.078f, 0, .238f, .014f, .168f, Black); Box(0, .085f, 0, .236f, .024f, .166f, lidM); for (int i = 0; i < 6; i++) Cy(-.082f + i * .033f, .100f, -.02f, .011f, .008f, Black, 10); for (int i = -3; i <= 3; i++) if (i != 0) { Box(i * .033f, -.05f, .081f, .006f, .05f, .004f, Black); }
+                    foreach (var x in new[] { -1f, 1f }) { var cm = x < 0 ? Black : Kit.Mat(Kit.Hex("e01f1f"), .45f); Cy(x * .08f, .108f, .045f, .010f, .028f, Alu); Box(x * .08f, .112f, .045f, .034f, .016f, .030f, cm); Kit.Pipe(P, new[] { new Vector3(x * .08f, .112f, .055f), new Vector3(x * .10f, .135f, .085f), new Vector3(x * .13f, .06f, .10f), new Vector3(x * .125f, -.06f, .10f) }, .0065f, cm, 7); }
+                    Kit.Pipe(P, new[] { new Vector3(-.075f, .098f, -.055f), new Vector3(-.06f, .118f, -.06f), new Vector3(.06f, .118f, -.06f), new Vector3(.075f, .098f, -.055f) }, .005f, Black, 6); Label(P); break;
+                }
             case "alternator": { Cz(0, 0, 0, vw ? .055f : .062f, vw ? .17f : .1f, Alu, 18); for (int i = 0; i < 8; i++) Box(Mathf.Cos(i * .785f) * .05f, Mathf.Sin(i * .785f) * .05f, .052f, .02f, .006f, .004f, Black, new Vector3(0, 0, i * 45)); var sp = Kit.Node(P, Vector3.zero, "spin").transform; var o = P; P = sp; Cz(0, 0, vw ? .13f : .085f, vw ? .05f : .036f, .02f, Dark, 20); Cz(0, 0, vw ? .142f : .097f, .012f, .01f, Chrome, 6); P = o; if (mo) mo.RegisterSpin(sp); Box(0, .06f, 0, .04f, .04f, .03f, Alu); break; }
             case "starter": Cz(0, 0, .02f, .04f, .14f, Dark); Cz(0, 0, .092f, .037f, .006f, Alu); Cz(.03f, .055f, .075f, .006f, .02f, Copper, 8); Cz(0, .055f, .03f, .022f, .08f, Alu); Cz(0, 0, -.07f, .028f, .05f, Alu); Cz(0, 0, -.1f, .016f, .02f, Chrome, 10); break;
             case "intake":
@@ -115,7 +120,7 @@ public static partial class PartShapes
             case "clutch": { var sp = Kit.Node(P, Vector3.zero, "spin").transform; var o = P; P = sp; Cz(0, 0, .01f, .1f, .008f, Copper, 32); Cz(0, 0, -.01f, .112f, .028f, d.quality > 1.1f ? Red : Alu, 32); Kit.Cone(P, new Vector3(0, 0, -.03f), .07f, .03f, .02f, Dark, new Vector3(-90, 0, 0)); P = o; if (mo) mo.RegisterSpin(sp); break; }
             case "gearbox": Kit.Cone(P, new Vector3(0, 0, .11f), .1f, .165f, .16f, Alu, AZ, 24); Box(0, 0, -.06f, .17f, .19f, .2f, Alu); for (int i = 0; i < 8; i++) { float a = i * .785f; Cz(Mathf.Cos(a) * .152f, Mathf.Sin(a) * .152f, .185f, .009f, .02f, Chrome, 6); } foreach (var x in new[] { -.088f, .088f }) for (int i = 0; i < 3; i++) Box(x, -.05f + i * .05f, -.06f, .01f, .008f, .18f, Alu); Cx(.09f, -.06f, -.02f, .014f, .012f, Chrome, 6); Kit.Cone(P, new Vector3(0, -.01f, -.24f), .055f, .08f, .16f, Alu, AZ, 16); for (int i = 0; i < 4; i++) Box(0, .1f, -.13f + i * .045f, .17f, .012f, .008f, Alu); Cy(0, .12f, -.1f, .012f, .06f, Iron); break;
             case "shocksF": case "shocksR": { float w = on ? .6f : .12f; foreach (var x in new[] { -1f, 1f }) { Cy(x * w, .02f, 0, .024f, .2f, d.quality > 1.1f ? Yellow : Black); Cy(x * w, .16f, 0, .011f, .14f, Chrome); for (int i = 0; i < 6; i++) Kit.Torus(P, new Vector3(x * w, .05f + i * .03f, 0), .045f, .0065f, d.quality > 1.1f ? Red : Dark, new Vector3(6, 0, 0)); } break; }
-            case "brakesF": { float w = on ? .62f : .13f; foreach (var x in new[] { -1f, 1f }) { Cx(x * w, 0, 0, .115f, .014f, Chrome, 32); Cx(x * w, 0, 0, .05f, .05f, Iron); Box(x * w, .06f, -.08f, .05f, .09f, .06f, d.quality > 1.1f ? Red : Iron, new Vector3(35, 0, 0)); } break; }
+            case "brakesF": { float w = on ? .62f : .13f; foreach (var x in new[] { -1f, 1f }) { Cx(x * w, 0, 0, .115f, .014f, Chrome, 32); Cx(x * w, 0, 0, .05f, .05f, Iron); Box(x * w, .06f, -.08f, .05f, .09f, .06f, on && slot.asm is Car && ((Car)slot.asm).Caliper ? ((Car)slot.asm).Caliper : d.quality > 1.1f ? Red : Iron, new Vector3(35, 0, 0)); } break; }
             case "brakesR": { float w = on ? .62f : .13f; foreach (var x in new[] { -1f, 1f }) { Cx(x * w, 0, 0, .1f, .055f, Dark, 28); Cx(x * w, 0, 0, .035f, .07f, Iron); } break; }
             case "wheel": Wheel(d, slot, cond); break;
             default: Box(0, 0, 0, .15f, .1f, .15f, Iron); break;
@@ -140,7 +145,8 @@ public static partial class PartShapes
     static void Wheel(PartDef d, Slot slot, float cond)
     {
         var car = slot != null ? slot.asm as Car : null; var id = slot != null ? slot.def.id : ""; var cm = CarModel.Get(car ? car.def.id : d.cls == "moto" ? "cg" : "gol"); bool rr = car && car.Moto && id == "wheelRL"; var me = cm.Find(rr ? "wheelR" : "wheel", "trim"); if (!me) return; var m = CarModel.Trim(cond, d.quality > 1.1f);
-        string rim = car ? car.Look("rodas") : null; if (rim != null) { var rq = rim.Split(':'); float k = car.WheelR / .30f; var g0 = Car.Extra(rq[0], P, Vector3.zero, new Vector3(0, id.EndsWith("L") ? 180 : 0, 0), Car.KitPaint(rq[1]), k); g0.transform.localScale = new Vector3(car.Mod("pneus") ? k * 1.12f : k * .96f, k, k); if (car.Mod("pneus")) Slick(g0.transform, .30f, .10f); return; }
+        if (car && car.StyleWheel(P, id.EndsWith("L"), cond)) return; string rim = car ? car.Look("rodas") : null; if (rim != null) { var rq = rim.Split(':'); float k = car.WheelR / .30f; var g0 = Car.Extra(rq[0], P, Vector3.zero, new Vector3(0, id.EndsWith("L") ? 180 : 0, 0), Car.KitPaint(rq[1]), k); g0.transform.localScale = new Vector3(car.Mod("pneus") ? k * 1.12f : k * .96f, k, k); if (car.Mod("pneus")) Slick(g0.transform, .30f, .10f); car.StyleWall(P, id.EndsWith("L"), null, g0.transform.localScale.x * .10f); return; }
+        if (car) { me = car.StyleTint(me); car.StyleWall(P, id.EndsWith("L"), me); }
         bool soft = car && car.Mod("pneus");
         var turn = new Vector3(0, id.EndsWith("L") && !(car && car.Moto) ? 180 : 0, 0); var n = Kit.MeshObj(P, me, m, Vector3.zero, turn, soft && !car.Moto ? new Vector3(1.18f, 1, 1) : (Vector3?)null, "tyre").GetComponent<Renderer>(); if (soft) Slick(n.transform, car.WheelR, me.bounds.extents.x); var far = cm.Find(rr ? "lodwR" : "lodw", "trim"); if (!far || !car) return; var f = Kit.MeshObj(P, far, m, Vector3.zero, turn, null, "tyreFar").GetComponent<Renderer>();
         var g = P.gameObject.AddComponent<LODGroup>(); g.SetLODs(new[] { new LOD(.17f * .16f, new[] { n }), new LOD(.002f, new[] { f }) }); g.size = car.WheelR * 2;
@@ -175,7 +181,7 @@ public static partial class PartShapes
             case "chain": { var g = Kit.Node(P, Vector3.zero, "ch", new Vector3(0, -90, 0)).transform; var o = P; P = g; float a = on ? Mathf.Max(.3f, hf - .10f) : .2f; Loop(Vector2.zero, .085f, new Vector2(a, .02f), .032f, .009f, Iron); P = o; Cx(0, 0, 0, .088f, .006f, Chrome, 36); Cx(0, 0, 0, .05f, .010f, Alu, 20); return true; }
             case "shocksF": foreach (var x in new[] { -1f, 1f }) { Cx(x * .085f, 0, 0, .020f, .03f, Alu, 14); Cx(x * .10f, 0, 0, .012f, .012f, Chrome, 6); } return true;
             case "shocksR": foreach (var x in new[] { -1f, 1f }) { float q = on ? .125f : .05f; Kit.Pipe(P, new[] { new Vector3(x * q, -.13f, -.02f), new Vector3(x * q, .16f, .06f) }, .013f, Chrome, 8); for (int i = 0; i < 7; i++) Kit.Torus(P, new Vector3(x * q, -.06f + i * .028f, i * .0078f), .026f, .0045f, d.quality > 1.1f ? Red : Black, new Vector3(16, 0, 0)); } return true;
-            case "brakesF": Cx(0, 0, 0, .125f, .005f, Chrome, 36); Cx(0, 0, 0, .05f, .010f, Alu, 18); Box(-.005f, .06f, -.09f, .035f, .07f, .05f, d.quality > 1.1f ? Red : Alu, new Vector3(35, 0, 0)); return true;
+            case "brakesF": Cx(0, 0, 0, .125f, .005f, Chrome, 36); Cx(0, 0, 0, .05f, .010f, Alu, 18); Box(-.005f, .06f, -.09f, .035f, .07f, .05f, ce && ce.Caliper ? ce.Caliper : d.quality > 1.1f ? Red : Alu, new Vector3(35, 0, 0)); return true;
             case "brakesR": Cx(0, 0, 0, .075f, .035f, Alu, 26); Cx(.02f, 0, 0, .02f, .01f, Iron, 12); Box(.02f, -.05f, .05f, .008f, .012f, .12f, Iron, new Vector3(-20, 0, 0)); return true;
         }
         return false;

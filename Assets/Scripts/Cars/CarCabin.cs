@@ -58,23 +58,24 @@ public partial class Car
     public void Fall() { if (fallen) return; fallen = true; if (motor) motor.running = false; Sfx.At("clunk", transform.position, 1, 1.2f); Game.I.Say("Capotei a minha dignidade! ...Tudo bem, só ralou a calça.", Kit.Hex("ffc27a")); var p = driver; if (p) { p.Shake(.7f); p.Leave(); } rb.linearVelocity *= .2f; }
     void BikeLook()
     {
-        float dt = Time.deltaTime, v = speed; float yr = rb.isKinematic ? 0 : rb.angularVelocity.y; float want = fallen ? 76 : driver || !rb.isKinematic && Mathf.Abs(v) > .5f ? Mathf.Clamp(-Mathf.Atan2(v * yr, 9.81f) * Mathf.Rad2Deg * 1.05f, -44, 44) * Mathf.Clamp01(Mathf.Abs(v) / 2) : lifted ? 0 : 9; leanA = Mathf.Lerp(leanA, want, 1 - Mathf.Exp(-dt * (fallen ? 5 : 7))); lean.localRotation = Quaternion.Euler(0, 0, leanA);
-        spin += v / WheelR * Mathf.Rad2Deg * dt; for (int k = 0; k < 2; k++) { var s = this[k == 0 ? "wheelFL" : "wheelRL"]; float dy = 0; var c = wc[k * 2]; if (!rb.isKinematic && c.enabled) { Vector3 p; Quaternion q; c.GetWorldPose(out p, out q); dy = Mathf.Clamp(transform.InverseTransformPoint(p).y - WheelR, -.06f, .08f); } var a = s.anchor; var l = a.localPosition; l.y = Mathf.Lerp(l.y, WheelR + dy, .4f); a.localPosition = l; if (s.part) s.part.Vis.localRotation = (k == 0 ? Quaternion.Euler(0, steer * 30, 0) : Quaternion.identity) * Quaternion.Euler(spin, 0, 0); }
+        float dt = Time.deltaTime, v = speed; float yr = rb.isKinematic ? 0 : rb.angularVelocity.y; float want = fallen ? 76 : dyno ? 0 : driver || !rb.isKinematic && Mathf.Abs(v) > .5f ? Mathf.Clamp(-Mathf.Atan2(v * yr, 9.81f) * Mathf.Rad2Deg * 1.05f, -44, 44) * Mathf.Clamp01(Mathf.Abs(v) / 2) : lifted ? 0 : 9; leanA = Mathf.Lerp(leanA, want, 1 - Mathf.Exp(-dt * (fallen ? 5 : 7))); lean.localRotation = Quaternion.Euler(0, 0, leanA);
+        spin += v / WheelR * Mathf.Rad2Deg * dt; for (int k = 0; k < 2; k++) { var s = this[k == 0 ? "wheelFL" : "wheelRL"]; float dy = 0; var c = wc[k * 2]; if (!rb.isKinematic && c.enabled) { Vector3 p; Quaternion q; c.GetWorldPose(out p, out q); dy = Mathf.Clamp(transform.InverseTransformPoint(p).y - WheelR, -.06f, .08f); } var a = s.anchor; var l = a.localPosition; l.y = Mathf.Lerp(l.y, WheelR + dy, .4f); a.localPosition = l; if (s.part) s.part.Vis.localRotation = (k == 0 ? Quaternion.Euler(0, steer * 30, 0) : Quaternion.identity) * Quaternion.Euler(k == 0 && dyno ? 0 : spin, 0, 0); }
     }
 }
 
 /// Real mirrors: one small camera picture per frame at most (inside mirror every second frame, the two outside ones share the others), only for the car being driven (first person) or a parked one right next to you.
 public class CarMirrors : MonoBehaviour
 {
-    static readonly Camera[] cam = new Camera[3]; static readonly RenderTexture[] rt = new RenderTexture[3]; static readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock(); static readonly int Tex = Shader.PropertyToID("_MainTex"), On = Shader.PropertyToID("_On"); Car cur; int next; float scan; bool side;
+    static readonly Camera[] cam = new Camera[3]; static readonly RenderTexture[] rt = new RenderTexture[3]; static readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock(); static readonly int Tex = Shader.PropertyToID("_MainTex"), On = Shader.PropertyToID("_On"); Car cur; float scan; readonly float[] drawn = new float[3];
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Go() { new GameObject("CarMirrors").AddComponent<CarMirrors>(); }
     void LateUpdate()
     {
         var p = Game.I ? Game.I.player : null; if (!p || Game.I.title) return; if ((scan -= Time.deltaTime) < 0 || p.car != cur && p.car) { scan = .4f; Car want = null; if (Gfx.Mirrors) { if (p.car) { if (!p.third) want = p.car; } else { float best = 3.2f; foreach (var c in Car.All) if (c && c.gameObject.activeInHierarchy) { float d = Vector3.Distance(c.transform.position + c.transform.up * .8f + c.transform.forward * c.def.prof[5], p.transform.position); if (d < best) { best = d; want = c; } } } } if (want != cur) { Show(cur, false); cur = want; Show(cur, true); } }
-        if (!cur) return; bool odd = (Time.frameCount & 1) == 1; if (odd && Try(1, p)) return; next = next == 0 ? 2 : 0; if (!Try(next, p)) if (!Try(2 - next, p) && !odd) Try(1, p);
+        if (!cur) return;
+        // the inside mirror gets 40 pictures a second, each outside one 24, whatever the frame rate; never two in one frame
+        float now = Time.unscaledTime; int pick = -1; float late = 0; for (int i = 0; i < 3; i++) { var r = cur.body.mirrors[i]; if (!r || !r.isVisible) continue; float q = (now - drawn[i]) * (i == 1 ? 40 : 24); if (q >= 1 && q > late) { late = q; pick = i; } } if (pick >= 0) { drawn[pick] = now; Draw(pick, cur.body.mirrors[pick], p); }
     }
     public static RenderTexture Picture(int i) { return rt[i]; }
-    bool Try(int i, Player p) { var r = cur.body.mirrors[i]; if (!r || !r.isVisible) return false; Draw(i, r, p); return true; }
     static void Show(Car c, bool on) { if (!c || c.body == null) return; for (int i = 0; i < 3; i++) { var r = c.body.mirrors[i]; if (!r) continue; if (!cam[i]) { cam[i] = Gfx.MirrorCam("mirror" + i, i == 1 ? 768 : 320, i == 1 ? 192 : 200, i == 1 ? 14 : 24, out rt[i]); cam[i].farClipPlane = 180; cam[i].layerCullDistances = Game.I.player.cam.layerCullDistances; cam[i].layerCullSpherical = true; } if (on) { var b = r.localBounds.size; cam[i].aspect = b.y > .01f ? Mathf.Clamp(b.x / b.y, .8f, 5) : 1.6f; } mpb.Clear(); mpb.SetTexture(Tex, rt[i]); mpb.SetFloat(On, on ? 1 : 0); r.SetPropertyBlock(on ? mpb : null); } }
     void Draw(int i, Renderer r, Player p)
     {

@@ -47,12 +47,14 @@ public class Jukebox : MonoBehaviour
         new Mood { id = "home", songs = new[] { "chuva_manha", "gatos", "piano_noite" }, vol = .36f, gap = 25 }, new Mood { id = "beach", songs = new[] { "mar_calmo", "praia_dub" }, vol = .30f, gap = 70 }, new Mood { id = "day", songs = new[] { "campo", "cha", "flores", "bossa_tarde", "planicie", "sidra" }, vol = .22f, gap = 120 }, new Mood { id = "night", songs = new[] { "agosto", "chuva_manha", "piano_noite" }, vol = .18f, gap = 140 } };
     readonly Deck[] deck = new Deck[2]; int cur; Mood mood; float think, wait, door; bool loading; public static Jukebox I;
     void Awake() { I = this; for (int i = 0; i < 2; i++) { var g = new GameObject("song" + i); g.transform.SetParent(transform, false); var d = deck[i] = new Deck(); d.src = g.AddComponent<AudioSource>(); d.lp = g.AddComponent<AudioLowPassFilter>(); d.lp.enabled = false; /* the filter needs a source first */ d.src.spatialBlend = 0; d.src.ignoreListenerPause = true; d.src.playOnAwake = false; d.src.volume = 0; d.src.priority = 10; } }
+    /// Songs chosen on the shop PC: heard in and around the workshop.
+    static readonly Mood pc = new Mood { id = "pc", songs = new[] { "lofi_oficina" }, vol = .34f, gap = 0 }; public static bool PcOn; public static string PcSong { get { return pc.songs[0]; } } public static void Pc(string song) { PcOn = song != null; if (song == null) return; if (pc.songs[0] != song) { pc.songs[0] = song; if (I && I.mood == pc) { I.mood = null; I.think = 0; foreach (var x in I.deck) x.to = 0; } } if (I) I.think = 0; } public float PcTime { get { var d = deck[cur]; return mood == pc && d.src.clip && d.src.isPlaying ? d.src.time : -1; } } public float PcLen { get { var d = deck[cur]; return d.src.clip ? d.src.clip.length : 1; } }
     static Mood Find(string id) { foreach (var m in moods) if (m.id == id) return m; return null; }
     Mood Want()
     {
         var g = Game.I; door = 1; if (!g || !Boot.Ready || g.title || !g.player || !g.player.cam) return null; var pl = g.player; var p = pl.cam.transform.position; if (pl.car && pl.car.radio >= 0) return null; if (Race.I && Race.I.Racing) return Find("race"); if (pl.Driving || FestDirector.Loud) return null;
         if (Soundscape.InCasino(p)) return Find("casino"); if (Soundscape.InArcade(p)) return Find("arcade"); float dc = new Vector2(p.x - 48, p.z + 8).magnitude; if (dc < 13 && !Gfx.Inside(p)) { door = Mathf.Lerp(.5f, .1f, dc / 13); return Find("casino"); } // the band can be heard through the open door
-        if (Soundscape.InHouse(p)) return Find("home"); if (Gfx.Inside(p)) return null; if (Soundscape.Sea(p) > .35f) return Find("beach"); return Find(Soundscape.Night(g.hour) > .5f ? "night" : "day");
+        if (PcOn && new Vector2(p.x - 5, p.z - 17).magnitude < 15) return pc; if (Soundscape.InHouse(p)) return Find("home"); if (Gfx.Inside(p)) return null; if (Soundscape.Sea(p) > .35f) return Find("beach"); return Find(Soundscape.Night(g.hour) > .5f ? "night" : "day");
     }
     void Update()
     {

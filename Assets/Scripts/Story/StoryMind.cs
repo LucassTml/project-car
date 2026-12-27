@@ -7,6 +7,7 @@ using UnityEngine;
 [DefaultExecutionOrder(500)]
 public class StoryMind : MonoBehaviour
 {
+    static bool Truck_() { var c = Game.I.player.car; return TowService.Truck && (c == TowService.Truck || !c && (TowService.Truck.transform.position - Game.I.player.transform.position).magnitude < 45); }
     public static StoryMind I; Girl look; float lookW, tick, turnBack; Vector3 fromPos; Quaternion fromRot; float fromFov; Transform turned; Quaternion turnedRot; bool hadBody; float trackerA; string lastObj; float objT; readonly Dictionary<Car, PartItem> batt = new Dictionary<Car, PartItem>(); public static bool ShowTracker = true;
     void Awake() { I = this; }
     public void ResetAll() { batt.Clear(); look = null; seenAt = 0; lookW = 0; Jobs.I.ResetScene(); Tutorial.Reset(); Minis.Reset(); }
@@ -51,7 +52,7 @@ public class StoryMind : MonoBehaviour
     {
         var g = Game.I; if (g.title || !g.player || g.paused) return; UI.Begin(); GUI.depth = 1; if (Phone.Ringing != null && !(g.panel is TalkPanel)) Phone.Draw(); if (g.panel != null) return;
         if (small == null) { small = new GUIStyle(UI.Small) { fontSize = 20 }; dist = new GUIStyle(UI.Center) { fontSize = 17, fontStyle = FontStyle.Bold }; }
-        var q = Quests.Focus; if (Time.unscaledTime > seenAt) { seenAt = Time.unscaledTime + .1f; qTitle = q != null ? q.def.title : null; obj = q != null ? q.Text : null; at = q != null ? q.Target : null; if (obj == null) obj = Jobs.I.Hint(out qTitle, out at); } if (obj == null) return; if (obj != lastObj) { lastObj = obj; objT = Time.unscaledTime; }
+        var q = Quests.Focus; if (Time.unscaledTime > seenAt) { seenAt = Time.unscaledTime + .1f; qTitle = q != null ? q.def.title : null; obj = q != null ? q.Text : null; at = q != null ? q.Target : null; if (Night.Cur != null || q == null || TowService.Cur != null && Truck_()) { string rh; Vector3? ra; var ro = RoadLife.Hint(out rh, out ra); if (ro != null) { obj = ro; qTitle = rh; at = ra; } } if (obj == null) obj = Jobs.I.Hint(out qTitle, out at); } if (obj == null) return; if (obj != lastObj) { lastObj = obj; objT = Time.unscaledTime; }
         if (ShowTracker)
         {
             float w = 400, h = small.CalcHeight(new GUIContent(obj), w - 60) + 46; float pop = Mathf.Clamp01((Time.unscaledTime - objT) * 3); var r = new Rect(24 - (1 - pop) * 60, Mathf.Max(170, g.ToastBottom + 14), w, h); Skin.Box(r, new Color(.10f, .065f, .14f, .80f * pop), 14); Skin.Box(new Rect(r.x, r.y, 8, h), new Color(1, .5f, .71f, pop), 4); UI.Text(new Rect(r.x + 24, r.y + 8, w - 40, 28), qTitle, UI.Tiny, UI.Pink); GUI.Label(new Rect(r.x + 24, r.y + 34, w - 44, h), obj, small);

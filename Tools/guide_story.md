@@ -59,6 +59,12 @@ Existem doze. Uma aparece mais ou menos a cada duas semanas, em algum canto, e s
 - **Lojas com estoque de verdade:** no balcão, cada peça tem quantidade. Chega mercadoria na segunda e na quinta. Esgotou? Reserve para a próxima chegada, ou peça no computador, que tem de tudo.
 - **Entregar um conserto:** a pessoa testa o carro antes. Se algo ainda está errado, ela conta o que sentiu e você escolhe: olhar de novo ou desistir do serviço. Quem desiste recebe só parte das peças.
 - **Luzes do carro:** `L` passa por lanterna, farol baixo e apagado (segurando, neblina). `Q` liga o farol alto ou dá uma piscada.
+- **Não dá para atender hoje?** Diga "Pode voltar outro dia? Eu te chamo". O carro vai embora como está, sem perder nada, e fica no computador, em Correio, na lista **Combinados**. Quando quiser, clique em "Pode voltar agora!".
+- **Carro virado:** segure `E` nele, ou aperte `Backspace` se estiver dentro.
+- **Fechar o capô e o porta-malas:** mire na tampa levantada ou na borda do carro.
+- **Computador:** as janelas podem ser arrastadas pela barra azul e ficar uma sobre a outra. O botão do meio, ou dois cliques na barra, deixa a janela pequena. Há também lembretes, tocador de música, calculadora e papel de parede.
+- **Entregas frágeis:** só freada forte, curva rápida, batida e lombada em alta velocidade machucam a carga. O jogo avisa quando ela balança.
+- **Controle:** ligue um controle de Xbox ou PlayStation e use. As dicas na tela mudam sozinhas. A lista de botões está em Opções, Controles, Controle.
 - **Atualizar o jogo:** no menu principal, o botão Atualizar baixa só o que mudou.
 
 ## Missões principais, em ordem
@@ -1449,3 +1455,70 @@ Dicas: lave o carro antes. Kit tira ponto em Originalidade e dá ponto em Prepar
 - **Natal** (dias 24 e 25): ache os seis enfeites perdidos, ajude no embrulho e espere o Papai Noel chegar de Opala às 17h do primeiro dia. Missão: *O trenó tem seis cilindros*, com o Padre Anselmo.
 
 Duas brincadeiras diferentes, ou a missão, rendem a lembrança da festa, que fica na mesma prateleira das taças. As missões das festas voltam todo mês.
+
+## Guincho, achados e corridas noturnas (novo na versão 8)
+Tudo isto fica no computador da oficina, no programa **Estrada**, e na página **Estrada** do caderno [J].
+
+### O guincho
+Depois do segundo serviço, gente parada na estrada começa a ligar. O recado chega no computador e o telefone toca. Cada chamado aluga o guincho (R$ 60, já descontados do pagamento). Você também pode alugar por um dia (R$ 120) ou comprar (R$ 46.000).
+1. Pare o caminhão na frente do carro, de costas para ele, até uns doze metros.
+2. Do lado esquerdo, atrás da cabine: segure [E] na alavanca **amarela** e a plataforma desce.
+3. Pegue o gancho na ponta da plataforma, caminhe com o cabo até o para-choque e prenda com [E].
+4. Segure a alavanca **vermelha** e o cabo puxa o carro.
+5. Prenda uma cinta em cada roda (moto leva duas) e recolha a plataforma.
+
+Rapidez aumenta o pagamento; freada brusca, batida e carro sem cinta diminuem. O armário do lado direito tem um galão de emergência por R$ 20. Quem pede "leve para a oficina" vira cliente assim que o box estiver livre. Carro seu quebrado longe também sobe no guincho, ou peça o do Seu Tião na aba **Pedir um guincho**.
+
+Chamados escritos à mão: Dona Cema e a feira, Kelly e o ponteiro no E, Nivaldo na vala, Jéssica e a CB, Seu Ademar e os picolés, Bárbara a noiva, Doutora Lívia (só à noite, com chuva) e Tavinho Relâmpago. Depois deles os chamados não acabam mais.
+
+### Achados
+Seis veículos esquecidos. Quem dá a pista e o que cada um pede:
+- **Maverick GT Quadrijet**, celeiro da Estrada Velha. Pista: Dona Neide. Dona Lourdes pede R$ 16.000.
+- **Fusca Pé de Boi**, galinheiro no pé da serra. Pista: Nelson. Seu Quirino troca por um bolo de rolo (lojinha de presentes).
+- **Chevette GP**, garagem caída no caminho da praia. Pista: foto da Dona Cema, depois do chamado dela. Tire as cinco vigas.
+- **Puma GTE nº 7**, embaixo de uma lona na serra. Pista: Seu Tião. A chave está na capelinha de São Cristóvão, perto do km 0,5.
+- **Kombi Luxo saia e blusa**, moinho velho na serra. Pista: foto do Nivaldo, depois do chamado dele. A Zulmira cobra R$ 3.800, ou metade para quem sabe onde fica o motor.
+- **CB 400 nº 0007**, rancho de barcos na praia. Pista: Marina. Mestre Damião quer uma lata de óleo de motor, na mão.
+
+Traga no guincho, complete as peças, lave e tire a ferrugem (aba **Achados** ou pintura nova). Com tudo certo e o motor ligado sai a foto do depois. No dia seguinte a família aparece na porta e deixa uma placa para a parede. A Helena compra os restaurados.
+
+### Corujas da Serra
+No Mirante, das 21h às 3h. Oito duelos, um depois do outro, com limite de cavalos em cada um. A aposta pode ser simples, dupla ou tripla. Capotar, quebrar o motor ou sair do carro é derrota. Revanche sempre pode.
+1. Tica da Antena, Uno, descida, até 85 cv
+2. Cacá do Chevette, subida, até 110 cv (prêmio: pneus macios)
+3. Sol, Escort XR3, até a praia, até 125 cv
+4. Professora Inês, Opala, descida, até 190 cv (prêmio: amortecedores de rali)
+5. Nara Plantão, Civic, até a praia, até 190 cv (prêmio: freios maiores)
+6. Mari Turbo, Gol, subida, até 260 cv (prêmio: kit turbo)
+7. Dona Graça, Maverick V8, a serra inteira, até 380 cv
+8. Célia, a Rainha, Porsche 911 RS, a serra inteira, sem limite (prêmio: o Miata vinho da Rainha)
+
+## Cabine de pintura e dinamômetro (novo na versão 8)
+
+Os dois ficam no prédio dos fundos da oficina. Dá para chegar de carro pela viela ao lado do fliperama ou pelo pátio da garagem da Hana. Os portões abrem sozinhos para quem chega dirigindo, e pelo botão para quem chega empurrando.
+
+### A cabine
+
+Pare o carro, a van ou a moto lá dentro e use a tela perto do portão. Arraste para girar, role para chegar perto. Nada é cobrado antes de **Aplicar**, e **Cancelar** devolve tudo como estava. O que já foi comprado no computador sai de graça. Os visuais podem ser guardados com nome em *Meus visuais* e copiados para outros carros. No modo criativo há um totem da cabine ao lado da plataforma, com tudo liberado.
+
+Na exposição de sábado, os jurados dão pontos de visual pelo trabalho da cabine. Na classe Original, ele tira pontos: lá vale a cor de fábrica.
+
+### Pedidos de pintura
+
+O material é por conta da cliente, até o limite do orçamento. A lista de desejos aparece na missão e na tela da cabine.
+
+- **Um Uno cor de manteiga** (Yuki): amarelo claro, sem faixa nem adesivo.
+- **Saia, blusa e faixa** (Carol): duas cores bem diferentes, uma delas verde, e uma faixa qualquer.
+- **Pizza em quinze minutos** (Duda): moto vermelha, baú e pelo menos duas pizzas coladas. Com *Igual do outro lado*, uma vale por duas.
+- **A Nina quer uma itasha** (Nina): a Luna na lateral, o nome NINA em algum lugar e fundo roxo, lilás ou rosa.
+- **Manga na lateral** (Lara): furgão colorido com MANGA no letreiro, uma segunda linha, letra que contraste e bagageiro com caixotes.
+- **Um Opala para parar a rua** (Jade): perolado, camaleão ou metálico; azul ou roxo escuro; rodas novas; 3 cm mais baixo na frente e atrás; neon e caixas de som. O orçamento é justo: 5.200.
+
+### O dinamômetro
+
+Estacione no meio da sala e use o painel na mesa da Dina: *Amarrar*, *Ligar*, *Fazer a puxada*. A linha rosa é a potência (cv), a azul é o torque (kgfm), e as tracejadas são o carro de fábrica. O número é o mesmo que o motor entrega na rua. Peça gasta, regulagem errada, kit e troca de motor mudam a curva. Em carro carburado, o ponto e a mistura podem ser mexidos ali mesmo. A Dina diz o que viu e ouviu, nunca qual é o defeito. Motor sem água ou sem óleo quebra no rolo como quebraria na rua.
+
+- **Primeira puxada** (Dina): meça qualquer carro seu.
+- **Chevette sem fôlego** (Íris): chegue a 93% da potência de fábrica sem passar de 105°. O ponto está atrasado, a mistura está rica e o filtro de ar e as velas estão gastos.
+- **Gol contra Escort** (Rafa): meça os dois como estão. O Gol ganha.
+- **Antes e depois** (Dina): meça um carro seu, mexa no motor e meça de novo. A segunda curva precisa de 25% a mais.

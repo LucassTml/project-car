@@ -7,7 +7,7 @@ public partial class Car
     /// group -> value ("part:colour" for things from extras.fbx). Changing it re-dresses all owned cars.
     static readonly Dictionary<string, string> worn = new Dictionary<string, string>(); static int looksVer; int looksSeen; bool looksOwn; static readonly Dictionary<string, string> none = new Dictionary<string, string>();
     Dictionary<string, string> looks { get { return owned && !Moto ? worn : none; } }
-    public string Look(string group) { string v; return looks.TryGetValue(group, out v) ? v : null; }
+    public string Look(string group) { string v; if (style.Has(group)) return style.Look(group); return looks.TryGetValue(group, out v) ? v : null; }
     readonly List<GameObject> lookVis = new List<GameObject>(); Transform neonT; Vector3 diceV; Transform diceT; float diceA, diceS;
     public static void Wear(string group, string value) { if (value == null) worn.Remove(group); else worn[group] = value; looksVer++; }
 
@@ -31,17 +31,17 @@ public partial class Car
         string hex = q[q.Length - 1]; Color c = Color.gray; if (v.Contains(",")) { var f = v.Split(','); var I = System.Globalization.CultureInfo.InvariantCulture; c = new Color(Mathf.Sqrt(float.Parse(f[0], I)), Mathf.Sqrt(float.Parse(f[1], I)), Mathf.Sqrt(float.Parse(f[2], I))); } else c = Kit.Hex(hex); bool onca = q[0] == "1", xad = q[0] == "2"; t = Kit.Tex("look" + v, 96, 80, (x, y) => { float d = new Vector2((x - .5f) * 1.2f, y - .5f).magnitude; float k = xad && (Mathf.FloorToInt(x * 6) + Mathf.FloorToInt(y * 5)) % 2 == 0 ? .12f : onca && Mathf.PerlinNoise(x * 14, y * 12) > .56f ? .25f : 1; return new Color(c.r * k, c.g * k, c.b * k, Mathf.Clamp01((.46f - d) * 24)); }) as Texture2D; return lookPics[v] = t;
     }
     /// Called every physics step from ModTick: cheap check, work only after a change.
-    void LooksTick() { bool o = owned && !Moto; if (looksSeen == looksVer && looksOwn == o) return; if (!o && !looksOwn) { looksSeen = looksVer; return; } looksSeen = looksVer; looksOwn = o; modsDirty = true; Dress(); }
+    void LooksTick() { StyleTick(); bool o = owned && !Moto; if (looksSeen == looksVer && looksOwn == o) return; if (!o && !looksOwn) { looksSeen = looksVer; return; } looksSeen = looksVer; looksOwn = o; modsDirty = true; Dress(); Neons(); }
     void Dress()
     {
         foreach (var g in lookVis) if (g) Destroy(g); lookVis.Clear(); diceT = null; System.Func<string, string[]> V = k => { var v = Look(k); return v == null ? null : v.Split(':'); };
-        var st = V("volante"); if (body.steering) { foreach (var r in body.steering.GetComponentsInChildren<MeshRenderer>(true)) if (r.transform.parent == body.steering) r.enabled = st == null; if (st != null) { var g = Extra(st[0], body.steering, Vector3.zero, null, KitPaint(st[1])); lookVis.Add(g); } }
+        var st = V("volante"); if (body.steering) { foreach (var r in body.steering.GetComponentsInChildren<MeshRenderer>(true)) if (r.transform.parent == body.steering) r.enabled = st == null; if (st != null) { var g = st[0] == "x" ? Small(st[1], st[2], body.steering, Vector3.zero) : Extra(st[0], body.steering, Vector3.zero, null, KitPaint(st[1])); lookVis.Add(g); } }
         var cp = V("capa"); body.trim.SetFloat("_CoverPat", cp == null ? -1 : float.Parse(cp[0])); if (cp != null) body.trim.SetColor("_Cover", Kit.Hex(cp[1]));
-        var dc = V("espelho"); var mi = body.Part("mirIn"); if (dc != null && mi) { var g = Extra(dc[0], transform, transform.InverseTransformPoint(mi.position) + new Vector3(0, -.045f, .012f), null, KitPaint(dc[1])); diceT = g.transform; lookVis.Add(g); }
-        var pl = V("painel"); if (pl != null) { var sp = body.steering ? transform.InverseTransformPoint(body.steering.position) : new Vector3(-.36f, 1, .5f); var g = Extra(pl[0], transform, new Vector3(.12f, sp.y + (def.kind == Kind.Van ? .025f : .055f), sp.z + (def.kind == Kind.Van ? .24f : .30f)), new Vector3(0, 14, 0)); lookVis.Add(g); }
-        var tp = V("tip"); if (tp != null) lookVis.Add(Extra(tp[0], transform, new Vector3(def.rear ? 0 : def.wid * .26f, .245f + (WheelR - .29f), -def.len / 2 - .012f), null, KitPaint(tp[1])));
+        var dc = V("espelho"); var mi = body.Part("mirIn"); if (dc != null && mi) { var dp = transform.InverseTransformPoint(mi.position) + new Vector3(0, -.045f, .012f); var g = dc[0] == "x" ? Small(dc[1], "", transform, dp) : Extra(dc[0], transform, dp, null, KitPaint(dc[1])); diceT = g.transform; lookVis.Add(g); }
+        var pl = V("painel"); if (pl != null) { var sp = body.steering ? transform.InverseTransformPoint(body.steering.position) : new Vector3(-.36f, 1, .5f); var pp = new Vector3(.12f, sp.y + (def.kind == Kind.Van ? .025f : .055f), sp.z + (def.kind == Kind.Van ? .24f : .30f)); var g = pl[0] == "x" ? Small(pl[1], "", transform, pp, new Vector3(0, 14, 0)) : Extra(pl[0], transform, pp, new Vector3(0, 14, 0)); lookVis.Add(g); }
+        var tp = V("tip"); if (tp != null && tp[0] != "x") lookVis.Add(Extra(tp[0], transform, new Vector3(def.rear ? 0 : def.wid * .26f, .245f + (WheelR - .29f), -def.len / 2 - .012f), null, KitPaint(tp[1])));
         var gl = Look("vidro"); if (gl != null) { var f = gl.Split(','); var I = System.Globalization.CultureInfo.InvariantCulture; body.glass.SetColor("_Color", new Color(float.Parse(f[0], I), float.Parse(f[1], I), float.Parse(f[2], I), float.Parse(f[3], I))); } else body.glass.SetColor("_Color", new Color(.055f, .085f, .08f, .30f));
-        body.Stickers(Look("adesivo"), Look("faixa"));
+        body.Stickers(style["itlay"] != "" ? null : Look("adesivo"), style["fx"] != "" ? null : Look("faixa"));
         var ne = Look("neon"); if (ne != null) { var g = Kit.Node(transform, new Vector3(0, .16f + (WheelR - .29f), def.ax), "neon"); var c = Kit.Hex(ne); var m = Kit.Glow(c, 3.2f); float x = def.wid / 2 - .13f, z = def.wb / 2 - WheelR - .12f; foreach (float s in new[] { -1f, 1f }) { Kit.Cyl(g.transform, new Vector3(s * x, 0, 0), .011f, z * 2, m, new Vector3(90, 0, 0), false, 8); Kit.Cyl(g.transform, new Vector3(0, .01f, s * (def.len / 2 - .28f)), .011f, def.wid * .6f, m, new Vector3(0, 0, 90), false, 8); var l = Kit.Lamp(g.transform, new Vector3(0, .12f, s * def.wb * .34f), c, 2.4f, 5f); l.type = LightType.Spot; l.spotAngle = 168; l.innerSpotAngle = 120; l.transform.localEulerAngles = new Vector3(90, 0, 0); l.renderMode = LightRenderMode.ForcePixel; } foreach (var r in g.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; lookVis.Add(g); }
     }
     /// The dice swing with the car.

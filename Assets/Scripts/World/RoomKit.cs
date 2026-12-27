@@ -9,7 +9,7 @@ public class NearRoom : MonoBehaviour
     void Update()
     {
         t -= Time.deltaTime; if (t > 0 || !Game.I) return; t = .4f; Vector3 p = Game.I.title || !Game.I.player ? Vector3.zero : Game.I.player.transform.position; float d = Vector3.Distance(p, centre); bool s = d < (shown ? radius + 4 : radius);
-        if (s != shown) { shown = s; if (inside) inside.SetActive(s); } bool lit = d < Mathf.Max(radius, 60); float k = Game.I.hour > 6.5f && Game.I.hour < 17.8f ? day : 1; for (int i = 0; i < lamps.Length; i++) { if (lamps[i].enabled != lit) lamps[i].enabled = lit; lamps[i].intensity = power[i] * k; }
+        if (s != shown) { shown = s; if (inside) { float t0 = Time.realtimeSinceStartup; inside.SetActive(s); float ms = (Time.realtimeSinceStartup - t0) * 1000; if (ms > 6) Debug.Log("[slow] room " + name + (s ? " on " : " off ") + ms.ToString("F0") + " ms"); } } bool lit = d < Mathf.Max(radius, 60); float k = Game.I.hour > 6.5f && Game.I.hour < 17.8f ? day : 1; for (int i = 0; i < lamps.Length; i++) { if (lamps[i].enabled != lit) lamps[i].enabled = lit; lamps[i].intensity = power[i] * k; }
     }
 }
 

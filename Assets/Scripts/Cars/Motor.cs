@@ -112,7 +112,8 @@ public partial class Motor : Assembly
         belt = this["vbelt"] == null ? 1 : Has("vbelt") && Has("crankpulley") ? Mathf.Clamp01((beltTen - .08f) * 3.4f) * K("vbelt") : 0;
     }
     float lean, rich, adv, det, belt, tuneQ = 1; public float Belt { get { return belt; } }
-    public float Det { get { return det; } } public string Dbg { get { return "rpm " + rpm.ToString("F0") + " catch " + catchT.ToString("F2") + " fire " + FirePower.ToString("F2") + " fuel " + fuelOK.ToString("F2") + " eff " + eff.ToString("F2") + " volts " + Volts.ToString("F2") + " charging " + Charging.ToString("F2") + " bowl " + bowl.ToString("F2"); } }
+    public float Det { get { return det; } } /// Everything that turns with the crank (kg m2), as Step uses it.
+    public float Inertia { get { return Small ? .012f + spec.disp * .05f : .06f + (Has("flywheel") ? .13f : 0) + spec.disp * .02f; } } public float Lean { get { return lean; } } public float Rich { get { return rich; } } public string Dbg { get { return "rpm " + rpm.ToString("F0") + " catch " + catchT.ToString("F2") + " fire " + FirePower.ToString("F2") + " fuel " + fuelOK.ToString("F2") + " eff " + eff.ToString("F2") + " volts " + Volts.ToString("F2") + " charging " + Charging.ToString("F2") + " bowl " + bowl.ToString("F2"); } }
     public bool AirCooled { get { return !spec.water; } }
 
     // ---------------- simulation, called by the car at fixed step
@@ -121,7 +122,7 @@ public partial class Motor : Assembly
     {
         evalT -= dt; if (evalT <= 0) { Evaluate(); evalT = .2f; }
         if (starter && !wasStart) stuck = Random.value < Flaw("starter") * .75f; wasStart = starter; // a dying starter sometimes only clicks; try again and it turns
-        bool rotates = H("crank") && Has("block") && !seized; float w = rpm * Mathf.PI / 30, inertia = Small ? .012f + spec.disp * .05f : .06f + (Has("flywheel") ? .13f : 0) + spec.disp * .02f, tq = 0; bool cranking = false;
+        bool rotates = H("crank") && Has("block") && !seized; float w = rpm * Mathf.PI / 30, inertia = Inertia, tq = 0; bool cranking = false;
         // starter motor
         if (starter)
         {
@@ -246,7 +247,7 @@ public partial class Motor : Assembly
         aKnock.volume = Mathf.Clamp01(knockLevel) * .45f * Settings.SfxVol; aKnock.pitch = Mathf.Clamp(rpm / 750f, .2f, 4); if (aFire) aFire.volume = onFire ? .55f * Settings.SfxVol : 0; aBelt.volume = running && Has("vbelt") && belt < .6f ? (.6f - belt) * .22f : 0; aBelt.pitch = 1.5f;
     }
     AudioSource aHigh; AudioLowPassFilter lpLow, lpHigh; float load;
-    void OnDisable() { if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = 0; }
+    protected override void OnDisable() { base.OnDisable(); if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = 0; }
     void Update()
     {
         if (!car) { rpm = 0; running = false; if (aIdle) aHigh.volume = aIdle.volume = aKnock.volume = aCrank.volume = aBelt.volume = 0; Fire(Time.deltaTime); temp = Mathf.Lerp(temp, 28, Time.deltaTime * .01f); if (oil > 0 && (!Has("oilpan") || this["oilpan"].Loose > .3f)) Fluids(Time.deltaTime); }

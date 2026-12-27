@@ -27,7 +27,7 @@ public class ShowSheet
             }
         }
         float cond = n > 0 ? sum / n : 0, engine = ne > 0 ? eng / ne : 0, chassis = nc > 0 ? chs / nc : 0; bool noMotor = !c.motor; if (noMotor) cond *= .5f; s.cond = cond; int tune = c.motor ? c.Faults().Count(f => !f.Contains(":")) : 0; float trouble = Mathf.Min(3.2f, miss * .5f + loose * .22f + tune * .25f + (noMotor ? 2 : 0));
-        float clean = 1 - C01(c.dirt), metal = 1 - C01(c.rust), genuine = n > 0 ? 1 - C01(other / (n * .5f)) : 0, kits = c.mods.Count; bool paint = Factory(c) && string.IsNullOrEmpty(c.livery) && c.Look("faixa") == null && c.Look("adesivo") == null; int year; int.TryParse(c.def.year.Substring(0, Mathf.Min(4, c.def.year.Length)), out year); float old = year > 0 ? C01((2000 - year) / 35f) : .5f;
+        float clean = 1 - C01(c.dirt), metal = 1 - C01(c.rust), genuine = n > 0 ? 1 - C01(other / (n * .5f)) : 0, kits = c.mods.Count; bool paint = Factory(c) && string.IsNullOrEmpty(c.livery) && c.Look("faixa") == null && c.Look("adesivo") == null && c.StylePoints == 0; int year; int.TryParse(c.def.year.Substring(0, Mathf.Min(4, c.def.year.Length)), out year); float old = year > 0 ? C01((2000 - year) / 35f) : .5f;
         // --- original
         s.orig = 10 * (.36f * cond + .20f * genuine + .14f * C01(1 - kits * .3f) + .10f * (paint ? 1 : .25f) + .10f * metal + .10f * old) * (.72f + .28f * clean) - trouble;
         // --- tuned: what the engine really gives, measured when it runs, otherwise judged by its parts
@@ -37,7 +37,7 @@ public class ShowSheet
         var ex = c["exhaust"]; float pipe = ex == null ? .7f : ex.part ? C01(ex.Cond * 1.3f) : 0; float voice = spec.n >= 8 ? 1 : spec.n >= 6 ? .85f : spec.arch == "B" ? .7f : c.Moto && spec.n >= 4 ? .85f : c.Moto ? .5f : .6f; bool on = c.motor && c.motor.running; float cough = on ? c.motor.missLevel : 0;
         s.som = 10 * (.24f * voice + .24f * pipe + (c.Mod("escape") ? .20f : .05f) + (c.Mod("weber") ? .06f : 0) + (c.Mod("turbo") || c.Mod("blower") ? .08f : 0) + (c.Look("tip") != null ? .02f : 0) + .12f * engine + (rev < 0 ? .06f : on ? .04f + .06f * C01(rev / .75f) : 0)) * (1 - .5f * C01(cough * 2)) - trouble * .7f; if (noMotor) s.som = 0;
         // --- looks
-        int nice = looks.Count(l => c.Look(l) != null) + (string.IsNullOrEmpty(c.livery) ? 0 : 1) + (c.Mod("aerofolio") ? 1 : 0) + (c.Mod("suspensao") ? 1 : 0) + (c.Mod("bancos") ? 1 : 0); s.visual = 10 * (.24f * clean + .18f * metal + .10f * chassis + .08f * cond + .30f * C01(nice / (c.Moto ? 2f : 6f)) + (paint ? .04f + .05f * old : .10f)) - Mathf.Min(1.5f, miss * .4f);
+        int nice = looks.Count(l => c.Look(l) != null) + (string.IsNullOrEmpty(c.livery) ? 0 : 1) + (c.Mod("aerofolio") ? 1 : 0) + (c.Mod("suspensao") ? 1 : 0) + (c.Mod("bancos") ? 1 : 0) + c.StylePoints; s.visual = 10 * (.24f * clean + .18f * metal + .10f * chassis + .08f * cond + .30f * C01(nice / (c.Moto ? 2f : 6f)) + (paint ? .04f + .05f * old : .10f)) - Mathf.Min(1.5f, miss * .4f);
         float best = Mathf.Max(s.orig, s.prep); s.geral = .38f * best + .2f * s.visual + .16f * s.som + 2.6f * cond * (.7f + .3f * clean) - trouble * .3f;
         s.orig = Mathf.Clamp(s.orig, 0, 10); s.prep = Mathf.Clamp(s.prep, 0, 10); s.som = Mathf.Clamp(s.som, 0, 10); s.visual = Mathf.Clamp(s.visual, 0, 10); s.geral = Mathf.Clamp(s.geral, 0, 10);
         // --- words: the most useful first, for the class the car stands in

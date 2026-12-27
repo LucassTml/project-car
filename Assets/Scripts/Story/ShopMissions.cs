@@ -30,7 +30,7 @@ static class ShopMissions
     }
     static void Load(Trip t, string what, float fragile, string broken) { t.load = what; t.fragile = fragile; t.broken = broken; }
 
-    public static void Make() { Story_(); Shops(); MeetJobs(); CraftJobs.Make(); SwapJobs.Make(); FestTalk.Missions_(); }
+    public static void Make() { Story_(); Shops(); MeetJobs(); CraftJobs.Make(); SwapJobs.Make(); CustomJobs.Make(); FestTalk.Missions_(); }
 
     // ---------------- main story
     static void Story_()

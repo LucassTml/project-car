@@ -17,6 +17,8 @@ public partial class Girl
         return best > 1e8f ? miss : best;
     }
     static Mesh vm; static Vector3[] vv; static int[] vt; static Vector3[] Verts(Mesh m) { if (vm != m) { vm = m; vv = m.vertices; vt = m.triangles; } return vv; } static int[] Tris(Mesh m) { Verts(m); return vt; }
+    /// Measure a car model ahead of time (about 20 ms): the loading screen does it for the traffic, or it would be a stutter in the street.
+    public static void Premeasure(CarBody b, CarDef d) { if (b != null && b.model != null) Measure_(b, d); }
     static Cab Measure_(CarBody b, CarDef d)
     {
         Cab c; if (cabs.TryGetValue(d.id, out c)) return c; c = cabs[d.id] = new Cab(); var m = b.model; Vector3 s = b.seat; var st = m.Find("steer", "trim"); Vector3 sp = m.pivot.ContainsKey("steer") ? m.pivot["steer"] : s + new Vector3(0, .56f, .53f);
@@ -61,10 +63,13 @@ public partial class Girl
         {
             var w = rb_.model.pivot.ContainsKey("steer") ? rb_.model.pivot["steer"] : s + new Vector3(0, .56f, .53f); Vector3 wr = new Vector3(-cab.rim * .94f, w.y + .06f - s.y, w.z - .07f); fitY = cab.cush + .092f * U - off[LUL].y * .5f; float z0 = cab.back + .115f * U, best = 1e9f; fitZ = z0; fitLean = -8;
             for (int i = 0; i <= 12; i++) for (float l = -10; l < 13; l += 3) { hipT = new Vector3(0, fitY - s.y, z0 + i * .025f); ChestAt(l, 0, 0, out cp, out cq); float miss = Mathf.Max(0, (cp + cq * sh - wr).magnitude - reach), head = Mathf.Max(0, (cp + cq * new Vector3(0, top * .60f, .0f)).y + s.y - cab.roof + .02f), cost = miss * 60 + i * .05f + Mathf.Abs(l + 6) * .018f + head * 12; if (cost < best) { best = cost; fitZ = z0 + i * .025f; fitLean = l; } }
-            hipT = new Vector3(0, fitY, fitZ); ChestAt(fitLean, 0, 0, out cp, out cq); float over = hipT.y + (cp.y - hipT.y) + (cq * new Vector3(0, rig.height - hipRest.y - off[Spine].y - off[Chest].y - off[UChest].y, 0)).y - cab.roof + .025f; if (over > 0) fitY -= Mathf.Min(over, .085f);
+            hipT = new Vector3(0, fitY, fitZ); ChestAt(fitLean, 0, 0, out cp, out cq); float over = hipT.y + (cp.y - hipT.y) + (cq * new Vector3(0, rig.height - hipRest.y - off[Spine].y - off[Chest].y - off[UChest].y, 0)).y - cab.roof + .025f + HairUp; if (over > 0) fitY -= Mathf.Min(over, .085f + HairUp * .7f);
         }
         T[Hips] = h0; hipT = ht;
     }
+    static readonly Dictionary<string, float> hairs = new Dictionary<string, float>();
+    /// How far the hair stands above the top of the head: curls and buns need room under the roof too.
+    float HairUp { get { string k = Look != null ? Look.model : id; float h; if (hairs.TryGetValue(k, out h)) return h; float top = rig.height; foreach (var r in GetComponentsInChildren<SkinnedMeshRenderer>(true)) if (r.sharedMesh) top = Mathf.Max(top, r.sharedMesh.bounds.max.y); return hairs[k] = Mathf.Clamp(top - rig.height, 0, .14f); } }
     /// Legs, hips, arms on board. Everything is worked out in the vehicle's space.
     void RideSolve(float dt, float t, float br, ref float sx, ref float sy, ref float sz)
     {

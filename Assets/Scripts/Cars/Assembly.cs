@@ -18,6 +18,8 @@ public class Slot
 /// A thing made of slots. Knows what can physically go where; it does NOT know whether you are doing it right.
 public abstract class Assembly : MonoBehaviour
 {
+    /// Every engine and car that is switched on (the player looks for the near ones a few times a second).
+    public static readonly List<Assembly> On = new List<Assembly>(); void OnEnable() { On.Add(this); } protected virtual void OnDisable() { On.Remove(this); }
     public readonly List<Slot> slots = new List<Slot>(); readonly Dictionary<string, Slot> map = new Dictionary<string, Slot>();
     public Slot this[string id] { get { Slot s; return map.TryGetValue(id, out s) ? s : null; } }
     public bool Has(string id) { var s = this[id]; return s != null && s.part; }

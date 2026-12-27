@@ -80,7 +80,8 @@ public class Pedestrian : MonoBehaviour
         }
     }
     void Calm() { if (st == S.Chat) girl.pose = Pose.Idle; }
-    void Turn(Vector3 d, float dt) { d.y = 0; if (d.sqrMagnitude > .01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(d), 200 * dt); }
+    /// The step of one frame can be under a millimetre: only the direction counts.
+    void Turn(Vector3 d, float dt) { d.y = 0; if (d.sqrMagnitude > 1e-10f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(d), 200 * dt); }
     void Resume() { if (mate) { var m = mate; mate = null; m.mate = null; m.timer = Mathf.Min(m.timer, Random.Range(.2f, 1.2f)); } girl.pose = Pose.Idle; girl.seated = false; bench = -1; st = S.Walk; think = Random.Range(9f, 26f); offT = Free(s, side * 6.35f); if (offT == 0) offT = off; }
     void Walk(float dt, Vector3 pos, Vector3 pp, float pd)
     {
@@ -111,8 +112,19 @@ public class Pedestrian : MonoBehaviour
     {
         float ds = Mathf.DeltaAngle(s / Town.PathLength * 360, crossTo / Town.PathLength * 360) / 360 * Town.PathLength; if (Mathf.Abs(ds) > .3f && Mathf.Abs(off) > 5) { dir = ds > 0 ? 1 : -1; float v = Pace(speed, Way(0), dt); if (v < .3f) Turn(Way(0), dt); s = Mathf.Repeat(s + dir * v * dt, Town.PathLength); float f = Free(s, offT); if (f != 0) off = Mathf.MoveTowards(off, f, dt * Mathf.Min(.7f, v * .5f)); Put(dt, v); return; }
         float goal = -side * 6.35f; if (Mathf.Abs(off) > 5 && Mathf.Sign(off) == side) { float v = Pace(speed, Way(-side), dt); if (v < .3f) Turn(Way(-side), dt); if (Mathf.Abs(off) > 5.02f) { off = Mathf.MoveTowards(off, side * 5.0f, dt * v); if (Mathf.Abs(off) > 5.05f) { Put(dt, v); return; } } pace = 0; timer -= dt; girl.speed = 0; Vector3 d; Town.At(s, out d); Turn(Vector3.Cross(Vector3.up, d) * -side, dt); if (timer > 0) return; timer = .5f; if (!Clear()) { if ((jumpT += .5f) > 25) { jumpT = 0; Resume(); } return; } jumpT = 0; off = side * 4.95f; }
-        { float v = Pace(speed * 1.12f, Way(-side), dt); if (v < .3f) Turn(Way(-side), dt); off = Mathf.MoveTowards(off, goal, dt * v); Put(dt, v); } if (Mathf.Abs(off - goal) < .05f) { side = -side; offT = off; st = S.Walk; think = Random.Range(8f, 20f); dir = Random.value < .5f ? 1 : -1; }
+        // a car stands on the crossing: walk round it, never through it
+        if (Car_(s, Mathf.MoveTowards(off, goal, .55f)))
+        {
+            if (dodge == 0) { dodge = 1; for (float k = .5f; k < 9; k += .5f) { if (!Car_(s + k, Mathf.MoveTowards(off, goal, .55f))) break; if (!Car_(s - k, Mathf.MoveTowards(off, goal, .55f))) { dodge = -1; break; } } }
+            var side2 = Way(0) * (dir * dodge); if (Car_(s + dodge * .45f, off)) { pace = 0; girl.speed = 0; if ((stand += dt) > 3) { stand = 0; dodge = -dodge; } return; } float v = Pace(speed, side2, dt); if (v < .3f) Turn(side2, dt); s = Mathf.Repeat(s + dodge * v * dt, Town.PathLength); Put(dt, v); return;
+        }
+        dodge = 0; { float v = Pace(speed * 1.12f, Way(-side), dt); if (v < .3f) Turn(Way(-side), dt); off = Mathf.MoveTowards(off, goal, dt * v); Put(dt, v); } if (Mathf.Abs(off - goal) < .05f) { side = -side; offT = off; st = S.Walk; think = Random.Range(8f, 20f); dir = Random.value < .5f ? 1 : -1; }
     }
+    /// Test: the closest walker crosses the road at s now.
+    public static Pedestrian TestCross(float at) { if (blocked == null) Survey(); foreach (var p in all) { if (!p.away) continue; if (!p.Enter(at + 3, Vector3.up * 500)) continue; p.s = at; p.crossTo = at; p.off = p.side * 5.6f; p.offT = p.off; p.st = S.Cross; p.timer = 0; p.jumpT = 0; return p; } return null; } public bool InsideCar { get { return st == S.Cross && Car_(s, off); } } public string Trace { get { return "[" + s.ToString("F1") + "/" + off.ToString("F1") + " d" + dodge + " p" + pace.ToString("F1") + (Car_(s, Mathf.MoveTowards(off, -side * 6.35f, .55f)) ? " car" : "") + "]"; } } public bool Crossing_ { get { return st == S.Cross; } } public float Off { get { return off; } } public void TestEnd() { Leave(); }
+    int dodge; float stand; static readonly Collider[] hit2 = new Collider[12];
+    /// Is there a vehicle at this place of the road?
+    static bool Car_(float at, float o) { var p = Town.Beside(at, o); int k = Physics.OverlapCapsuleNonAlloc(p + Vector3.up * .45f, p + Vector3.up * 1.3f, .3f, hit2, ~((1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore); for (int i = 0; i < k; i++) { var r = hit2[i].attachedRigidbody; if (r && r.mass >= 100) return true; } return false; }
     void Put(float dt, float v) { float a = Mathf.Abs(off), y = a > 4.9f ? Mathf.Max(0, Ground(s, off)) : 0; var to = Town.Beside(s, off, 0); to.y = Mathf.MoveTowards(transform.position.y, y, dt * 1.2f); var mv = to - transform.position; mv.y = 0; transform.position = to; if (mv.sqrMagnitude > 1e-8f) Turn(mv, dt); girl.speed = v; }
     bool Clear() { Vector3 d; var c = Town.At(s, out d); int k = Physics.OverlapBoxNonAlloc(c + Vector3.up, new Vector3(4.4f, 1, 20), hit, Quaternion.LookRotation(d), ~0, QueryTriggerInteraction.Ignore); for (int i = 0; i < k; i++) { var r = hit[i].attachedRigidbody; if (!r || r.mass < 100) continue; var v = Vel(r); if (v.sqrMagnitude > 1 && Vector3.Dot(v, c - r.position) > 0) return false; } return true; }
     static readonly Dictionary<Rigidbody, KeyValuePair<float, Vector3>> last = new Dictionary<Rigidbody, KeyValuePair<float, Vector3>>(); static readonly Dictionary<Rigidbody, Vector3> vel = new Dictionary<Rigidbody, Vector3>();

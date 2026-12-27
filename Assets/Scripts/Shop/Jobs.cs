@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum JobState { Offered, Coming, Waiting, Working, Done }
 [System.Serializable]
-public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; /* v7: wrong hand-overs */ public int tries; }
+public class Job { public string girl, who, car, text, subject; public string[] faults; public float labour, partsCost, eta; public JobState state; public int day; public float colorH; /* v2 */ public string story = "", via = "email"; public string[] bad = new string[0]; public bool quirkDone, tow; /* v4: hints bought from Zoe */ public int hints; /* v7: wrong hand-overs */ public int tries; /* v8: sent home for now; the car exactly as it left */ public string hold = ""; public bool back; }
 
 /// Customers: offers, their car in the bay, the talk at the counter, payment. Arrival.cs does the driving in and out.
 public class Jobs : MonoBehaviour
@@ -36,6 +36,18 @@ public class Jobs : MonoBehaviour
         string body = string.Join("\n\nAh, e mais uma coisa: ", fs.Select(f => f.say)), hi = Pick("Oi, Hana!", "Bom dia, moça da oficina!", "Hanaaa, socorro!", "Oi, querida, tudo bem?", "E aí, Hana?");
         return new Job { girl = g, who = nm, car = cd.id, day = Game.I.day, faults = fs.Select(f => f.id).ToArray(), labour = lab, subject = cd.name + ": " + Pick("socorro!", "tá doente", "dá uma olhada?", "urgente (de novo)"), text = hi + "\n\nÉ sobre o meu " + cd.name + ", " + cd.year + ".\n\n" + body + "\n\nPosso pagar " + Game.Brl(lab) + " pela mão de obra, mais as peças que estiverem ruins de verdade.\n\nBeijo,\n" + nm, colorH = Random.value, tow = fs.Any(f => f.dead) };
     }
+    // ---------------- "come back another day": the job waits on the PC until it is called again
+    public readonly List<Job> later = new List<Job>(); [System.Serializable] class SLater { public List<Job> l = new List<Job>(); }
+    public static void Persist() { SaveGame.Register("depois", () => JsonUtility.ToJson(new SLater { l = I.later }), js => { I.later.Clear(); if (js != null) { var d = JsonUtility.FromJson<SLater>(js); if (d.l != null) I.later.AddRange(d.l); } }); }
+    bool CanWait { get { return cur != null && !CampaignOnly && !Coach.Early && cur.story != "tutorial" && later.Count < 8; } }
+    static bool Whole(Car c) { return c && c.motor && !c.motor.seized && c.AllWheels && c.motor.slots.All(s => s.part) && c.Has("battery"); }
+    public void Postpone()
+    {
+        var g = Game.I; if (cur == null || !car) return; if (!Near) { g.Say("Traga o carro de volta para a oficina primeiro."); return; } if (g.player.car == car) { g.Say("Saia do carro primeiro."); return; } if (car.lifted) { g.Say("Desça o elevador primeiro."); return; }
+        var j = cur; j.hold = SaveGame.CarText(car); j.back = true; j.day = g.day; later.Add(j); g.Say(j.who + " volta quando você chamar: computador, Correio, \"Combinados\".", UI.Yellow); StoryBus.Fire("job_later:" + j.car); var a = Arrival.Out(car, npcGo, j, !Whole(car)); leaving.Add(a); car.job = null; car = null; cur = null; npcGo = null; npc = null; idle = 0;
+    }
+    public void Recall(Job j) { if (cur != null || BayBlocked() || !later.Contains(j)) return; later.Remove(j); Accept(j); }
+    public void Forget(Job j) { if (!later.Remove(j)) return; Game.I.rep = Mathf.Max(0, Game.I.rep - 1); if (j.story != "") Campaign.Again(j); }
     static string Pick(params string[] a) { return a[Random.Range(0, a.Length)]; }
     public static IEnumerable<string> FaultIds() { return Faults.All.Where(f => !f.quirk && f.kit == null).Select(f => f.id); }
     public static bool CanApply(string f, string car) { return Faults.Fits(Faults.Get(f), PartDB.Car(car)); }
@@ -46,7 +58,7 @@ public class Jobs : MonoBehaviour
         if (cur != null) { Game.I.Say("O box de clientes está ocupado. Um de cada vez."); return; } if (BayBlocked()) { Game.I.Say("Tem alguma coisa parada no box de clientes. Tire dali primeiro."); return; } offers.Remove(j); cur = j; j.state = JobState.Coming; j.eta = Story.Plain ? 1 : 7; Game.I.Say(j.who + (j.tow ? " vem vindo, com ajuda." : " está a caminho com o " + PartDB.Car(j.car).name + "."));
     }
     public bool BayBlocked() { return Car.All.Any(c => c && c != car && (arrival == null || c != arrival.car) && Mathf.Abs(c.transform.position.x - BayPos.x) < 2 && c.transform.position.z > 6.5f && c.transform.position.z < 20); }
-    public Car Build(Job j) { var d = PartDB.Cars.Find(c => c.id == j.car) ?? PartDB.Cars[0]; var c = Car.Create(d, BayPos, 0, Kit.Hex(Cols[(int)(j.colorH * Cols.Length) % Cols.Length])); c.Complete(.82f); c.job = j; Faults.Make(c, j); Quirk.Attach(c, j); return c; }
+    public Car Build(Job j) { if (!string.IsNullOrEmpty(j.hold)) { try { var o = SaveGame.CarFrom(j.hold); o.owned = false; o.job = j; o.hoodOpen = false; o.Place(BayPos, 0); Quirk.Attach(o, j); return o; } catch (System.Exception e) { Debug.LogException(e); j.hold = ""; } } var d = PartDB.Cars.Find(c => c.id == j.car) ?? PartDB.Cars[0]; var c = Car.Create(d, BayPos, 0, Kit.Hex(Cols[(int)(j.colorH * Cols.Length) % Cols.Length])); c.Complete(.82f); c.job = j; Faults.Make(c, j); Quirk.Attach(c, j); return c; }
     /// Everything standing where it should, without any driving (tests, far away players).
     /// A customer with one given fault, at once (tests).
     public void TestJob(string girl, string def, string fault) { if (arrival) { arrival.Kill(); arrival = null; } cur = null; car = null; var j = Make(); if (j == null) j = new Job(); j.girl = girl; j.who = Cast.All[girl].name; j.car = def; j.faults = new[] { fault }; j.story = ""; j.labour = 160; cur = j; Arrive(); }
@@ -83,22 +95,23 @@ public class Jobs : MonoBehaviour
     void Counterside()
     {
         if (cur == null || !car) return; var j = cur; string id = j.girl; Story.Set("met_" + id); var sj = Campaign.Job(j.story); if (Tutorial.Talk(j, npcGo, npc)) return; var fs = j.faults.Select(Faults.Get).Where(f => f != null).ToList(); string dn = car.def.name; var a = Story.Acts;
-        a["_take"] = () => { Game.I.Close(); j.state = JobState.Working; StoryBus.Fire("job_taken:" + j.story); }; a["_refuse"] = () => { Game.I.Close(); Refuse(); }; a["_done"] = () => { Game.I.Close(); HandOver(); }; a["_giveup"] = () => { Game.I.Close(); Finish(true); }; a["_chat"] = () => { var g = npc; Game.I.Close(); Npc.Chat(id, null, g); }; a["_quest"] = () => { var g = npc; Game.I.Close(); TalkPanel.Start(Quests.TalkFor(id), id, null, g); };
+        a["_take"] = () => { Game.I.Close(); j.state = JobState.Working; StoryBus.Fire("job_taken:" + j.story); }; a["_refuse"] = () => { Game.I.Close(); Refuse(); }; a["_later"] = () => { Game.I.Close(); Postpone(); }; a["_done"] = () => { Game.I.Close(); HandOver(); }; a["_giveup"] = () => { Game.I.Close(); Finish(true); }; a["_chat"] = () => { var g = npc; Game.I.Close(); Npc.Chat(id, null, g); }; a["_quest"] = () => { var g = npc; Game.I.Close(); TalkPanel.Start(Quests.TalkFor(id), id, null, g); };
         var c = new Convo { id = "_counter", npc = id };
         if (j.state == JobState.Waiting)
         {
-            string intro = sj != null && sj.hello != null ? sj.hello : Pick("Oi! Que bom que você está aberta.", "Oi, Hana! Chegamos. Mais ou menos inteiros.", "Moça, me ajuda? É o meu " + dn + "."); c.lines.Add(new Line { who = id, emo = "happy", text = intro, voiced = true }); foreach (var f in fs) c.lines.Add(new Line { who = id, emo = f.quirk ? "surprised" : "sad", text = sj != null && sj.say != null && f == fs[0] ? sj.say : f.say, voiced = true });
+            string intro = j.back ? Pick("Voltei, como combinado! Ele está do jeito que você deixou.", "Você chamou, eu vim. E ele também, mais ou menos.", "Oi de novo! Hoje dá?") : sj != null && sj.hello != null ? sj.hello : Pick("Oi! Que bom que você está aberta.", "Oi, Hana! Chegamos. Mais ou menos inteiros.", "Moça, me ajuda? É o meu " + dn + "."); c.lines.Add(new Line { who = id, emo = "happy", text = intro, voiced = true }); foreach (var f in fs) c.lines.Add(new Line { who = id, emo = f.quirk ? "surprised" : "sad", text = sj != null && sj.say != null && f == fs[0] ? sj.say : f.say, voiced = true });
             var o = new Line { choices = new List<Choice>() }; c.lines.Add(o); Choice more = new Choice { text = "Me conta mais. Quando começou?" }; foreach (var f in fs) more.then.Add(new Line { who = id, emo = "think", text = sj != null && sj.more != null && f == fs[0] ? sj.more : f.more, voiced = true }); more.then.Add(new Line { who = "hana", emo = "n", text = "Entendi. Pode deixar comigo." }); more.then.Add(new Line { cmd = "+1, act:_take" });
-            o.choices.Add(new Choice { text = "Pode deixar, eu cuido dele", cmd = "act:_take" }); o.choices.Add(more); if (j.via == "visita") o.choices.Add(new Choice { text = "Hoje não consigo, desculpa", cmd = "act:_refuse" });
+            o.choices.Add(new Choice { text = "Pode deixar, eu cuido dele", cmd = "act:_take" }); o.choices.Add(more); if (CanWait) o.choices.Add(LaterChoice(id)); if (j.via == "visita") o.choices.Add(new Choice { text = "Hoje não consigo, desculpa", cmd = "act:_refuse" });
         }
         else
         {
             c.lines.Add(new Line { who = id, emo = "fun", text = Pick("E aí, como está o paciente?", "Já descobriu o que ele tem?", "Sem pressa... quer dizer, com um pouquinho de pressa.") }); var o = new Line { choices = new List<Choice>() }; c.lines.Add(o); o.choices.Add(new Choice { text = "Está pronto! Aqui as chaves", cmd = "act:_done" });
             var again = new Choice { text = "O que ele fazia mesmo?" }; foreach (var f in fs) { again.then.Add(new Line { who = id, emo = "think", text = sj != null && sj.say != null && f == fs[0] ? sj.say : f.say, voiced = true }); again.then.Add(new Line { who = id, emo = "n", text = sj != null && sj.more != null && f == fs[0] ? sj.more : f.more, voiced = true }); } o.choices.Add(again);
-            if (Quests.TalkFor(id) != null) o.choices.Add(new Choice { text = "Outro assunto...", cmd = "act:_quest" }); else if (Npc.Fresh(id) != null) o.choices.Add(new Choice { text = "Bater um papo  ✦", cmd = "act:_chat" }); o.choices.Add(new Choice { text = "Ainda não, volto já" });
+            if (Quests.TalkFor(id) != null) o.choices.Add(new Choice { text = "Outro assunto...", cmd = "act:_quest" }); else if (Npc.Fresh(id) != null) o.choices.Add(new Choice { text = "Bater um papo  ✦", cmd = "act:_chat" }); if (CanWait) o.choices.Add(LaterChoice(id)); o.choices.Add(new Choice { text = "Ainda não, volto já" });
         }
         TalkPanel.Start(c, id, null, npc);
     }
+    Choice LaterChoice(string id) { var c = new Choice { text = "Pode voltar outro dia? Eu te chamo" }; c.then.Add(new Line { who = id, emo = "n", text = Pick("Claro! Me chama pelo computador quando der. O carro volta igualzinho.", "Tudo bem, sem pressa. Quando puder, é só chamar que eu trago.", "Combinado. Fico esperando seu recado, tá?") }); c.then.Add(new Line { cmd = "act:_later" }); return c; }
     void Refuse() { var a = Arrival.Out(car, npcGo, cur, false); leaving.Add(a); car.job = null; car = null; cur = null; npcGo = null; npc = null; idle = 0; }
 
     // ---------------- the bill
@@ -120,7 +133,7 @@ public class Jobs : MonoBehaviour
         bool dead; var bad = Complaint(out dead); if (bad == null) { Finish(); return; } var j = cur; string id = j.girl; j.tries++; if (j.tries > 1) g.rep = Mathf.Max(0, g.rep - .5f); var fs = j.faults.Select(Faults.Get).Where(f => f != null).ToList(); var sj = Campaign.Job(j.story); StoryBus.Fire("job_wrong:" + j.car, j.tries);
         var c = new Convo { id = "_wrong", npc = id }; c.lines.Add(new Line { who = id, emo = "n", text = Pick("Deixa eu ligar e dar uma voltinha antes...", "Posso testar? Rapidinho.", "Vou só ouvir ele um pouco.") }); c.lines.Add(new Line { who = id, emo = dead ? "surprised" : "sad", text = bad, voiced = true }); c.lines.Add(new Line { who = id, emo = "think", text = j.tries > 2 ? "Já é a " + j.tries + "ª vez... Você quer continuar tentando, ou prefere parar por aqui?" : "Ainda está com problema. O que a gente faz?" });
         var o = new Line { choices = new List<Choice>() }; c.lines.Add(o); o.choices.Add(new Choice { text = "Desculpa! Vou olhar de novo" }); var again = new Choice { text = "Me explica de novo o que você sente" }; foreach (var f in fs) again.then.Add(new Line { who = id, emo = "think", text = sj != null && sj.more != null && f == fs[0] ? sj.more : f.more, voiced = true }); again.then.Add(new Line { who = "hana", emo = "n", text = "Entendi. Volto para o carro." }); o.choices.Add(again);
-        var quit = new Choice { text = "Não estou conseguindo. Quero desistir deste serviço" }; quit.then.Add(new Line { who = id, emo = "sad", text = dead ? "Desistir, com ele assim? Então você vai ter que me pagar o prejuízo." : "Certo. Eu pago só uma parte das peças, sem mão de obra. É isso mesmo?" }); var sure = new Line { choices = new List<Choice>() }; sure.choices.Add(new Choice { text = "É. Pode levar", cmd = "act:_giveup" }); sure.choices.Add(new Choice { text = "Espera, vou tentar mais uma vez" }); quit.then.Add(sure); o.choices.Add(quit); Story.Acts["_giveup"] = () => { Game.I.Close(); Finish(true); }; TalkPanel.Start(c, id, null, npc);
+        var quit = new Choice { text = "Não estou conseguindo. Quero desistir deste serviço" }; quit.then.Add(new Line { who = id, emo = "sad", text = dead ? "Desistir, com ele assim? Então você vai ter que me pagar o prejuízo." : "Certo. Eu pago só uma parte das peças, sem mão de obra. É isso mesmo?" }); var sure = new Line { choices = new List<Choice>() }; sure.choices.Add(new Choice { text = "É. Pode levar", cmd = "act:_giveup" }); sure.choices.Add(new Choice { text = "Espera, vou tentar mais uma vez" }); quit.then.Add(sure); if (CanWait) o.choices.Add(LaterChoice(id)); o.choices.Add(quit); Story.Acts["_giveup"] = () => { Game.I.Close(); Finish(true); }; Story.Acts["_later"] = () => { Game.I.Close(); Postpone(); }; TalkPanel.Start(c, id, null, npc);
     }
     /// The keys go back to the owner. Pays by what was really done. giveUp: the player gives the job back unfinished.
     public void Finish(bool giveUp = false)
@@ -150,9 +163,10 @@ public class Jobs : MonoBehaviour
 /// A customer killing time while you work: looks around, sits down, comments.
 public class Waiter : MonoBehaviour
 {
-    public Job job; public Girl body; float t = 14, sayT = 30; int spot; static readonly Vector3 Chair = new Vector3(8.35f, 0, 9.25f); static bool chair;
+    public Job job; public Girl body; float t = 14, sayT = 30; int spot; static readonly Vector3 Chair = new Vector3(8.35f, 0, 9.25f);
     static readonly string[] Say = { "Sem pressa... mas a minha novela começa às nove.", "Isso aí no chão era pra estar no chão?", "Você tem graxa no nariz. Fica fofo.", "Quer um cafezinho? Eu busco. Mentira, estou com preguiça.", "Meu último mecânico só batia com o martelo.", "Nossa, quanta peça!", "Esse Gol desmontado aí... vai voltar a andar?", "Seu avô deixava a gente ouvir rádio." };
-    void Start() { if (!chair || !GameObject.Find("customer_chair")) { chair = true; var g = Kit.Prop("plastic_monobloc_chair_01", null, Chair, 200, 1); if (g) g.name = "customer_chair"; } }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] static void Reg() { SelfTest.Do["waitsit"] = () => { var w = FindFirstObjectByType<Waiter>(); if (!w) { Jobs.I.TestJob("bia", "gol", "plugs"); w = FindFirstObjectByType<Waiter>(); } w.job.state = JobState.Working; w.t = 60; w.transform.SetPositionAndRotation(Chair + new Vector3(0, .02f, .02f), Quaternion.Euler(0, 200, 0)); w.body.pose = Pose.Sit; w.spot = 2; }; }
+    void Start() { if (!GameObject.Find("customer_chair")) { var g = Kit.Prop("plastic_monobloc_chair_01", null, Chair, 20, 1); if (g) g.name = "customer_chair"; } }
     void Update()
     {
         if (Jobs.I.cur != job || job.state != JobState.Working || !body || TalkPanel.Cur != null) return; t -= Time.deltaTime; sayT -= Time.deltaTime; var pp = Game.I.player.transform.position; float d = Vector3.Distance(pp, transform.position);

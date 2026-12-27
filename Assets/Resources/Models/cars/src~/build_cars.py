@@ -1,6 +1,7 @@
 """blender -b --factory-startup --python Assets/Resources/Models/cars/src~/build_cars.py -- [ids] [--view a,b,c] [--out png prefix] [--noexport]"""
 import sys, os, time; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cars_def import *; import carkit; from perf_def import PERF; CARS.update(PERF)
+from truck_def import TRUCKS; CARS.update(TRUCKS)
 try: from bikes_def import BIKES
 except ImportError: BIKES = {}
 a = sys.argv[sys.argv.index('--') + 1:]; opt = {a[i][2:]: a[i + 1] for i in range(len(a) - 1) if a[i].startswith('--') and not a[i + 1].startswith('--')}; ids = a[0].split(',') if a and not a[0].startswith('--') else list(CARS)

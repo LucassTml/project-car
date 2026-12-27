@@ -5,7 +5,7 @@ using UnityEngine;
 /// Player preferences, shared by all profiles. Other code reads the static values.
 public static class Settings
 {
-    [Serializable] class D { public int quality = 2, fps = 0, fullscreen = 1, resW, resH; public bool autoGear, shiftHint, smooth; public bool vsync = true, blur, mirrors = true, invert, hints = true, torqueHelp = true, bob = true, subs = true, showFps; public float bright = 1, master = .7f, music = .45f, sfx = .85f, voice = .9f, sens = 1, fov = 68, uiHints = 1, ambient = .7f, scale = 1, seatFov = 78; public int aa = 2, shadows = -1, ao = -1, ssr = -1, textures = -1, view = -1, mirrorQ = 1; public bool bloom = true, vig = true, driveHints = true; public float shake = 1; }
+    [Serializable] class D { public int quality = 2, fps = 0, fullscreen = 1, resW, resH; public bool autoGear, shiftHint, smooth; public bool vsync = true, blur, mirrors = true, invert, hints = true, torqueHelp = true, bob = true, subs = true, showFps; public float bright = 1, master = .7f, music = .45f, sfx = .85f, voice = .9f, sens = 1, fov = 68, uiHints = 1, ambient = .7f, scale = 1, seatFov = 78; public int aa = 2, shadows = -1, ao = -1, ssr = -1, textures = -1, view = -1, mirrorQ = 1; public bool bloom = true, vig = true, driveHints = true; public float shake = 1; public float padSens = 1; public bool padRumble = true; }
     static D d = new D(); static string File_ { get { return Path.Combine(Application.persistentDataPath, "opcoes.json"); } }
     /// Volumes 0..1 for sources you create yourself (master is applied globally).
     public static float Music { get { return d.music; } set { d.music = value; } } public static float Voice { get { return d.voice; } set { d.voice = value; } } /// Birds, crickets, wind, sea, crowd: background noise of a place.
@@ -19,6 +19,7 @@ public static class Settings
     public static bool Bloom { get { return d.bloom; } set { if (d.bloom != value) { d.bloom = value; Push(); } } } public static bool Vignette { get { return d.vig; } set { if (d.vig != value) { d.vig = value; Push(); } } } public static float Scale { get { return d.scale; } set { if (Mathf.Abs(d.scale - value) > .001f) { d.scale = value; Push(); } } }
     /// Field of view at the wheel, first person (mouse wheel while driving). DriveHints: the small key list at the side of the screen.
     public static bool AutoGear { get { return d.autoGear; } set { if (d.autoGear == value) return; d.autoGear = value; var p = Game.I ? Game.I.player : null; if (p && p.car) p.car.autoBox = value; } } public static bool ShiftHint { get { return d.shiftHint; } set { d.shiftHint = value; } }
+    public static float PadSens { get { return d.padSens; } set { d.padSens = value; } } public static bool PadRumble { get { return d.padRumble; } set { d.padRumble = value; } }
     public static bool Smooth { get { return d.smooth; } set { if (d.smooth == value) return; d.smooth = value; global::Smooth.On = value; } }
     /// First start on this PC: a sensible picture quality for its graphics card.
     static void Guess()

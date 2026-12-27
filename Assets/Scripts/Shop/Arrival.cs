@@ -30,7 +30,7 @@ public class Arrival : MonoBehaviour
     public void Kill() { foreach (var e in extras) if (e) Destroy(e); if (body) { Npc.Away(job.girl, false); Destroy(body); } if (car && car != Jobs.I.car) Scrap(car); Destroy(gameObject); }
     static void Scrap(Car c) { if (c.motor) Destroy(c.motor.gameObject); Destroy(c.gameObject); }
 
-    bool Dead { get { return job.tow || job.faults.Any(f => { var x = Faults.Get(f); return x != null && x.dead; }); } }
+    bool Dead { get { return !car.motor || car.motor.seized || !car.AllWheels || car.motor.slots.Any(s => !s.part) || !car.Has("battery") || job.tow || job.faults.Any(f => { var x = Faults.Get(f); return x != null && x.dead; }); } }
     void Remember() { conds = new Dictionary<PartItem, float>(); foreach (var a in new Assembly[] { car.motor, car }) if (a) foreach (var s in a.slots) if (s.part) conds[s.part] = s.part.cond; var m = car.motor; fluids = new Vector4(m.oil, m.coolant, car.fuel, car.charge); }
     void Restore() { foreach (var k in conds) if (k.Key) k.Key.cond = k.Value; var m = car.motor; m.oil = fluids.x; m.coolant = fluids.y; car.fuel = fluids.z; car.charge = fluids.w; m.onFire = false; m.seized = false; m.temp = Mathf.Min(m.temp, 88); }
     void EngineOn(bool on) { car.ignitionOn = on; var m = car.motor; if (!m) return; if (on) { m.running = true; m.rpm = 1300; } }
@@ -109,16 +109,18 @@ public class Mover : MonoBehaviour
         if (slave) { u = Mathf.Max(u, slave.u - gap); v = slave.v; }
         else
         {
-            float goal = Mathf.Min(end, stopAt), left = sg > 0 ? goal - u : u - end, want = Mathf.Min(cruise, Mathf.Sqrt(2 * 1.6f * Mathf.Max(0, left)) + .12f); if (sg > 0 && turn < 1e8f) want = Mathf.Min(want, u > turn - 1 ? 2.7f : Mathf.Sqrt(2.7f * 2.7f + 2 * 2.4f * (turn - 1 - u))); if (hold || stop) want = 0; if (stop) { blocked += dt; if ((honk -= dt) < 0 && blocked > 1.5f) { honk = Random.Range(2.5f, 5); Sfx.At("horn", transform.position + Vector3.up, .7f, 1.15f); } } else blocked = Mathf.Max(0, blocked - dt);
+            float goal = Mathf.Min(end, stopAt), left = sg > 0 ? goal - u : u - end, want = Mathf.Min(cruise, Mathf.Sqrt(2 * 1.6f * Mathf.Max(0, left)) + .12f); if (sg > 0 && turn < 1e8f) want = Mathf.Min(want, u > turn - 1 ? 2.7f : Mathf.Sqrt(2.7f * 2.7f + 2 * 2.4f * (turn - 1 - u))); if (hold || stop) want = 0; if (stop || blocked > 5) { blocked += dt; if ((honk -= dt) < 0 && blocked > 1.5f) { honk = Random.Range(2.5f, 5); Sfx.At("horn", transform.position + Vector3.up, .7f, 1.15f); } } else blocked = Mathf.Max(0, blocked - dt);
             v = Mathf.MoveTowards(v, want, (want < v ? 7 : 2) * dt); if (Mathf.Abs(left) < .02f) { v = 0; if (goal == end) u = end; else u = goal; } else u += sg * Mathf.Min(v * dt, Mathf.Abs(left));
         }
         Vector3 q; Quaternion r; Pose(u, out q, out r); off = Vector3.MoveTowards(off, Vector3.zero, v * dt * .35f); offYaw = Mathf.MoveTowards(offYaw, 0, v * dt * 16); car.rb.MovePosition(q + off); car.rb.MoveRotation(r * Quaternion.Euler(0, offYaw, 0)); var ahead = At(u + half + 1.2f) - At(u + half); steer = Mathf.Lerp(steer, Mathf.Clamp(Vector3.SignedAngle(r * Vector3.forward, ahead, Vector3.up) * 1.5f, -34, 34), dt * 6);
     }
     bool Blocked()
     {
-        if (blocked > 9) { if (blocked > 13) blocked = 0; return false; } float reach = 1.4f + v * v / 9; Vector3 c = At(u + sg * (car.def.len / 2 + reach / 2 + .15f)), d = At(u + sg * (car.def.len / 2 + reach)) - At(u + sg * car.def.len / 2); if (d.sqrMagnitude < .01f) return false; int n = Physics.OverlapBoxNonAlloc(c + Vector3.up * .8f, new Vector3(car.def.wid / 2 + .05f, .6f, reach / 2), hits, Quaternion.LookRotation(d), ~0, QueryTriggerInteraction.Ignore);
-        for (int i = 0; i < n; i++) { var h = hits[i]; if (h.transform.IsChildOf(car.transform)) continue; var rb = h.attachedRigidbody; if (rb == car.rb) continue; if (rb && rb.mass >= 60 && (!slave || rb != slave.car.rb)) return true; if (h.GetComponentInParent<Player>() || h.GetComponentInParent<Dog>()) return true; } return false;
+        if (blocked > 5) { if (blocked > 11) blocked = 0; return false; } /* polite for five seconds, then squeezes past: a customer never blocks the street */ float reach = 1.4f + v * v / 9; Vector3 c = At(u + sg * (car.def.len / 2 + reach / 2 + .15f)), d = At(u + sg * (car.def.len / 2 + reach)) - At(u + sg * car.def.len / 2); if (d.sqrMagnitude < .01f) return false; int n = Physics.OverlapBoxNonAlloc(c + Vector3.up * .8f, new Vector3(car.def.wid / 2 + .05f, .6f, reach / 2), hits, Quaternion.LookRotation(d), ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++) { var h = hits[i]; if (h.transform.IsChildOf(car.transform)) continue; var rb = h.attachedRigidbody; if (rb == car.rb) continue; if (rb && rb.mass >= 60 && (!slave || rb != slave.car.rb) && !(blocked > 2 && Standing(rb))) return true; if (h.GetComponentInParent<Player>() || h.GetComponentInParent<Dog>()) return true; } return false;
     }
+    /// Traffic that already stands still waits for us, not we for it.
+    static bool Standing(Rigidbody r) { var t = r.GetComponent<Traffic>(); return t && t.Speed < .2f; }
     void Update()
     {
         if (!car) return; spin += sg * v / car.WheelR * Mathf.Rad2Deg * Time.deltaTime; if (car.body != null && car.body.steering) car.steer = steer / 34;

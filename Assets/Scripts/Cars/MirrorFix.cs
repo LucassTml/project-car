@@ -35,6 +35,7 @@ public static class MirrorFix
         { "kombipk", new[] { 0.04f, 0.06f, 0.04f, -21f, -0.04f, 0.10f, 0.00f, 32f } },
         { "fiorino", new[] { 0.04f, 0.02f, -0.04f, -14f, -0.04f, 0.02f, 0.36f, 22f } },
         { "besta", new[] { 0.00f, 0.02f, 0.08f, -22f, -0.04f, 0.06f, -0.04f, 34f } },
+        { "guincho", new[] { 0.04f, 0.02f, -0.04f, -24f, -0.04f, -0.02f, 0.48f, 26f } },
         { "sprinter", new[] { 0.04f, 0.06f, 0.04f, -23f, 0.00f, 0.06f, 0.00f, 34f } },
         { "maverick", new[] { -0.68f, 0.02f, -0.07f, -15f, 0.60f, -0.02f, 0.17f, 23f } },
         { "charger", new[] { -0.39f, 0.02f, -0.11f, -17f, 0.31f, -0.02f, 0.17f, 24f } },

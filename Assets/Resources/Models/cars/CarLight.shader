@@ -1,12 +1,12 @@
 // Lamp glass: clear cover over a mirrored bowl with a bulb (head lamps) or ribbed coloured plastic. uv = -1..1 inside the lamp, uv2 = group, kind. Colour alpha = width/height of the lens.
 Shader "BR/CarLight" {
- Properties { _L0("head, right ind, left ind, tail",Vector)=(0,0,0,0) _L1("reverse, fog",Vector)=(0,0,0,0) _Dirt("Dirt",Range(0,1))=0 _Wb("Half wheelbase",Float)=1.2 }
+ Properties { _L0("head, right ind, left ind, tail",Vector)=(0,0,0,0) _L1("reverse, fog",Vector)=(0,0,0,0) _HeadC("Head lamp tint",Color)=(1,1,1,1) _TailC("Tail lamp tint",Color)=(1,1,1,1) _Dirt("Dirt",Range(0,1))=0 _Wb("Half wheelbase",Float)=1.2 }
  SubShader { Tags{"RenderType"="Opaque"} LOD 200
  CGPROGRAM
  #pragma surface surf StandardSpecular fullforwardshadows addshadow vertex:vert exclude_path:deferred
  #pragma target 3.5
  #include "CarCommon.cginc"
- half4 _L0,_L1;
+ half4 _L0,_L1,_HeadC,_TailC;
  struct Input { float3 op; float3 on; float4 mt; float3 vo; float3 worldPos; float4 vc; };
  void vert(inout appdata_full v,out Input o){ UNITY_INITIALIZE_OUTPUT(Input,o); o.vc=v.color; o.op=CarPos(v); o.on=v.normal; o.mt=float4(v.texcoord.xy,v.texcoord1.xy); o.vo=ObjSpaceViewDir(v.vertex); }
  void surf(Input IN, inout SurfaceOutputStandardSpecular o){
@@ -18,7 +18,7 @@ Shader "BR/CarLight" {
    e=chrome*lerp(1,c,.6)*RoomOcc(IN.worldPos)+on*half3(1,.93,.78)*(1.2*saturate(1.2-r)+bulb*7+.35); }
   else if(kind==2){ float2 s=abs(frac(uv*float2(5*IN.vc.a+2,4))-.5)*2; half rib=.72+.28*saturate(s.x*s.y*2.2); half ring=saturate(1.15-length(uv)*.35); o.Albedo=c*rib*.75; e=c*rib*(.05+on*(1.1+1.6*ring)); }
   else { half s=abs(frac(uv.x*5*IN.vc.a+uv.y*0)-.5)*2; o.Albedo=c*(.55+.3*s); e=c*(.04+on*(1.6+1.2*s)); }
-  half d=DirtMask(IN.op,n); o.Albedo=lerp(o.Albedo,DirtCol(IN.op),d*.8); e*=1-d*.7; o.Smoothness*=1-d*.8; o.Emission=e; o.Occlusion=RoomOcc(IN.worldPos); o.Alpha=1;
+  if(g<1.5&&kind<2) e*=_HeadC.rgb; else if(IN.op.z<0||g>2.75) { e*=_TailC.rgb; o.Albedo*=_TailC.rgb; } half d=DirtMask(IN.op,n); o.Albedo=lerp(o.Albedo,DirtCol(IN.op),d*.8); e*=1-d*.7; o.Smoothness*=1-d*.8; o.Emission=e; o.Occlusion=RoomOcc(IN.worldPos); o.Alpha=1;
  }
  ENDCG }
  FallBack "Diffuse" }

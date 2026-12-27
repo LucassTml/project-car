@@ -23,7 +23,7 @@ public static class TextBox
         else if (on && drag && e.type == EventType.MouseDrag) { caret = st.GetCursorStringIndex(r, gc, e.mousePosition + new Vector2(sc, 0)); e.Use(); }
         if (e.type == EventType.Repaint)
         {
-            if (on && !Input.GetMouseButton(0)) drag = false; if (on && Input.GetMouseButtonDown(0) && !drag && !r.Contains(e.mousePosition)) { focus = null; on = false; }
+            if (on && !Input.GetMouseButton(0)) drag = false; if (on && Input.GetMouseButtonDown(0) && !drag && !r.Contains(e.mousePosition) && !Pad.KeysShown) { focus = null; on = false; }
             if (on && GUI.enabled && polled != Time.frameCount) { polled = Time.frameCount; v = Type(v, max); gc.text = secret ? new string('●', v.Length) : v; }
             if (on)
             {

@@ -29,7 +29,7 @@ public static class Serra
     /// Free of roads, water and the places people use.
     static bool Clear(float x, float z, float m)
     {
-        if (Land.RoadDist(x, z) < m || x > -205 && z > -84 && z < 210 || x > -230 && z > 200 || Land.StreamDist(x, z) < 5 && z < 130 || z < -196) return false; foreach (var q in new[] { new Vector3(-530, 222, 21), new Vector3(-206, 214, 27), new Vector3(-586, 116, 15), new Vector3(-592, 93, 13) }) if (new Vector2(x - q.x, z - q.y).magnitude < q.z) return false;
+        if (BarnSites.Keep(x, z) || Land.RoadDist(x, z) < m || x > -205 && z > -84 && z < 210 || x > -230 && z > 200 || Land.StreamDist(x, z) < 5 && z < 130 || z < -196) return false; foreach (var q in new[] { new Vector3(-530, 222, 21), new Vector3(-206, 214, 27), new Vector3(-586, 116, 15), new Vector3(-592, 93, 13) }) if (new Vector2(x - q.x, z - q.y).magnitude < q.z) return false;
         // open view from the terrace towards the town and the sea
         float vx = x + 530, vz = z - 222; return !(vx > 0 && vx < 90 && vz < vx * .5f && vz > -120 && Land.Y(x, z) > 40) || Town.R(0, 1) < .12f;
     }

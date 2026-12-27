@@ -25,13 +25,13 @@ public static class Campaign
     {
         var d = PickCar(s); if (d == null) return null; string nm = Cast.Name(s.girl); return new Job { story = s.id, girl = s.girl, who = nm, car = d.id, faults = s.faults, labour = s.pay, day = Game.I.day, via = s.via, subject = s.subject, colorH = Mathf.Repeat(Mathf.Abs(Animator.StringToHash(s.id)) * .0137f, 1), tow = s.faults.Any(f => Faults.Get(f).dead), text = s.letter + "\n\nO carro: " + d.name + ", " + d.year + ".\nMão de obra: " + Game.Brl(s.pay) + ", mais as peças ruins de verdade.\n\n" + nm };
     }
-    static bool Around(string id) { return Jobs.I.offers.Any(o => o.story == id) || Jobs.I.cur != null && Jobs.I.cur.story == id; }
+    static bool Around(string id) { return Jobs.I.offers.Any(o => o.story == id) || Jobs.I.later.Any(o => o.story == id) || Jobs.I.cur != null && Jobs.I.cur.story == id; }
     /// Makes sure this story customer is waiting for an answer.
     public static void Push(string id) { var s = Job(id); if (s == null || Story.Has("job_" + id) || Around(id)) return; var j = Offer(s); if (j == null) { Debug.LogWarning("no car fits " + id); Story.Set("job_" + id); return; } Jobs.I.offers.Insert(0, j); Sort(); Game.I.Say("E-mail novo no computador: " + j.who, UI.Yellow); Sfx.Play("coin", .6f); }
     /// Keeps two or three story customers in the mailbox, in learning order.
     public static void Tick()
     {
-        if (!Quests.Done("tutorial")) return; next -= .4f; if (next > 0) return; next = Coach.Early ? 2 : 6; Sort(); if (Jobs.I.offers.Count(o => o.story != "") >= (Coach.Early ? 1 : 2) || Coach.Early && Jobs.I.cur != null) return; int open = 0; foreach (var s in Jobs_) { if (Story.Has("job_" + s.id)) continue; if (Around(s.id)) { if (++open >= 3) return; continue; } if (Story.V("wait_" + s.id) >= Game.I.day || !Story.Ok(s.need, s.girl) || Jobs.I.offers.Any(o => o.girl == s.girl)) { if (++open >= 6) return; continue; } Push(s.id); return; }
+        if (!Quests.Done("tutorial")) return; next -= .4f; if (next > 0) return; next = Coach.Early ? 2 : 6; Sort(); if (Jobs.I.offers.Count(o => o.story != "") >= (Coach.Early ? 1 : 2) || Coach.Early && Jobs.I.cur != null) return; int open = 0; foreach (var s in Jobs_) { if (Story.Has("job_" + s.id)) continue; if (Around(s.id)) { if (++open >= 3) return; continue; } if (Story.V("wait_" + s.id) >= Game.I.day || !Story.Ok(s.need, s.girl) || Jobs.I.offers.Any(o => o.girl == s.girl) || Jobs.I.later.Any(o => o.girl == s.girl)) { if (++open >= 6) return; continue; } Push(s.id); return; }
         if (Jobs.I.offers.Count == 0) Jobs.I.Offer(1);
     }
     /// Story mail first, in the order of the story, so that the person a quest talks about is always on top.

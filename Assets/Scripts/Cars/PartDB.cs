@@ -25,7 +25,7 @@ public class EngineSpec
 public enum Kind { Car, Van, Moto }
 public class CarDef
 { public Kind kind = Kind.Car;
-    public string id, name, year, engine, drive, body, blurb; public int price; public float len, wid, hgt, wb, mass, gr, wr = .29f, ax, top, flake = .25f, rake = 26, wing, eyeY; /* wing: 1 = the model already has a big rear wing */ public Color color, color2 = new Color(.93f, .91f, .85f); public bool rear, trans;
+    public bool Moto { get { return kind == Kind.Moto; } } public string id, name, year, engine, drive, body, blurb; public int price; public float len, wid, hgt, wb, mass, gr, wr = .29f, ax, top, flake = .25f, rake = 26, wing, eyeY; /* wing: 1 = the model already has a big rear wing */ public Color color, color2 = new Color(.93f, .91f, .85f); public bool rear, trans;
     public float[] prof; // see CarBody
     /// Set on the copy that a car gets when another engine is fitted: the car as it left the factory (see Cars/Swap.cs).
     public CarDef stock; public CarDef Stock { get { return stock ?? this; } } public CarDef Copy() { return (CarDef)MemberwiseClone(); }
@@ -278,7 +278,7 @@ public static partial class PartDB
         if (e.water) { A("radiator", "radiator", new Vector3(0, ry, rz), 10, 4, "", "fan"); A("hoses", "hoses", new Vector3(-.12f, ry + .14f, rz - .1f), 5, 4, "radiator", ""); A("fan", "fan", new Vector3(.05f, ry, rz - .07f), 10, 4, "radiator", ""); }
         if (e.efi) { A("ecu", "ecu", new Vector3(.3f, .8f, fire), 10, 2, "", ""); A("fuelpump", "fuelpump", new Vector3(.35f, .25f, -c.wb / 2 + .25f + ax), 10, 2, "fueltank", ""); L[L.Count - 1].cls = e.id; if (!Parts.ContainsKey("fuelpump." + e.id)) { Add("fuelpump", e.id, null, " elétrica " + Short(e.id), 1, "Bomba elétrica.", "", e.pf); Add("fuelpump", e.id, null, " elétrica " + Short(e.id) + " paralela", .55f, "Bomba elétrica paralela.", "eco", e.pf); } }
         else A("coil", "coil", c.rear ? new Vector3(-.36f, .78f, -c.wb / 2 - .12f + ax) : c.id == "etype" ? new Vector3(.36f, .66f, fire) : new Vector3(.42f, .8f, fire), 10, 2, "", "");
-        A("battery", "battery", c.rear ? new Vector3(-.45f, .62f, -c.wb / 2 + .16f + ax) : c.id == "etype" ? new Vector3(-.42f, .52f, fire + .02f) : new Vector3(-w + .26f, .68f, fire + .12f), 10, 2, "", "");
+        A("battery", "battery", c.rear && c.kind == Kind.Van ? new Vector3(.47f, .60f, -c.wb / 2 - .52f + ax) : c.rear ? new Vector3(-.45f, .62f, -c.wb / 2 + .16f + ax) : c.id == "etype" ? new Vector3(-.42f, .52f, fire + .02f) : new Vector3(-w + .26f, .68f, fire + .12f), 10, 2, "", "");
         A("fueltank", "fueltank", new Vector3(0, .34f, c.rear ? c.wb / 2 + .22f + ax : -c.len / 2 + .5f), 25, 4, "", "");
         A("fuelline", "fuelline", c.rear ? new Vector3(-.3f, .5f, -c.wb / 2 - .05f + ax) : new Vector3(.32f, .62f, fire + .14f), 5, 2, "fueltank", "");
         A("exhaust", "exhaust", new Vector3(.18f, .2f, c.rear ? -c.len / 2 + .12f : -c.wb * .28f), 25, 3, "", "");
@@ -340,5 +340,5 @@ public static partial class PartDB
         { var k = C("m4", "BMW M4 G82", "2023", "s58", "RWD", "coupe", 720000, 4.794f, 1.888f, 1.393f, 2.857f, 1700, 3.6f, "6a8a1e", "A grade cresceu tanto que quase tem CEP próprio. Mas anda, viu?", .75f, .97f, 1.005f, 1.01f, .935f, .84f, .10f, -.80f, -1.50f); k.wr = .345f; k.ax = .02f; k.ratios = new[] { 4.11f, 2.32f, 1.54f, 1.18f, 1f, .85f }; }
         foreach (var c in Cars) CarSlots(c); // registers electric pumps
     }
-    public static CarDef Car(string id) { return Cars.First(c => c.id == id); }
+    public static CarDef Car(string id) { return TowRig.Find(id) ?? Cars.First(c => c.id == id); }
 }

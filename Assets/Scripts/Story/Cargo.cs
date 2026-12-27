@@ -25,7 +25,7 @@ public class Haul : Act
 {
     public class Thing { public string name, art = "o", where, goal, say, npc; public Func<Vector3> from, to; public Action<Transform> look; public bool big; public float mass = 3, size = .3f; public CargoItem it; public Car car; public GameObject pad; public float anim = 1, turn; public Vector3 a, b; public Quaternion qa; public string The { get { return art + " " + name; } } }
     public readonly List<Thing> things = new List<Thing>(); public Func<Car, bool> car; public Car Loan; public string carText = "Pegue um carro seu que esteja funcionando.", load, broken = "Quebrou tudo...", late = "O tempo acabou!", clock = "Tempo"; public float fragile, seconds, left, health = 100; public bool night, started, loadOnly; public Action<float> scored;
-    const int Home = 0, Hand = 1, Aboard = 2, There = 3, Loose = 4; float t, shake, saveT; Vector3 lastV; readonly List<CargoDoor> doors = new List<CargoDoor>();
+    const int Home = 0, Hand = 1, Aboard = 2, There = 3, Loose = 4; float t, shake, saveT, hurtT, warnT; Vector3 lastV, force, smooth; readonly List<CargoDoor> doors = new List<CargoDoor>();
     public Haul Add(string art, string name, Func<Vector3> from, string where, Func<Vector3> to, string goal, Action<Transform> look, string say = null, bool big = false, string npc = null) { things.Add(new Thing { art = art, name = name, from = from, where = where, to = to, goal = goal, look = look, say = say, big = big, npc = npc, mass = big ? 40 : 3 }); return this; }
     static Player P { get { return Game.I.player; } } static Vector3 Me { get { return P.Driving ? P.car.transform.position : P.transform.position; } }
     static float Flat(Vector3 a, Vector3 b) { return new Vector2(a.x - b.x, a.z - b.z).magnitude; }
@@ -123,9 +123,13 @@ public class Haul : Act
         if (loadOnly && things.All(x => x.anim >= 1 && x.car)) { Done = true; foreach (var d in doors) if (d) UnityEngine.Object.Destroy(d.gameObject); doors.Clear(); foreach (var x in things) if (x.pad) UnityEngine.Object.Destroy(x.pad); return; } if (things.All(x => x.anim >= 1) && Enumerable.Range(0, things.Count).All(i => St(i) == There)) { Done = true; if (scored != null) scored(health); Clear(false); }
     }
     void Keep(int i) { var p = Held == i ? P.transform.position + Vector3.up * .4f : things[i].it.transform.position; Story.Set(K(i + "x"), p.x); Story.Set(K(i + "y"), p.y); Story.Set(K(i + "z"), p.z); }
+    const float Calm = 7.2f; public float Shake_ { get { return shake; } } public float Health { get { return health; } }
     public override void Fixed(float dt)
     {
-        var c = P.Driving ? P.car : null; if (fragile <= 0 || !c || c.rb.isKinematic || !things.Any(x => x.car == c)) { lastV = c ? c.rb.linearVelocity : Vector3.zero; shake = 0; return; } var v = c.rb.linearVelocity; var a = (v - lastV) / dt; lastV = v; a.y *= .6f; shake = Mathf.Lerp(shake, a.magnitude, .12f); if (shake > 6.4f) Hurt((shake - 6.4f) * dt * fragile);
+        // Only what the load would really feel counts: hard braking, fast corners, crashes and flying over bumps. The small trembling of wheels and engine averages out.
+        var c = P.Driving ? P.car : null; if (fragile <= 0 || !c || c.rb.isKinematic || !things.Any(x => x.car == c)) { lastV = smooth = c ? c.rb.linearVelocity : Vector3.zero; force = Vector3.zero; shake = 0; return; }
+        smooth = Vector3.Lerp(smooth, c.rb.linearVelocity, 1 - Mathf.Exp(-dt * 14)); var a = (smooth - lastV) / dt; lastV = smooth; a.y *= .45f; force = Vector3.Lerp(force, a, 1 - Mathf.Exp(-dt * 7)); shake = force.magnitude; warnT -= dt;
+        if (shake > Calm) { hurtT += dt; if (hurtT > .12f) { Hurt(Mathf.Min(shake - Calm, 14) * dt * fragile * .9f); if (warnT < 0) { warnT = 5; Game.I.Say(Cap(things.First(x => x.car == c).The) + " balançou! Freie e vire com calma.", UI.Yellow); } } } else hurtT = 0;
     }
     int Next()
     { // what to do first: in the hands, then what still waits, then what is on board and closest
