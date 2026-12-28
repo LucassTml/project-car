@@ -25,9 +25,9 @@ public class DeskSeat : MonoBehaviour, IPanel, IEscape
 }
 
 /// The small programs of the PC: to-do list, music, calculator, wallpaper, waste basket. What the player sets here is saved with the game.
-public static class PcDesk
+public static partial class PcDesk
 {
-    [Serializable] class Item { public string t = ""; public bool done; } [Serializable] class S { public List<Item> list = new List<Item>(); public int wall; public string song = ""; public bool saver = true; public List<string> bin; }
+    [Serializable] class Item { public string t = ""; public bool done; } [Serializable] class S { public List<Item> list = new List<Item>(); public int wall; public string song = ""; public bool saver = true, pin; public List<string> bin; }
     static S s = new S(); static Vector2 sc; static readonly Color Ink = Kit.Hex("1b1b1b"), Grey = Kit.Hex("5e5b50");
     public static void Persist() { SaveGame.Register("pc", () => JsonUtility.ToJson(s), js => { s = js != null ? JsonUtility.FromJson<S>(js) : new S(); Jukebox.Pc(string.IsNullOrEmpty(s.song) ? null : s.song); }); }
 

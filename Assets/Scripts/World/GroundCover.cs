@@ -66,6 +66,9 @@ public class GrassField : MonoBehaviour
         }
         if (l.Count == 0) return p; if (p.b == 0) p.b = Mathf.Min(l.Count, Base); p.m = l.ToArray(); p.f = fl.ToArray(); p.box = new Bounds(new Vector3((ci + .5f) * Cell, (lo + hi) / 2 + .2f, (cj + .5f) * Cell), new Vector3(Cell + 1, hi - lo + 1, Cell + 1)); return p;
     }
+    static readonly List<long> gone = new List<long>();
+    /// Where every tuft of this cell stands (again = plant it anew). For the test: a cell must always grow the same way.
+    public List<Vector3> Feet(Vector3 at, bool again) { int i = Mathf.FloorToInt(at.x / Cell), j = Mathf.FloorToInt(at.z / Cell); Plot p; var l = new List<Vector3>(); if (again) p = Plant(i, j); else if (!plots.TryGetValue(((long)i << 32) ^ (uint)j, out p)) return l; if (p.m != null) foreach (var m in p.m) l.Add(m.GetColumn(3)); return l; }
     public bool Grows(float x, float z) { float y; return Ok(x, z, 1, out y) || Ok(x, z, 0, out y); }
     bool Ok(float x, float z, float keep, out float y)
     {
@@ -75,7 +78,7 @@ public class GrassField : MonoBehaviour
     }
     void LateUpdate()
     {
-        var g = Game.I; if (!g || g.title || !g.player) return; cam = g.player.cam; var e = cam.transform.position; if (!cam.enabled || e.y > 200) return; if (was != Reach) { was = Reach; mf.SetVector("_Fade", new Vector4(Reach * .72f, Reach, 0, 0)); float nr = Mathf.Min(NearReach, Reach); mc.SetVector("_Fade", new Vector4(nr * .55f, nr, 0, 0)); } Shader.SetGlobalVector(PushId, g.player.Driving ? new Vector3(0, -99, 0) : g.player.transform.position); GeometryUtility.CalculateFrustumPlanes(cam, fr); nf = nc = nl = 0; int ci = Mathf.FloorToInt(e.x / Cell), cj = Mathf.FloorToInt(e.z / Cell), rc = Mathf.CeilToInt(Reach / Cell);  if (plots.Count > 1500) plots.Clear(); watch.Restart(); long most = (long)(System.Diagnostics.Stopwatch.Frequency * (plots.Count < 30 ? .003 : .0006)); // planting may take .6 ms per frame
+        var g = Game.I; if (!g || g.title || !g.player) return; cam = g.player.cam; var e = cam.transform.position; if (!cam.enabled || e.y > 200) return; if (was != Reach) { was = Reach; mf.SetVector("_Fade", new Vector4(Reach * .72f, Reach, 0, 0)); float nr = Mathf.Min(NearReach, Reach); mc.SetVector("_Fade", new Vector4(nr * .55f, nr, 0, 0)); } Shader.SetGlobalVector(PushId, g.player.Driving ? new Vector3(0, -99, 0) : g.player.transform.position); GeometryUtility.CalculateFrustumPlanes(cam, fr); nf = nc = nl = 0; int ci = Mathf.FloorToInt(e.x / Cell), cj = Mathf.FloorToInt(e.z / Cell), rc = Mathf.CeilToInt(Reach / Cell);  if (plots.Count > 1500) { /* forget the far ones only: throwing all away made the grass vanish and grow again around you */ gone.Clear(); foreach (var q in plots) { int px = (int)(q.Key >> 32), pz = (int)(uint)q.Key; if (Mathf.Abs(px - ci) > rc * 2 || Mathf.Abs(pz - cj) > rc * 2) gone.Add(q.Key); } foreach (var q in gone) plots.Remove(q); } watch.Restart(); long most = (long)(System.Diagnostics.Stopwatch.Frequency * (plots.Count < 30 ? .003 : .0006)); // planting may take .6 ms per frame
         for (int r = 0; r <= rc; r++) for (int j = -r; j <= r; j++) for (int i = -r; i <= r; i += Mathf.Abs(j) == r ? 1 : Mathf.Max(1, 2 * r))
         {
             float dx = Mathf.Max(0, Mathf.Abs((ci + i + .5f) * Cell - e.x) - Cell / 2), dz = Mathf.Max(0, Mathf.Abs((cj + j + .5f) * Cell - e.z) - Cell / 2), d = Mathf.Sqrt(dx * dx + dz * dz); if (d > Reach) continue; long key = ((long)(ci + i) << 32) ^ (uint)(cj + j); Plot p; if (!plots.TryGetValue(key, out p)) { if (watch.ElapsedTicks > most || Building((ci + i + .5f) * Cell, (cj + j + .5f) * Cell)) continue; plots[key] = p = Plant(ci + i, cj + j); }

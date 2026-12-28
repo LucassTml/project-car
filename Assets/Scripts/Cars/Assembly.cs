@@ -72,7 +72,7 @@ public abstract class Assembly : MonoBehaviour
         else s.torque = Mathf.Max(0, s.torque - sp * dt * 2.2f);
         if (Mathf.FloorToInt(before / (s.def.nm / 9)) != Mathf.FloorToInt(s.torque / (s.def.nm / 9))) Sfx.At("bolt", s.anchor.position, .7f, 1.3f - s.torque / s.def.nm * .4f);
         if (!was && s.Tight) Voice.React("hana", "tight", null, .35f, 14);
-        if (s.torque > s.def.nm * 1.45f) { Voice.React("hana", "drop"); s.stripped = true; s.torque = s.def.nm * .2f; s.Hurt(.3f); Sfx.At("strip", s.anchor.position); Sfx.At("snap", s.anchor.position); Game.I.Say("CREC. Um parafuso desistiu. Essa peça nunca mais segura o torque.", Kit.Hex("ff8080")); }
+        if (s.torque > s.def.nm * 1.45f) { Voice.React("hana", "drop"); s.stripped = true; StoryBus.Fire("strip"); s.torque = s.def.nm * .2f; s.Hurt(.3f); Sfx.At("strip", s.anchor.position); Sfx.At("snap", s.anchor.position); Game.I.Say("CREC. Um parafuso desistiu. Essa peça nunca mais segura o torque.", Kit.Hex("ff8080")); }
         else if (before >= 1 && s.torque < 1) OnChanged(s, true);
     }
     public virtual string AdjustText(Slot s) { return null; }

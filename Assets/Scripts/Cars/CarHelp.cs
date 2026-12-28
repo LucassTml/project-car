@@ -9,7 +9,7 @@ public partial class Car
     {
         if (Moto || body == null) return; OnLid(body.lid, def.rear ? "boot" : "hood", () => hoodOpen ? "[E] Fechar " + lidName : null, () => hoodOpen = !hoodOpen);
         if (!body.boot || def.body == "pickup" || def.id == "c20" || def.kind == Kind.Van) return; string n = def.rear ? "o porta-malas da frente" : "o porta-malas"; float z = def.rear ? def.len / 2 + .02f : -def.len / 2 - .02f;
-        Handle("boot", new Vector3(0, .84f + (def.wr - .29f) * 2, z), new Vector3(def.wid * .5f, .22f, .24f), () => Game.I.player.held && (Game.I.player.held is CargoItem || owned) ? null : (body.bootOpen ? "[E] Fechar " : "[E] Abrir ") + n, p => Boot()); OnLid(body.boot, def.rear ? "hood" : "boot", () => body.bootOpen ? "[E] Fechar " + n : null, Boot);
+        Handle("boot", new Vector3(0, .84f + (def.wr - .29f) * 2, z), new Vector3(def.wid * .5f, .22f, .24f), () => Game.I.player.held && (Game.I.player.held is CargoItem || owned) ? null : body.bootOpen ? Stow.List(this) ?? "[E] Fechar " + n : "[E] Abrir " + n + (Stow.Any(this) ? "\n<color=#e5daed>tem coisa guardada dentro</color>" : ""), p => { if (body.bootOpen && Stow.Any(this)) Stow.Show(this); else Boot(); }); OnLid(body.boot, def.rear ? "hood" : "boot", () => body.bootOpen ? "[E] Fechar " + n : null, Boot);
     }
     public void Boot() { body.bootOpen = !body.bootOpen; Sfx.At("clunk", transform.position, .6f, .9f); }
     void OnLid(Transform t, string part, System.Func<string> prompt, System.Action go)
@@ -31,7 +31,7 @@ public partial class Car
     string FlipText { get { return driver ? null : flipT > .02f ? "Desvirando...  " + Mathf.RoundToInt(flipT * 100) + "%" : "[segure E] Desvirar " + (Haul.Fem(this) ? "a " : "o ") + def.name; } }
     void FlipHold(float dt) { flipT += dt / .9f + (Time.time - flipSeen > .3f ? -flipT : 0); flipSeen = Time.time; if (flipT >= 1) { flipT = 0; Upright(); } } float flipSeen = -9;
     void FlipZone() { Handle("flip", new Vector3(0, def.hgt * .5f, 0), new Vector3(def.wid + .5f, def.hgt + .5f, def.len + .5f), () => null, p => { }); }
-    public void Upright() { if (!turning) StartCoroutine(TurnUp()); }
+    public void Upright() { if (!turning) StoryBus.Fire("upright"); if (!turning) StartCoroutine(TurnUp()); }
     IEnumerator TurnUp()
     {
         turning = true; Sfx.At("clunk", transform.position, .8f, .7f); rb.linearVelocity = rb.angularVelocity = Vector3.zero; rb.isKinematic = true; rb.interpolation = RigidbodyInterpolation.None; Vector3 a = transform.position, f = Vector3.ProjectOnPlane(transform.forward, Vector3.up); if (f.sqrMagnitude < .05f) f = Vector3.ProjectOnPlane(transform.up, Vector3.up); var qa = transform.rotation; var qb = Quaternion.LookRotation(f.normalized); RaycastHit h; Vector3 b = a; float y = a.y; foreach (var o in new[] { Vector3.zero, qb * Vector3.forward * def.wb / 2, qb * Vector3.back * def.wb / 2 }) if (Physics.Raycast(a + o + Vector3.up * 2.5f, Vector3.down, out h, 8, 1, QueryTriggerInteraction.Ignore)) y = o == Vector3.zero ? h.point.y : Mathf.Max(y, h.point.y); b.y = y + .06f;

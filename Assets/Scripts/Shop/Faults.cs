@@ -122,9 +122,37 @@ public class Quirk : MonoBehaviour
             var g = Kit.Node(c.transform, p, "quirk_" + id); g.layer = 11; var b = g.AddComponent<SphereCollider>(); b.radius = .16f; b.isTrigger = true; var t = g.transform; bool seen = false; g.AddComponent<Quirk>();
             if (id == "goiaba") { Kit.Ball(t, Vector3.zero, Vector3.one * .075f, Kit.Mat(Kit.Hex("9fbf3a"), .4f)); Kit.Ball(t, new Vector3(0, .01f, -.028f), Vector3.one * .03f, Kit.Mat(Kit.Hex("ff8a9a"), .4f)); }
             else if (id == "gato") { var o = Kit.Mat(Kit.Hex("e8963a"), .1f); Kit.Ball(t, Vector3.zero, new Vector3(.2f, .13f, .24f), o); Kit.Ball(t, new Vector3(0, .09f, .11f), new Vector3(.12f, .11f, .11f), o); foreach (var s in new[] { -1f, 1f }) { Kit.Cone(t, new Vector3(s * .035f, .155f, .11f), .025f, .002f, .045f, o); Kit.Ball(t, new Vector3(s * .028f, .1f, .162f), Vector3.one * .02f, Kit.Glow(Kit.Hex("b8ff5a"), 1.4f)); } Kit.Torus(t, new Vector3(.03f, -.03f, -.05f), .11f, .017f, o); }
-            else if (id == "perereca") { var o = Kit.Mat(Kit.Hex("4fc04a"), .7f); Kit.Ball(t, Vector3.zero, new Vector3(.08f, .05f, .09f), o); foreach (var s in new[] { -1f, 1f }) { Kit.Ball(t, new Vector3(s * .024f, .034f, .03f), Vector3.one * .024f, Kit.Mat(Kit.Hex("ffd23f"), .9f)); Kit.Ball(t, new Vector3(s * .026f, .036f, .039f), Vector3.one * .012f, Kit.Mat(Color.black, .9f)); Kit.Ball(t, new Vector3(s * .045f, -.01f, -.02f), new Vector3(.03f, .03f, .06f), o); } }
+            else if (id == "perereca") { Perch(c, t); Frog.On(t).car = c; b.center = Vector3.up * .06f; b.radius = .2f; }
             else { Kit.Cyl(t, Vector3.zero, .022f, .004f, Kit.Mat(Kit.Hex("c9a94a"), .8f, .9f), new Vector3(0, 0, 90)); Kit.Pipe(t, new[] { new Vector3(-.01f, .02f, 0), new Vector3(-.01f, -.02f, .015f), new Vector3(-.01f, .015f, .02f) }, .002f, Kit.Mat(Color.black, .6f)); }
             var z = g.AddComponent<Zone>(); z.prompt = () => (id == "gato" || id == "perereca") && !c.BayOpen ? null : seen ? k.take : k.look; z.use = pl => { if (!seen) { seen = true; Sfx.Play(id == "gato" ? "spin" : "talk"); return; } j.quirkDone = true; Game.I.Say(k.found, UI.Yellow); Sfx.Play("win", .7f); StoryBus.Fire("quirk:" + id); Destroy(g); }; z.hold = (pl, dt) => { };
         }
+    }
+    /// On top of the battery (that is what she guards), or on the highest thing in the bay when the battery is out: always in plain sight.
+    public static void Perch(Car c, Transform t)
+    {
+        var q = c["battery"]; Bounds best = default(Bounds); if (q != null && q.part && q.part.Vis) { foreach (var r in q.part.Vis.GetComponentsInChildren<MeshRenderer>()) if (best.size == Vector3.zero) best = r.bounds; else best.Encapsulate(r.bounds); } else if (c.motor) foreach (var a in c.motor.slots) if (a.part && a.part.Vis && (a.def.fam == "airfilter" || a.def.fam == "valvecover" || a.def.fam == "fanshroud")) foreach (var r in a.part.Vis.GetComponentsInChildren<MeshRenderer>()) if (r.bounds.max.y > best.max.y || best.size == Vector3.zero) best = r.bounds;
+        if (best.size != Vector3.zero) t.position = new Vector3(best.center.x, best.max.y - .004f, best.center.z); t.rotation = c.transform.rotation * Quaternion.Euler(0, c.def.rear ? 160 : -20, 0);
+    }
+}
+
+/// A tree frog with an opinion: blinks, breathes, turns to whoever looks and croaks now and then.
+public class Frog : MonoBehaviour
+{
+    public Car car; float seat; Transform body, throat, lidL, lidR; float t, blink, croak = 1.5f, puff;
+    public static Frog On(Transform p)
+    {
+        var f = p.gameObject.AddComponent<Frog>(); var b = f.body = Kit.Node(p, Vector3.zero, "ra").transform; b.localScale = Vector3.one * 1.35f; var g = Kit.Mat(Kit.Hex("46b83e"), .78f); var d = Kit.Mat(Kit.Hex("2f8f34"), .75f); var w = Kit.Mat(Kit.Hex("f2f3c9"), .6f); var o = Kit.Mat(Kit.Hex("ff8a2a"), .6f); var k = Kit.Mat(Color.black, .95f);
+        Kit.Ball(b, new Vector3(0, .034f, -.012f), new Vector3(.082f, .056f, .105f), g); Kit.Ball(b, new Vector3(0, .045f, .036f), new Vector3(.078f, .046f, .062f), g); Kit.Ball(b, new Vector3(0, .026f, .008f), new Vector3(.070f, .042f, .096f), w); f.throat = Kit.Ball(b, new Vector3(0, .030f, .046f), new Vector3(.056f, .032f, .036f), w).transform; Kit.Box(b, new Vector3(0, .0375f, .0665f), new Vector3(.044f, .0016f, .004f), Kit.Mat(Kit.Hex("1f5f25"), .3f), false);
+        foreach (var s in new[] { -1f, 1f })
+        {
+            Kit.Ball(b, new Vector3(s * .029f, .066f, .040f), Vector3.one * .031f, g); Kit.Ball(b, new Vector3(s * .035f, .067f, .045f), Vector3.one * .025f, Kit.Mat(Kit.Hex("ffb52e"), .95f)); Kit.Ball(b, new Vector3(s * .0445f, .067f, .049f), new Vector3(.006f, .017f, .011f), k); var lid = Kit.Ball(b, new Vector3(s * .034f, .069f, .044f), Vector3.one * .0285f, d).transform; if (s < 0) f.lidL = lid; else f.lidR = lid;
+            Kit.Ball(b, new Vector3(s * .048f, .024f, -.030f), new Vector3(.034f, .040f, .072f), g, null).transform.localRotation = Quaternion.Euler(0, s * 18, 0); Kit.Ball(b, new Vector3(s * .058f, .010f, -.002f), new Vector3(.020f, .016f, .058f), d).transform.localRotation = Quaternion.Euler(0, s * -14, 0); Kit.Ball(b, new Vector3(s * .040f, .018f, .036f), new Vector3(.017f, .034f, .019f), g).transform.localRotation = Quaternion.Euler(-18, 0, s * 20);
+            for (int i = -1; i < 2; i++) { Kit.Ball(b, new Vector3(s * (.046f + i * .009f), .004f, .052f - Mathf.Abs(i) * .004f), new Vector3(.009f, .006f, .012f), o); Kit.Ball(b, new Vector3(s * (.064f + i * .010f), .004f, .028f - Mathf.Abs(i) * .004f), new Vector3(.010f, .006f, .014f), o); }
+        } return f;
+    }
+    void Update()
+    {
+        var p = Game.I ? Game.I.player : null; if (!p || !p.cam) return; var to = p.cam.transform.position - transform.position; if (to.sqrMagnitude > 64) return; float dt = Time.deltaTime; t += dt; if ((seat -= dt) < 0) { seat = .5f; var was = transform.position; Quirk.Perch(car, transform); if ((was - transform.position).sqrMagnitude > .0004f) { puff = 1; Sfx.At("croak", transform.position, .7f, 1.2f); } } if ((blink -= dt) < -.13f) blink = Random.Range(1.6f, 4.5f); float shut = blink < 0 ? 1 : .0f; foreach (var l in new[] { lidL, lidR }) if (l) l.localScale = Vector3.one * .0285f * (shut > 0 ? 1.02f : .2f);
+        if ((croak -= dt) < 0) { croak = Random.Range(3.5f, 8f); puff = 1; Sfx.At("croak", transform.position, .8f, Random.Range(.94f, 1.08f)); } puff = Mathf.MoveTowards(puff, 0, dt * 1.4f); throat.localScale = new Vector3(.056f, .032f, .036f) * (1 + puff * .55f + .05f * Mathf.Sin(t * 5)); body.localPosition = Vector3.up * .0012f * Mathf.Sin(t * 5); to.y = 0; if (to.sqrMagnitude > .04f) body.rotation = Quaternion.Slerp(body.rotation, Quaternion.LookRotation(to), dt * 1.6f);
     }
 }

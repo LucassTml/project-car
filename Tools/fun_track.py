@@ -15,8 +15,8 @@ def truss(name,a,b,w,m):
 def gantry():
     s=mat(ST); W=9.2
     for x in (-W,W): truss('t',(x,0,0),(x,0,6.4),.6,s); box('f',(x,0,.15),(1.3,1.3,.3),mat(CON),.03)
-    truss('b',(-W,0,6.0),(W,0,6.0),.6,s); box('bd',(0,-.42,6.05),(15,.12,1.5),mat('C=16131f;s=.5'),.02); box('bd2',(0,.42,6.05),(15,.12,1.5),mat('C=16131f;s=.5'),.02); box('e',(0,-.5,6.84),(15.1,.06,.08),glow('ff4fa0')); box('e2',(0,-.5,5.26),(15.1,.06,.08),glow('38d0ff'))
-    for i in range(5): box('l%d'%i,(-1.6+i*.8,-.5,4.95),(.5,.2,.5),mat(BLK),.03); lathe('lm%d'%i,(-1.6+i*.8,-.6,4.95),[(.19,0),(.19,.05),(.17,.05)],mat(BLK),rot=(90,0,0),sides=20)
+    truss('b',(-W,0,6.0),(W,0,6.0),.6,s); box('bd',(0,-.42,6.05),(15,.12,1.5),mat('C=16131f;s=.5'),.02); box('bd2',(0,.35,6.05),(15,.12,1.5),mat('C=16131f;s=.5'),.02); box('e',(0,-.5,6.84),(15.1,.06,.08),glow('ff4fa0')); box('e2',(0,-.5,5.26),(15.1,.06,.08),glow('38d0ff'))
+    for i in range(5): box('l%d'%i,(-1.6+i*.8,-.5,5.0),(.5,.2,.5),mat(BLK),.03); lathe('lm%d'%i,(-1.6+i*.8,-.6,4.95),[(.19,0),(.19,.05),(.17,.05)],mat(BLK),rot=(90,0,0),sides=20)
 def stand():
     c=mat(CON); st=mat(ST); W=24; n=8
     for i in range(n): box('s%d'%i,(0,i*.85,.25+i*.42),(W,.86,.5+i*.84*0+.0),c); box('st%d'%i,(0,i*.85+.2,.62+i*.42),(W-.4,.36,.06),mat((RED_,WHT,BLU)[i%3]),.01)
@@ -30,7 +30,9 @@ def crowd():
         x=-4.5+i*1.0+r.uniform(-.12,.12); m=mat('C=%s;s=.15'%r.choice(cl)); s=mat('C=%s;s=.3'%r.choice(sk)); h=mat('C=%s;s=.4'%r.choice(hr)); j=r.uniform(-.03,.05); box('b',(x,.0,.36+j),(.38,.22,.52),m,.07,seg=1); box('l',(x,-.24,.09+j),(.34,.42,.15),mat('C=%s;s=.15'%r.choice(['2a3450','3a3a40','6a5a48'])),.04,seg=1); ball('h',(x,-.02,.78+j),(.2,.21,.24),s,seg=8); ball('hr',(x,.02,.83+j),(.23,.22,.2),h,seg=8)
         up=r.random()<.45
         for q in (-1,1): o=box('a',(x+q*.24,-.04,.86+j if up else .38+j),(.09,.1,.46),s if up else m,.03,seg=1); o.rotation_euler[1]=math.radians(q*(14 if up else -8))
-        if r.random()<.25: box('fl',(x+.27,-.04,1.28+j),(.4,.02,.26),mat('C=%s;s=.2'%r.choice(['2f9f5a','f0c020','e8402e'])),rot=(0,r.uniform(-20,20),0))
+        if r.random()<.25:
+            fm=mat('C=%s;s=.2'%r.choice(['2f9f5a','f0c020','e8402e'])); fr=r.uniform(-20,20)
+            if up: box('fl',(x+.36,-.04,1.15+j),(.4,.02,.26),fm,rot=(0,fr,0))  # held in the raised hand
 def pitbox():
     # one 6 m bay, 8 m deep, front at -Y
     w=mat(WHT); c=mat('P=garage_floor;m=2.5'); box('fl',(0,0,.03),(6,8,.06),c); 

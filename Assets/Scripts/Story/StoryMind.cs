@@ -16,7 +16,7 @@ public class StoryMind : MonoBehaviour
     void Update()
     {
         var g = Game.I; if (g.title || !g.player) return; var tp = TalkPanel.Cur; if (tp != null && g.panel == tp) tp.Tick();
-        if (!Creative.On && !Story.Plain && !Story.Has("motinha") && g.player && !g.Busy && Time.timeSinceLevelLoad > 5) { Workshop.GiveMoped(); if (Game.I.jobsDone > 0) g.Say("A motinha velha do Vovô está na oficina, com gasolina. É sua.", UI.Pink); } if (In.GetKeyDown(KeyCode.J) && !g.paused && !(g.panel is TalkPanel) && !UI.Typing) { if (g.panel is Notebook) g.Close(); else if (g.panel == null) g.Open(new Notebook()); }
+        if (!Creative.On && !Story.Plain && !Story.Has("motinha") && g.player && !g.Busy && Time.timeSinceLevelLoad > 5) { Workshop.GiveMoped(); if (Game.I.jobsDone > 0) g.Say("A motinha velha do Vovô está na oficina, com gasolina. É sua.", UI.Pink); } if (In.GetKeyDown(KeyCode.J) && !g.paused && !(g.panel is TalkPanel) && !UI.Typing) { if (g.panel is Notebook) g.Close(); else if (g.panel == null) g.Open(new Notebook()); } if (In.GetKeyDown(KeyCode.N) && !g.paused && g.panel == null && !UI.Typing && g.player && !g.player.Driving && !g.title) PcDesk.Pocket();
         if (g.panel == null && !g.paused) { Phone.Update(); if (In.GetKeyDown(KeyCode.C)) Phone.Answer(); }
         if (g.player.Driving) Story.LastCar = g.player.car.def.id;
         tick -= Time.deltaTime; if (tick < 0) { tick = .4f; Quests.Tick(); Batteries(); FirstStart(); }
@@ -59,11 +59,10 @@ public class StoryMind : MonoBehaviour
         }
         if (at != null && Settings.Hints) Mark(at.Value);
     }
-    static Texture2D pin; void Mark(Vector3 w)
+    void Mark(Vector3 w)
     {
         if (Event.current.type != EventType.Repaint) return; var cam = Game.I.player.cam; float d = Vector3.Distance(cam.transform.position, w); if (d < 1.1f) return; float k = Screen.height / 1080f; var s = Gfx.ToScreen(cam, w + Vector3.up * (.25f + Mathf.Sin(Time.unscaledTime * 3) * .04f)); float half = (Screen.width / k) / 2; Vector2 p = new Vector2(s.x / k + 960 - half, 1080 - s.y / k); if (s.z < 0) { p = new Vector2(1920 - p.x, 1080); } float x0 = 960 - half + 40, x1 = 960 + half - 40; bool off = s.z < 0 || p.x < x0 || p.x > x1 || p.y < 60 || p.y > 980; p.x = Mathf.Clamp(p.x, x0, x1); p.y = Mathf.Clamp(p.y, 90, 960);
-        if (!pin) { int n = 64; pin = new Texture2D(n, n, TextureFormat.RGBA32, true) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp }; for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) { float u = (x + .5f) / n * 2 - 1, v = (y + .5f) / n * 2 - 1; float r0 = new Vector2(u, v - .32f).magnitude, tip = Mathf.Abs(u) - (v + .95f) * .62f; float a = Mathf.Clamp01((.62f - r0) * 26); if (v < .1f) a = Mathf.Max(a, Mathf.Clamp01(-tip * 22)); float hole = Mathf.Clamp01((.25f - r0) * 26); var c = Color.Lerp(new Color(1, .42f, .66f), Color.white, hole); c.a = a; pin.SetPixel(x, y, c); } pin.Apply(); }
-        float z = Mathf.Lerp(46, 34, Mathf.Clamp01(d / 60)) * (off ? .85f : 1); var o = GUI.color; GUI.color = new Color(1, 1, 1, Mathf.Clamp01((d - 1.1f) * 2) * .95f); GUI.DrawTexture(new Rect(p.x - z / 2, p.y - z, z, z), pin); GUI.color = o; if (d > 6) UI.Shadow(new Rect(p.x - 50, p.y + 1, 100, 24), d.ToString("F0") + " m", dist, Color.white);
+        float z = off ? 26 : Mathf.Lerp(30, 24, Mathf.Clamp01(d / 60)); var o = GUI.color; var mt = GUI.matrix; GUI.color = new Color(1, 1, 1, Mathf.Clamp01((d - 1.1f) * 2) * .9f); if (off) { float ang = s.z < 0 ? p.x < 960 ? 90 : -90 : p.x <= x0 ? 90 : p.x >= x1 ? -90 : p.y < 100 ? 180 : 0; GUIUtility.RotateAroundPivot(ang, GUI.matrix.MultiplyPoint(new Vector3(p.x, p.y - z / 2, 0))); } GUI.DrawTexture(new Rect(p.x - z / 2, p.y - z, z, z), Marks.Tip); GUI.matrix = mt; GUI.color = o; if (d > 6) UI.Shadow(new Rect(p.x - 50, p.y - 2, 100, 22), d.ToString("F0") + " m", dist, Color.white);
     }
 }
 

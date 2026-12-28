@@ -13,7 +13,7 @@ using UnityEngine.Networking;
 /// then closes the game, swaps the files and starts it again. Saves are not in the game folder and are never touched. Made by Tools/update_pack.py.
 public class Updater : MonoBehaviour
 {
-    public const string Version = "10.0", Page = "https://github.com/LucassTml/project-car/";
+    public const string Version = "11.0", Page = "https://github.com/LucassTml/project-car/";
     [Serializable] public class F { public string p, s, c; public long n; } [Serializable] public class Man { public string version, date, notes, pack; public long size; public List<F> files = new List<F>(); }
     struct Piece { public string h; public int raw, len; public long off; }
     public enum St { Idle, Asking, Same, Newer, Offline, Working, Ready, Failed }

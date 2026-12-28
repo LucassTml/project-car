@@ -4,6 +4,8 @@ using UnityEngine;
 public partial class Motor
 {
     public bool plugOut; [System.NonSerialized] public OilPlug plug;
+    /// Where the oil lives: the sump, or the crankcase itself on small motorcycle engines.
+    public Slot Sump { get { return this["oilpan"] ?? (Small ? this["block"] : null); } } public bool HasSump { get { var s = Sump; return s != null && s.part; } }
     public string OilWord { get { return oil < .1f ? "seco" : oilDirt > .6f ? "uma borra preta" : oilDirt > .3f ? "escuro" : "limpo, cor de mel"; } }
     public string OilLevel { get { return oil < .1f ? "vareta seca" : oil < spec.oilCap * .7f ? "abaixo do mínimo" : oil > spec.oilCap * 1.15f ? "passou do máximo" : "entre as marcas"; } }
 }
@@ -13,16 +15,16 @@ public class OilPlug : Interactable
     public static void On(Motor m)
     {
         var g = Kit.Node(m.transform, Vector3.zero, "bujao"); g.layer = 11; var c = g.AddComponent<BoxCollider>(); c.isTrigger = true; c.size = new Vector3(.2f, .18f, .2f); var o = g.AddComponent<OilPlug>(); o.m = m; m.plug = o; var t = o.bolt = Kit.Node(g.transform, Vector3.zero, "parafuso").transform;
-        o.glow = new Material(Kit.Mat(Kit.Hex("e8b32c"), .8f, .9f)); Kit.Cyl(t, new Vector3(0, .006f, 0), .032f, .012f, Kit.Mat(Kit.Hex("b03030"), .4f), null, false, 20); Kit.Cyl(t, new Vector3(0, -.010f, 0), .024f, .024f, o.glow, null, false, 6); Kit.Cyl(t, new Vector3(0, -.024f, 0), .012f, .008f, o.glow, null, false, 12); foreach (var r in t.GetComponentsInChildren<Renderer>()) r.gameObject.layer = 11; o.Sit();
+        o.glow = new Material(Kit.Mat(Kit.Hex("e8b32c"), .8f, .9f)); Kit.Cyl(t, new Vector3(0, .006f, 0), .044f, .012f, Kit.Mat(Kit.Hex("c03028"), .4f), null, false, 24); Kit.Cyl(t, new Vector3(0, -.012f, 0), .032f, .028f, o.glow, null, false, 6); Kit.Cyl(t, new Vector3(0, -.028f, 0), .016f, .008f, o.glow, null, false, 12); if (m.Small) t.localScale = Vector3.one * .62f; foreach (var r in t.GetComponentsInChildren<Renderer>()) r.gameObject.layer = 11; o.Sit();
     }
     /// Under the lowest point of the sump, and just below the belly of the car so that it is never hidden.
     void Sit()
     {
-        var s = m["oilpan"]; bool on = s != null && s.part && s.part.Vis; bolt.gameObject.SetActive(on && !m.plugOut); if (!on) return; var b = Kit.LocalBounds(s.part.gameObject); var at = m.transform.InverseTransformPoint(s.part.transform.TransformPoint(new Vector3(b.center.x, b.min.y, b.center.z))); at.y -= .004f;
+        var s = m.Sump; bool on = s != null && s.part && s.part.Vis; bolt.gameObject.SetActive(on && !m.plugOut); if (!on) return; var b = Kit.LocalBounds(s.part.gameObject); var at = m.transform.InverseTransformPoint(s.part.transform.TransformPoint(new Vector3(b.center.x, b.min.y, b.center.z))); at.y -= m.car && m.car.def.id == "ninja" ? .075f : .004f;
         if (m.car && !m.car.Moto) { float belly = m.transform.InverseTransformPoint(m.car.transform.TransformPoint(new Vector3(0, m.car.Belly, 0))).y; at.y = Mathf.Min(at.y, belly - .012f); } transform.localPosition = at;
     }
     public bool Near { get { return !m.car || m.car.Moto || m.car.LiftNow > .9f; } }
-    bool Pan { get { return m.Has("oilpan"); } }
+    bool Pan { get { return m.HasSump; } }
     public override float Range { get { return 2.9f; } }
     public override string Prompt(Player p)
     {

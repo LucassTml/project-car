@@ -43,7 +43,7 @@ public class TowRig : MonoBehaviour
         ghost = Kit.Node(transform, Vector3.zero, "carga").AddComponent<BoxCollider>(); ghost.gameObject.layer = 10; ghost.enabled = false; hum = Sfx.Loop("hiss", hinge, Vector3.zero, 0, 25); hum.pitch = .5f; Pose();
     }
     static Material bulbOff, bulbOn;
-    void OnDestroy() { All.Remove(this); if (load) Free(load, true); if (rope) Destroy(rope.gameObject); if (hook) Destroy(hook.gameObject); ClearHooks(); }
+    void OnDestroy() { All.Remove(this); if (load) Free(load, true); if (hooked) { var h = hooked; hooked = null; Free(h, true); } if (rope) Destroy(rope.gameObject); if (hook) Destroy(hook.gameObject); ClearHooks(); }
     Zone Zone_(Transform p, Vector3 at, Vector3 size, string n) { var g = Kit.Trigger(p, at, size, n).gameObject; g.layer = 11; var z = g.AddComponent<Zone>(); z.prompt = () => null; z.use = p2 => { }; return z; }
     void Lever(string n, Vector3 at, System.Func<string> prompt, System.Action<Player> use, System.Action<Player, float> hold) { var z = Zone_(transform, at, new Vector3(.26f, .42f, .22f), n); z.prompt = () => TowService.Lock(car) != null ? null : prompt(); z.use = p => { if (TowService.Lock(car) == null) use(p); }; z.hold = (p, dt) => { if (TowService.Lock(car) == null) hold(p, dt); }; var l = Kit.Node(transform, at + new Vector3(.02f, .02f, 0), "alavanca").transform; Kit.Cyl(l, new Vector3(0, .06f, 0), .010f, .16f, Kit.Mat(Kit.Hex("9a9da2"), .6f, .8f), null, false, 8); Kit.Ball(l, new Vector3(0, .15f, 0), Vector3.one * .045f, Kit.Mat(Kit.Hex(n == "guincho" ? "d8342c" : "f0b41c"), .6f)); }
 
@@ -132,6 +132,8 @@ public class TowRig : MonoBehaviour
     void Update()
     {
         float dt = Time.deltaTime; var p = Game.I.player; if (hookInHand) { HookZones(); if (p.Driving || p.held || (p.transform.position - transform.position).magnitude > 30) { hookInHand = false; ClearHooks(); Game.I.Say("O gancho voltou para o caminhão."); } }
+        // nobody holds the lever any more: a car that hangs on the cable is let down before the truck drives off or the player goes away
+        if (hooked && humT <= 0 && Time.time - pulled > 1 && ((p.transform.position - transform.position).magnitude > 28 || car.driver && Mathf.Abs(car.speed) > 2.5f)) { var h = hooked; hooked = null; Free(h, true); Game.I.Say("O cabo se soltou e o " + h.def.name + " ficou no chão.", UI.Yellow); }
         if (humT > 0) humT -= dt; hum.volume = Mathf.Lerp(hum.volume, humT > 0 ? .55f * Settings.SfxVol : 0, dt * 8); bool work = k > .001f || load || hooked, lit = work && Mathf.Repeat(Time.time, .8f) < .4f; for (int i = 0; i < 2; i++) { var m = work && lit == (i == 0) ? bulbOn : bulbOff; if (bulbs[i].sharedMaterial != m) bulbs[i].sharedMaterial = m; } bool night = Game.I.hour > 18 || Game.I.hour < 6; if (glow.enabled != (work && night)) glow.enabled = work && night; if (glow.enabled) glow.intensity = 1.1f + (lit ? .7f : 0);
         // driving off with the bed out: it folds itself when nothing hangs on it
         if (car.driver && k > 0 && !hooked) { want = 0; k = Mathf.MoveTowards(k, 0, dt / 2.4f); Pose(); humT = .1f; if (Mathf.Abs(car.speed) > 1.5f) dmg += load ? dt * .03f : 0; } if (car.driver && hooked && Mathf.Abs(car.speed) > .8f && Time.time > warnT) { warnT = Time.time + 4; Game.I.Say("Tem um carro no cabo! Puxe ou desça antes de andar.", UI.Yellow); }

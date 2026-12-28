@@ -51,7 +51,7 @@ public static class ValeVila
         // old street lamps without light, power line down, fence
         a.Do(() => { foreach (float x in new[] { -8f, 9, 26 }) { Kit.Cyl(st, P(x, 5.2f, 2.15f), .09f, 4.9f, M("5b4a38"), new Vector3(x == 9 ? 9 : 0, 0, x == 26 ? -4 : 2), true, 8); Kit.Box(st, P(x + (x == 26 ? .147f : -.073f), x == 9 ? 5.45f : 5.1f, 4.4f), new Vector3(.06f, .06f, .9f), M("4c5154", .4f, .6f), false); } Bits.Fence(st, new Vector2(P(-46, 0).x, P(0, 5).z), new Vector2(P(-46, 0).x, P(0, 18).z), "6f5a44", 1.05f); Bits.Fence(st, new Vector2(P(33, 0).x, P(0, -18).z), new Vector2(P(6, 0).x, P(0, -21).z), "6f5a44", 1.05f); });
         a.Do(() => ValeLife.Make(a));
-        Signs();
+        Signs(); Mato.Plan();
     }
     static bool Blocked(float x, float z)
     {

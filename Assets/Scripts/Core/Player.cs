@@ -39,16 +39,17 @@ public partial class Player : MonoBehaviour
 
     void Update()
     {
-        var gm = Game.I; if (gm.title) return; if (In.GetKeyDown(KeyCode.V) && !gm.Busy && Driving) { third = thirdCar = !third; ApplyView(); } // third person exists only at the wheel
-        bool busy = gm.Busy; bool zoomKey = !busy && WorldMap.Over == null && !WorldMap.Point && !held && In.GetMouseButton(1) && !(tool == Tool.Wrench && targetSlot != null && !Driving); Zoom = Mathf.MoveTowards(Zoom, zoomKey ? 1 : 0, Time.deltaTime * 5.5f); if (!busy) Look(); if (Driving) Drive(busy); else { Walk(busy); if (!busy) { Tools(); Interact(); } else { prompt = ""; } }
+        var gm = Game.I; if (gm.title) return; if (In.GetKeyDown(KeyCode.V) && !gm.Busy && (Driving || Bikes.Riding)) { third = thirdCar = !third; ApplyView(); } // third person exists only at the wheel
+        bool busy = gm.Busy; bool zoomKey = !busy && WorldMap.Over == null && !WorldMap.Point && !held && In.GetMouseButton(1) && !(tool == Tool.Wrench && targetSlot != null && !Driving); Zoom = Mathf.MoveTowards(Zoom, zoomKey ? 1 : 0, Time.deltaTime * 5.5f); if (!busy) Look(); if (Driving) Drive(busy); else if (Bikes.Riding) BikeDrive(busy); else { Walk(busy); if (!busy) { Tools(); Interact(); } else { prompt = ""; } }
         if (pourT > 0) { pourT -= Time.deltaTime; if (!pour) pour = Sfx.Loop("hiss", transform, Vector3.up, 0); pour.pitch = .35f; } if (pour) pour.volume = pourT > 0 ? .5f : 0;
         if (In.GetKeyDown(KeyCode.B) && !gm.paused) { if (gm.panel is BookPanel) gm.Close(); else if (gm.panel == null) gm.Open(new BookPanel()); }
         if (In.GetKeyDown(KeyCode.P) && !gm.paused && gm.panel == null && !Hud.Hide) { photo = new Photo(); gm.Open(photo); }
-        if (gm.fatigue > 99 && !Driving) { gm.Say("Você dormiu em pé. Na frente de todo mundo.", Kit.Hex("ffc27a")); Teleport(Layout.House + new Vector3(0, .25f, 5), 0); gm.Sleep(); }
+        if (gm.fatigue > 99 && !Driving && !Bikes.Riding) { gm.Say("Você dormiu em pé. Na frente de todo mundo.", Kit.Hex("ffc27a")); Teleport(Layout.House + new Vector3(0, .25f, 5), 0); gm.Sleep(); }
     }
     void Look()
     {
         float zs = Mathf.Lerp(1, .38f, Zoom), mx = In.GetAxisRaw("Mouse X") * 1.9f * Settings.Sens * zs, my = In.GetAxisRaw("Mouse Y") * 1.9f * Settings.Sens * zs * (Settings.InvertY ? -1 : 1); if (WorldMap.Over != null || WorldMap.Point) return; if (Driving) { if (MirrorHand(mx, my)) return; bool alt = In.GetKey(KeyCode.LeftAlt); if (alt && !freeLook) { keepYaw = lookYaw; keepPitch = lookPitch; } if (!alt && freeLook) goBack = .5f; freeLook = alt; if (goBack > 0 && !alt) { goBack -= Time.deltaTime; float bk = 1 - Mathf.Exp(-Time.deltaTime * 12); lookYaw = Mathf.Lerp(lookYaw, keepYaw, bk); lookPitch = Mathf.Lerp(lookPitch, keepPitch, bk); if (Mathf.Abs(mx) + Mathf.Abs(my) > .4f) goBack = 0; } float lim = third ? 720 : 165; lookYaw = Mathf.Clamp(lookYaw + mx, -lim, lim); lookPitch = Mathf.Clamp(lookPitch - my, alt ? -60 : -40, alt ? 70 : 50); if (third && !alt) { if (Mathf.Abs(lookYaw) > 190) lookYaw = Mathf.DeltaAngle(0, lookYaw); if (Mathf.Abs(mx) + Mathf.Abs(my) < .01f && Mathf.Abs(car.speed) > 3) { lookYaw = Mathf.Lerp(lookYaw, 0, Time.deltaTime * 1.4f); lookPitch = Mathf.Lerp(lookPitch, 8, Time.deltaTime); } } }
+        else if (Bikes.Riding) BikeLook(mx, my);
         else { yaw += mx; pitch = Mathf.Clamp(pitch - my, -85, 85); transform.rotation = Quaternion.Euler(0, yaw, 0); }
     }
     /// Is there no room to stand up here (under a car, a table, a shelf)?
@@ -68,6 +69,7 @@ public partial class Player : MonoBehaviour
         {
             DriveCam(sh);
         }
+        else if (Bikes.Riding) BikeCam(sh);
         else
         {
             cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, WantFov, 1 - Mathf.Exp(-Time.deltaTime * 14)); var eye = transform.position + Vector3.up * (cc.height - .12f + (Settings.HeadBob ? Mathf.Sin(bob * 4.4f) * .014f : 0) + dip * .12f); var q = Quaternion.Euler(pitch, yaw, 0); if (third) { var c = eye + q * new Vector3(.38f, 0, 0); Vector3 want = c - q * Vector3.forward * 2.3f; RaycastHit h; if (Physics.SphereCast(c, .12f, (want - c).normalized, out h, 2.3f, ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore)) want = c + (want - c).normalized * Mathf.Max(.2f, h.distance); cam.transform.position = want; } else cam.transform.position = eye; Vector3 rr, ro; RumbleNow(out rr, out ro); cam.transform.position += q * ro; cam.transform.rotation = q * Quaternion.Euler(sh + rr);

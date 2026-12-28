@@ -127,7 +127,7 @@ public partial class Motor : Assembly
         if (starter)
         {
             bool turn = Has("starter") && this["starter"].Tight && !stuck && H("flywheel") && H("gearbox") && Volts > .1f && this["starter"].Cond > .1f;
-            if (turn && rotates) { float target = 250 * Mathf.Clamp01(Volts * 2.1f) * (.45f + .55f * K("starter")) * (1 - .35f * Mathf.Clamp01((15 - temp) / 40)); if (rpm < target) { tq += (target - rpm) * Mathf.Min(.9f, inertia * 4); cranking = true; } car.charge = Mathf.Max(0, car.charge - dt * .010f); this["starter"].Hurt(dt * .00022f); }
+            if (turn && rotates && !Kicks(dt)) { float target = 250 * Mathf.Clamp01(Volts * 2.1f) * (.45f + .55f * K("starter")) * (1 - .35f * Mathf.Clamp01((15 - temp) / 40)); if (rpm < target) { tq += (target - rpm) * Mathf.Min(.9f, inertia * 4); cranking = true; } car.charge = Mathf.Max(0, car.charge - dt * .006f); this["starter"].Hurt(dt * .00022f); }
             else if (clickT <= 0) { Sfx.At(Volts > .1f && !seized ? "start_click" : "clunk", transform.position, Volts < .03f ? 0 : .7f, seized ? .6f : 1); clickT = Volts < .25f ? .16f : .5f; if (seized) Game.I.Say("CLAQUE. Não gira nem um pouquinho."); }
         }
         clickT -= dt; Cranking(cranking, dt);
@@ -147,7 +147,7 @@ public partial class Motor : Assembly
         missLevel = Mathf.Clamp01(1 - fp * 1.15f); knockLevel = 0;
         if (running)
         {
-            float x = rpm / spec.redline; float curve = Mathf.Clamp01(.55f + 1.1f * x - .85f * x * x); float idleT = Mathf.Clamp01((900 - rpm) / 500f) * .35f; float th = Mathf.Clamp01(throttle + idleT + (rpm < 880 ? .07f : .03f)); if (rpm > spec.redline * 1.04f) th = 0;
+            float x = rpm / spec.redline; float curve = Mathf.Clamp01(.55f + 1.1f * x - .85f * x * x); float idleT = Mathf.Clamp01((900 - rpm) / 500f) * .35f; float rough = Rough; float th = Mathf.Clamp01(throttle + idleT + (rough > .1f && rpm < 1500 ? rough * .07f * Mathf.Sin(Time.time * 2.6f) : 0) + (rpm < 880 ? .07f : .03f)); if (rpm > spec.redline * 1.04f) th = 0;
             float cut = missLevel > .15f && Random.value < missLevel * .3f ? .2f : 1; power = fp * Mathf.Clamp01(fuelOK * 1.3f) * eff * tuneQ; tq += spec.torque * curve * th * power * cut * (car ? car.PowerMul : 1) * (temp > 118 ? .7f : 1); if (cut < 1) bfT -= dt;
         }
         // friction rises without bearings/oil
@@ -195,6 +195,7 @@ public partial class Motor : Assembly
         if (rpm > spec.redline * 1.12f && Random.value < dt * .25f) { Boom("Muito além da faixa vermelha. O motor se desmontou sozinho.", "giro excessivo"); return; }
         // flywheel
         var fw = this["flywheel"]; if (fw != null && fw.part && fw.Loose > .3f && rpm > 2600 && Random.value < dt * .3f * fw.Loose) { Sfx.At("explode", transform.position, .8f, 1.3f); var it = Remove(fw.asm == this ? DropChain(fw) : fw); if (it && it.rb) it.rb.linearVelocity = Vector3.up * 6 + Random.insideUnitSphere * 5; running = false; Death("O volante se soltou girando. Você ainda tem os dois pés. Sorte.", "parafusos do volante frouxos"); return; }
+        Mistakes(dt, throttle); if (seized) return;
         // timing drift
         if (Random.value < dt * .08f && ((this["campulley"] != null && this["campulley"].Loose > .4f) || Lo("crankpulley") > .4f || (this["tensioner"] != null && Has(Drive) && this["tensioner"].Loose > .4f))) { camTeeth += Random.value < .5f ? -1 : 1; Sfx.At("clunk", transform.position, .6f, 1.4f); }
         if (this["distributor"] != null && this["distributor"].Loose > .55f) ign += (Random.value - .5f) * dt * 5;
@@ -204,9 +205,9 @@ public partial class Motor : Assembly
         if (this["headgasket"] != null && Has("headgasket")) { var hg = this["headgasket"]; hg.Hurt(dt * ((temp > 112 ? (temp - 112) * .0016f : 0) + this["head"].Loose * .02f * (.3f + throttle) + (hg.RightTag ? 0 : .012f * (.2f + throttle)))); float bad = Mathf.Clamp01(.4f - hg.Cond) * 2.5f; if (bad > 0 && coolant > 0) { smokeWhite += bad; coolant = Mathf.Max(0, coolant - dt * bad * .03f); temp += dt * bad * .6f; } } else if (this["headgasket"] != null && coolant > 0 && running) smokeWhite += 1;
         if (temp > 128) foreach (var h in slots.Where(s => s.def.fam == "head")) h.Hurt(dt * .006f); if (temp > 148 && Random.value < dt * .12f) { seized = true; running = false; rpm = 0; foreach (var p in slots.Where(s => s.def.fam == "piston")) p.Hurt(.7f); Death("Os pistões soldaram nos cilindros. Ferveu até fundir.", "superaqueceu a " + temp.ToString("F0") + " °C"); return; }
         if (temp > 105 && spec.water && steam == null) steam = Fx.Steam(transform, new Vector3(0, .5f, .2f)); if (steam) { var em = steam.emission; em.rateOverTime = temp > 105 ? (temp - 100) * 2 : 0; }
-        smokeBlack = Mathf.Clamp01(rich * .5f) + (oilP > 0 && oil > spec.oilCap * 1.35f ? .2f : 0); smokeBlue += oil > spec.oilCap * 1.3f ? .8f : 0; if (belt < .5f && Has("vbelt")) this["vbelt"].Hurt(dt * .002f); if (beltTen > .8f && Has("alternator")) this["alternator"].Hurt(dt * .002f);
+        smokeBlack = Mathf.Clamp01(rich * .5f) + (oilP > 0 && oil > spec.oilCap * 1.35f ? .2f : 0); smokeBlue += oil > spec.oilCap * 1.3f ? .8f : 0; if (belt < .5f && Has("vbelt")) this["vbelt"].Hurt(dt * .002f);
                 // charging
-        if (car && running && Has("alternator") && belt > .25f && this["alternator"].Tight) car.charge = Mathf.MoveTowards(car.charge, Mathf.Min(1, .25f + car.K("battery")), dt * .012f * Charging); else if (car && running) car.charge = Mathf.Max(0, car.charge - dt * .0045f);
+        if (car && running && Has("alternator") && belt > .25f && this["alternator"].Tight) car.charge = Mathf.MoveTowards(car.charge, Mathf.Min(1, .25f + car.K("battery")), dt * .012f * Charging); else if (car && running) car.charge = Mathf.Max(0, car.charge - dt * .0022f);
         // backfires while running on crossed wires
         if (running && missLevel > .2f && Has("wires")) { bfT -= dt * missLevel; if (bfT <= 0 && spark.Any(s => s <= 0) && wires.Count(x => x > 0) == spec.n) { bfT = Random.Range(1f, 3f); Backfire(); } }
         // fuel leak above a hot engine
@@ -224,13 +225,13 @@ public partial class Motor : Assembly
     void Fire(float dt)
     {
         if (!onFire) { if (flames) { var e0 = flames.emission; e0.rateOverTime = 0; } if (aFire) aFire.volume = 0; return; }
-        if (!flames) flames = Fx.Flames(transform, new Vector3(0, .45f, 0)); var em = flames.emission; em.rateOverTime = 40 * fire; fire = Mathf.Min(1.5f, fire + dt * .05f); if (fire <= 0) { onFire = false; Game.I.Say("Fogo apagado. Agora respira.", Kit.Hex("a8ffb0")); return; }
+        if (!flames) flames = Fx.Flames(transform, new Vector3(0, .45f, 0)); var em = flames.emission; em.rateOverTime = 40 * fire; fire = Mathf.Min(1.5f, fire + dt * .05f); if (fire <= 0) { onFire = false; StoryBus.Fire("fire_out"); Game.I.Say("Fogo apagado. Agora respira.", Kit.Hex("a8ffb0")); return; }
         foreach (var id in new[] { "wires", "vbelt", "timingbelt", "carb", "distributor", "airfilter", "fuelpump", "injectors", "coilpack" }) if (this[id] != null) this[id].Hurt(dt * .02f * fire); if (car) { foreach (var id in new[] { "hoses", "fuelline", "battery", "ecu", "coil" }) if (car[id] != null) car[id].Hurt(dt * .02f * fire); car.burnt = Mathf.Min(1, car.burnt + dt * .01f * fire); }
     }
     /// The big one.
     public void Boom(string msg, string cause)
     {
-        lastBoom = Time.time; running = false; seized = true; rpm = 0; Sfx.At("explode", transform.position); Fx.Explosion(transform.position + Vector3.up * .3f);
+        lastBoom = Time.time; StoryBus.Fire("boom"); running = false; seized = true; rpm = 0; Sfx.At("explode", transform.position); Fx.Explosion(transform.position + Vector3.up * .3f);
         this["block"].part.cond = 0; this["block"].part.Refresh(); Hu("crank", 1); int v = Random.Range(1, spec.n + 1); this["piston" + v].Hurt(1); foreach (var s in slots.Where(s => s.def.fam == "piston" || s.def.fam == "oilpan" || s.def.fam == "rodbearing")) s.Hurt(Random.Range(.1f, .5f)); oil = 0; Puddle(Kit.Hex("1a120a"), 1.6f); Death(msg, cause); if (Random.value < .3f && car && car.fuel > .3f) Ignite("óleo quente do bloco quebrado");
         if (Game.I.player) Game.I.player.Shake(1);
     }

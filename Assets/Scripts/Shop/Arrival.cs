@@ -117,7 +117,7 @@ public class Mover : MonoBehaviour
     bool Blocked()
     {
         if (blocked > 5) { if (blocked > 11) blocked = 0; return false; } /* polite for five seconds, then squeezes past: a customer never blocks the street */ float reach = 1.4f + v * v / 9; Vector3 c = At(u + sg * (car.def.len / 2 + reach / 2 + .15f)), d = At(u + sg * (car.def.len / 2 + reach)) - At(u + sg * car.def.len / 2); if (d.sqrMagnitude < .01f) return false; int n = Physics.OverlapBoxNonAlloc(c + Vector3.up * .8f, new Vector3(car.def.wid / 2 + .05f, .6f, reach / 2), hits, Quaternion.LookRotation(d), ~0, QueryTriggerInteraction.Ignore);
-        for (int i = 0; i < n; i++) { var h = hits[i]; if (h.transform.IsChildOf(car.transform)) continue; var rb = h.attachedRigidbody; if (rb == car.rb) continue; if (rb && rb.mass >= 60 && (!slave || rb != slave.car.rb) && !(blocked > 2 && Standing(rb))) return true; if (h.GetComponentInParent<Player>() || h.GetComponentInParent<Dog>()) return true; } return false;
+        for (int i = 0; i < n; i++) { var h = hits[i]; if (h.transform.IsChildOf(car.transform)) continue; var rb = h.attachedRigidbody; if (rb == car.rb) continue; if (rb && rb.mass >= 60 && (!slave || rb != slave.car.rb) && !(blocked > 2 && Standing(rb))) return true; if (h.GetComponentInParent<Player>()) return true; } return false;
     }
     /// Traffic that already stands still waits for us, not we for it.
     static bool Standing(Rigidbody r) { var t = r.GetComponent<Traffic>(); return t && t.Speed < .2f; }

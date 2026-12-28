@@ -21,7 +21,7 @@ public partial class Car
             Noise("bearing_hum", run ? Max(Fl("waterpump"), Fl("alternator"), Fl("tensioner")) * .5f : 0, pit);
             Noise("belt_squeal", run && m.Has("vbelt") ? Mathf.Clamp01(Mathf.Clamp01(.75f - m.Belt) * .9f + Fl("crankpulley") * .35f + Fl("vbelt") * (.25f + throttle * .6f + (lights ? .25f : 0)) + (m.beltTen > .72f ? (m.beltTen - .72f) * 2 : 0)) * .45f : 0, .9f + x * .5f);
             Noise("vacuum_hiss", run ? Mathf.Max(Ls("intake"), Fl("intake") * .8f) * (1 - throttle * .8f) * .5f : 0);
-            Noise("tappet", run ? Mathf.Clamp01(Mathf.Max(Max(Fl("camshaft"), Fl("pushrods"), Fl("timingbelt")), Max(Fl("campulley"), Fl("timingchain"))) + (m.oilP < .9f ? .5f : 0) + (m["tensioner"] != null ? Ls("tensioner") * .7f : 0)) * .45f : 0, .55f + x * 1.5f);
+            Noise("tappet", run ? Mathf.Clamp01(Mathf.Max(Max(Fl("camshaft"), Fl("pushrods"), Fl("timingbelt")), Max(Fl("campulley"), Fl("timingchain"))) + (m.camTeeth != 0 ? Mathf.Min(2, Mathf.Abs(m.camTeeth)) * (.15f + x * .5f) + m.Kiss * .6f : 0) + (m.oilP < .9f ? .5f : 0) + (m["tensioner"] != null ? Ls("tensioner") * .7f : 0)) * .45f : 0, .55f + x * 1.5f);
             Noise("ping", run ? Mathf.Clamp01(m.Det - .12f) * throttle * .7f : 0, .85f + x * .5f);
             Noise("exhaust_leak", run ? Mathf.Clamp01(Ls("exmanifold") * (m.Has("exmanifold") ? .8f : 1) + Mathf.Max(Fl("exhaust"), Fl("exmanifold")) * .7f) * (.25f + throttle * .5f) : 0, .6f + x * 1.1f);
             Noise("boil", m && m.spec.water && m.temp > 107 && m.coolant > .1f ? Mathf.Clamp01((m.temp - 104) / 16) * .5f : 0);

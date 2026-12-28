@@ -33,14 +33,15 @@ public class Minis : MonoBehaviour
     public static Vector3? Spot(string key) { GameObject g; return things.TryGetValue(key, out g) && g ? g.transform.position + Vector3.up * .5f : (Vector3?)null; }
 
     // ---- timed route through points; sets flag when done
-    public static void Route(string flag, string text, float seconds, bool byCar, params Vector3[] pts) { route = pts.ToList(); ri = 0; full = left = seconds; routeFlag = flag; routeText = text; routeCar = byCar; Gate(); }
-    static GameObject gate; static void Gate() { if (gate) Destroy(gate); if (route == null || ri >= route.Count) return; gate = Kit.Node(null, route[ri], "gate"); var m = new Material(Kit.Sh("Particle")); m.color = Color.white; var ring = Kit.Torus(gate.transform, Vector3.up * .15f, 3.2f, .12f, Kit.Glow(Kit.Hex("ff7fb5"), 2)); Kit.Lamp(gate.transform, Vector3.up * 1.5f, Kit.Hex("ff7fb5"), 9, 1.4f); }
+    public static void Route(string flag, string text, float seconds, bool byCar, params Vector3[] pts) { route = pts.ToList(); ri = 0; full = left = seconds; routeFlag = flag; routeText = text; routeCar = byCar; routeQuest = Missions.Current; Gate(); } static string routeQuest;
+    static GameObject gate; static void Gate() { if (gate) Destroy(gate); if (route == null || ri >= route.Count) return; gate = Kit.Node(null, route[ri], "gate"); Marks.Ground(gate.transform, 3); }
     public static Vector3? RouteAt() { return route != null && ri < route.Count ? route[ri] + Vector3.up * 1.5f : (Vector3?)null; }
     public static string RouteText() { return route == null ? null : routeText + "  " + (ri + 1) + "/" + route.Count + (started ? "   " + Mathf.CeilToInt(left) + " s" : ""); } static bool started { get { return ri > 0; } }
 
     void Update()
     {
         var g = Game.I; if (g.title || !g.player) return; for (int i = 0; i < gone.Count; i++) { var c = gone[i]; if (!c) { gone.RemoveAt(i--); continue; } if (c.driver || Vector3.Distance(c.transform.position, g.player.transform.position) < 45) continue; if (c.motor) Destroy(c.motor.gameObject); Destroy(c.gameObject); gone.RemoveAt(i--); }
+        if (route != null && !string.IsNullOrEmpty(routeQuest) && Quests.Def(routeQuest) != null && !Quests.IsActive(routeQuest)) { route = null; if (gate) Destroy(gate); } /* given up or finished another way: no circle stays behind */ if (gate) { var fq = Quests.Focus; bool on = Settings.Hints && (fq == null || fq.def.id == routeQuest || string.IsNullOrEmpty(routeQuest)); if (gate.activeSelf != on) gate.SetActive(on); }
         if (route != null && !g.paused) { if (started) { left -= Time.deltaTime; if (left <= 0) { g.Say("Tempo esgotado! Volte ao começo e tente de novo.", UI.Pink); Sfx.Play("lose"); ri = 0; left = full; Gate(); return; } } if (Quests.Near(route[ri], 4.2f) && (!routeCar || g.player.Driving)) { ri++; Sfx.Play("coin"); if (ri >= route.Count) { Story.Set(routeFlag, Mathf.Max(1, Mathf.Ceil(left))); route = null; if (gate) Destroy(gate); Sfx.Play("win"); } else Gate(); } }
     }
 

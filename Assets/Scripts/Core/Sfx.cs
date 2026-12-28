@@ -50,6 +50,7 @@ public class Sfx : MonoBehaviour
         Add("box", .4f, t => { lp = Mathf.Lerp(lp, N(), .4f); return lp * (Mathf.Repeat(t * 9, 1) < .6f ? .7f : .2f) * Mathf.Exp(-t * 4); });
         Add("splash", .9f, t => { lp = Mathf.Lerp(lp, N(), .22f); return lp * .7f * (.6f + .4f * S(11 + 5 * S(3, t), t)); });
         Add("bark", .28f, t => (Saw(330 - t * 420, t) * .5f + N() * .2f) * Mathf.Sin(Mathf.Clamp01(t / .2f) * Mathf.PI) * .6f);
+        Add("croak", .46f, t => { float u = t < .17f ? t / .17f : (t - .2f) / .24f, e = u < 0 || u > 1 ? 0 : Mathf.Sin(u * Mathf.PI), f = t < .17f ? 760 : 940 + 260 * u; return (S(f, t) * .6f + S(f * 2.02f, t) * .35f + Sq(f * .5f, t) * .12f) * Mathf.Pow(.5f + .5f * S(t < .17f ? 52 : 68, t), 2) * e * .75f; });
         Add("horn", .5f, t => (Sq(415, t) + Sq(523, t)) * .16f * Mathf.Clamp01((.5f - t) * 20));
         Add("eat", .5f, t => N() * .35f * Mathf.Exp(-Mathf.Repeat(t, .16f) * 34));
         Add("crank", .24f, t => { lp = Mathf.Lerp(lp, N(), .2f); return (Saw(95 + 25 * S(8.33f, t), t) * .35f + lp * .5f) * (.65f + .35f * S(8.33f, t)); }, true);

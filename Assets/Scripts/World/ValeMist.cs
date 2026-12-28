@@ -14,32 +14,32 @@ public static class ValeMist
     public static Vector3 Hook = new Vector3(-7.35f, .1f, 8.95f);
     public static Vector3 Pad(int i) { return ValeVila.Na(ValeVila.Usina, i == 0 ? 4.3f : 6.2f, 1.5f, .13f); }
 
-    public static Act Letters() { return new Seek { text = "Procure as cartas que o correio nunca levou, na vila da usina.", hintAfter = 90, hint = "Uma na casa nº 3, uma no armazém, uma no escritório da usina." }.Add(ValeVila.Casa(0, 1.7f, 2.2f, .66f), "Pegar a carta da mesa", "\"Neide, minha filha...\" É a letra do Zeferino.", Paper, () => Story.Note("vale_c1")).Add(ValeVila.Na(ValeVila.Loja, 0, -3.5f, 1.39f), "Pegar a carta do balcão", "\"Ao pessoal da vila...\" Tem quarenta e três assinaturas.", Paper, () => Story.Note("vale_c2")).Add(ValeVila.Na(ValeVila.Usina, 10.7f, 11.7f, .95f), "Pegar o livro de ponto", "\"Se perguntarem, eu nunca escrevi isto.\" Guardado no caderno.", Paper, () => Story.Note("vale_c3")); }
-    public static Act Radio() { return new Seek { text = "Tem música tocando em alguma casa. Siga o ouvido.", hidden = true, hintAfter = 50, hint = "Vem da casa nº 5, na fileira de baixo." }.Add(ValeVila.Casa(2, 1.9f, 2.5f, .7f), "Virar o rádio", "Etiqueta: \"Consertado 11 vezes. Eletrônica Faísca. Cliente: S.T.\" E um grão de milho.", null, null, new Vector3(.7f, .5f, .5f)); }
-    public static Act Prints() { var s = new Seek { text = "Siga as pegadas atrás da capela.", ordered = true }; var say = new[] { "Uma bota 42, salto gasto do lado direito. E três dedinhos.", "Três dedinhos? Isso é uma galinha. Andando ao lado, como quem conversa.", "Milho no chão. A Clotilde tem serviço de quarto.", "As duas param na porta do galpão. E as duas entram." }; int[] at = { 1, 3, 5, 7 }; for (int i = 0; i < 4; i++) s.Add(Steps[at[i]], "Olhar as pegadas", say[i], Mark, null, new Vector3(1.4f, .8f, 1.4f)); return s; }
+    public static Act Letters() { return new Seek { text = "Procure as cartas que o correio nunca levou, na vila da usina.\nOnde ele comia, onde ele comprava fiado e onde ele batia o ponto.", hintAfter = 240, hint = "A mesa dele ainda está posta. O balcão ainda está lá. E o ponto se bate perto do patrão." }.Add(ValeVila.Casa(0, 1.7f, 2.2f, .66f), "Pegar a carta da mesa", "\"Neide, minha filha...\" É a letra do Zeferino.", Paper, () => Story.Note("vale_c1")).Add(ValeVila.Na(ValeVila.Loja, 0, -3.5f, 1.39f), "Pegar a carta do balcão", "\"Ao pessoal da vila...\" Tem quarenta e três assinaturas.", Paper, () => Story.Note("vale_c2")).Add(ValeVila.Na(ValeVila.Usina, 10.7f, 11.7f, .95f), "Pegar o livro de ponto", "\"Se perguntarem, eu nunca escrevi isto.\" Guardado no caderno.", Paper, () => Story.Note("vale_c3")); }
+    public static Act Radio() { return new Seek { text = "Tem música tocando em alguma casa. Siga o ouvido.", hintAfter = 150, hint = "A música vem da fileira de casas, do lado de lá da rua." }.Add(ValeVila.Casa(2, 1.9f, 2.5f, .7f), "Virar o rádio", "Etiqueta: \"Consertado 11 vezes. Eletrônica Faísca. Cliente: S.T.\" E um grão de milho.", null, null, new Vector3(.7f, .5f, .5f)); }
+    public static Act Prints() { var s = new Seek { text = "Siga as pegadas atrás da capela.", ordered = true }; var say = new[] { "Uma bota 42, salto gasto do lado direito. E três dedinhos.", "Três dedinhos? Isso é uma galinha. Andando ao lado, como quem conversa.", "Milho no chão. A Clotilde tem serviço de quarto.", "As duas param na porta do galpão. E as duas entram." }; int[] at = { 1, 3, 5, 7 }; for (int i = 0; i < 4; i++) s.Add(Steps[at[i]], "Olhar as pegadas", say[i], null, null, new Vector3(1.4f, .8f, 1.4f)); return s; }
     public static Act Door() { return new Shut(); }
     public static Act Whistle() { return new Seek { text = "Puxe a cordinha do apito, na usina." }.Add(ValeVila.Na(ValeVila.Usina, 5.2f, 1.1f, 1.1f), "Puxar a cordinha. Comprido, como ele fazia", "O apito encheu o vale inteiro. Dez minutos atrasado, como sempre.", _ => { }, () => { ValeSound.Whistle(ValeVila.Na(ValeVila.Usina, 5.2f, 9.4f, 6)); Fx.PS(null, ValeVila.Na(ValeVila.Usina, 5.2f, 1.1f, 2.5f), false, new Color(.95f, .95f, .95f, .5f), .35f, 2.4f, 1.8f, 3.4f, -.05f, 26, 9).gameObject.AddComponent<Dies>(); }, new Vector3(.8f, 1.2f, .8f)); }
     static void Paper(Transform t) { var m = Kit.Mat(Kit.Hex("efe2bd"), .05f); Kit.Box(t, new Vector3(0, .01f, 0), new Vector3(.24f, .008f, .17f), m, false, new Vector3(0, 14, 0)); Kit.Box(t, new Vector3(.03f, .018f, .01f), new Vector3(.24f, .008f, .17f), m, false, new Vector3(0, -9, 0)); Kit.Ball(t, new Vector3(.03f, .026f, .01f), new Vector3(.035f, .01f, .035f), Kit.Mat(Kit.Hex("a8352c"), .4f)); }
-    static void Mark(Transform t) { Kit.Torus(t, new Vector3(0, .06f, 0), .42f, .018f, Kit.Glow(Kit.Hex("ffc21e"), .9f)); }
     /// The padlock was touched.
     public static void Lock() { if (Story.Has("vl_open")) return; Game.I.Open(new ValeLock()); }
 
     public class Dies : MonoBehaviour { float t = 5; void Update() { if ((t -= Time.deltaTime) < 0) Destroy(gameObject); else if (t < 2) { var e = GetComponent<ParticleSystem>().emission; e.enabled = false; } } }
 
-    /// Things to look at, in any order or one after the other. Kept in the save; tells where after a while.
+    /// Things to find, in any order or one after the other. Kept in the save. Nothing marks them: no arrow, no ring, no glow, only a small prompt when the player looks at one from close by. After a long search the text helps with a riddle (hint), never with a place on the map.
     public class Seek : Act
     {
-        class Spot { public Vector3 p, size; public string prompt, say; public Action then; public Action<Transform> look; public GameObject g; } readonly List<Spot> l = new List<Spot>(); public string text, hint; public bool ordered, hidden; public float hintAfter; float t;
-        public Seek Add(Vector3 p, string prompt, string say, Action<Transform> look = null, Action then = null, Vector3? size = null) { l.Add(new Spot { p = p, prompt = prompt, say = say, look = look, then = then, size = size ?? new Vector3(.6f, .4f, .5f) }); return this; }
-        string K(int i) { return "mf_" + quest + "_k" + Quests.Active.Find(r => r.def.id == quest).step + "_" + i; } int Got { get { int n = 0; for (int i = 0; i < l.Count; i++) if (Story.Has(K(i))) n++; return n; } }
-        bool Late { get { return hintAfter > 0 && t > hintAfter; } } int Next { get { for (int i = 0; i < l.Count; i++) if (!Story.Has(K(i))) return i; return -1; } }
-        public override string Text { get { return text + (l.Count > 1 ? "  (" + Got + "/" + l.Count + ")" : "") + (Late && hint != null ? "\n" + hint : ""); } }
-        public override Vector3? At { get { int i = Next; if (hidden && !Late) return Quests.Near(ValeVila.Praca, 70) ? (Vector3?)null : ValeVila.Praca + Vector3.up * 1.5f; if (i < 0) return null; if (!ordered && !Late && Quests.Near(ValeVila.Praca, 60)) return null; if (!ordered && !Late) return ValeVila.Praca + Vector3.up * 1.5f; return l[i].p + Vector3.up * .7f; } }
-        public override void Start() { for (int k = 0; k < l.Count; k++) { int i = k; if (Story.Has(K(i))) continue; var s = l[i]; s.g = Kit.Node(null, s.p, "vale_pista"); if (s.look != null) s.look(s.g.transform); var b = s.g.AddComponent<BoxCollider>(); b.isTrigger = true; b.size = s.size; Simple.On(s.g, () => "[E] " + s.prompt, _ => { Story.Set(K(i)); if (s.g) UnityEngine.Object.Destroy(s.g); Game.I.Say(s.say, UI.Cream); Sfx.Play("paper"); if (s.then != null) s.then(); Show(); }, 3); } Show(); }
+        class Spot { public Vector3 p, size; public string prompt, say; public Action then; public Action<Transform> look; public GameObject g; public Vector3? view; } readonly List<Spot> l = new List<Spot>(); public string text, hint, notNow; public bool ordered, photo; public Func<bool> when; public float hintAfter, range = 2.2f; float t;
+        public Seek Add(Vector3 p, string prompt, string say, Action<Transform> look = null, Action then = null, Vector3? size = null, Vector3? view = null) { l.Add(new Spot { view = view, p = p, prompt = prompt, say = say, look = look, then = then, size = size ?? new Vector3(.6f, .4f, .5f) }); return this; }
+        string K(int i) { return "mf_" + quest + "_k" + Quests.Active.Find(r => r.def.id == quest).step + "_" + i; } public int Got { get { int n = 0; for (int i = 0; i < l.Count; i++) if (Story.Has(K(i))) n++; return n; } }
+        bool Late { get { return hintAfter > 0 && t > hintAfter; } } int Next { get { for (int i = 0; i < l.Count; i++) if (!Story.Has(K(i))) return i; return -1; } } bool Can { get { return when == null || when(); } }
+        public override string Text { get { return !Can && notNow != null ? notNow : text + (l.Count > 1 ? "  (" + Got + "/" + l.Count + ")" : "") + (Late && hint != null ? "\n" + hint : ""); } }
+        public override Vector3? At { get { return ValeVila.Praca; } }
+        public override void Start() { for (int k = 0; k < l.Count; k++) { int i = k; if (Story.Has(K(i))) continue; var s = l[i]; s.g = Kit.Node(null, s.p, "vale_pista"); if (s.look != null) s.look(s.g.transform); var b = s.g.AddComponent<BoxCollider>(); b.isTrigger = true; b.size = s.size; Simple.On(s.g, () => Can ? "[E] " + s.prompt : null, _ => Take(i), range); } Show(); }
+        void Take(int i) { var s = l[i]; if (!Can || Story.Has(K(i)) || Game.I.panel != null) return; if (photo) MatoPhoto.Take(Got, s.say, s.view); else { Game.I.Say(s.say, UI.Cream); Sfx.Play("paper"); } Story.Set(K(i)); if (s.g) UnityEngine.Object.Destroy(s.g); if (s.then != null) s.then(); Show(); }
         void Show() { int n = Next; for (int i = 0; i < l.Count; i++) if (l[i].g) l[i].g.SetActive(!ordered || i == n); }
-        public override void Tick(float dt) { if (Quests.Near(ValeVila.Praca, 80)) t += dt; if (Next < 0) Done = true; }
+        public override void Tick(float dt) { if (Mato.Here && Can) t += dt; if (Next < 0 && !(Game.I.panel is PhotoPanel)) Done = true; }
         public override void Stop() { foreach (var s in l) if (s.g) UnityEngine.Object.Destroy(s.g); }
-        public override void Test() { int i = Next; if (i < 0) return; var p = Game.I.player; if (p.Driving) p.Leave(); p.Teleport(l[i].p + new Vector3(0, .1f, -.9f), 0); l[i].g.GetComponent<Simple>().use(p); }
+        public override void Test() { if (!Can) Game.I.hour = 22.5f; if (Game.I.panel is PhotoPanel || Game.I.panel is DrawPanel) { Game.I.Close(); return; } int i = Next; if (i < 0) return; var p = Game.I.player; if (p.Driving) p.Leave(); p.Teleport(l[i].p + new Vector3(0, .1f, -.9f), 0); Take(i); }
     }
     /// Be there when the light goes on.
     public class Late : Act
@@ -50,7 +50,7 @@ public static class ValeMist
     }
     class Shut : Act
     {
-        float t; public static int wrong; public override string Text { get { return "Abra o cadeado do galpão. São quatro números." + (t > 70 || wrong > 2 ? "\nQue horas o apito tocava de verdade? O Zeferino escreveu, está no caderno [J]." : ""); } } public override Vector3? At { get { return ShedDoor + Vector3.up * 1.3f; } }
+        float t; public static int wrong; public override string Text { get { return "Abra o cadeado do galpão, atrás da capela. São quatro números." + (t > 70 || wrong > 2 ? "\nQue horas o apito tocava de verdade? O Zeferino escreveu, está no caderno [J]." : ""); } } public override Vector3? At { get { return ShedDoor + Vector3.up * 1.3f; } }
         public override void Start() { wrong = 0; } public override void Tick(float dt) { t += dt; if (Story.Has("vl_open")) Done = true; }
         public override void Test() { var p = Game.I.player; p.Teleport(ShedDoor + new Vector3(0, .1f, -1.4f), 0); var q = Game.I.panel as ValeLock; if (q == null) Lock(); else q.Auto(); }
     }
@@ -72,11 +72,11 @@ public static class ValeMist
 /// Runs all the time, cheaply: who has to stand in the village for the mission, and the badges of the two cars.
 public class ValeCare : MonoBehaviour
 {
-    float t; string away; Npc here; Region.Area area;
-    public static void Make() { var c = Region.I.gameObject.AddComponent<ValeCare>(); c.area = Region.Get("usina"); SaveGame.Register("vale", () => "1", s => { c.away = null; if (c.here) Destroy(c.here.gameObject); c.here = null; }); }
+    float t; bool told; string away; Npc here; Region.Area area;
+    public static void Make() { var c = Region.I.gameObject.AddComponent<ValeCare>(); c.area = Region.Get("usina"); SaveGame.Register("vale", () => "1", s => { c.away = null; c.told = false; if (c.here) Destroy(c.here.gameObject); c.here = null; }); }
     void Update()
     {
-        t -= Time.deltaTime; if (t > 0 || !Game.I || Game.I.title) return; t = .5f; foreach (var c in Car.All) if (c && c.mods.Count > 0) foreach (var m in c.mods) if (m.StartsWith(ValeCars.Mark)) { ValeCars.Dress(c); break; }
+        t -= Time.deltaTime; if (t > 0 || !Game.I || Game.I.title) return; t = .5f; Vigia.Keep(); if (!told) { told = true; MatoTalk.Again(); } foreach (var c in Car.All) if (c && c.mods.Count > 0) foreach (var m in c.mods) if (m.StartsWith(ValeCars.Mark)) { ValeCars.Dress(c); break; }
         var pl = Region.Places.Find(x => x.id == "vapito"); if (pl != null) pl.sub = ValeLife.Alive ? "população: três, uma galinha e café" : "população: 0, uma galinha e uma dúvida";
         int st = ValeMist.StepNow; string want = st == 6 ? "tiao" : st == 9 ? "neide" : null; if (want == away) { if (want != null && !here && area.Built) Put(want); return; }
         if (away != null) { if (here) { if (want == null && Quests.Near(here.transform.position, 26)) return; /* not before your eyes */ Destroy(here.gameObject); here = null; } Npc.Away(away, false); away = null; } if (want != null) { away = want; Npc.Away(want, true); if (area.Built) Put(want); }

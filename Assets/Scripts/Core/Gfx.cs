@@ -70,7 +70,7 @@ public static class Gfx
     }
     static bool ready;
     /// Small things disappear earlier on low settings.
-    static void Reach() { GrassField.Reach = Lite ? 16 : Quality == 0 ? 28 : Quality == 1 ? 38 : 46; if (!ready) return; int v = View >= 0 ? View : Lite ? 0 : Quality == 0 ? 1 : 2; far[Tiny] = Lite ? 14 : v == 0 ? 20 : v == 1 ? 26 : 32; far[Small] = Lite ? 48 : v == 0 ? 65 : v == 1 ? 85 : 110; shadowFar[Tiny] = 12; shadowFar[Small] = 38; foreach (var l in layers) if (l) Limits(l.GetComponent<Camera>()); }
+    static void Reach() { GrassField.Reach = Lite ? 16 : Quality == 0 ? 28 : Quality == 1 ? 38 : 46; if (!ready) return; int v = View >= 0 ? View : Lite ? 0 : Quality == 0 ? 1 : 2; far[Tiny] = Lite ? 14 : v == 0 ? 20 : v == 1 ? 26 : 32; far[Small] = Lite ? 48 : v == 0 ? 65 : v == 1 ? 85 : 110; shadowFar[Tiny] = 12; shadowFar[Small] = 38; shadowFar[14] = 9; foreach (var l in layers) if (l) Limits(l.GetComponent<Camera>()); }
     static void Limits(Camera c) { c.layerCullDistances = far; c.layerCullSpherical = true; }
 
     // ---------- interiors ----------
@@ -92,7 +92,7 @@ public static class Gfx
     /// Box-projected reflections for a room, or a whole area. Re-rendered now and then as the day passes (one at a time).
     public static ReflectionProbe Probe(Vector3 centre, Vector3 size, int resolution = 128, bool box = true, int importance = 1)
     {
-        var p = new GameObject("Probe").AddComponent<ReflectionProbe>(); p.transform.position = centre; p.size = size; p.boxProjection = box; p.importance = importance; p.mode = ReflectionProbeMode.Realtime; p.refreshMode = ReflectionProbeRefreshMode.ViaScripting; p.resolution = resolution; p.cullingMask = 1; p.nearClipPlane = .1f; p.farClipPlane = box ? 60 : 350; p.hdr = true; p.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces; p.shadowDistance = box ? 20 : 60; p.blendDistance = box ? .5f : 0; probes.Add(p); return p;
+        var p = new GameObject("Probe").AddComponent<ReflectionProbe>(); p.transform.position = centre; p.size = size; p.boxProjection = box; p.importance = importance; p.mode = ReflectionProbeMode.Realtime; p.refreshMode = ReflectionProbeRefreshMode.ViaScripting; p.resolution = resolution; p.cullingMask = 1 | 1 << 14; p.nearClipPlane = .1f; p.farClipPlane = box ? 60 : 350; p.hdr = true; p.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces; p.shadowDistance = box ? 20 : 60; p.blendDistance = box ? .5f : 0; probes.Add(p); return p;
     }
     public static void ClearProbes() { probes.Clear(); }
     public static void RefreshProbes(bool all = false) { probes.RemoveAll(p => !p); if (all) { foreach (var p in probes) p.RenderProbe(); return; } if (Lite && Probed > 0 && Time.unscaledTime - Probed < 60) return; if (probes.Count > 0) { Probed = Time.unscaledTime; probes[next++ % probes.Count].RenderProbe(); } } public static float Probed;

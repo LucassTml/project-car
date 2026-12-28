@@ -50,7 +50,7 @@ public static class Fit
     /// Sign that sticks out over the pavement; readable from both sides.
     public static void Flag(Transform n, float x, float y, string text, string bg, string fg, float h = .8f, float w = .8f)
     {
-        var m = M("2a2c30", .4f, .5f); Bx(n, x - .015f, x + .015f, y + h / 2 + .06f, y + h / 2 + .09f, -w - .25f, 0, m); Kit.Torus(n, new Vector3(x, y + h / 2 + .2f, -.16f), .1f, .01f, m, new Vector3(0, 0, 90)); Bx(n, x - .05f, x + .05f, y - h / 2, y + h / 2, -w - .15f, -.15f, M(fg, .3f)); Bx(n, x - .06f, x + .06f, y - h / 2 + .05f, y + h / 2 - .05f, -w - .1f, -.2f, M(bg, .35f)); float sz = Mathf.Min(h * .5f, w / Mathf.Max(1, LongLine(text)) * 1.35f); foreach (int s in new[] { -1, 1 }) Kit.Text(n, new Vector3(x - s * .068f, y, -.15f - w / 2), text, sz, Kit.Hex(fg), new Vector3(0, s * 90, 0));
+        var m = M("2a2c30", .4f, .5f); Bx(n, x - .015f, x + .015f, y + h / 2 - .01f, y + h / 2 + .02f, -w - .25f, 0, m); Kit.Torus(n, new Vector3(x, y + h / 2 + .12f, -.16f), .1f, .01f, m, new Vector3(0, 0, 90)); Bx(n, x - .05f, x + .05f, y - h / 2, y + h / 2, -w - .15f, -.15f, M(fg, .3f)); Bx(n, x - .06f, x + .06f, y - h / 2 + .05f, y + h / 2 - .05f, -w - .1f, -.2f, M(bg, .35f)); float sz = Mathf.Min(h * .5f, w / Mathf.Max(1, LongLine(text)) * 1.35f); foreach (int s in new[] { -1, 1 }) Kit.Text(n, new Vector3(x - s * .068f, y, -.15f - w / 2), text, sz, Kit.Hex(fg), new Vector3(0, s * 90, 0));
     }
     static int LongLine(string t) { int m = 0; foreach (var l in t.Split('\n')) m = Mathf.Max(m, l.Length); return m; }
     /// Flat pilasters left and right of the shop front with base and capital.

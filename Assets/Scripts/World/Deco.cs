@@ -82,7 +82,7 @@ public static class Deco
     /// Framed or plain poster of a character.
     public static void Poster(Transform p, string id, int variant, Vector3 pos, float h, float yaw, float tilt = 0, string frame = null)
     {
-        var t = Girl.Poster(id, variant); if (!t) t = Girl.Poster("bia", variant); if (!t) return; float w = h * t.width / t.height; var n = Kit.Node(p, pos, "poster", new Vector3(0, yaw, tilt)).transform; Material m; if (!posters.TryGetValue(t, out m) || !m) posters[t] = m = Kit.TexMat(t, .45f); Kit.Card(n, new Vector3(0, 0, frame != null ? -.022f : -.004f), new Vector2(w, h), m); if (frame != null) Kit.Box(n, new Vector3(0, 0, -.008f), new Vector3(w + .07f, h + .07f, .024f), Kit.Mat(Kit.Hex(frame), .4f), false);
+        var t = Girl.Poster(id, variant); if (!t) t = Girl.Poster("bia", variant); if (!t) return; float w = h * t.width / t.height; var n = Kit.Node(p, pos, "poster", new Vector3(0, yaw, tilt)).transform; Material m; if (!posters.TryGetValue(t, out m) || !m) posters[t] = m = Kit.TexMat(t, .45f); Kit.Card(n, new Vector3(0, 0, frame != null ? -.026f : -.006f), new Vector2(w, h), m); if (frame != null) Kit.Box(n, new Vector3(0, 0, -.008f), new Vector3(w + .07f, h + .07f, .024f), Kit.Mat(Kit.Hex(frame), .4f), false);
     }
     static readonly Dictionary<Texture, Material> posters = new Dictionary<Texture, Material>();
 }

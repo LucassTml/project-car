@@ -12,7 +12,7 @@ public class Dog : Interactable
 
     public static Dog Spawn(Transform root, Vector3 pos)
     {
-        var g = Kit.Node(root, pos, "Caramelo", new Vector3(0, 200, 0)); var d = g.AddComponent<Dog>(); I = d; d.Rig(); d.target = pos; var c = g.AddComponent<BoxCollider>(); c.center = new Vector3(0, .36f, .06f); c.size = new Vector3(.34f, .72f, .95f);
+        var g = Kit.Node(root, pos, "Caramelo", new Vector3(0, 200, 0)); var d = g.AddComponent<Dog>(); I = d; d.Rig(); d.target = pos; var c = g.AddComponent<BoxCollider>(); c.center = new Vector3(0, .36f, .06f); c.size = new Vector3(.34f, .72f, .95f); c.isTrigger = true; /* [E] finds him, but no vehicle is ever stopped or lifted by him */
         SaveGame.Register("dog", () => JsonUtility.ToJson(new Sv { mode = (int)d.mode, p = d.transform.position, y = d.transform.eulerAngles.y }), s => { var v = s == null ? new Sv { p = pos, y = 200 } : JsonUtility.FromJson<Sv>(s); d.mode = (Mode)v.mode; d.transform.SetPositionAndRotation(v.p, Quaternion.Euler(0, v.y, 0)); d.act = d.mode == Mode.Sit || d.mode == Mode.Lie ? Act.Rest : Act.None; d.restLie = d.mode == Mode.Lie; d.timer = 2; d.ride = null; }); return d;
     }
     [System.Serializable] class Sv { public int mode; public Vector3 p; public float y; }
@@ -42,6 +42,9 @@ public class Dog : Interactable
     }
 
     // ---------- behaviour ----------
+    public string Trace { get { return mode + " " + act + " to " + target.ToString("F1") + " v " + speed.ToString("F1") + (way.wait ? " wait" : "") + (way.noway ? " noway" : "") + (way.inside ? " inside" : "") + (way.rush ? " rush" : ""); } }
+    public bool Wants { get { return !ride && act == Act.Walk && Flat(target, transform.position) > (mode == Mode.Follow ? 2.2f : .4f); } }
+    readonly CarWay way = new CarWay(); float floorT, floorY;
     static float Flat(Vector3 a, Vector3 b) { return new Vector2(a.x - b.x, a.z - b.z).magnitude; }
     void Update()
     {
@@ -53,7 +56,7 @@ public class Dog : Interactable
 
         if (act == Act.Happy || act == Act.Paw || act == Act.Scratch) { if (timer <= 0) { act = mode == Mode.Sit || mode == Mode.Lie ? Act.Rest : Act.None; restLie = mode == Mode.Lie; timer = 0; } }
         else if (mode == Mode.Sit || mode == Mode.Lie) { act = Act.Rest; restLie = mode == Mode.Lie; }
-        else if (mode == Mode.Follow) { target = driving ? pl.car.transform.position : pp; float d = Flat(target, me); if (d > 60) { me = pp - pl.transform.forward * 3; transform.position = me; } want = d > 6 ? 5.2f : d > 3.6f ? 3 : d > 1.9f ? 1.5f : 0; act = want > 0 ? Act.Walk : Act.Rest; restLie = false; }
+        else if (mode == Mode.Follow) { target = driving ? pl.car.transform.position : pp; int bt = CarBoxes.In(target, .45f); if (bt >= 0) target = CarBoxes.Exit(bt, target, .55f); float d = Flat(target, me); if (d > 60) { me = pp - pl.transform.forward * 3; transform.position = me; } want = d > 6 ? 5.2f : d > 3.6f ? 3 : d > 1.9f ? 1.5f : 0; act = want > 0 ? Act.Walk : Act.Rest; restLie = false; }
         else
         {
             if (timer <= 0)
@@ -63,9 +66,11 @@ public class Dog : Interactable
             }
             if (act == Act.Walk) { float d = Flat(target, me); want = d > .35f ? d > 9 ? 2.8f : 1.05f : 0; if (d <= .35f) { act = Act.Rest; timer = Mathf.Min(timer, 1.2f); } }
         }
-        Vector3 to = target - me; to.y = 0; bool face = want > 0; if ((act == Act.Happy || act == Act.Paw) && pd < 5) { to = pp - me; to.y = 0; face = true; } if (face && to.sqrMagnitude > .02f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(to), (want > 2 ? 320 : 210) * dt);
-        RaycastHit h; if (want > 0 && Physics.Raycast(me + Vector3.up * .3f + transform.forward * .5f, transform.forward, out h, .4f, ~0, QueryTriggerInteraction.Ignore) && !(pl && h.collider.transform.IsChildOf(pl.transform))) { var side = Vector3.Cross(Vector3.up, h.normal); if (Vector3.Dot(side, to) < 0) side = -side; transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(side), 420 * dt); want *= .4f; if (mode == Mode.Free) timer -= dt * 3; }
-        speed = Mathf.MoveTowards(speed, want, 7 * dt); me += transform.forward * speed * dt; if (speed > .01f || Time.frameCount % 20 == 0) if (Physics.Raycast(me + Vector3.up * .45f, Vector3.down, out h, 2, ~(1 << 2), QueryTriggerInteraction.Ignore) && h.collider.transform != transform) me.y = Mathf.MoveTowards(me.y, h.point.y, 1.8f * dt); transform.position = me;
+        // vehicles: round them, out from under them, and a leap aside when one comes. Cars pass through him if he is too slow; nobody is hurt.
+        var aim = way.Aim(me, want > 0 ? target : me, .42f); bool flee = way.rush || way.inside; if (flee) { want = way.rush ? 5.4f : 2.4f; if (way.rush && barkT < 60 && pd < 30) { Bark(.8f, 1.35f); barkT = 64; } } else if (want > 0 && (way.wait || way.noway)) { want = 0; if (way.noway && mode == Mode.Free) timer = 0; } else if (want > 0 && mode == Mode.Free && Flat(way.Goal, me) < .45f) { want = 0; act = Act.Rest; timer = Mathf.Min(timer, 1.2f); } // the spot itself is under a car: beside it is good enough
+        Vector3 to = (flee || want > 0 ? aim : target) - me; to.y = 0; bool face = want > 0; if (!flee && (act == Act.Happy || act == Act.Paw) && pd < 5) { to = pp - me; to.y = 0; face = true; } if (face && to.sqrMagnitude > .0004f) { float an = Vector3.Angle(transform.forward, to); transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(to), (flee ? 620 : want > 2 ? 320 : 210) * dt); if (!flee) want *= Mathf.Clamp(1.25f - an / 80, .08f, 1); }
+        RaycastHit h; if (!flee && want > 0 && Physics.Raycast(me + Vector3.up * .3f + transform.forward * .3f, transform.forward, out h, .5f, ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore) && !(h.rigidbody && h.rigidbody.mass > 100)) { var side = Vector3.Cross(Vector3.up, h.normal); if (Vector3.Dot(side, to) < 0) side = -side; transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(side), 420 * dt); want *= .4f; if (mode == Mode.Free) timer -= dt * 3; }
+        speed = Mathf.MoveTowards(speed, want, (flee ? 26 : 7) * dt); var step = me + (flee && to.sqrMagnitude > 1e-6f ? to.normalized * Mathf.Min(speed * dt, to.magnitude) : transform.forward * (speed * dt)); me = way.Step(me, step); if ((floorT -= dt) < 0) { floorT = speed > .05f ? .06f : .5f; floorY = CarBoxes.Floor(me); } me.y = Mathf.MoveTowards(me.y, floorY, 1.8f * dt); transform.position = me;
         if (pd < 55 || Time.frameCount % 6 == 0) Animate(dt, act == Act.Rest && !restLie || act == Act.Paw || act == Act.Scratch, act == Act.Rest && restLie || act == Act.Sleep, pd, pp);
     }
 

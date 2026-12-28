@@ -14,12 +14,12 @@ public static class Vale
     /// Levels the ground for village and park. Called by Land before the roads are cut in.
     public static float Shape(float x, float z, float y)
     {
-        if (x < -390 || x > -160 || z < -190 || z > 50) return y;
+        if (x < -349 && x > -405 && z > -30 && z < 28) y = Mato.Shape(x, z, y); if (x < -390 || x > -160 || z < -190 || z > 50) return y;
         float d = Rect(x, z, O.x - 47, O.x + 40, O.z - 23, O.z + 34), e = Rect(x, z, O.x - 26, O.x - 6, O.z + 30, O.z + 47); d = Mathf.Min(d, e); y = Mathf.Lerp(H, y, S(d / 25));
         d = Rect(x, z, -226, -196, -96, -78); return Mathf.Lerp(3, y, S(d / 17));
     }
     /// No wild trees on the village green, in the start area and around the bridge.
-    public static bool Used(float x, float z) { return Rect(x, z, O.x - 46, O.x + 39, O.z - 24, O.z + 47) <= 0 || Rect(x, z, -224, -186, -110, -68) <= 0; }
+    public static bool Used(float x, float z) { return Rect(x, z, O.x - 46, O.x + 39, O.z - 24, O.z + 47) <= 0 || Rect(x, z, -224, -186, -110, -68) <= 0 || Mato.Used(x, z); }
     /// The dry stream under the log bridge, dug after the roads.
     public static readonly Vector2 DitchA = new Vector2(-268, -106), DitchB = new Vector2(-222, -92);
     public static float Dig(float x, float z, float y)

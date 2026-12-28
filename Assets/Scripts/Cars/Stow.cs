@@ -40,20 +40,23 @@ public class Stow : MonoBehaviour
 
     // ---------- the places to press E at
     public class Door : Zone { public Car car; public bool back; }
-    static string List(Car c) { int n = Count(c); return n == 0 ? null : "[E] Ver o que está " + Haul.In(c) + "  (" + n + ")"; }
+    public static bool Any(Car c) { return Count(c) > 0; }
+    /// The list of what is inside; a single thing goes straight into the hand.
+    public static void Show(Car c) { var l = Of(c); if (l.Count == 1) Hand(l[0]); else if (l.Count > 1) Game.I.Open(new StowPanel(c)); }
+    public static string List(Car c) { int n = Count(c); return n == 0 ? null : "[E] Ver o que está " + Haul.In(c) + "  (" + n + ")"; }
     void Doors()
     {
         var p = Game.I.player; doors.RemoveAll(d => !d || !d.car); foreach (var c in Car.All)
         {
             bool want = c && c.owned && c.isActiveAndEnabled && !c.driver && c.def.id != TowRig.Id && (c.transform.position - p.transform.position).sqrMagnitude < 81; bool has = doors.Any(d => d.car == c); if (want == has) continue; if (!want) { foreach (var d in doors) if (d.car == c) Destroy(d.gameObject); doors.RemoveAll(d => d.car == c); continue; }
             float up = (c.def.wr - .29f) * 2; if (c.Moto) { Make(c, new Vector3(0, c.SeatPos(0).y + .05f, c.SeatPos(0).z - .46f), new Vector3(.32f, .28f, .32f), true); continue; }
-            Make(c, new Vector3(c.def.wid / 2 + .06f, .95f + up, c.SeatPos(1).z), new Vector3(.24f, .55f, .62f), false); if (Van(c)) { Make(c, new Vector3(c.def.wid / 2 + .06f, 1 + up, c.SeatPos(1).z - 1.25f), new Vector3(.3f, .8f, .9f), true); if (c.def.rear) continue; } float s = c.def.rear && !Open(c) ? 1 : -1; Make(c, new Vector3(0, (Open(c) ? 1.02f : .72f) + up, s * (c.def.len / 2 + .05f)), new Vector3(Mathf.Min(c.def.wid * .8f, 1.3f), Open(c) ? .5f : .3f, .3f), true);
+            Make(c, new Vector3(c.def.wid / 2 + .06f, .95f + up, c.SeatPos(1).z), new Vector3(.24f, .55f, .62f), false); if (Van(c)) { Make(c, new Vector3(c.def.wid / 2 + .16f, 1.05f + up, c.SeatPos(1).z - 1.25f), new Vector3(.36f, .9f, 1), true); if (c.def.rear) continue; } float s = c.def.rear && !Open(c) ? 1 : -1; Make(c, new Vector3(0, (c.def.id == "kombipk" ? 1.32f : Open(c) ? 1.02f : .72f) + up, s * (c.def.len / 2 + (c.def.id == "kombipk" ? .12f : .05f))), new Vector3(Mathf.Min(c.def.wid * .8f, 1.3f), Open(c) ? .5f : .3f, .3f), true);
         }
     }
     void Make(Car c, Vector3 at, Vector3 size, bool back)
     {
         var g = Kit.Trigger(c.transform, at, size, "stow").gameObject; g.layer = 11; var z = g.AddComponent<Door>(); z.car = c; z.back = back; z.prompt = () => { var h = Game.I.player.held; if (h) { var w = Why(c, h); return w == "" ? null : w ?? "[E] Guardar " + Haul.In(c) + ":  " + h.Title; } return back || c.Moto ? List(c) : null; };
-        z.use = p => { if (p.held) { var h = p.held; if (Why(c, h) != null) { Sfx.Play("error", .5f); return; } p.Release(); Put(h, c); return; } var l = Of(c); if (l.Count == 1) Hand(l[0]); else if (l.Count > 1) Game.I.Open(new StowPanel(c)); }; doors.Add(z);
+        z.use = p => { if (p.held) { var h = p.held; if (Why(c, h) != null) { Sfx.Play("error", .5f); return; } p.Release(); Put(h, c); return; } Show(c); }; doors.Add(z);
     }
 
     // ---------- nothing disappears inside a car any more

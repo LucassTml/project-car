@@ -14,7 +14,7 @@ public partial class Car : Assembly
     /// Pull or release the handbrake (ratchet up, clunk down).
     public void Hand(bool on) { if (handOn == on || Moto) return; handOn = on; Sfx.At(on ? "hand_up" : "hand_down", transform.TransformPoint(new Vector3(0, .5f, body.seat.z)), .9f); StoryBus.Fire(on ? "hand_on" : "hand_off"); }
     /// Turn the key: on lights the panel, off stops the engine.
-    public void Key(bool on) { if (ignitionOn == on) return; ignitionOn = on; Sfx.Play(on ? "key_on" : "key_off", .8f); if (!on && motor && motor.running) Sfx.At("engine_off", transform.position, .8f); if (!on) StoryBus.Fire("key_off"); }
+    public void Key(bool on) { if (ignitionOn == on) return; ignitionOn = on; Sfx.Play(on ? "key_on" : "key_off", .8f); if (!on && motor && motor.running) Sfx.At("engine_off", transform.position, .8f); if (!on) { lightMode = 0; StoryBus.Fire("key_off"); } }
     public static readonly float[] Ratios = { 3.6f, 2.05f, 1.38f, 1.03f, .82f };
     public float WheelR { get { return def.wr; } }
     /// Upgrades fitted to this car: turbo intercooler weber escape suspensao pneus freios nitro leve
@@ -82,6 +82,16 @@ public partial class Car : Assembly
     public float KL(string id) { var s = this[id]; return s == null ? 1 : K(id) * (1 - .6f * s.Loose); }
     public bool AllWheels { get { return Moto ? Has("wheelFL") && Has("wheelRL") : WN.All(Has); } }
 
+    // ---------- a parked car stands still, but only once it really stands: never in the air
+    float stillT, gapT = 1; Vector3 stoodAt = Vector3.one * 1e6f, wasAt;
+    void Rest(float dt)
+    {
+        if (!rb.isKinematic) { stillT = rollT <= 0 && rb.linearVelocity.magnitude < .15f && Mathf.Abs(speed) < .1f ? stillT + dt : 0; if (stillT > .35f) { stillT = 0; rb.isKinematic = true; stoodAt = wasAt = transform.position; gapT = 1; } return; }
+        if ((gapT -= dt) > 0) return; gapT = .8f; var p = transform.position; bool moved = (p - wasAt).sqrMagnitude > .0001f; wasAt = p; if (moved || (p - stoodAt).sqrMagnitude < .0004f || lifted || curLift > .001f || transform.parent || dyno || turning || transform.up.y < .62f || GetComponent<Mover>() || TowRig.Carrying(this)) return;
+        if (Air() > .05f) { rb.isKinematic = false; rb.WakeUp(); stillT = 0; } else stoodAt = p;
+    }
+    /// Metres between the wheels and the ground (the wheel that is nearest to it).
+    public float Air() { float best = 9, x = Moto ? 0 : def.wid / 2 - .1f; for (int i = 0; i < 4; i++) { var q = transform.TransformPoint(new Vector3(i % 2 == 0 ? -x : x, 0, (i < 2 ? .5f : -.5f) * def.wb + def.ax)); best = Mathf.Min(best, q.y - RoadLife.Ground(q, q.y + .5f)); } return best; }
     public void SetLift(bool up, float y) { lifted = up; liftY = up ? y : 0; } public float LiftNow { get { return curLift; } }
     /// Height of the underside above the ground the car stands on.
     public float Belly { get { return def.wr - .10f; } }
@@ -103,7 +113,7 @@ public partial class Car : Assembly
     void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime; bool drive = driver; ModTick(dt); if (dyno) { DynoStep(dt); return; } int have = WN.Count(Has); speed = rb.isKinematic ? 0 : transform.InverseTransformDirection(rb.linearVelocity).z;
-        if (walkT > 0) WalkBack(dt); if (Moto) { float ms = def.mass + (drive ? 52 : 0); if (rb.mass != ms) rb.mass = ms; } if (!drive) { throttle = 0; PushTick(dt); if (rollT <= 0 && !rb.isKinematic && rb.linearVelocity.magnitude < .15f && Mathf.Abs(speed) < .1f) rb.isKinematic = true; } else if (rb.isKinematic && !lifted && curLift < .01f) { rb.isKinematic = false; }
+        if (walkT > 0) WalkBack(dt); if (Moto) { float ms = def.mass + (drive ? 52 : 0); if (rb.mass != ms) rb.mass = ms; } if (!drive) { throttle = 0; PushTick(dt); Rest(dt); } else if (rb.isKinematic && !lifted && curLift < .01f) { rb.isKinematic = false; }
         float brake = 0, hand = 0, sIn = 0; if (drive) { throttle = walkT > 0 ? 0 : driver.throttleIn; brake = walkT > 0 ? 0 : driver.brakeIn; hand = driver.handIn || handOn ? 1 : 0; sIn = driver.steerIn; } else { hand = rollT > 0 && !handOn ? 0 : 1; if (rollT > 0) sIn = pushSteer; }
         hand01 = Mathf.MoveTowards(hand01, handOn || drive && driver.handIn ? 1 : 0, dt * 6);
         float maxS = Mathf.Lerp(34, 9, Mathf.Clamp01(Mathf.Abs(speed) / 30)); steer = Mathf.MoveTowards(steer, sIn * maxS / 34, dt * 2.6f);
@@ -147,7 +157,13 @@ public partial class Car : Assembly
         RaycastHit bh; float gy = Mathf.Max(0, transform.position.y - curLift); if (Physics.Raycast(transform.position + Vector3.up * .6f, Vector3.down, out bh, 3, 1, QueryTriggerInteraction.Ignore)) gy = bh.point.y; blob.position = new Vector3(transform.position.x, gy + .045f, transform.position.z); blob.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.forward, bh.collider ? bh.normal : Vector3.up), bh.collider ? bh.normal : Vector3.up);
     }
     void LateUpdate() { Blob(); StyleLate(); if (Moto) { BikeLook(); return; } for (int i = 0; i < 4; i++) { if (rb.isKinematic) { var l = hub[i].localPosition; float ty = WheelR + dropped + sDrop[i] - (lifted ? .08f : 0); if (Mathf.Abs(l.y - ty) > .001f) { l.y = Mathf.Lerp(l.y, ty, .1f); hub[i].localPosition = l; } continue; } if (!wc[i].enabled) continue; var wp = this[WN[i]].part; if (!wp) continue; Vector3 p; Quaternion q; wc[i].GetWorldPose(out p, out q); wp.Vis.position = p; wp.Vis.rotation = Tilt(i) * q * hub[i].localRotation; } }
-    void OnCollisionEnter(Collision c) { float v = c.relativeVelocity.magnitude; if (v < 4 || c.collider.gameObject.layer == 9 || c.collider.name.StartsWith("dirt_")) return; /* mud park: bumps, but nothing breaks */ if (Moto && v > 5.5f && driver) Fall(); Sfx.At("clunk", transform.position, 1, .6f); if (v > 6) { Sfx.At("explode", transform.position, .35f, 1.8f); if (Has("radiator") && !def.rear) this["radiator"].Hurt(v * .012f); this["wheelFL"].Hurt(.02f); if (!Moto) this["wheelFR"].Hurt(.02f); if (driver) driver.Shake(Mathf.Clamp01(v / 15)); } }
+    /// Only a real blow with the nose reaches the radiator (from about 30 km/h, straight on). Kerbs, landings, scrapes along a wall and nudges do nothing.
+    float crashT; void Crash(Collision c)
+    {
+        if (Time.time < crashT || c.contactCount == 0) return; var k = c.GetContact(0); if (Mathf.Abs(k.normal.y) > .6f) return; float hit = Mathf.Abs(Vector3.Dot(c.relativeVelocity, k.normal)) - 8; if (hit <= 0) return; crashT = Time.time + 1.5f; var at = transform.InverseTransformPoint(k.point); bool nose = at.z > def.len * .3f, ahead = Mathf.Abs(transform.InverseTransformDirection(k.normal).z) > .6f;
+        if (nose && ahead && Has("radiator") && !def.rear) this["radiator"].Hurt(hit * .018f * Dif.Now.wear); if (nose) { this["wheelFL"].Hurt(hit * .003f); if (!Moto) this["wheelFR"].Hurt(hit * .003f); }
+    }
+    void OnCollisionEnter(Collision c) { float v = c.relativeVelocity.magnitude; if (v < 4 || c.collider.gameObject.layer == 9 || c.collider.name.StartsWith("dirt_")) return; /* mud park: bumps, but nothing breaks */ if (Moto && v > 5.5f && driver) Fall(); Sfx.At("clunk", transform.position, 1, .6f); if (v > 6) { Sfx.At("explode", transform.position, .35f, 1.8f); Crash(c); if (driver) driver.Shake(Mathf.Clamp01(v / 15)); } }
     void OnDestroy() { All.Remove(this); if (body != null) body.Free(); StyleFree(); if (blob) Destroy(blob.gameObject); }
     /// Is everything roadworthy? Used for jobs. Returns list of what is still wrong (not shown to the player directly).
     public List<string> Faults()

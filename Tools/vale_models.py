@@ -148,7 +148,7 @@ def capela():
     slab(-W+.1,W-.1,.1,D-.1,.14,.16,FLOOR,.9); slab(-W+.1,W-.1,6.7,D-.1,.3,.17,FLOOR,.9); box('altar',(0,7.6,.8),(1.9,.7,1),mat(PLAST%'dcd0b8'),bevel=.03); box('mesa',(0,7.6,1.34),(2.1,.86,.08),mat(WOOD),bevel=.02); box('step',(0,-.6,.06),(2.6,.9,.16),mat(STONE),bevel=.03)
     for k in range(4):
         for s in (-1,1):
-            y=1.9+k*1.05; box('seat',(s*1.35,y,.56),(1.7,.36,.05),mat(DECK),rot=(0,0,3 if k==2 and s>0 else 0)); box('back',(s*1.35,y-.2,.86),(1.7,.04,.4),mat(DECK),rot=(-9,0,0)); [box('leg',(s*1.35+q*.7,y,.34),(.06,.34,.42),mat(DECK)) for q in (-1,1)]
+            y=1.9+k*1.05; box('seat',(s*1.35,y,.56),(1.7,.36,.05),mat(DECK),rot=(0,0,3 if k==2 and s>0 else 0)); box('back',(s*1.35,y-.2,.86),(1.7,.04,.4),mat(DECK),rot=(-9,0,0)); [box('esp',(s*1.35+q*.74,y-.19,.62),(.06,.07,.94),mat(DECK),rot=(-4,0,0)) for q in (-1,1)]; [box('leg',(s*1.35+q*.7,y,.34),(.06,.34,.42),mat(DECK)) for q in (-1,1)]
     box('c1',(0,0,7.45),(.09,.09,1.1),mat(STEEL)); box('c2',(0,0,7.6),(.6,.09,.09),mat(STEEL)); box('c3',(0,D-.18,2.75),(.08,.06,1.3),mat(WOOD)); box('c4',(0,D-.18,2.98),(.76,.06,.08),mat(WOOD)); box('faixa',(0,-.18,.45),(2*W+.36,.03,.9),mat(PLAST%'7f9fc0')) if False else None
     for s in (-1,1): box('dr',(s*1.12,-.5,1.3),(.06,.76,2.4),mat(B),rot=(0,0,s*14)); 
     box('bb',(0,0,6.05),(1.1,.1,.1),mat(WOOD))

@@ -73,9 +73,11 @@ public static class Roads
     // ---------- meshes ----------
     static Mesh Strip(RoadPath r, int a, int b, Vector2[] prof, float us, bool tex) // prof: x offset, y
     {
-        var m = new MB(); for (int i = a; i < b; i++) for (int k = 0; k < prof.Length - 1; k++) { if (r.dirt && r.OnBridge(r.cum[i])) continue; /* the bridge has its own deck */ Vector2 q = prof[k], w = prof[k + 1]; Vector3 up = Vector3.up; float s0 = r.cum[i] / us, s1 = r.cum[i + 1] / us; Func<int, Vector2, Vector3> P = (n, z) => r.p[n] + r.r[n] * z.x + up * z.y; m.Quad(P(i, q), P(i, w), P(i + 1, w), P(i + 1, q), Vector3.up, new Vector2(s0, q.x / (2 * r.half) + .5f), new Vector2(s0, w.x / (2 * r.half) + .5f), new Vector2(s1, w.x / (2 * r.half) + .5f), new Vector2(s1, q.x / (2 * r.half) + .5f)); }
+        var m = new MB(); for (int i = a; i < b; i++) for (int k = 0; k < prof.Length - 1; k++) { if (r.dirt && r.OnBridge(r.cum[i])) continue; /* the bridge has its own deck */ Vector2 q = prof[k], w = prof[k + 1]; Vector3 up = Vector3.up; float s0 = r.cum[i] / us, s1 = r.cum[i + 1] / us; Func<int, Vector2, Vector3> P = (n, z) => { var o = r.p[n] + r.r[n] * z.x + up * z.y; return r.dirt && (r.cum[n] < 16 || r.cum[n] > r.Length - 16) ? Under(r, o) : o; }; m.Quad(P(i, q), P(i, w), P(i + 1, w), P(i + 1, q), Vector3.up, new Vector2(s0, q.x / (2 * r.half) + .5f), new Vector2(s0, w.x / (2 * r.half) + .5f), new Vector2(s1, w.x / (2 * r.half) + .5f), new Vector2(s1, q.x / (2 * r.half) + .5f)); }
         return m.Mesh();
     }
+    /// Where a dirt road meets a paved one it dives under the asphalt instead of lying on top of it.
+    static Vector3 Under(RoadPath r, Vector3 q) { foreach (var o in All) { if (o.dirt || o == r || o.id == "autodromo" || o.id == "vila") continue; float d, s = o.Nearest(q, out d); if (d < o.half + .05f) { float y = o.At(s, out _).y - .06f - .10f * Mathf.Clamp01((o.half - d) / 1.2f); if (y < q.y) q.y = y; } } return q; }
     /// Surfaces, shoulders, guard rails, curve signs. g = ground (no shadows), st = merged later.
     public static void Build(Transform g, Transform st)
     {
@@ -85,13 +87,16 @@ public static class Roads
             if (r.id == "vila" || r.id == "autodromo" || r.id == "parque") continue; int n = r.p.Length - 1; const int step = 40;
             for (int a = 0; a < n; a += step)
             {
-                int b = Mathf.Min(n, a + step); var m = Strip(r, a, b, new[] { new Vector2(-r.half, .02f), new Vector2(r.half, .02f) }, 36, true); Kit.MeshObj(g, m, r.dirt ? dirt : Town.Road, Vector3.zero, null, null, "road_" + r.id).AddComponent<MeshCollider>().sharedMesh = m;
+                int b = Mathf.Min(n, a + step); var m = Strip(r, a, b, r.dirt ? new[] { new Vector2(-r.half, .02f), new Vector2(-r.half * .5f, .02f), new Vector2(0, .02f), new Vector2(r.half * .5f, .02f), new Vector2(r.half, .02f) } : new[] { new Vector2(-r.half, .02f), new Vector2(r.half, .02f) }, 36, true); Kit.MeshObj(g, m, r.dirt ? dirt : Town.Road, Vector3.zero, null, null, "road_" + r.id).AddComponent<MeshCollider>().sharedMesh = m;
                 if (!r.town) foreach (int s in new[] { -1, 1 }) { var e = Strip(r, a, b, new[] { new Vector2(s * r.half, .02f), new Vector2(s * (r.half + .9f), -.03f), new Vector2(s * (r.half + 3.4f), -r.drop - .25f) }, 6, false); Kit.MeshObj(g, e, r.dirt ? dirt : gravel, Vector3.zero, null, null, "shoulder").AddComponent<MeshCollider>().sharedMesh = e; }
             }
             if (!r.town && !r.dirt) { foreach (int s in new[] { -1, 1 }) Rails(r, s, st, rail, post); Chevrons(r, st, post); }
         }
         foreach (var j in Joints) if (j.to != "autodromo") Mouth(j, g, st);
     }
+    static readonly HashSet<(string, int, int)> railed = new HashSet<(string, int, int)>();
+    /// Is there already a guard rail on this side? (a second one stood one metre behind it and ran down into the stream)
+    public static bool Railed(RoadPath r, float s, int side) { int i = 0; while (i < r.cum.Length - 1 && r.cum[i + 1] < s) i++; return railed.Contains((r.id, side, i)) || railed.Contains((r.id, side, i + 1)); }
     static void Rails(RoadPath r, int side, Transform st, Material rail, Material post)
     {
         float off = side * (r.half + .75f); int n = r.p.Length; var need = new bool[n]; for (int i = 2; i < n - 2; i++) { var q = r.p[i] + r.r[i] * side * (r.half + 9.5f); need[i] = r.p[i].y - Land.Y(q.x, q.z) > 2.2f && !r.OnBridge(r.cum[i]); }
@@ -101,7 +106,7 @@ public static class Roads
     {
         float[] px = { 0, -.05f, 0, 0, -.05f, 0 }, py = { .42f, .48f, .54f, .62f, .68f, .74f }; var m = new MB(); Func<int, int, Vector3> P = (i, k) => r.p[i] + r.r[i] * (off + side * px[k]) + Vector3.up * py[k];
         for (int i = a; i < b; i++) { if (r.OnBridge(r.cum[i]) || r.OnBridge(r.cum[i + 1])) continue; for (int k = 0; k < 5; k++) { m.Quad(P(i, k), P(i, k + 1), P(i + 1, k + 1), P(i + 1, k), -r.r[i] * side); m.Quad(P(i, k), P(i, k + 1), P(i + 1, k + 1), P(i + 1, k), r.r[i] * side); } if ((i - a) % 2 == 0) Kit.Box(st, r.p[i] + r.r[i] * (off + side * .09f) + Vector3.up * .3f, new Vector3(.12f, 1, .12f), post, false, new Vector3(0, r.Yaw(r.cum[i]), 0)); }
-        if (m.v.Count == 0) return; Kit.MeshObj(st, m.Mesh(), rail, Vector3.zero, null, null, "rail");
+        for (int i = a; i <= b; i++) railed.Add((r.id, side, i)); if (m.v.Count == 0) return; Kit.MeshObj(st, m.Mesh(), rail, Vector3.zero, null, null, "rail");
         for (int i = a; i < b; i += 3) { int e = Mathf.Min(b, i + 3); if (r.OnBridge(r.cum[i]) || r.OnBridge(r.cum[e])) continue; Vector3 p0 = r.p[i] + r.r[i] * off, p1 = r.p[e] + r.r[e] * off; var c = Kit.Node(st, (p0 + p1) / 2 + Vector3.up * .5f, "railcol").AddComponent<BoxCollider>(); c.transform.rotation = Quaternion.LookRotation(p1 - p0); c.size = new Vector3(.2f, 1.1f, (p1 - p0).magnitude + .1f); }
     }
     static void Chevrons(RoadPath r, Transform st, Material post)
@@ -123,7 +128,7 @@ public static class Roads
     /// The mouth of a side road: asphalt with rounded corners, zebra, stop line, name board.
     static void Mouth(Joint j, Transform g, Transform st)
     {
-        var to = Get(j.to); bool centre = j.from == "centro"; float w = to.half, R = centre ? 5 : 4.2f; var side = new Vector3(j.dir.z, 0, -j.dir.x); var b = new MB(); Vector3 o = j.at + Vector3.up * (centre ? .024f : .018f); Func<float, float, Vector3> P = (u, v) => o + j.dir * u + side * v; var mat = Kit.Pbr("asphalt_02", 3.2f, Kit.Hex("c9c9cc"), 1.1f, 1, .7f);
+        var to = Get(j.to); bool centre = j.from == "centro"; float w = to.half, R = centre ? 5 : 4.2f; var side = new Vector3(j.dir.z, 0, -j.dir.x); var b = new MB(); Vector3 o = j.at + Vector3.up * (centre ? .034f : .028f) /* clear of the road (2 cm) */; Func<float, float, Vector3> P = (u, v) => o + j.dir * u + side * v; var mat = Kit.Pbr("asphalt_02", 3.2f, Kit.Hex("c9c9cc"), 1.1f, 1, .7f);
         for (float u = 4.3f; u < 4.5f + R - .01f; u += .6f) { float u1 = Mathf.Min(4.5f + R, u + .6f); Func<float, float> W = z => { float q = Mathf.Clamp01((4.5f + R - z) / R); return w + R * (1 - Mathf.Sqrt(Mathf.Max(0, 1 - q * q))); }; b.Quad(P(u, -W(u)), P(u, W(u)), P(u1, W(u1)), P(u1, -W(u1)), Vector3.up); } Kit.MeshObj(g, b.Mesh(), to.dirt ? Kit.Pbr("park_dirt", 4.5f, Kit.Hex("e9c9a4") * 1.15f, .5f, 1.2f) : mat, Vector3.zero, null, null, "mouth");
         if (!to.dirt) { var white = Buildings.M("d8d5ca"); float yaw = Mathf.Atan2(j.dir.x, j.dir.z) * Mathf.Rad2Deg; for (int i = 0; i < 8; i++) Kit.Box(st, P(4.5f + R + 1.4f, -3.6f + i * 1.03f) + Vector3.up * .012f, new Vector3(.52f, .014f, 2.4f), white, false, new Vector3(0, yaw, 0)); Kit.Box(st, P(4.5f + R + 3.4f, -2.2f) + Vector3.up * .012f, new Vector3(4.1f, .014f, .4f), white, false, new Vector3(0, yaw, 0)); }
     }

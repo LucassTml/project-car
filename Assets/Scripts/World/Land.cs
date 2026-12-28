@@ -45,6 +45,7 @@ public static class Land
     {
         float y = Vale.Shape(x, z, Nat(x, z)); foreach (var p in Pads) { float e = new Vector2(x - p.x, z - p.y).magnitude; if (e < p.z + 14) y = Mathf.Lerp(p.w, y, S((e - p.z) / 14)); } if (q >= 0 && d[q] < 45) { float flat = 4.5f + 4.3f, df = Mathf.Abs(y - ry[q]); y = Mathf.Lerp(ry[q] - dr[q], y, S((d[q] - flat) / Mathf.Min(34, 7 + df * 1.5f))); }
         if (x < -330 && z < 130 && z > -330) { float b, s = StreamDist(x, z, out b); if (s < 26) { bool cliff = x < -596 && x > -622; float w = cliff ? 9 : 5; y = Mathf.Min(y, Mathf.Lerp(b, y, S((s - w * .45f) / (w + (y - b) * .8f)))); if (x < -601 && x > -650 && s < 34) y = Mathf.Max(y, Mathf.Lerp(b, Mathf.Lerp(90, 66, S((s - 8) / 26)) + 5 * Kit.Noise(x * .13f, z * .13f), S((s - 2.5f) / 6)) * S((34 - s) / 16)); } }
+        { float px = (x - Falls.Pool.x) / Falls.Rx, pz = (z - Falls.Pool.z) / Falls.Rz, e = Mathf.Sqrt(px * px + pz * pz); if (e < 1.4f) y = Mathf.Min(y, Mathf.Lerp(Falls.Pool.y - 1, y, S((e - .55f) / .75f))); } // the pool under the waterfall
         return Vale.Dig(x, z, y);
     }
     /// Ground height at any point (what you see and stand on).
@@ -63,11 +64,27 @@ public static class Land
     public static void Build(Transform g)
     {
         farY = null; Raster(); hgt = new float[NX * NZ]; for (int j = 0; j < NZ; j++) for (int i = 0; i < NX; i++) { float x = X0 + i * C, z = Z0 + j * C; if (Fine(x, z) || Fine(x - 1, z) || Fine(x, z - 1) || Fine(x - 1, z - 1)) hgt[j * NX + i] = Raw(x, z, j * NX + i); else hgt[j * NX + i] = Raw(x, z, -1); }
+        for (int k = 0; k < 6; k++) Fit(k < 3);
         // edges next to the coarse ground follow its straight 14 m lines
         for (int cj = -8; cj < 8; cj++) for (int ci = -12; ci < 0; ci++) { if (!Chunk(ci, cj)) continue; int i0 = (ci + 12) * CH, j0 = (cj + 8) * CH; if (!Chunk(ci - 1, cj)) Edge(i0, j0, 0, 1); if (!Chunk(ci + 1, cj)) Edge(i0 + CH, j0, 0, 1); if (!Chunk(ci, cj - 1)) Edge(i0, j0, 1, 0); if (!Chunk(ci, cj + 1)) Edge(i0, j0 + CH, 1, 0); }
         terra = new Material(Kit.Sh("Terra")) { name = "terra" }; terra.mainTexture = Resources.Load<Texture2D>("Tex/leafy_grass_d"); terra.SetTexture("_BumpMap", Resources.Load<Texture2D>("Tex/leafy_grass_n")); terra.SetTexture("_Dirt", Resources.Load<Texture2D>("Tex/park_dirt_d")); terra.SetTexture("_DirtN", Resources.Load<Texture2D>("Tex/park_dirt_n")); terra.SetTexture("_Sparse", Resources.Load<Texture2D>("Tex/sparse_grass_d")); terra.SetVector("_MaskR", new Vector4(GroundMask.X0, GroundMask.Z0, 1 / GroundMask.WX, 1 / GroundMask.WZ));
         for (int cj = -8; cj < 8; cj++) for (int ci = -12; ci < 0; ci++) if (Chunk(ci, cj)) Chunk_(g, (ci + 12) * CH, (cj + 8) * CH);
         Far(g); Water(g); Walls(g);
+    }
+    /// The lattice is 3.5 m wide, so between two of its points the ground may cut through a road or hang far below it: move the corners there.
+    static void Fit(bool raise)
+    {
+        foreach (var r in Roads.All)
+        {
+            if (r.id == "autodromo" || r.id == "vila") continue; for (int k = 0; k < r.p.Length; k++)
+            {
+                float s = r.cum[k]; if (r.OnBridge(s)) continue; bool by = r.OnBridge(s - 6) || r.OnBridge(s + 6); foreach (float off in new[] { -r.half - .5f, -r.half * .75f, -r.half * .38f, 0, r.half * .38f, r.half * .75f, r.half + .5f })
+                {
+                    var q = r.p[k] + r.r[k] * off; float u = (q.x - X0) / C, v = (q.z - Z0) / C; if (u < 1 || v < 1 || u > NX - 2 || v > NZ - 2 || !Fine(q.x, q.z)) continue; int i = (int)u, j = (int)v; u -= i; v -= j; int a = j * NX + i, b = u > v ? a + 1 : a + NX, c = a + NX + 1; float wa = 1 - Mathf.Max(u, v), wc = Mathf.Min(u, v), wb = 1 - wa - wc, y = hgt[a] * wa + hgt[b] * wb + hgt[c] * wc, d = 0;
+                    if (y > q.y - .03f) d = q.y - .07f - y; else if (raise && !by && y < q.y - .5f && StreamDist(q.x, q.z) > 10) d = q.y - .42f - y; if (d == 0) continue; d /= wa * wa + wb * wb + wc * wc; hgt[a] += d * wa; hgt[b] += d * wb; hgt[c] += d * wc;
+                }
+            }
+        }
     }
     static void Edge(int i, int j, int di, int dj) { for (int k = 0; k < CH; k += 4) { float a = hgt[(j + dj * k) * NX + i + di * k], b = hgt[(j + dj * (k + 4)) * NX + i + di * (k + 4)]; for (int q = 1; q < 4; q++) hgt[(j + dj * (k + q)) * NX + i + di * (k + q)] = Mathf.Lerp(a, b, q / 4f); } }
     static float H(int i, int j) { return hgt[Mathf.Clamp(j, 0, NZ - 1) * NX + Mathf.Clamp(i, 0, NX - 1)]; }
@@ -77,7 +94,7 @@ public static class Land
         return new Color32(255, (byte)(sand * 255), (byte)(Mathf.Clamp01(dirt) * 255), 255);
     }
     /// Bare earth patches: x, z, radius, strength.
-    public static readonly Vector4[] Worn = { new Vector4(-206, 214, 17, .95f), new Vector4(-586, 122, 9, .9f), new Vector4(-330, -214, 12, .6f), new Vector4(-204, -190, 14, .5f), new Vector4(-190, 372, 20, .6f) };
+    public static readonly Vector4[] Worn = { new Vector4(-206, 214, 17, .95f), new Vector4(-586, 122, 9, .9f), new Vector4(-330, -214, 12, .6f), new Vector4(-204, -190, 14, .5f), new Vector4(-190, 372, 20, .6f), new Vector4(-379.6f, 2.8f, 7.5f, .95f) /* bare earth in the forest clearing */ };
     static void Chunk_(Transform g, int i0, int j0)
     {
         var v = new List<Vector3>(); var n = new List<Vector3>(); var c = new List<Color32>(); var t = new List<int>(); for (int j = 0; j <= CH; j++) for (int i = 0; i <= CH; i++) { int a = i0 + i, b = j0 + j; float x = X0 + a * C, z = Z0 + b * C, y = H(a, b); v.Add(new Vector3(x, y - .04f, z)); n.Add(new Vector3(H(a - 1, b) - H(a + 1, b), 2 * C, H(a, b - 1) - H(a, b + 1)).normalized); c.Add(Col(x, z, y, d[Mathf.Min(b, NZ - 1) * NX + Mathf.Min(a, NX - 1)])); }
@@ -109,8 +126,8 @@ public static class Land
         for (int j = 0; j < zs.Length - 1; j++) for (int i = 0; i < nx; i++) { int k = j * (nx + 1) + i; if (zs[j] > -366 && Mathf.Max(near.c[k].r, Mathf.Max(near.c[k + 1].r, Mathf.Max(near.c[k + nx + 1].r, near.c[k + nx + 2].r))) == 0) continue; near.t.AddRange(new[] { k, k + 1, k + nx + 2, k, k + nx + 2, k + nx + 1 }); } NoShadow(Kit.MeshObj(g, near.Mesh(), sea, Vector3.zero, null, null, "mar"));
         var far = new MB(); float e = zs[zs.Length - 1]; Action<float, float, float, float> F = (x0, x1, z0, z1) => { far.Quad(new Vector3(x0, Sea, z0), new Vector3(x1, Sea, z0), new Vector3(x1, Sea, z1), new Vector3(x0, Sea, z1), Vector3.up); for (int k = 0; k < 4; k++) far.c.Add(new Color32(255, 0, 0, 255)); }; F(-1700, 900, -2000, e); F(-1700, -668, e, -330); F(32, 900, e, -520); NoShadow(Kit.MeshObj(g, far.Mesh(), sea, Vector3.zero, null, null, "marlonge"));
         // stream and waterfall
-        var st = WaterMat(.35f, "2b6b62", "7fc0ae"); var m = new MB(); float len = 0; for (int i = 0; i < stream.Length - 1; i++) { bool fall = i == 1; int n = fall ? 1 : Mathf.CeilToInt((stream[i + 1] - stream[i]).magnitude / 4); for (int k = 0; k < n; k++) { if (fall) continue; Vector3 a = St(i, k / (float)n), b = St(i, (k + 1f) / n); float l = (b - a).magnitude; var s = new Vector3(b.z - a.z, 0, a.x - b.x).normalized; float w = i == 2 ? 5.5f : 2.7f; m.Quad(a - s * w, a + s * w, b + s * w, b - s * w, Vector3.up, new Vector2(0, len / 3), new Vector2(1, len / 3), new Vector2(1, (len + l) / 3), new Vector2(0, (len + l) / 3)); byte fo = (byte)(i == 2 && k < 3 ? 200 : 70); for (int q = 0; q < 4; q++) m.c.Add(new Color32(45, (byte)(i == 2 ? 90 : 200), fo, 255)); len += l; } }
-        NoShadow(Kit.MeshObj(g, m.Mesh(), st, Vector3.zero, null, null, "riacho")); var wf = new MB(); float[] fy = { 85.6f, 85.2f, 79, 68, 54 }, fx = { -603, -600.8f, -598.4f, -597, -596 }; for (int k = 0; k < 4; k++) { float w0 = 2.6f + k * .3f, w1 = 2.9f + k * .3f; wf.Quad(new Vector3(fx[k], fy[k], 93 - w0), new Vector3(fx[k], fy[k], 93 + w0), new Vector3(fx[k + 1], fy[k + 1], 93 + w1), new Vector3(fx[k + 1], fy[k + 1], 93 - w1), new Vector3(1, .4f, 0), new Vector2(0, k * 2.2f), new Vector2(1.6f, k * 2.2f), new Vector2(1.6f, k * 2.2f + 2.2f), new Vector2(0, k * 2.2f + 2.2f)); for (int q = 0; q < 4; q++) wf.c.Add(new Color32(60, 255, 230, 255)); } NoShadow(Kit.MeshObj(g, wf.Mesh(), st, Vector3.zero, null, null, "cachoeira"));
+        var st = WaterMat(.35f, "2b6b62", "7fc0ae"); var m = new MB(); float len = 0; for (int i = 0; i < stream.Length - 1; i++) { bool fall = i == 1; int n = fall ? 1 : Mathf.CeilToInt((stream[i + 1] - stream[i]).magnitude / 4); for (int k = 0; k < n; k++) { if (fall || i == 2 && Mathf.Lerp(stream[2].x, stream[3].x, (k + 1f) / n) < Falls.Pool.x + Falls.Rx * .8f) continue; /* fall and pool: Falls.cs */ Vector3 a = St(i, k / (float)n), b = St(i, (k + 1f) / n); float l = (b - a).magnitude; var s = new Vector3(b.z - a.z, 0, a.x - b.x).normalized; float w = i == 2 ? 4.2f : 2.7f; m.Quad(a - s * w, a + s * w, b + s * w, b - s * w, Vector3.up, new Vector2(0, len / 3), new Vector2(1, len / 3), new Vector2(1, (len + l) / 3), new Vector2(0, (len + l) / 3)); byte fo = (byte)(70); for (int q = 0; q < 4; q++) m.c.Add(new Color32(45, (byte)(i == 2 ? 90 : 200), fo, 255)); len += l; } }
+        NoShadow(Kit.MeshObj(g, m.Mesh(), st, Vector3.zero, null, null, "riacho"));
     }
     static Vector3 St(int i, float t) { var p = Vector2.Lerp(stream[i], stream[i + 1], t); return new Vector3(p.x, Mathf.Lerp(bed[i], bed[i + 1], t) + .42f, p.y); }
     static void NoShadow(GameObject o) { var r = o.GetComponent<MeshRenderer>(); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off; }

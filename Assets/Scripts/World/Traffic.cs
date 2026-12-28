@@ -11,7 +11,7 @@ public class Traffic : MonoBehaviour
 
     public static void SpawnAll(Transform root)
     {
-        Car.Persist(); Radio.Persist(); Cosmetics.Persist(); Dealer.Persist(); Shelf.Persist(); Doc.Persist(); Zap.Persist(); Jobs.Persist(); PcDesk.Persist(); all.Clear(); int n = Fleet.Length; for (int i = 0; i < n; i++) { var a = Fleet[i].Split(':'); Spawn(root, a[0], a[1], 40 + i * Town.PathLength / n, int.Parse(a[3]), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)); }
+        Car.Persist(); Radio.Persist(); Cosmetics.Persist(); Dealer.Persist(); Shelf.Persist(); Doc.Persist(); Zap.Persist(); Jobs.Persist(); PcDesk.Persist(); Loans.Persist(); all.Clear(); int n = Fleet.Length; for (int i = 0; i < n; i++) { var a = Fleet[i].Split(':'); Spawn(root, a[0], a[1], 40 + i * Town.PathLength / n, int.Parse(a[3]), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture)); }
     }
     static void Spawn(Transform root, string id, string col, float s, int dir, float cruise)
     {
@@ -88,7 +88,7 @@ public class Traffic : MonoBehaviour
     void Go(float w, Rigidbody bad) { wantLane = w; around = bad; passT = 0; blocked = 0; stop = false; float far = 3; if (bad) { Bounds b = new Bounds(bad.position, Vector3.zero); foreach (var c in bad.GetComponentsInChildren<Collider>()) if (!c.isTrigger) { b.Encapsulate(c.bounds); Physics.IgnoreCollision(box, c, true); } far = Mathf.Max(b.size.x, b.size.z); } passLeft = 2.5f + far + len; passes++; }
     void EndPass() { passLeft = 0; wantLane = Lane; if (around) foreach (var c in around.GetComponentsInChildren<Collider>()) if (!c.isTrigger) Physics.IgnoreCollision(box, c, false); around = null; }
     bool Seen() { var c = Game.I.player.cam; if (!c) return false; var v = transform.position - c.transform.position; return v.magnitude < 35 || v.magnitude < 130 && Vector3.Dot(v.normalized, c.transform.forward) > .35f; }
-    public static int passes; public static List<Traffic> All { get { return all; } } public float Speed { get { return speed; } } public float S { get { return s; } } public float Waited { get { return blocked; } }
+    public static int passes; public static List<Traffic> All { get { return all; } } public float Speed { get { return speed; } } public float HalfWide { get { return moto ? .28f : width / 2; } } public float HalfLong { get { return len / 2; } } public float S { get { return s; } } public float Waited { get { return blocked; } }
     /// Test helper: put one vehicle at a place of the loop.
     public void Jump(float at) { s = at; lane = laneR = wantLane = Lane; passLeft = blocked = ghostT = speed = 0; Vector3 p; Quaternion r; Place(out p, out r); transform.SetPositionAndRotation(p, r); rb.position = p; rb.rotation = r; } public int Dir { get { return dir; } }
     void Update()
@@ -100,7 +100,7 @@ public class Traffic : MonoBehaviour
     bool Blocked(float off, float look)
     {
         float c = look > 0 ? s + dir * (len / 2 + look / 2 + .1f) : s; look = Mathf.Abs(look); /* negative: the place itself */ Vector3 d; Town.At(c, out d); int n = Physics.OverlapBoxNonAlloc(Town.Beside(c, off, .9f), new Vector3(width / 2 + .15f, .65f, look / 2), hits, Quaternion.LookRotation(d), ~0, QueryTriggerInteraction.Ignore); ahead = null;
-        for (int i = 0; i < n; i++) { var r = hits[i].attachedRigidbody; if (r == rb || r && r == around) continue; if (r) { if (r.mass >= 5 || blocked < 5 && r.mass > 1) { ahead = hits[i]; return true; } } else if (hits[i].GetComponentInParent<Player>() || hits[i].GetComponentInParent<Dog>() || hits[i].GetComponentInParent<Girl>()) { ahead = hits[i]; return true; } }
+        for (int i = 0; i < n; i++) { var r = hits[i].attachedRigidbody; if (r == rb || r && r == around) continue; if (r) { if (r.mass >= 5 || blocked < 5 && r.mass > 1) { ahead = hits[i]; return true; } } else if (hits[i].GetComponentInParent<Player>() || hits[i].GetComponentInParent<Girl>()) { ahead = hits[i]; return true; } }
         return false;
     }
 

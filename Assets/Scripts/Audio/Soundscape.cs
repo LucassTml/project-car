@@ -5,7 +5,8 @@ using UnityEngine;
 public class Soundscape : MonoBehaviour
 {
     class Bed { public string id; public bool outdoor; public float want, vol; public AudioSource src; public AudioLowPassFilter lp; public bool asked; }
-    static readonly string[] Out = { "dia", "noite", "vento", "mar", "cidade", "mata", "torcida" }, In_ = { "cassino", "oficina" }; readonly List<Bed> beds = new List<Bed>(); float next; public static Soundscape I;
+    static readonly string[] Out = { "dia", "noite", "vento", "mar", "cidade", "mata", "torcida" }, In_ = { "cassino", "oficina" }; readonly List<Bed> beds = new List<Bed>(); float next; public static Soundscape I; /// 0..1: the forest holds its breath (missions of the valley).
+    public static float Hush;
     /// Where am I? Rectangles of rooms with their own sound, in x and z.
     public static bool InCasino(Vector3 p) { return p.x > 34 && p.x < 62 && p.z < -8 && p.z > -30 && p.y < 9; } public static bool InArcade(Vector3 p) { return p.x > 13 && p.x < 27 && p.z > 8 && p.z < 20 && p.y < 5; } public static bool InWorkshop(Vector3 p) { return Mathf.Abs(p.x) < 9 && p.z > 8 && p.z < 22 && p.y < 7; } public static bool InHouse(Vector3 p) { return p.x > -36 && p.x < -24 && p.z > 9 && p.z < 20 && p.y < 7; }
     /// 1 at the water, 0 far inland.
@@ -22,7 +23,7 @@ public class Soundscape : MonoBehaviour
     }
     void Update()
     {
-        if ((next -= Time.unscaledDeltaTime) < 0) { next = .25f; Think(); } float dt = Time.unscaledDeltaTime, st = Sfx.Street, amb = Settings.Ambient;
+        if ((next -= Time.unscaledDeltaTime) < 0) { next = .25f; Think(); } float dt = Time.unscaledDeltaTime, st = Sfx.Street, amb = Settings.Ambient * (1 - Hush);
         for (int i = 0; i < beds.Count; i++)
         {
             var b = beds[i]; float to = b.want * (b.outdoor ? Mathf.Lerp(.16f, 1, st) : 1); b.vol = Mathf.MoveTowards(b.vol, to, dt * .5f); if (b.vol < .004f && to < .004f || amb <= 0) { if (b.src && b.src.isPlaying) b.src.Pause(); continue; }
@@ -52,7 +53,7 @@ public class Jukebox : MonoBehaviour
     static Mood Find(string id) { foreach (var m in moods) if (m.id == id) return m; return null; }
     Mood Want()
     {
-        var g = Game.I; door = 1; if (!g || !Boot.Ready || g.title || !g.player || !g.player.cam) return null; var pl = g.player; var p = pl.cam.transform.position; if (pl.car && pl.car.radio >= 0) return null; if (Race.I && Race.I.Racing) return Find("race"); if (pl.Driving || FestDirector.Loud) return null;
+        var g = Game.I; door = 1; if (!g || !Boot.Ready || g.title || !g.player || !g.player.cam) return null; if (Soundscape.Hush > .25f) return null; var pl = g.player; var p = pl.cam.transform.position; if (pl.car && pl.car.radio >= 0) return null; if (Race.I && Race.I.Racing) return Find("race"); if (pl.Driving || FestDirector.Loud) return null;
         if (Soundscape.InCasino(p)) return Find("casino"); if (Soundscape.InArcade(p)) return Find("arcade"); float dc = new Vector2(p.x - 48, p.z + 8).magnitude; if (dc < 13 && !Gfx.Inside(p)) { door = Mathf.Lerp(.5f, .1f, dc / 13); return Find("casino"); } // the band can be heard through the open door
         if (PcOn && new Vector2(p.x - 5, p.z - 17).magnitude < 15) return pc; if (Radio.Station >= 0 && Radio.Box && (Radio.Box.transform.position - p).magnitude < 20) return null; if (Soundscape.InHouse(p)) return Find("home"); if (Gfx.Inside(p)) return null; if (Soundscape.Sea(p) > .35f) return Find("beach"); return Find(Soundscape.Night(g.hour) > .5f ? "night" : "day");
     }

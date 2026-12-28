@@ -24,8 +24,8 @@ public class CargoDoor : Zone
 public class Haul : Act
 {
     public class Thing { public string name, art = "o", where, goal, say, npc; public Func<Vector3> from, to; public Action<Transform> look; public bool big; public float mass = 3, size = .3f; public CargoItem it; public Car car; public GameObject pad; public float anim = 1, turn; public Vector3 a, b; public Quaternion qa; public string The { get { return art + " " + name; } } }
-    public readonly List<Thing> things = new List<Thing>(); public Func<Car, bool> car; public Car Loan; public string carText = "Pegue um carro seu que esteja funcionando.", load, broken = "Quebrou tudo...", late = "O tempo acabou!", clock = "Tempo"; public float fragile, seconds, left, health = 100; public bool night, started, loadOnly; public Action<float> scored;
-    const int Home = 0, Hand = 1, Aboard = 2, There = 3, Loose = 4; float t, shake, saveT, hurtT, warnT; Vector3 lastV, force, smooth; readonly List<CargoDoor> doors = new List<CargoDoor>();
+    public readonly List<Thing> things = new List<Thing>(); public Func<Car, bool> car; public Car Loan; public string carText = "Pegue um carro seu que esteja funcionando.", load, broken = "Quebrou tudo...", late = "O tempo acabou!", clock = "Tempo"; public float fragile, seconds, left, health = 100; public bool night, started, loadOnly, plain /* no ring at the goal, no little table: for the forest */; public Action<float> scored;
+    const int Home = 0, Hand = 1, Aboard = 2, There = 3, Loose = 4; float t, shake, saveT, warnT; readonly List<CargoDoor> doors = new List<CargoDoor>();
     public Haul Add(string art, string name, Func<Vector3> from, string where, Func<Vector3> to, string goal, Action<Transform> look, string say = null, bool big = false, string npc = null) { things.Add(new Thing { art = art, name = name, from = from, where = where, to = to, goal = goal, look = look, say = say, big = big, npc = npc, mass = big ? 40 : 3 }); return this; }
     static Player P { get { return Game.I.player; } } static Vector3 Me { get { return P.Driving ? P.car.transform.position : P.transform.position; } }
     static float Flat(Vector3 a, Vector3 b) { return new Vector2(a.x - b.x, a.z - b.z).magnitude; }
@@ -70,7 +70,7 @@ public class Haul : Act
     }
     void Board(int i, Car c, bool quick = false)
     {
-        var x = things[i]; int n = things.Count(o => o.car == c); x.car = c; St(i, Aboard); Story.Set(K(i + "car"), PartDB.Cars.IndexOf(c.def.Stock) + 1); Freeze(x); x.it.transform.SetParent(c.transform, true); x.it.transform.localScale = Vector3.one; x.a = x.it.transform.localPosition; x.qa = x.it.transform.localRotation; x.b = Place(c, n, x); x.turn = x.big && !Bed(c) ? 90 : 0; x.anim = quick ? .99f : 0; if (!quick) Sfx.At(c.Moto ? "clunk" : "pickup", c.transform.position, .8f); lastV = Vector3.zero; shake = 0; Begin();
+        var x = things[i]; int n = things.Count(o => o.car == c); x.car = c; St(i, Aboard); Story.Set(K(i + "car"), PartDB.Cars.IndexOf(c.def.Stock) + 1); Freeze(x); x.it.transform.SetParent(c.transform, true); x.it.transform.localScale = Vector3.one; x.a = x.it.transform.localPosition; x.qa = x.it.transform.localRotation; x.b = Place(c, n, x); x.turn = x.big && !Bed(c) ? 90 : 0; x.anim = quick ? .99f : 0; if (!quick) Sfx.At(c.Moto ? "clunk" : "pickup", c.transform.position, .8f); feel.Reset(); shake = 0; Begin();
     }
     void Begin() { if (started) return; started = true; if (seconds > 0 && !Story.Has(K("t"))) { left = seconds; Game.I.Say(clock + ": " + Mathf.RoundToInt(seconds) + " s. Valendo!", UI.Yellow); } }
     static void Freeze(Thing x) { x.it.held = false; if (x.it.rb) x.it.rb.isKinematic = true; foreach (var k in x.it.GetComponentsInChildren<Collider>()) k.enabled = false; }
@@ -86,12 +86,12 @@ public class Haul : Act
     void Handed(int i) { var x = things[i]; Sfx.Play("coin"); if (x.pad) UnityEngine.Object.Destroy(x.pad); if (x.say != null) Game.I.Say(x.say, UI.Cream); StoryBus.Fire("cargo:" + quest, i); }
     readonly List<GameObject> stands = new List<GameObject>();
     /// A low wooden table under everything that waits to be fetched.
-    void Stands() { foreach (var g in things.Where((x, i) => !x.big && St(i) != There).GroupBy(x => { var p = x.from(); return Mathf.RoundToInt(p.x) + ":" + Mathf.RoundToInt(p.z); })) { int n = g.Count(); var o = Kit.Node(null, Ground(g.First().from()), "mesinha"); float w = .55f * n + .1f; Kit.Box(o.transform, new Vector3((n - 1) * .275f, .5f, 0), new Vector3(w, .04f, .5f), M("b98350"), true); foreach (float sx in new[] { -w / 2 + .05f, w / 2 - .05f }) foreach (float sz in new[] { -.2f, .2f }) Kit.Box(o.transform, new Vector3((n - 1) * .275f + sx, .24f, sz), new Vector3(.05f, .48f, .05f), M("7a4f2a"), false); stands.Add(o); } Physics.SyncTransforms(); }
+    void Stands() { if (plain) return; foreach (var g in things.Where((x, i) => !x.big && St(i) != There).GroupBy(x => { var p = x.from(); return Mathf.RoundToInt(p.x) + ":" + Mathf.RoundToInt(p.z); })) { int n = g.Count(); var o = Kit.Node(null, Ground(g.First().from()), "mesinha"); float w = .55f * n + .1f; Kit.Box(o.transform, new Vector3((n - 1) * .275f, .5f, 0), new Vector3(w, .04f, .5f), M("b98350"), true); foreach (float sx in new[] { -w / 2 + .05f, w / 2 - .05f }) foreach (float sz in new[] { -.2f, .2f }) Kit.Box(o.transform, new Vector3((n - 1) * .275f + sx, .24f, sz), new Vector3(.05f, .48f, .05f), M("7a4f2a"), false); stands.Add(o); } Physics.SyncTransforms(); }
     /// In front of a shop door, dx metres to the side.
     public static Func<Vector3> At_(string place, float dx = 0, float dz = 0) { return () => { float y; var p = Folk.At(place, out y); return p + Quaternion.Euler(0, y, 0) * new Vector3(dx, 0, dz); }; } public static Func<Vector3> At_(Vector3 p) { return () => p; }
     static Vector3 Ground(Vector3 p) { RaycastHit h; return Physics.Raycast(p + Vector3.up * 1.6f, Vector3.down, out h, 6, 1, QueryTriggerInteraction.Ignore) ? h.point : p; }
     static Vector3 Goal(Thing x) { if (x.npc != null) { var n = Npc.Find(x.npc); if (n && !n.Hidden && Flat(n.transform.position, x.to()) < 60) return n.transform.position + n.transform.forward * .75f; } return x.to(); }
-    void Pads() { for (int i = 0; i < things.Count; i++) { var x = things[i]; if (St(i) == There) { if (x.pad) UnityEngine.Object.Destroy(x.pad); continue; } var g = Goal(x); if (x.pad) { if (Flat(x.pad.transform.position, g) > .8f) x.pad.transform.position = Ground(g); continue; } int k = i; x.pad = Kit.Node(null, Ground(g), "entrega"); Kit.Torus(x.pad.transform, Vector3.up * .03f, .5f, .03f, Kit.Glow(Kit.Hex("ff7fb5"), 1.6f)); var b = x.pad.AddComponent<BoxCollider>(); b.isTrigger = true; b.center = Vector3.up * .5f; b.size = new Vector3(1, 1, 1); Simple.On(x.pad, () => Held == k ? "[E] Entregar " + things[k].The : null, p => { if (Held == k) Give(k); }, 3); x.pad.SetActive(Held == i || St(i) == Loose); } }
+    void Pads() { for (int i = 0; i < things.Count; i++) { var x = things[i]; if (St(i) == There) { if (x.pad) UnityEngine.Object.Destroy(x.pad); continue; } var g = Goal(x); if (x.pad) { if (Flat(x.pad.transform.position, g) > .8f) x.pad.transform.position = Ground(g); continue; } int k = i; x.pad = Kit.Node(null, Ground(g), "entrega"); if (!plain) Marks.Ground(x.pad.transform, .5f); var b = x.pad.AddComponent<BoxCollider>(); b.isTrigger = true; b.center = Vector3.up * .5f; b.size = new Vector3(1, 1, 1); Simple.On(x.pad, () => Held == k ? "[E] Entregar " + things[k].The : null, p => { if (Held == k) Give(k); }, 3); x.pad.SetActive(Held == i || St(i) == Loose); } }
     static string Cap(string s) { return char.ToUpper(s[0]) + s.Substring(1); }
 
     // ---------- the act
@@ -123,13 +123,12 @@ public class Haul : Act
         if (loadOnly && things.All(x => x.anim >= 1 && x.car)) { Done = true; foreach (var d in doors) if (d) UnityEngine.Object.Destroy(d.gameObject); doors.Clear(); foreach (var x in things) if (x.pad) UnityEngine.Object.Destroy(x.pad); return; } if (things.All(x => x.anim >= 1) && Enumerable.Range(0, things.Count).All(i => St(i) == There)) { Done = true; if (scored != null) scored(health); Clear(false); }
     }
     void Keep(int i) { var p = Held == i ? P.transform.position + Vector3.up * .4f : things[i].it.transform.position; Story.Set(K(i + "x"), p.x); Story.Set(K(i + "y"), p.y); Story.Set(K(i + "z"), p.z); }
-    const float Calm = 7.2f; public float Shake_ { get { return shake; } } public float Health { get { return health; } }
+    const float Calm = 7.2f; readonly RideFeel feel = new RideFeel(); public float Shake_ { get { return shake; } } public float Health { get { return health; } }
     public override void Fixed(float dt)
     {
         // Only what the load would really feel counts: hard braking, fast corners, crashes and flying over bumps. The small trembling of wheels and engine averages out.
-        var c = P.Driving ? P.car : null; if (fragile <= 0 || !c || c.rb.isKinematic || !things.Any(x => x.car == c)) { lastV = smooth = c ? c.rb.linearVelocity : Vector3.zero; force = Vector3.zero; shake = 0; return; }
-        smooth = Vector3.Lerp(smooth, c.rb.linearVelocity, 1 - Mathf.Exp(-dt * 14)); var a = (smooth - lastV) / dt; lastV = smooth; a.y *= .45f; force = Vector3.Lerp(force, a, 1 - Mathf.Exp(-dt * 7)); shake = force.magnitude; warnT -= dt;
-        if (shake > Calm) { hurtT += dt; if (hurtT > .12f) { Hurt(Mathf.Min(shake - Calm, 14) * dt * fragile * .9f); if (warnT < 0) { warnT = 5; Game.I.Say(Cap(things.First(x => x.car == c).The) + " balançou! Freie e vire com calma.", UI.Yellow); } } } else hurtT = 0;
+        var c = P.Driving ? P.car : null; if (fragile <= 0 || !c || !things.Any(x => x.car == c)) { feel.Reset(); shake = 0; return; } float rough = feel.Step(c, dt, Calm); shake = feel.G; warnT -= dt; if (rough <= 0) return;
+        Hurt(rough * dt * fragile * .9f); if (warnT < 0) { warnT = 5; Game.I.Say(Cap(things.First(x => x.car == c).The) + " balançou! Freie e vire com calma.", UI.Yellow); }
     }
     int Next()
     { // what to do first: in the hands, then what still waits, then what is on board and closest
@@ -162,7 +161,7 @@ public class Haul : Act
     public override void Test()
     {
         if (things.Any(x => x.anim < 1)) return; if (night && !Night) Game.I.hour = 21; int i = Next(); if (i < 0) return; var x = things[i]; int s = St(i); var goal = Goal(x); if (s == Aboard && Flat(x.car.transform.position, goal) < 15) { if (P.Driving) { P.Leave(); return; } Doors(); var d = doors.Find(o => o.car == x.car); if (d && InCar(x.car) >= 0) DoorUse(d, P); return; }
-        if (s == Aboard) { if (!P.Driving) { x.car.fallen = false; P.Enter(x.car); return; } x.car.rb.isKinematic = true; x.car.Place(Ground(goal) + Vector3.right * 4 + Vector3.up * .3f, 0); lastV = Vector3.zero; shake = 0; Physics.SyncTransforms(); return; }
+        if (s == Aboard) { if (!P.Driving) { x.car.fallen = false; P.Enter(x.car); return; } x.car.rb.isKinematic = true; x.car.Place(Ground(goal) + Vector3.right * 4 + Vector3.up * .3f, 0); feel.Reset(); shake = 0; Physics.SyncTransforms(); return; }
         if (s == Hand) { if (Flat(P.transform.position, goal) < 8 || Any(Aboard) && Flat(P.transform.position, goal) < 32) { P.Teleport(Ground(goal) + Vector3.up * .3f, 0); Give(i); return; } var c = Any1(); if (!c) return; Doors(); var d = doors.Find(o => o.car == c); if (d) DoorUse(d, P); else { c.rb.isKinematic = true; c.Place(P.transform.position + Vector3.right * 3, 0); Physics.SyncTransforms(); } return; }
         if (P.Driving) { P.Leave(); return; } P.Teleport(x.it.transform.position + Vector3.back + Vector3.up * .2f, 0); if (x.big && !Best(x.it.transform.position, 11)) { var c = Any1(); if (c) { c.rb.isKinematic = true; c.Place(x.it.transform.position + Vector3.right * 4 + Vector3.up * .2f, 0); Physics.SyncTransforms(); } return; } Pick(i, P);
     }

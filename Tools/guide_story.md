@@ -29,7 +29,7 @@ Quando Kenji ouve a verdade, retira a proposta. O Gol volta a funcionar depois d
 | Cantina | Prato do dia (R$ 26): zera a fome e dá disposição |
 | Bar do Zé | Caldo (R$ 14) e a fofoca: aponta uma missão disponível |
 | Banca | Jornal (R$ 4): também aponta uma missão |
-| Banco | Empréstimo de R$ 3.000 (devolva R$ 3.300 em 10 dias) e poupança (0,5% por dia) |
+| Banco | Empréstimos (veja "Banco e empréstimos") e poupança (0,5% por dia) |
 | Turbo & Cia | O Caio mede o seu carro e sugere o próximo kit |
 | Livraria | Manual usado (R$ 60): uma lição nova no caderno. Livro de poesia (R$ 18) |
 | Floricultura | Girassóis (R$ 20) e uma flor para a capelinha (+1 de reputação por dia) |
@@ -70,11 +70,31 @@ Escolha no jogo novo, ou depois em Opções > Jogo.
 - **Raiz:** R$ 700, pagamento 60%, tempo 65%, desgaste 180%, sem dica do [T] e sem faixa verde de torque.
 
 ## Como as peças gastam
-- **Uso normal:** cada peça tem uma vida em horas de motor ligado. Vela 6 h, filtro de ar 5 h, pneu 9 h, correia dentada 13 h, bateria 15 h, embreagem 45 h, pistão 48 h, bloco 200 h. Isso leva a peça de nova até uns 35%.
+- **Uso normal:** cada peça tem uma vida em horas de motor ligado. Vela 9 h, filtro de ar 7 h, pneu 19 h, correia dentada 19 h, radiador 87 h, bateria 58 h, embreagem 65 h, pistão 70 h. Desde a versão 11 tudo dura mais. Isso leva a peça de nova até uns 35%.
 - **Maus-tratos aceleram:** ferver, faixa vermelha, óleo velho ou baixo, motor frio acelerado, andar sem filtro de ar, forçar em marcha alta e andar com o freio de mão puxado.
 - **Erro de montagem:** biela sem torque pode sair pelo bloco; bronzina faltando acaba com o virabrequim; correia dentada que arrebenta entorta válvulas; junta errada vaza água.
-- **Batida:** a partir de uns 22 km/h o radiador perde vida conforme a força (50 km/h tira uns 17%) e os pneus da frente um pouco. Buraco gasta amortecedor. Moto cai a partir de uns 20 km/h.
+- **Batida:** só uma batida de frente, de uns 30 km/h para cima, machuca o radiador (50 km/h tira uns 9%, 80 km/h uns 25%). Guia, buraco e raspão na lateral não fazem nada nele. Buraco gasta amortecedor. Moto cai a partir de uns 20 km/h.
 - **Peça abaixo de 30%** já dá sintoma; em zero, para de funcionar.
+
+## Regulagem errada tem preço (novo na versão 11)
+- **Comando 1 dente fora:** fraco e aos trancos; em giro alto entorta as válvulas em alguns segundos. 2 dentes: quase não anda e quebra logo. 3 ou mais: entorta na partida.
+- **Ponto adiantado:** grila, e com o pé embaixo fura um pistão em menos de um minuto. Muito adiantado, dá coice no motor de arranque.
+- **Ponto atrasado ou cabos trocados:** estouros que abrem o escapamento.
+- **Mistura pobre:** gasta o cabeçote e os pistões. **Rica:** suja as velas.
+- **Correia frouxa:** salta fora em giro alto. **Esticada demais:** gasta alternador e bomba d'água e arrebenta.
+- O motor treme, espirra ou bate antes. Pare a tempo e só a regulagem precisa de conserto.
+
+## Banco e empréstimos (novo na versão 11)
+No computador da oficina, em **Banco**, ou com a Renata, no Centro.
+- **Quanto:** no começo, até R$ 500. Pagando em dia, a confiança sobe e o limite chega a R$ 30.000.
+- **Juros:** de 24% para desconhecidas até 8% para cliente de confiança. Quitar antes custa menos.
+- **Prazo:** de 5 a 25 dias. Quantia maior e mais confiança dão mais prazo. A dificuldade também muda limite, juros e prazo.
+- **Desconto automático:** se marcado, o banco tira o valor da conta no vencimento, se houver dinheiro.
+- **Não pagou:** a cobrança vem buscar a Hana e **o jogo salvo é perdido**, com todos os espaços que têm esse empréstimo. Salvamentos de antes do empréstimo ficam.
+
+## Conquistas e anotações (novo na versão 11)
+- **Conquistas:** no menu principal e na pausa. São do perfil, então não somem com um jogo perdido. Algumas são secretas.
+- **Bloco de anotações:** `N`, a pé. É a mesma lista dos Lembretes do computador, e pode ficar presa no canto da tela.
 
 ## Horário das lojas (novo na versão 9)
 Fora do horário a cortina de aço fica abaixada. Faltando menos de três horas, dá para esperar na porta com [E]. Uma loja de que a sua missão precisa fica aberta.
@@ -1592,7 +1612,7 @@ Na lama vão melhor a XT, as picapes, a Kombi e o Fusca. Se parar na subida, des
 **Quem dá:** Dona Neide, no Sítio da Lara. **Aparece:** com um carro seu na rua e quatro clientes da história atendidos.
 
 1. A Dona Neide nasceu na vila. Diz que a capela acende sozinha, que um rádio toca sem luz elétrica e que a galinha Clotilde volta de lá gorda.
-2. Ache três cartas do pai dela, o Zeferino, homem do apito: na mesa da casa nº 3, no balcão do armazém e no escritório da usina.
+2. Ache três cartas do pai dela, o Zeferino, homem do apito: na mesa da casa nº 3, no balcão do armazém e no escritório da usina. O jogo não marca nenhuma delas: a vila aparece no mapa até você chegar, e lá dentro é procurar.
 3. Volte à capela depois das 22h. Nove velas acesas e ninguém.
 4. Siga a música até a casa nº 5. Etiqueta no rádio: cliente "S.T.".
 5. Siga as pegadas atrás da capela: uma bota e uma galinha.
@@ -1602,6 +1622,45 @@ Na lama vão melhor a XT, as picapes, a Kombi e o Fusca. Se parar na subida, des
 9. Puxe a cordinha. O vale inteiro ouve, e quem ouviu volta. Fale com a Dona Neide na praça.
 
 **Prêmio:** R$ 900, amizade e a Kombi da Usina, uma picape verde e creme que é ótima no barro. Depois disso a vila tem luz nas janelas, moradores de dia, rádio ligado e um café de graça por dia.
+
+### O mato em volta da vila (novo na versão 11)
+
+Depois do apito, seis missões contam outra história, bem mais quieta. Dentro do vale nada tem marcador: nem seta, nem círculo, nem brilho. As pistas estão nas conversas e no caderno [J]. Depois de alguns minutos sem achar, o texto da missão ganha uma charada a mais. O banco da praça serve para esperar a noite.
+
+**1. Sem nome (gato?)** — Dirce, na vila, de dia. Depois de "O apito das cinco e dez".
+- Abra a caixa sem nome na prateleira do fundo do galpão. Dentro há um desenho da Ceci, de 6 anos, e uma charada atrás.
+- "Onde o santo faz sombra": atrás do altar da capela. "Onde o moço anota o fiado": atrás do balcão do armazém. "Onde a água dormia": embaixo da caixa d'água, dentro da lata enferrujada.
+- Prêmio: R$ 220.
+
+**2. Galinha quieta** — Dona Neide, no Sítio da Lara.
+- Vá à vila depois das 18h, fique quieta e escute. A Clotilde cacareja atrás da capela e anda quando você chega perto. São quatro paradas, na direção da serra, até a clareira.
+- Olhe a marca no chão perto dela. Depois leve a Clotilde de carro para a Dona Neide.
+- Prêmio: R$ 180.
+
+**3. Água para o campinho** — Seu Jurandir, na vila, de dia.
+- Leve o rolo de mangueira da Borracharia da Rafa até a bomba, ao lado da ponte de madeira (Estrada do Riacho).
+- A bomba pede peças de verdade, na mão: uma bateria com mais de 30%, uma correia do alternador e 1 litro de óleo de motor, de qualquer tipo.
+- Dê a partida, deixe a água correr e desligue. Preste atenção no que acontece depois.
+- Prêmio: R$ 420.
+
+**4. Uma árvore a mais** — Nelson, na banca de jornal.
+- Três notas de rodapé vão para o caderno: 1931, 1958 e 1987. Fotografe os três lugares depois das 19h. Em cada um há três pedrinhas empilhadas.
+- 1931: ao lado da ponte de madeira do riacho. 1958: junto da pedra grande, no morro atrás da usina. 1987: na clareira, depois do galpão, para o lado da serra.
+- Olhe bem a terceira foto. Prêmio: R$ 380.
+
+**5. A menina que riscava a parede** — Dirce, na vila, de dia.
+- Busque a Cecília na avenida da praia e leve até a casa nº 6. Ela conversa no caminho.
+- Fale com ela, com o Seu Jurandir, com a Dirce e com ela de novo. A sua resposta fica guardada.
+- Prêmio: R$ 350 e o último desenho.
+
+**6. Os três lampiões** — Seu Tião, no ferro-velho. **Aparece:** depois da missão 5, de "A rainha da pista" e com 26 clientes da história atendidos.
+- Vá a pé e com a lanterna [F], depois das 21h.
+- Primeiro lampião: na encosta atrás do paiol. Segundo: na pedra do morro. Terceiro: na clareira. A ordem não importa.
+- Quando os três estiverem acesos, fique na clareira.
+
+**O que acontece (segredo).** Os grilos param, a neblina sobe e a lanterna falha. Entre dois troncos há uma figura escura, alta e magra demais. Ela só aparece quando você olha para o lado dela, e espera se você não olhar. Então ela vira o rosto, inclina a cabeça e some. Não ataca, não machuca e não volta nunca mais neste jogo salvo.
+
+**Prêmio:** no lugar onde ela estava fica **O Vigia**, uma figura de madeira preta com duas pedras claras. É uma peça única: vai no capô dos seus carros (computador, Visual, Carro) e vira a cabeça para acompanhar quem passa. Fora do capô, fica numa prateleirinha da oficina. Depois disso os lampiões ficam acesos toda noite, e o Seu Tião, a Dirce e o Seu Jurandir falam do mato de outro jeito.
 
 ### O segredo do vale (o jogo não conta)
 
@@ -1615,6 +1674,12 @@ O jogo nunca avisa, nem no caderno. As pistas:
 
 ## Idioma
 - Opções, aba Jogo, "Idioma / Language" (e um botão na tela inicial): Português (padrão) ou English. Troca na hora, inclusive as placas do mundo.
+
+## Bicicletas (novo na versão 11)
+
+- Há 12 pontos de bicicleta, marcados no mapa com uma bicicleta azul: Oficina, Igreja, Posto Ipê, Cassino, Praça, Beira-mar, Praia, Vila do Apito, Mirante, Autódromo, Sítio da Lara e Cachoeira. É de graça.
+- **[E]** pega e desce, **W/S** pedala e freia, **Shift** pedala forte, **H** toca a campainha, **L** liga o farol (à noite acende sozinho), **V** troca a câmera. Anda a uns 24 km/h (28 com força), mais na descida e menos na subida. Não gasta nada e não quebra.
+- Pode largar em qualquer lugar. Depois de um dia do jogo ela volta sozinha para o ponto. Se você estiver por perto, aparece um aviso na última hora. Se você se afastar mais de 300 metros, ela volta na hora.
 
 ## Lugares com mais vida (versão 10)
 

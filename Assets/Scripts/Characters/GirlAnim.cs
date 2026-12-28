@@ -108,7 +108,8 @@ public partial class Girl
                 float q = gaitW; Vector3 h0 = hipT; GaitBody(ref sx, ref sy, ref sz, ref hYaw, ref hRoll); gaitOff = hipT - h0; if (p == Pose.Carry) CarryArms(); else if (p == Pose.Phone && q >= 1) { GaitArms(1); PhoneArms(t); } else if (p == Pose.Call && q >= 1) { GaitArms(1); CallArm(); } else if (p == Pose.Umbrella && q >= 1) { GaitArms(1); ArmIK(false, new Vector3(.10f, -.03f, .19f), new Vector3(.5f, -1, -.3f), new Vector3(-.4f, .3f, .9f), new Vector3(-1, .1f, -.2f)); Fingers(false, 62, 30); } else if (p != Pose.Phone && p != Pose.Call && p != Pose.Umbrella) { Quaternion r0 = T[RUA], r1 = T[RLA], r2 = T[RHa]; GaitArms(q); if (p == Pose.Wave && q >= 1) { ArmIK(false, new Vector3(.205f + Mathf.Sin(t * 8.5f) * .035f, .20f, .09f), new Vector3(1, -.7f, -.2f), new Vector3(Mathf.Sin(t * 8.5f) * .5f, 1, .05f), new Vector3(0, 0, 1), 4); Fingers(false, 3, 2, 8); } if (talking > .05f && !isPlayer) Gesture(t, talking * .6f * q); }
             }
         }
-        if (ride) RideSolve(dt, t, br, ref sx, ref sy, ref sz);
+        if (bike != null && p == Pose.Ride) BikeSolve(dt, ref sx, ref sy, ref sz);
+        else if (ride) RideSolve(dt, t, br, ref sx, ref sy, ref sz);
         else if (sit || p == Pose.SitGround || p == Pose.Drive || p == Pose.Ride)
         {
             switch (p)
@@ -310,10 +311,10 @@ public partial class Girl
     void Tick()
     {
         if (Time.timeScale == 0) return; float dt = Time.deltaTime; if ((++frame & 7) == 0 || frame < 3) Level(); Settle(dt); wSpeed = Mathf.Lerp(wSpeed, speed, 1 - Mathf.Exp(-dt * 9)); if (speed == 0 && wSpeed < .08f) wSpeed = 0;
-        if (!vis) { phase = Mathf.Repeat(phase + wSpeed * dt / 1.4f, 1); springLive = false; feetOk = false; rootWas = transform.position; return; }
+        if (!isPlayer) Room(dt); if (!vis) { phase = Mathf.Repeat(phase + wSpeed * dt / 1.4f, 1); springLive = false; feetOk = false; rootWas = transform.position; return; }
         acc += dt; bool mv = wSpeed > .1f || gaitW > 0, slowPc = Gfx.Quality < 2; float step = lod < 2 ? 0 : mv ? (lod == 2 ? (slowPc ? .030f : 0) : slowPc ? .055f : .030f) : lod == 2 ? .04f : .09f; if (acc < step) return; float d = acc; acc = 0;
         if (!isPlayer && pose == Pose.Idle && wSpeed < .1f) { idleT -= d; if (idleT < 0) { idleT = Random.Range(7f, 15f); idleAt = Time.time + seed; int n = Random.value < .4f ? home : idles[Random.Range(0, idles.Length)]; idle = n; if (n == 6) idleT = 4.6f; } }
-        Solve(d); Write(1 - Mathf.Exp(-d * 15), d); if (lod < 2) FaceTick(d); Props(); Lights(d); Room(d);
+        Solve(d); Write(1 - Mathf.Exp(-d * 15), d); if (lod < 2) FaceTick(d); Props(); Lights(d); if (isPlayer) Room(d);
     }
     void Level()
     {

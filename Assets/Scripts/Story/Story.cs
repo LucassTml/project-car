@@ -20,7 +20,7 @@ public static class Story
     public static void Build(Transform root)
     {
         Root = root; Npc.EnsureCast(root); if (!StoryMind.I) new GameObject("StoryMind").AddComponent<StoryMind>(); Talk.Load(); Quests.Init(); StoryBus.OnEvent -= OnBus; StoryBus.OnEvent += OnBus; Missions.Init(); Folk.Init(); SaveGame.Register("story", ToJson, FromJson); StoryTests.Register(); MakeServices();
-        SaveGame.Title = () => Quests.Done("tutorial") ? "Capítulo " + Chapter + ": " + ChapterName : "Prólogo: O Fusca que não quer pegar"; Dev.Extra["Pular objetivo"] = () => { var r = Quests.Focus; if (r != null) { var c = r.S != null ? r.S.convo : null; if (c != null) Seen(c); r.latch = true; } }; Dev.Extra["Terminar serviço"] = StoryTests.FixJob; Dev.Extra["+5 serviços da história"] = () => Add("storyjobs", 5); Dev.Extra["Amizades +10"] = () => { foreach (var id in Cast.Order) Love(id, 10); };
+        SaveGame.Title = () => Quests.Done("tutorial") ? "Capítulo " + Chapter + ": " + ChapterName : "Prólogo: O Fusca que não quer pegar"; Dev.Extra["Pular objetivo"] = () => { var r = Quests.Focus; if (r != null) { var c = r.S != null ? r.S.convo : null; if (c != null) Seen(c); r.latch = true; } }; Dev.Extra["Terminar serviço"] = StoryTests.FixJob; Dev.Extra["Empréstimo vence hoje"] = () => { if (Loans.Cur == null) Loans.Take(200, false); Loans.Cur.due = Game.I.day; }; Dev.Extra["Confiança do banco 100"] = () => Loans.Set(100); Dev.Extra["Todas as conquistas"] = () => { foreach (var f in Feats.All) Feats.Got(f.id); }; Dev.Extra["+5 serviços da história"] = () => Add("storyjobs", 5); Dev.Extra["Amizades +10"] = () => { foreach (var id in Cast.Order) Love(id, 10); };
     }
     static void MakeServices()
     {

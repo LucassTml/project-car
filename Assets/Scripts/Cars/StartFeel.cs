@@ -30,7 +30,7 @@ public partial class Player
     void RumbleNow(out Vector3 rot, out Vector3 off)
     {
         float dt = Time.deltaTime, t = Time.time; kickT += dt; float a = kickA * Mathf.Exp(-kickT * 4.2f); if (a < .002f) a = kickA = 0; float b = buzz; buzz = Mathf.MoveTowards(buzz, 0, dt * 2.5f);
-        var m = Driving && car ? car.motor : null; if (m && m.running) b = Mathf.Max(b, (.02f + .10f * m.Punch * m.Punch) * Mathf.Clamp01(1.25f - m.rpm / 2600) * Settings.Shake + m.missLevel * .12f * Settings.Shake);
+        var m = Driving && car ? car.motor : null; if (m && m.running) b = Mathf.Max(b, (.02f + .10f * m.Punch * m.Punch) * Mathf.Clamp01(1.25f - m.rpm / 2600) * Settings.Shake + m.Rough * .16f * Mathf.Clamp01(1.5f - m.rpm / 4200) * Settings.Shake);
         rot = new Vector3(Mathf.Sin(kickT * 62) * a * .35f + (Mathf.PerlinNoise(t * 21, 3) - .5f) * b * 1.1f, (Mathf.PerlinNoise(t * 19, 8) - .5f) * b * .5f, Mathf.Sin(kickT * 47) * a * 1.5f + (Mathf.PerlinNoise(t * 23, 5) - .5f) * b * 1.4f);
         off = new Vector3(Mathf.Sin(kickT * 47 + 1) * a * .008f, Mathf.Sin(kickT * 62) * a * .010f + (Mathf.PerlinNoise(t * 27, 1) - .5f) * b * .009f, 0);
     }
