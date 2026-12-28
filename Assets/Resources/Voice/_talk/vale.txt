@@ -1,0 +1,134 @@
+@neide_vale1!
+think: Hana, posso fazer uma pergunta sem você rir? Você acredita em assombração?
+hana: Acredito em mau contato. É quase a mesma coisa.
+n: Eu nasci ali atrás do morro, na vila da usina. Quarenta e três casas, uma capela e um apito que acordava até galinha.
+happy: Quem tocava era o meu pai. Seu Zeferino. Cinco da manhã, todo santo dia.
+sad: Em 87 a usina fechou. O patrão sumiu de noite com o pagamento de todo mundo. Eu tinha doze anos e uma mala de papelão.
+hana: E a senhora nunca mais voltou lá?
+n: Voltei para a região, com a Lara no colo. Para a vila, não.
+surprised: Só que agora dizem que a capela acende. Sozinha. Depois das dez da noite. E toca rádio! Lá não tem nem poste ligado, menina.
+think: E a Clotilde, a minha galinha, some toda noite. Volta de manhã. Gorda.
+? Uma galinha com vida dupla. Eu vou investigar. {+1}
+laugh: Se ela estiver namorando, eu quero conhecer o rapaz.
+? Por que a senhora não vai comigo?
+sad: Prometi para o meu pai que só voltava quando o apito tocasse. Eu sei que é bobagem. Mas foi a última coisa que ele me pediu.
+-
+n: O correio parou antes da mudança. Meu pai escreveu umas cartas que nunca saíram de lá. Se você achar, me conta.
+happy: Pega a Estrada da Usina, ali na Estrada da Praia. E olha as casas com calma. Quem corre só vê parede.
+
+@tiao_vale1!
+surprised: Opa! Quem é?! ...Hana? Menina, não se faz isso com um homem da minha idade!
+hana: Seu Tião?! O fantasma é o senhor?
+laugh: Fantasma, eu? Fantasma não paga pilha de rádio.
+n: Eu entrei nesta usina com quinze anos. Punha lenha na caldeira. O Zeferino me ensinou a ler nos sacos de açúcar. Por isso eu leio tudo em letra maiúscula.
+sad: Na última noite ele me pediu uma coisa só: "Tião, não deixa a vila no escuro". E eu respondi: "Deixo não".
+hana: Seu Tião... isso foi em 1987.
+think: Pois é. E eu disse que não deixava.
+shy: Então eu venho. Acendo as velas, troco a pilha, ligo a música. Casa com rádio ligado não está abandonada. Está esperando.
+hana: E a galinha?
+laugh: A Clotilde veio atrás do milho uma vez. Hoje ela tem lugar marcado e reclama do meu atraso.
+n: Está vendo as caixas? Cada família levou o que coube. O que não coube eu guardei, com nome e tudo.
+happy: Seu avô fez onze viagens com esta Kombi naquela noite, levando gente para a cidade. Não cobrou de ninguém. Depois deixou ela aqui, "para quando for a hora de trazer de volta".
+hana: E se o apito tocasse de novo?
+sad: Falta a língua dele. Uma peça de latão, assim, do tamanho de um ovo. O Zeferino deu para o seu avô guardar.
+hana: Guardar onde? Eu conheço cada parafuso daquela oficina.
+laugh: Conhece mesmo? E aquele gancho de latão onde você pendura o boné todo dia?
+hana: ...
+hana: O GANCHO?!
+happy: Vapor a gente não tem mais. Mas ar comprimido também canta. Pede um cilindro para a Rafa e traz tudo para a usina.
+shy: E, Hana... não conta para a Neide que era eu. Deixa que o apito conta.
+
+@neide_vale2!
+sad: Eu estava jogando milho. Aí eu ouvi. Larguei a bacia no meio do terreiro e vim com o avental mesmo.
+hana: Dez minutos atrasado, Dona Neide.
+laugh: O relógio dele estava sempre certo, segundo ele. Mentiroso. Mentiroso lindo.
+tiao.shy: Neide... eu guardei a sua caixa. Tem um boletim, uma boneca e um casaco.
+surprised: O casaco! Ele falou do casaco na carta?
+hana: Falou. E de um bolo no forno.
+laugh: Trinta e sete anos, minha filha. Esse bolo passou do ponto.
+sad: Tião, você veio aqui acender vela para quarenta e três famílias... toda noite?
+tiao.think: Toda noite, não. Em 94 eu peguei uma gripe.
+love: Vem cá, seu bobo. Me dá um abraço.
+nar: A Clotilde passa entre os dois, sem pressa, a caminho do milho.
+? Eu acho que entrou poeira no meu olho.
+happy: É a estrada de terra, filha. É sempre a estrada de terra.
+? O apito é de vocês. Toquem quando quiserem. {+1}
+laugh: Amanhã, às cinco. Cinco e dez, vai.
+-
+happy: O povo já está ligando. A Dirce quer a casa dela de volta. O Jurandir quer revanche de 86.
+n: E a Kombi da usina é sua. Ela levou a gente embora sem cobrar nada. Agora que ela passeie.
+
+@zito_1
+happy: Bem-vinda à Pista do Barro! Aqui ninguém chega limpo. É regra e é física.
+n: Você passa na linha, eu disparo o relógio. Uma volta inteira, sem cortar caminho, e eu anoto o tempo.
+hana: E se eu atolar?
+laugh: Aí eu anoto a data.
+think: Picape, Kombi e moto de trilha passam melhor no barro. Carro baixinho passa também, só que rezando.
+
+@zito_2 [h>=1]
+think: Este cronômetro aqui era do meu pai. Não funciona. Eu trago para ele ver a corrida.
+? Que bonito, Zito. {+1}
+shy: É, né? Ele também achava que eu ia desistir desta pista em uma semana.
+? E o outro, funciona?
+laugh: Funciona. Mas não tem história nenhuma, coitado.
+-
+
+@zito_3 [pk_medal>=1]
+happy: Medalha! Eu mesmo fiz, com tampa de panela. A minha mulher ainda não sabe quais.
+
+%hi happy: Hana! Hoje o barro está no ponto.
+%hi fun: Chegou a lavadora de carros mais ocupada da vila.
+%idle think: Na ponte de tronco, mantenha reto. O tronco não perdoa e também não sai do lugar.
+%idle fun: Solte o acelerador antes do salto e acelere depois. O contrário também funciona, mas uma vez só.
+%bye happy: Volte sempre! E passe água nos para-lamas.
+
+@lurdinha_1
+happy: Caldo de cana! Com limão, com abacaxi ou com coragem.
+hana: O que vem no de coragem?
+laugh: O mesmo caldo. Só que você toma antes da subida.
+n: Esta cana é do vale, viu? Da época da usina. Ninguém plantou de novo. Ela que não quis ir embora.
+
+@lurdinha_2 [h>=1]
+think: Minha avó dizia que a usina tinha um apito que se ouvia da praia. Eu cresci achando que era navio.
+
+%hi happy: Oi, meu bem! Senta que eu moo um copo.
+%idle fun: Já vi carro sair daqui com mais barro do que tinta. O dono estava rindo.
+%idle think: O Gil deu nome para as curvas. A última se chama "Mamãe".
+%bye fun: Vai com Deus e com segunda marcha.
+
+@gil_1
+fun: Você viu a Subida do Arrependimento? Fui eu que batizei.
+hana: Por que esse nome?
+laugh: Porque no meio dela não dá mais para desistir.
+n: Segunda marcha, giro cheio e nada de frear. Se parar, desce de ré com calma e tenta de novo. Ninguém está olhando. Mentira, todo mundo está.
+
+@gil_2 [h>=1]
+think: Caí nessa pista onze vezes. A moto está ótima. Eu faço barulho quando agacho.
+
+%hi happy: E aí, piloto! Veio sujar ou só olhar?
+%idle fun: Dica de graça: nas costelas, joelho mole. Num carro, o joelho é o amortecedor.
+%idle think: A XT gosta deste barro. Ela me perdoa. O barro também.
+%bye happy: Se cair, cai do lado fofo!
+
+@dirce_1
+happy: Você que é a moça do apito? Eu estava no dentista, na cidade. Levantei da cadeira com o babador e tudo.
+hana: E o dente?
+laugh: Continua lá. A casa era mais urgente.
+
+@dirce_2
+sad: A minha caixa tinha uma boneca sem um braço. O Seu Tião guardou o braço também. Num saquinho, com etiqueta.
+
+%hi happy: Entra, entra! Só não repara na bagunça de trinta e sete anos.
+%idle fun: Estou varrendo desde ontem. Já cheguei em 1995.
+%idle think: De noite ele ainda vem acender a vela. Agora eu deixo um café.
+%bye happy: Vai pela sombra. Se achar sombra, me avisa.
+
+@jura_1
+happy: Jurandir, goleiro da usina, às suas ordens. Oitenta e seis, final, um a zero para o time da praia. Eu escorreguei.
+hana: Isso faz quase quarenta anos.
+think: Para você. Para mim, a bola ainda está entrando.
+
+%hi happy: Boa! Você sabe bater pênalti?
+%idle fun: O campinho era ali atrás. Agora é mato. O mato também joga recuado.
+%idle think: O Zeferino apitava os jogos. Do alto da caldeira. Com o apito da usina. Ninguém reclamava de impedimento.
+%bye happy: Vai lá! E defende o canto esquerdo.

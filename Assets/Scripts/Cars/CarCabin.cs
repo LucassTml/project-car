@@ -5,7 +5,7 @@ using UnityEngine;
 /// What happens around the driver: lamps, gauges, wipers, radio, dust, trip events and road surface.
 public partial class Car
 {
-    public int indicate; /* -1 left, 1 right, 2 both */ public int radio = -1; public bool wipers; float blinkT, wipeT, needleS, needleR, needleT, needleF, brakeGlow, slide; AudioSource radioSrc; static readonly string[] Tunes = { "bossa_tarde", "city_pop", "phonk_corrida", "future_funk", "forro_radio", "eurobeat_turbo", "lofi_oficina", "samba_lounge", "praia_dub", "piano_noite" }, TuneNames = { "Rádio Vila 98,7: Bossa da Tarde", "Kawaii Station: city pop, Avenida Neon", "Rádio Madrugada: phonk de garagem", "Fita Cassete FM: future funk", "Rádio Forró da Serra", "Turbo FM: eurobeat para curva fechada", "Rádio Chuva: lo-fi, graxa e café", "Rádio Lounge: samba baixinho", "Rádio Maresia: dub de praia", "Rádio Lua: piano da noite" }; float bulbT;
+    public int indicate; /* -1 left, 1 right, 2 both */ public int radio = -1; public bool wipers; float blinkT, wipeT, needleS, needleR, needleT, needleF, brakeGlow, slide; RadioPlayer radioSrc; float bulbT;
     /// 0 asphalt, 1 dirt or grass, 2 race track. World code may set Ground to answer for places it knows.
     public static System.Func<Vector3, int> Ground; public int surface; float grip0 = 1, surfT;
     void Surface()
@@ -24,18 +24,19 @@ public partial class Car
         Needles(on ? Mathf.Clamp01(Mathf.Abs(speed) * 3.6f / 200) : 0, motor && on ? Mathf.Clamp01(motor.rpm / (Moto ? 14000 : 8000)) : 0, on && motor ? Mathf.InverseLerp(40, 130, motor.temp) : 0, on ? fuel / tankCap : 0, dt);
         bool wipe = wipers || Weather.Rain > .15f && driver && on; if (wipe || wipeT > 0) { wipeT += dt * (Weather.Rain > .6f ? 1.5f : 1); if (wipeT > 1.3f) wipeT = wipe ? 0 : -1; body.Wipe(wipeT > 0 ? .5f - .5f * Mathf.Cos(Mathf.Clamp01(wipeT / 1.3f) * Mathf.PI * 2) : 0); if (wipeT < 0) wipeT = 0; }
         Swing(dt);
-        if (radioSrc) radioSrc.volume = radio >= 0 && power ? (driver ? .62f : .8f) * Settings.Music : 0;
+        if (radioSrc) { if (radioSrc.StationNow != radio) radioSrc.Tune(radio); radioSrc.volume = radio >= 0 && power ? driver ? .62f : .8f : 0; if (driver && radioSrc.Now != null && radioSrc.Shown < 4 && radioSrc.Now.file != heard) { heard = radioSrc.Now.file; Game.I.Say("♪ " + radioSrc.Now.title + ", " + radioSrc.Now.by); } } else if (radio >= 0) MakeRadio();
     }
     bool wasBl, turned;
     void Needles(float s, float r, float t, float f, float dt) { float k = 1 - Mathf.Exp(-dt * 9); needleS = Mathf.Lerp(needleS, s, k); needleR = Mathf.Lerp(needleR, r, k); needleT = Mathf.Lerp(needleT, t, k * .4f); needleF = Mathf.Lerp(needleF, f, k * .4f); body.Needle("speed", needleS, 135, -135); body.Needle("rpm", needleR, 135, -135); body.Needle("temp", needleT, 60, -60); body.Needle("fuel", needleF, 60, -60); }
-    public void RadioOff() { if (Moto) return; radio = -1; if (radioSrc) radioSrc.Stop(); Sfx.Play("tick"); Game.I.Say("Rádio desligado."); }
+    public void RadioOff() { if (Moto) return; radio = -1; if (radioSrc) radioSrc.Tune(-1); Sfx.Play("tick"); Game.I.Say("Rádio desligado."); }
     /// Angle the driver gave each mirror (left, inside, right): x = sideways, y = up, in degrees of the view.
     public readonly Vector2[] mirrorAim = new Vector2[3]; readonly Quaternion[] mirrorRest = new Quaternion[3];
     public void TurnMirror(int i, Vector2 by) { var a = mirrorAim[i] + by; mirrorAim[i] = new Vector2(Mathf.Clamp(a.x, -24, 24), Mathf.Clamp(a.y, -16, 16)); var r = body.mirrors[i]; if (!r) return; if (mirrorRest[i].w == 0 && mirrorRest[i].x == 0 && mirrorRest[i].y == 0) mirrorRest[i] = r.transform.localRotation; r.transform.localRotation = mirrorRest[i] * Quaternion.Euler(-mirrorAim[i].y * .22f, mirrorAim[i].x * .22f, 0); }
     public string MirrorText { get { if (!mirrorAim.Any(m => m != Vector2.zero)) return null; return string.Join(";", mirrorAim.Select(m => m.x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + "," + m.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture))); } set { if (string.IsNullOrEmpty(value)) return; var q = value.Split(';'); for (int i = 0; i < 3 && i < q.Length; i++) { var k = q[i].Split(','); mirrorAim[i] = new Vector2(float.Parse(k[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(k[1], System.Globalization.CultureInfo.InvariantCulture)); TurnMirror(i, Vector2.zero); } } }
+    string heard = ""; void MakeRadio() { if (!radioSrc) { radioSrc = RadioPlayer.On(transform, new Vector3(0, 1, .4f), 2, 32); } }
     public void NextTune()
     {
-        if (Moto) { Game.I.Say("Moto não tem rádio. Cante você mesma."); return; } radio = radio >= Tunes.Length - 1 ? -1 : radio + 1; if (!radioSrc) { radioSrc = Sfx.Loop(Tunes[0], transform, new Vector3(0, 1, .4f), 0, 35); radioSrc.spatialBlend = .6f; } if (radio < 0) { radioSrc.Stop(); Game.I.Say("Rádio desligado."); return; } radioSrc.clip = Sfx.Clip(Tunes[radio]); radioSrc.Play(); Game.I.Say(TuneNames[radio]);
+        if (Moto) { Game.I.Say("Moto não tem rádio. Cante você mesma."); return; } radio = radio >= Radio.All.Length - 1 ? -1 : radio + 1; Sfx.Play("tick"); if (radio < 0) { if (radioSrc) radioSrc.Tune(-1); Game.I.Say("Rádio desligado."); return; } MakeRadio(); radioSrc.Tune(radio); Game.I.Say(Radio.All[radio].name + ": " + Radio.All[radio].sub);
     }
     // ---- story events
     static readonly HashSet<string> firsts = new HashSet<string>(); float trip; bool tripped, wasRun;
@@ -58,7 +59,7 @@ public partial class Car
     public void Fall() { if (fallen) return; fallen = true; if (motor) motor.running = false; Sfx.At("clunk", transform.position, 1, 1.2f); Game.I.Say("Capotei a minha dignidade! ...Tudo bem, só ralou a calça.", Kit.Hex("ffc27a")); var p = driver; if (p) { p.Shake(.7f); p.Leave(); } rb.linearVelocity *= .2f; }
     void BikeLook()
     {
-        float dt = Time.deltaTime, v = speed; float yr = rb.isKinematic ? 0 : rb.angularVelocity.y; float want = fallen ? 76 : dyno ? 0 : driver || !rb.isKinematic && Mathf.Abs(v) > .5f ? Mathf.Clamp(-Mathf.Atan2(v * yr, 9.81f) * Mathf.Rad2Deg * 1.05f, -44, 44) * Mathf.Clamp01(Mathf.Abs(v) / 2) : lifted ? 0 : 9; leanA = Mathf.Lerp(leanA, want, 1 - Mathf.Exp(-dt * (fallen ? 5 : 7))); lean.localRotation = Quaternion.Euler(0, 0, leanA);
+        float dt = Time.deltaTime, v = speed; float yr = rb.isKinematic ? 0 : rb.angularVelocity.y; float want = fallen ? 76 : dyno ? 0 : driver || !rb.isKinematic && Mathf.Abs(v) > .5f ? Mathf.Clamp(-Mathf.Atan2(v * yr, 9.81f) * Mathf.Rad2Deg * 1.05f, -44, 44) * Mathf.Clamp01(Mathf.Abs(v) / 2) : lifted ? 0 : 9; if (walkT > 0) want = Sway; leanA = Mathf.Lerp(leanA, want, 1 - Mathf.Exp(-dt * (fallen ? 5 : 7))); lean.localRotation = Quaternion.Euler(0, 0, leanA);
         spin += v / WheelR * Mathf.Rad2Deg * dt; for (int k = 0; k < 2; k++) { var s = this[k == 0 ? "wheelFL" : "wheelRL"]; float dy = 0; var c = wc[k * 2]; if (!rb.isKinematic && c.enabled) { Vector3 p; Quaternion q; c.GetWorldPose(out p, out q); dy = Mathf.Clamp(transform.InverseTransformPoint(p).y - WheelR, -.06f, .08f); } var a = s.anchor; var l = a.localPosition; l.y = Mathf.Lerp(l.y, WheelR + dy, .4f); a.localPosition = l; if (s.part) s.part.Vis.localRotation = (k == 0 ? Quaternion.Euler(0, steer * 30, 0) : Quaternion.identity) * Quaternion.Euler(k == 0 && dyno ? 0 : spin, 0, 0); }
     }
 }

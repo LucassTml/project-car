@@ -71,7 +71,7 @@ public static partial class Buildings
     public static List<Light> GLamps;
     /// The player's cars standing inside.
     public static List<Car> Parked() { return Car.All.Where(c => c && c.owned && c.transform.position.x > GX0 && c.transform.position.x < GX1 && c.transform.position.z > GZ0 && c.transform.position.z < GZ1).ToList(); }
-    public static void Tally(int n) { if (tally) tally.text = n + " de 8"; }
+    public static void Tally(int n) { if (tally) tally.text = Lang.T(n + " de 8"); }
 }
 
 /// A roller door: the sheet shrinks up into its roll.

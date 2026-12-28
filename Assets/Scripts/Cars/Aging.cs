@@ -20,13 +20,13 @@ public static class Aging
     {
         var c = m.car; if (Off(c)) return; m.ageT += dt; if (m.ageT < 1) return; float t = m.ageT; m.ageT = 0; float x = m.rpm / m.spec.redline, use = .35f + x * .9f + throttle * .35f;
         float heat = m.temp > 105 ? 1 + (m.temp - 105) * .5f : 1, rev = x > .9f ? 4 : 1, oil = (m.oilDirt > .7f ? 1 + (m.oilDirt - .7f) * 9 : 1) * (m.oilP < .8f && m.rpm > 1200 ? 5 : 1) * (m.temp < 40 && x > .62f ? 3 : 1) * (throttle > .8f && x < .28f ? 2.2f : 1), dust = m.Has("airfilter") ? 1 : 5;
-        for (int k = 0; k < 2; k++) { var a = k == 0 ? (Assembly)m : c; foreach (var s in a.slots) { float h; if (!s.part || k == 1 && (s.def.fam == "wheel" || s.def.fam.StartsWith("shocks") || s.def.fam.StartsWith("brakes")) || !hours.TryGetValue(s.def.fam, out h)) continue; string f = s.def.fam; float r = use * .65f / (h * 3600); if (oily.Contains(f)) r *= oil; if (hot.Contains(f)) r *= heat; if (revvy.Contains(f)) r *= rev; if (f == "piston") r *= dust; if (f == "airfilter" && c.surface == 1) r *= 5; if (s.part.def.quality > 1) r *= .7f; s.part.cond = Mathf.Max(.02f, s.part.cond - r * t); } }
+        for (int k = 0; k < 2; k++) { var a = k == 0 ? (Assembly)m : c; foreach (var s in a.slots) { float h; if (!s.part || k == 1 && (s.def.fam == "wheel" || s.def.fam.StartsWith("shocks") || s.def.fam.StartsWith("brakes")) || !hours.TryGetValue(s.def.fam, out h)) continue; string f = s.def.fam; float r = use * .65f * Dif.Now.wear / (h * 3600); if (oily.Contains(f)) r *= oil; if (hot.Contains(f)) r *= heat; if (revvy.Contains(f)) r *= rev; if (f == "piston") r *= dust; if (f == "airfilter" && c.surface == 1) r *= 5; if (s.part.def.quality > 1) r *= .7f; s.part.cond = Mathf.Max(.02f, s.part.cond - r * t); } }
         if (c.charge < .1f && c["battery"] != null) c["battery"].Hurt(t * .0004f); // a flat battery dies young
     }
     /// Tyres and dampers, by the way the car is driven.
     public static void Chassis(Car c, float dt, float slip)
     {
-        if (Off(c) || Mathf.Abs(c.speed) < 1) return; float v = Mathf.Abs(c.speed) / 14; for (int i = 0; i < c.slots.Count; i++) { var s = c.slots[i]; float h; if (!s.part || !hours.TryGetValue(s.def.fam, out h)) continue; bool w = s.def.fam == "wheel", d = s.def.fam == "shocksF" || s.def.fam == "shocksR"; if (!w && !d) continue; s.part.cond = Mathf.Max(.02f, s.part.cond - dt * v * .65f / (h * 3600) * (w ? 1 + slip * 26 : c.surface == 1 ? 4 : 1)); }
+        if (Off(c) || Mathf.Abs(c.speed) < 1) return; float v = Mathf.Abs(c.speed) / 14; for (int i = 0; i < c.slots.Count; i++) { var s = c.slots[i]; float h; if (!s.part || !hours.TryGetValue(s.def.fam, out h)) continue; bool w = s.def.fam == "wheel", d = s.def.fam == "shocksF" || s.def.fam == "shocksR"; if (!w && !d) continue; s.part.cond = Mathf.Max(.02f, s.part.cond - dt * v * .65f * Dif.Now.wear / (h * 3600) * (w ? 1 + slip * 26 : c.surface == 1 ? 4 : 1)); }
         if (c.hand01 > .5f) c["brakesR"].Hurt(dt * .0011f * v); // driving off with the handbrake on
     }
 }

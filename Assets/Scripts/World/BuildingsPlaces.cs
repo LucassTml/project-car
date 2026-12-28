@@ -6,7 +6,7 @@ using UnityEngine;
 public class FuelPump : Interactable
 {
     public string fuel = "gasolina"; public float price = 6.19f; public static Action<FuelPump, Player> OnUse;
-    public override string Prompt(Player p) { return "[E] Bomba: " + (fuel == "etanol" ? "Etanol " : "Gasolina ") + Game.Brl(price) + "/L"; }
+    public override string Prompt(Player p) { if (Refuel.At(this)) return Refuel.Meter; return "[E] Bomba: " + (fuel == "etanol" ? "Etanol " : "Gasolina ") + Game.Brl(price) + "/L"; }
     public override void Use(Player p) { if (OnUse != null) OnUse(this, p); }
     public override float Range { get { return 3; } }
 }
@@ -90,7 +90,7 @@ public static partial class Buildings
         // tyres, crushed cars, wrecks
         for (int i = 0; i < 12; i++) Tyres(n, 8.5f + i % 4 * .75f, 2 + i / 4 * .8f, 4 + (i * 7) % 6); for (int i = 0; i < 7; i++) Tyres(n, -15 + i % 2 * .7f, 11 + i * .8f, 3 + i % 4); for (int i = 0; i < 5; i++) Kit.MeshObj(n, Kit.TorusMesh(.23f, .095f, 14, 7), M("1c1c1f", .1f), new Vector3(6.5f + Town.R(-.8f, .8f), .1f, 5 + Town.R(-1.5f, 1.5f)));
         Npc.Place("tiao", dyn, n.TransformPoint(new Vector3(-10.2f, .1f, 6.1f)), 0, Pose.Idle); foreach (var b in new[] { new Vector3(-9, 14, 3), new Vector3(-9.2f, 17, 4), new Vector3(-5, 24, 3), new Vector3(0, 24.5f, 4), new Vector3(5, 24, 3), new Vector3(12.5f, 22, 4), new Vector3(12.8f, 18.5f, 3) }) { for (int l = 0; l < b.z; l++) Deco.Put("crushed", n, new Vector3(b.x + Town.R(-.12f, .12f), l * .74f, b.y + Town.R(-.12f, .12f)), 90 + Town.R(-7, 7) + l % 2 * 180, 1); Deco.Col(n, new Vector3(b.x, b.z * .37f, b.y), new Vector3(3.5f, b.z * .74f, 1.8f)); }
-        int wi = 0; foreach (var w in new[] { new Vector3(3, 10, 20), new Vector3(9.5f, 11, -35), new Vector3(1.5f, 17, 80), new Vector3(8, 16, 95) }) { var t = Kit.Node(n, new Vector3(w.x, wi % 2 * .22f - .1f, w.y), "carcaca", new Vector3(0, w.z, 0)).transform; Deco.Put("wreck", t, new Vector3(0, .1f, 0), wi * 180); var c = t.gameObject.AddComponent<BoxCollider>(); c.center = new Vector3(0, .75f, 0); c.size = new Vector3(1.6f, 1.4f, 3.9f); if (wi % 2 == 1) foreach (int s in new[] { -1, 1 }) Kit.Box(t, new Vector3(0, .1f, s * 1.1f), new Vector3(1.3f, .4f, .3f), Brick, false); wi++; }
+        int wi = 0; foreach (var w in new[] { new Vector3(3, 10, 20), new Vector3(9.5f, 11, -35), new Vector3(1.5f, 17, 80), new Vector3(8, 16, 95) }) { var t = Kit.Node(n, new Vector3(w.x, wi % 2 * .22f - .1f, w.y), "carcaca", new Vector3(0, w.z, 0)).transform; Deco.Put("wreck", t, new Vector3(0, .1f, 0), wi * 180); var c = t.gameObject.AddComponent<BoxCollider>(); c.center = new Vector3(0, .75f, 0); c.size = new Vector3(1.6f, 1.4f, 3.9f); { /* every wreck stands on bricks: the shell alone hung above the earth */ float up = wi % 2 * .22f - .1f; foreach (int s in new[] { -1, 1 }) Kit.Box(t, new Vector3(0, (.32f - up) / 2, s * 1.1f), new Vector3(1.3f, .32f + up, .3f), Brick, false); } wi++; }
         // crane with magnet
         var cr = At(n, 13, 12, 0, "guindaste"); Bx(cr, -1, 1, 0, .7f, -1.4f, 1.4f, K, true); Bx(cr, -.8f, .8f, .7f, 2.1f, -.9f, .9f, M("e8b21c", .4f), true); Bx(cr, -.82f, .82f, 1.3f, 1.95f, -.6f, .5f, glass); Kit.Box(cr, new Vector3(-2.6f, 4.1f, 0), new Vector3(6.4f, .28f, .28f), M("e8b21c", .4f), false, new Vector3(0, 0, -38)); Kit.Cyl(cr, new Vector3(-5.1f, 4.7f, 0), .02f, 2.8f, K, null, false, 6); Kit.Cyl(cr, new Vector3(-5.1f, 3.25f, 0), .6f, .25f, K, null, false, 18);
     }

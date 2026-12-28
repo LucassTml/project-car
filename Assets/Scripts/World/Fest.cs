@@ -74,7 +74,7 @@ public static class Fest
         foreach (var e in list)
         {
             var b = new Rect(x, y, w, 0); float h = UI.Height(e.what, UI.PaperS, w - 66) + 62; b.height = h; UI.Chip(b, sel == e ? Color.Lerp(Kit.Hex(e.col), Color.white, .45f) : new Color(1, 1, 1, .5f), 8); UI.Chip(new Rect(b.x + 8, b.y + 10, 42, 42), Kit.Hex(e.col), 8); UI.Icon(new Rect(b.x + 8, b.y + 10, 42, 42), e.icon, ink, 30);
-            UI.T(new Rect(b.x + 60, b.y + 6, w - 66, 28), e.name, UI.PaperH, 21, null, ink); UI.T(new Rect(b.x + 60, b.y + 32, w - 66, 26), When(e), UI.PaperS, 17, null, Kit.Hex("b03a6a")); GUI.Label(new Rect(b.x + 60, b.y + 54, w - 66, h - 56), e.what, UI.PaperS); if (UI.Hit(b)) sel = e; y += h + 8;
+            UI.T(new Rect(b.x + 60, b.y + 6, w - 66, 28), e.name, UI.PaperH, 21, null, ink); UI.T(new Rect(b.x + 60, b.y + 32, w - 66, 26), When(e), UI.PaperS, 17, null, Kit.Hex("b03a6a")); UI.L(new Rect(b.x + 60, b.y + 54, w - 66, h - 56), e.what, UI.PaperS); if (UI.Hit(b)) sel = e; y += h + 8;
         }
         if (sel != null && y + 60 < r.yMax && UI.Button(new Rect(x, y + 4, Mathf.Min(330, w), 52), "Caminho até " + (sel == Show ? "a praça" : "o largo"), true, true, "place", 19)) { Route.To(sel.at); Game.I.Say("Caminho traçado no mapa: " + sel.where + ".", UI.Yellow); }
     }

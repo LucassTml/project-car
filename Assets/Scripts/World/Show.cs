@@ -68,7 +68,7 @@ public class ShowVenue : Venue
         public void Draw()
         {
             var r = new Rect(410, 150 + (1 - UI.Pop(t0)) * 40, 1100, 780); UI.CreamPanel(r); if (UI.Close(r)) { Game.I.Close(); return; } UI.T(new Rect(r.x + 60, r.y + 40, 800, 56), "Ficha de inscrição", UI.PaperH, 40); UI.T(new Rect(r.x + 60, r.y + 98, 960, 34), c.def.name + " " + c.def.year + "  •  " + v.field.Count + " concorrentes na praça  •  vitórias: " + Story.V("show_wins").ToString("0"), UI.PaperS, 22); float y = r.y + 150;
-            for (int i = 0; i < ShowTalk.Cats.Length; i++) { var k = ShowTalk.Cats[i]; var q = new Rect(r.x + 56, y, 970, 88); UI.Chip(q, i == cat ? new Color(1, .5f, .71f, .5f) : new Color(1, 1, 1, .55f), 8); UI.Icon(new Rect(q.x + 14, q.y + 16, 56, 56), k.icon, UI.Plum, 46); UI.T(new Rect(q.x + 88, q.y + 8, 500, 34), k.name, UI.PaperH, 26); GUI.Label(new Rect(q.x + 88, q.y + 42, 720, 46), k.look, UI.PaperS); UI.T(new Rect(q.xMax - 150, q.y, 136, 88), Game.Brl(k.fee), UI.PaperH, 22, TextAnchor.MiddleRight); if (UI.Hit(q)) cat = i; y += 96; }
+            for (int i = 0; i < ShowTalk.Cats.Length; i++) { var k = ShowTalk.Cats[i]; var q = new Rect(r.x + 56, y, 970, 88); UI.Chip(q, i == cat ? new Color(1, .5f, .71f, .5f) : new Color(1, 1, 1, .55f), 8); UI.Icon(new Rect(q.x + 14, q.y + 16, 56, 56), k.icon, UI.Plum, 46); UI.T(new Rect(q.x + 88, q.y + 8, 500, 34), k.name, UI.PaperH, 26); UI.L(new Rect(q.x + 88, q.y + 42, 720, 46), k.look, UI.PaperS); UI.T(new Rect(q.xMax - 150, q.y, 136, 88), Game.Brl(k.fee), UI.PaperH, 22, TextAnchor.MiddleRight); if (UI.Hit(q)) cat = i; y += 96; }
             if (UI.Button(new Rect(r.x + 56, r.yMax - 116, 380, 64), "Inscrever em " + ShowTalk.Cats[cat].name, true, Game.I.money >= ShowTalk.Cats[cat].fee, "how_to_reg", 21)) { Game.I.Close(); v.Enter(c, cat); return; } UI.T(new Rect(r.x + 460, r.yMax - 116, 570, 64), "Primeiro lugar: " + Game.Brl(Prize(ShowTalk.Cats[cat].id, 1)) + " e taça. Um carro por sábado.", UI.PaperS, 20, TextAnchor.MiddleLeft);
         }
     }
@@ -124,7 +124,7 @@ public class ShowVenue : Venue
             if (UI.Button(new Rect(r.center.x - 120, r.yMax - 84, 240, 58), "Até sábado!", true)) Game.I.Close();
         }
         readonly float paid = Paid; public static float Paid;
-        static float Note(float x, float y, string ic, Color c, string t) { float h = UI.Height(t, UI.Small, 440); UI.Icon(new Rect(x, y, 30, 30), ic, c, 26); GUI.Label(new Rect(x + 40, y + 2, 440, h), t, UI.Small); return y + Mathf.Max(34, h + 10); }
+        static float Note(float x, float y, string ic, Color c, string t) { float h = UI.Height(t, UI.Small, 440); UI.Icon(new Rect(x, y, 30, 30), ic, c, 26); UI.L(new Rect(x + 40, y + 2, 440, h), t, UI.Small); return y + Mathf.Max(34, h + 10); }
     }
     /// The cards sit in the raised hand.
     void Hold() { for (int k = 0; k < cards.Count && k < judges.Count; k++) { if (!cards[k] || !judges[k]) continue; var a = judges[k].Bone("leftHand"); var b = judges[k].Bone("rightHand"); if (!a || !b) continue; var h = a.position.y > b.position.y ? a : b; cards[k].transform.position = h.position + Vector3.up * .4f + judges[k].transform.forward * .04f; } }

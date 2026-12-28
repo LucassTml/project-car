@@ -63,7 +63,7 @@ public static class Roads
         c = Add(RoadPath.Make("comercio", "Rua do Comércio", 4.5f, V(-115, 0, 236.5f), V(-115, 0, 333.5f))); c.town = true; c.limit = 40; c.drop = .05f;
         float vs = serra.Nearest(V(-241, 0, 103), out ds); var ve = serra.Beside(vs, 4.5f); var vd = serra.Beside(vs, 26); ve.y = serra.At(vs, out vd).y; var near = serra.Beside(vs, 22);
         c = Add(RoadPath.Make("velha", "Estrada Velha", 3.2f, V(-182.5f, 0, 285), V(-205, 0, 285), V(-224, .3f, 272), V(-231, .6f, 246), V(-229, .7f, 212), V(-236, 1.2f, 178), V(-243, 1.8f, 146), near, ve)); c.dirt = true; c.limit = 40; c.drop = .16f;
-        Join("vila", "serra", -150, 100, -1, 0); Join("vila", "praia", -110, 0, 0, -1); Join("vila", "centro", -53, 140, 0, 1); Join("centro", "centro", -53, 232, -1, 0); Join("centro", "comercio", -115, 232, 0, 1); Join("centro", "comercio", -115, 338, 0, -1); Join("centro", "velha", -178, 285, -1, 0); Join("vila", "autodromo", 150, 70, 1, 0);
+        Vale.Define(Join); Join("vila", "serra", -150, 100, -1, 0); Join("vila", "praia", -110, 0, 0, -1); Join("vila", "centro", -53, 140, 0, 1); Join("centro", "centro", -53, 232, -1, 0); Join("centro", "comercio", -115, 232, 0, 1); Join("centro", "comercio", -115, 338, 0, -1); Join("centro", "velha", -178, 285, -1, 0); Join("vila", "autodromo", 150, 70, 1, 0);
     }
     static Vector3[] Round(float R, params Vector3[] c)
     {
@@ -73,7 +73,7 @@ public static class Roads
     // ---------- meshes ----------
     static Mesh Strip(RoadPath r, int a, int b, Vector2[] prof, float us, bool tex) // prof: x offset, y
     {
-        var m = new MB(); for (int i = a; i < b; i++) for (int k = 0; k < prof.Length - 1; k++) { Vector2 q = prof[k], w = prof[k + 1]; Vector3 up = Vector3.up; float s0 = r.cum[i] / us, s1 = r.cum[i + 1] / us; Func<int, Vector2, Vector3> P = (n, z) => r.p[n] + r.r[n] * z.x + up * z.y; m.Quad(P(i, q), P(i, w), P(i + 1, w), P(i + 1, q), Vector3.up, new Vector2(s0, q.x / (2 * r.half) + .5f), new Vector2(s0, w.x / (2 * r.half) + .5f), new Vector2(s1, w.x / (2 * r.half) + .5f), new Vector2(s1, q.x / (2 * r.half) + .5f)); }
+        var m = new MB(); for (int i = a; i < b; i++) for (int k = 0; k < prof.Length - 1; k++) { if (r.dirt && r.OnBridge(r.cum[i])) continue; /* the bridge has its own deck */ Vector2 q = prof[k], w = prof[k + 1]; Vector3 up = Vector3.up; float s0 = r.cum[i] / us, s1 = r.cum[i + 1] / us; Func<int, Vector2, Vector3> P = (n, z) => r.p[n] + r.r[n] * z.x + up * z.y; m.Quad(P(i, q), P(i, w), P(i + 1, w), P(i + 1, q), Vector3.up, new Vector2(s0, q.x / (2 * r.half) + .5f), new Vector2(s0, w.x / (2 * r.half) + .5f), new Vector2(s1, w.x / (2 * r.half) + .5f), new Vector2(s1, q.x / (2 * r.half) + .5f)); }
         return m.Mesh();
     }
     /// Surfaces, shoulders, guard rails, curve signs. g = ground (no shadows), st = merged later.
@@ -82,7 +82,7 @@ public static class Roads
         var dirt = Kit.Pbr("park_dirt", 4.5f, Kit.Hex("e9c9a4") * 1.15f, .5f, 1.2f); var gravel = Kit.Pbr("park_dirt", 3.2f, Kit.Hex("d9cfc0") * 1.1f, .5f, 1.2f, .5f); var rail = Kit.Mat(Kit.Hex("aab2b8"), .5f, .7f); var post = Kit.Mat(Kit.Hex("7d8387"), .4f, .6f);
         foreach (var r in All)
         {
-            if (r.id == "vila" || r.id == "autodromo") continue; int n = r.p.Length - 1; const int step = 40;
+            if (r.id == "vila" || r.id == "autodromo" || r.id == "parque") continue; int n = r.p.Length - 1; const int step = 40;
             for (int a = 0; a < n; a += step)
             {
                 int b = Mathf.Min(n, a + step); var m = Strip(r, a, b, new[] { new Vector2(-r.half, .02f), new Vector2(r.half, .02f) }, 36, true); Kit.MeshObj(g, m, r.dirt ? dirt : Town.Road, Vector3.zero, null, null, "road_" + r.id).AddComponent<MeshCollider>().sharedMesh = m;

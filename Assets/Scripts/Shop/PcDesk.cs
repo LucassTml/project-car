@@ -57,7 +57,7 @@ public static class PcDesk
     }
 
     // ---------- music
-    static readonly string[] Songs = { "lofi_oficina|Lo-fi da Oficina", "bossa_tarde|Bossa da Tarde", "samba_lounge|Samba Lounge", "forro_radio|Forró do Rádio", "city_pop|City Pop na Marginal", "future_funk|Future Funk", "flores|Flores na Janela", "cha|Chá das Cinco", "gatos|Gatos no Telhado", "planicie|Planície", "mar_calmo|Mar Calmo", "praia_dub|Praia Dub", "piano_noite|Piano da Noite", "chuva_manha|Chuva de Manhã", "jazz_cassino|Jazz do Cassino", "phonk_corrida|Phonk da Serra", "eurobeat_turbo|Eurobeat Turbo" };
+    static string[] songs_; static string[] Songs { get { return songs_ ?? (songs_ = Radio.Songs.GroupBy(x => x.file).Select(g => g.First()).Select(x => x.file + "|" + x.title + (x.by != "" ? "  (" + x.by + ")" : "")).ToArray()); } }
     static void Play(int i) { i = (i + Songs.Length) % Songs.Length; s.song = Songs[i].Split('|')[0]; Jukebox.Pc(s.song); }
     public static void Player(Rect W)
     {

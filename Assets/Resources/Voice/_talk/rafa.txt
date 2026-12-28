@@ -2,11 +2,11 @@
 %hi happy*: Fala, chefa! Beleza?
 %hi fun*: Mano, que calor! O asfalto está grudando em mim! [hour>=11, hour<16]
 %bye fun*: Falou! Vou sair devagar. Mentira.
-%bye happy: Tamo junto! Qualquer pneu, grita!
+%bye happy: Falou, mano! Furou, gritou!
 %idle fun: Estou remendando uma câmara de bicicleta. Cliente de sete anos. Ela negociou o preço.
 %idle think: Já reparou que o pneu é o único que trabalha e ninguém agradece?
 %gift3 surprised*: Um chaveiro de PISTÃO?! Mano! Ele MEXE! Vou dormir com isso!
-%gift2 happy: Ô, valeu! Ninguém me dá presente, só pneu furado!
+%gift2 happy: Mano! Presente sem furo! Nem sei lidar!
 %gift1 fun: Da hora! Vai para o painel, do lado do santo.
 
 @rafa_q1!
@@ -108,7 +108,7 @@ surprised*: MANO, você GANHOU uma corrida! Eu gritei tanto que a borracharia do
 
 @rafa_10 [h>=3]
 think: O pote de sorvete encheu, Hana. Falta pouquinho.
-? Quanto falta? {+1}
+? Quanto falta pra neve? {+1}
   sad: Duzentos. Eu consigo em duas semanas, se eu não furar nada meu.
 ? Toma, são duzentos {+4, pay:200, set:rafa_neve} [money>=200]
   sad*: Hana... Não. Tá. Obrigada. Eu vou te trazer neve num potinho. Vai derreter, mas eu trago.

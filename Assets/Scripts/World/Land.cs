@@ -43,12 +43,13 @@ public static class Land
     static float StreamDist(float x, float z, out float b) { float best = 1e9f; b = 0; for (int i = 0; i < stream.Length - 1; i++) { Vector2 p = stream[i], e = stream[i + 1] - p; float t = Mathf.Clamp01(((x - p.x) * e.x + (z - p.y) * e.y) / e.sqrMagnitude), q = new Vector2(p.x + e.x * t - x, p.y + e.y * t - z).magnitude; if (q < best) { best = q; b = Mathf.Lerp(bed[i], bed[i + 1], t); } } return best; }
     static float Raw(float x, float z, int q)
     {
-        float y = Nat(x, z); foreach (var p in Pads) { float e = new Vector2(x - p.x, z - p.y).magnitude; if (e < p.z + 14) y = Mathf.Lerp(p.w, y, S((e - p.z) / 14)); } if (q >= 0 && d[q] < 45) { float flat = 4.5f + 4.3f, df = Mathf.Abs(y - ry[q]); y = Mathf.Lerp(ry[q] - dr[q], y, S((d[q] - flat) / Mathf.Min(34, 7 + df * 1.5f))); }
+        float y = Vale.Shape(x, z, Nat(x, z)); foreach (var p in Pads) { float e = new Vector2(x - p.x, z - p.y).magnitude; if (e < p.z + 14) y = Mathf.Lerp(p.w, y, S((e - p.z) / 14)); } if (q >= 0 && d[q] < 45) { float flat = 4.5f + 4.3f, df = Mathf.Abs(y - ry[q]); y = Mathf.Lerp(ry[q] - dr[q], y, S((d[q] - flat) / Mathf.Min(34, 7 + df * 1.5f))); }
         if (x < -330 && z < 130 && z > -330) { float b, s = StreamDist(x, z, out b); if (s < 26) { bool cliff = x < -596 && x > -622; float w = cliff ? 9 : 5; y = Mathf.Min(y, Mathf.Lerp(b, y, S((s - w * .45f) / (w + (y - b) * .8f)))); if (x < -601 && x > -650 && s < 34) y = Mathf.Max(y, Mathf.Lerp(b, Mathf.Lerp(90, 66, S((s - 8) / 26)) + 5 * Kit.Noise(x * .13f, z * .13f), S((s - 2.5f) / 6)) * S((34 - s) / 16)); } }
-        return y;
+        return Vale.Dig(x, z, y);
     }
     /// Ground height at any point (what you see and stand on).
-    public static float Y(float x, float z) { if (hgt == null) return 0; float u = (x - X0) / C, v = (z - Z0) / C; if (u >= 0 && v >= 0 && u <= NX - 1 && v <= NZ - 1 && Fine(x, z)) { int i = Mathf.Min((int)u, NX - 2), j = Mathf.Min((int)v, NZ - 2); u -= i; v -= j; int k = j * NX + i; float a = hgt[k], b = hgt[k + 1], c = hgt[k + NX], e = hgt[k + NX + 1]; return u > v ? a + (b - a) * u + (e - b) * v : a + (c - a) * v + (e - c) * u; } return Raw(x, z, -1); }
+    public static float Y(float x, float z) { if (hgt == null) return 0; float u = (x - X0) / C, v = (z - Z0) / C; if (u >= 0 && v >= 0 && u <= NX - 1 && v <= NZ - 1 && Fine(x, z)) { int i = Mathf.Min((int)u, NX - 2), j = Mathf.Min((int)v, NZ - 2); u -= i; v -= j; int k = j * NX + i; float a = hgt[k], b = hgt[k + 1], c = hgt[k + NX], e = hgt[k + NX + 1]; return u > v ? a + (b - a) * u + (e - b) * v : a + (c - a) * v + (e - c) * u; } if (farY != null) { u = (x - FX) / 14; v = (z - FZ) / 14; if (u >= 0 && v >= 0 && u <= FN && v <= FM) { /* the coarse mesh has straight 14 m triangles: follow them, or houses on the far hills hang in the air */ int i = Mathf.Min((int)u, FN - 1), j = Mathf.Min((int)v, FM - 1); u -= i; v -= j; int k = j * (FN + 1) + i; float a = farY[k], b = farY[k + 1], c = farY[k + FN + 1], e = farY[k + FN + 2]; return u > v ? a + (b - a) * u + (e - b) * v : a + (c - a) * v + (e - c) * u; } } return Raw(x, z, -1); }
+    static float[] farY; const int FN = 114, FM = 101; const float FX = -868, FZ = -630;
     public static Vector3 P(float x, float z, float up = 0) { return new Vector3(x, Y(x, z) + up, z); }
     /// Distance to the nearest road edge line (1e4 when far), for keeping trees off the tarmac.
     public static float RoadDist(float x, float z) { int i = Mathf.RoundToInt((x - X0) / C), j = Mathf.RoundToInt((z - Z0) / C); return d == null || i < 0 || j < 0 || i >= NX || j >= NZ ? 1e4f : d[j * NX + i]; }
@@ -61,7 +62,7 @@ public static class Land
     public static Material terra;
     public static void Build(Transform g)
     {
-        Raster(); hgt = new float[NX * NZ]; for (int j = 0; j < NZ; j++) for (int i = 0; i < NX; i++) { float x = X0 + i * C, z = Z0 + j * C; if (Fine(x, z) || Fine(x - 1, z) || Fine(x, z - 1) || Fine(x - 1, z - 1)) hgt[j * NX + i] = Raw(x, z, j * NX + i); else hgt[j * NX + i] = Raw(x, z, -1); }
+        farY = null; Raster(); hgt = new float[NX * NZ]; for (int j = 0; j < NZ; j++) for (int i = 0; i < NX; i++) { float x = X0 + i * C, z = Z0 + j * C; if (Fine(x, z) || Fine(x - 1, z) || Fine(x, z - 1) || Fine(x - 1, z - 1)) hgt[j * NX + i] = Raw(x, z, j * NX + i); else hgt[j * NX + i] = Raw(x, z, -1); }
         // edges next to the coarse ground follow its straight 14 m lines
         for (int cj = -8; cj < 8; cj++) for (int ci = -12; ci < 0; ci++) { if (!Chunk(ci, cj)) continue; int i0 = (ci + 12) * CH, j0 = (cj + 8) * CH; if (!Chunk(ci - 1, cj)) Edge(i0, j0, 0, 1); if (!Chunk(ci + 1, cj)) Edge(i0 + CH, j0, 0, 1); if (!Chunk(ci, cj - 1)) Edge(i0, j0, 1, 0); if (!Chunk(ci, cj + 1)) Edge(i0, j0 + CH, 1, 0); }
         terra = new Material(Kit.Sh("Terra")) { name = "terra" }; terra.mainTexture = Resources.Load<Texture2D>("Tex/leafy_grass_d"); terra.SetTexture("_BumpMap", Resources.Load<Texture2D>("Tex/leafy_grass_n")); terra.SetTexture("_Dirt", Resources.Load<Texture2D>("Tex/park_dirt_d")); terra.SetTexture("_DirtN", Resources.Load<Texture2D>("Tex/park_dirt_n")); terra.SetTexture("_Sparse", Resources.Load<Texture2D>("Tex/sparse_grass_d")); terra.SetVector("_MaskR", new Vector4(GroundMask.X0, GroundMask.Z0, 1 / GroundMask.WX, 1 / GroundMask.WZ));
@@ -86,10 +87,10 @@ public static class Land
     /// Coarse ground around everything else, seen from far away.
     static void Far(Transform g)
     {
-        const int N = 114, M = 101; const float x0 = -868, z0 = -630; var v = new List<Vector3>(); var c = new List<Color32>(); var t = new List<int>();
-        for (int j = 0; j <= M; j++) for (int i = 0; i <= N; i++) { float x = x0 + i * 14, z = z0 + j * 14; int a = Mathf.RoundToInt((x - X0) / C), b = Mathf.RoundToInt((z - Z0) / C); float y = a >= 0 && b >= 0 && a < NX && b < NZ ? hgt[b * NX + a] : Raw(x, z, -1); v.Add(new Vector3(x, y - .04f, z)); c.Add(new Color32(255, (byte)(z < -260 && y < 1 && x < 40 ? 255 : 0), 0, 255)); }
+        const int N = FN, M = FM; const float x0 = FX, z0 = FZ; var fy = new float[(N + 1) * (M + 1)]; var v = new List<Vector3>(); var c = new List<Color32>(); var t = new List<int>();
+        for (int j = 0; j <= M; j++) for (int i = 0; i <= N; i++) { float x = x0 + i * 14, z = z0 + j * 14; int a = Mathf.RoundToInt((x - X0) / C), b = Mathf.RoundToInt((z - Z0) / C); float y = a >= 0 && b >= 0 && a < NX && b < NZ ? hgt[b * NX + a] : Raw(x, z, -1); fy[v.Count] = y; v.Add(new Vector3(x, y - .04f, z)); c.Add(new Color32(255, (byte)(z < -260 && y < 1 && x < 40 ? 255 : 0), 0, 255)); }
         for (int j = 0; j < M; j++) for (int i = 0; i < N; i++) { float x = x0 + i * 14 + 7, z = z0 + j * 14 + 7; if (Fine(x, z)) continue; int k = j * (N + 1) + i; t.AddRange(new[] { k, k + N + 1, k + N + 2, k, k + N + 2, k + 1 }); }
-        var m = Kit.Make(v, t); m.SetColors(c); Kit.MeshObj(g, m, terra, Vector3.zero, null, null, "far");
+        var m = Kit.Make(v, t); m.SetColors(c); Kit.MeshObj(g, m, terra, Vector3.zero, null, null, "far"); farY = fy;
     }
     static void Walls(Transform g)
     {

@@ -58,7 +58,7 @@ public static class Quests
     static void Complete(Quest q)
     {
         Missions.Stop(q.id); if (q.clean != null) q.clean(); if (q.repeat) { Game.I.Say("Bico feito: " + q.title, UI.Green); Sfx.Play("win", .8f); if (q.end != null) q.end(); Forget(q); Story.Add("n_" + q.id, 1); StoryBus.Fire("quest:" + q.id); return; }
-        Story.Set("q_" + q.id, Mathf.Max(1, Game.I.day)); Game.I.Say("Concluído: " + q.title, UI.Green); Sfx.Play("win", .8f); if (q.money > 0) Game.I.Earn(q.money, q.title); if (q.rep > 0) Game.I.rep = Mathf.Min(100, Game.I.rep + q.rep); if (q.love > 0 && q.who != null) Story.Love(q.who, q.love); if (q.lesson != null) Story.Learn(q.lesson); if (q.note != null) Story.Note(q.note); if (q.end != null) q.end(); if (q.side) Story.Add("sidedone", 1); StoryBus.Fire("quest:" + q.id);
+        Story.Set("q_" + q.id, Mathf.Max(1, Game.I.day)); Game.I.Say("Concluído: " + q.title, UI.Green); Sfx.Play("win", .8f); if (q.money > 0) Game.I.Earn(Dif.Pay(q.money), q.title); if (q.rep > 0) Game.I.rep = Mathf.Min(100, Game.I.rep + q.rep); if (q.love > 0 && q.who != null) Story.Love(q.who, q.love); if (q.lesson != null) Story.Learn(q.lesson); if (q.note != null) Story.Note(q.note); if (q.end != null) q.end(); if (q.side) Story.Add("sidedone", 1); StoryBus.Fire("quest:" + q.id);
     }
     public static void OnBus(string e, float v) { foreach (var r in Active) { var s = r.S; if (s != null && s.on != null && (s.on.EndsWith("*") ? e.StartsWith(s.on.TrimEnd('*')) : e == s.on) && (s.val == null || s.val(v))) r.latch = true; } }
     /// The conversation a running quest wants with this person now.

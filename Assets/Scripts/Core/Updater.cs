@@ -13,7 +13,7 @@ using UnityEngine.Networking;
 /// then closes the game, swaps the files and starts it again. Saves are not in the game folder and are never touched. Made by Tools/update_pack.py.
 public class Updater : MonoBehaviour
 {
-    public const string Version = "9.0", Page = "https://github.com/LucassTml/project-car/";
+    public const string Version = "10.0", Page = "https://github.com/LucassTml/project-car/";
     [Serializable] public class F { public string p, s, c; public long n; } [Serializable] public class Man { public string version, date, notes, pack; public long size; public List<F> files = new List<F>(); }
     struct Piece { public string h; public int raw, len; public long off; }
     public enum St { Idle, Asking, Same, Newer, Offline, Working, Ready, Failed }
@@ -106,7 +106,7 @@ public class Updater : MonoBehaviour
     {
         UI.T(new Rect(r.x + 50, r.y + 116, 900, 40), "Sua versão: <b>" + Version + "</b>" + (next != null && state != St.Offline ? "      Mais nova: <b>" + next.version + "</b>  <color=#b9a6c6>" + next.date + "</color>" : ""), UI.Label, 26); var c = new Rect(r.x + 50, r.y + 176, r.width - 100, 300); UI.Slot(c); string t = "";
         switch (state) { case St.Asking: t = "Perguntando se tem novidade..."; break; case St.Same: t = "Você já está com a versão mais nova. Pode ir sujar as mãos."; break; case St.Offline: case St.Failed: t = "<color=#ffc27a>" + error + "</color>"; break; case St.Idle: t = "Aperte o botão para procurar uma versão nova."; break; default: if (next != null) t = "<b>Novidades da versão " + next.version + "</b>\n\n" + next.notes; break; }
-        float h = UI.Height(t, UI.Label, c.width - 70); sc = GUI.BeginScrollView(new Rect(c.x + 20, c.y + 16, c.width - 30, c.height - 32), sc, new Rect(0, 0, c.width - 60, h)); GUI.Label(new Rect(0, 0, c.width - 70, h), t, UI.Label); GUI.EndScrollView(); float y = c.yMax + 22;
+        float h = UI.Height(t, UI.Label, c.width - 70); sc = GUI.BeginScrollView(new Rect(c.x + 20, c.y + 16, c.width - 30, c.height - 32), sc, new Rect(0, 0, c.width - 60, h)); UI.L(new Rect(0, 0, c.width - 70, h), t, UI.Label); GUI.EndScrollView(); float y = c.yMax + 22;
         if (state == St.Working) { UI.T(new Rect(c.x, y, c.width, 34), step + (step == "Baixando" ? "  " + Size(Math.Min(done, todo)) + " de " + Size(todo) : ""), UI.Label, 22); UI.Bar(new Rect(c.x, y + 42, c.width - 230, 20), progress, UI.Pink); UI.T(new Rect(c.xMax - 220, y + 32, 90, 40), Mathf.RoundToInt(progress * 100) + "%", UI.Bold, 22, TextAnchor.MiddleLeft); if (UI.Button(new Rect(c.xMax - 130, y + 28, 130, 48), "Parar", false, !cancel, "close", 19)) Cancel(); }
         else if (state == St.Newer || state == St.Failed && next != null) { if (UI.Button(new Rect(c.x, y + 8, 420, 66), state == St.Failed ? "Tentar de novo" : "Baixar  (" + Size(todo) + ")", true, true, "save", 25)) Begin(); UI.T(new Rect(c.x + 446, y + 8, c.width - 450, 66), "Só o que mudou é baixado. Seus jogos salvos não são tocados.", UI.Small, 20, TextAnchor.MiddleLeft); }
         else if (state == St.Ready) { if (UI.Button(new Rect(c.x, y + 8, 420, 66), "Fechar e atualizar", true, true, "restart_alt", 25)) Swap(); UI.T(new Rect(c.x + 446, y + 8, c.width - 450, 66), "Tudo pronto. O jogo fecha, troca os arquivos e abre sozinho.", UI.Small, 20, TextAnchor.MiddleLeft); }

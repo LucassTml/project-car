@@ -52,7 +52,7 @@ public class PhotoPanel : IPanel
 {
     readonly Texture2D t; readonly string cap; readonly Action done; readonly float t0 = Time.unscaledTime; public PhotoPanel(Texture2D tx, string c, Action d) { t = tx; cap = c; done = d; }
     public void OnClose() { UnityEngine.Object.Destroy(t, 1); if (done != null) done(); }
-    public void Draw() { UI.Rect(new Rect(-400, 0, 2720, 1080), new Color(0, 0, 0, .7f)); var m = GUI.matrix; float a = Mathf.Lerp(-14, -3, Mathf.SmoothStep(0, 1, (Time.unscaledTime - t0) * 2)); GUIUtility.RotateAroundPivot(a, GUI.matrix.MultiplyPoint(new Vector3(960, 520, 0))); UI.Rect(new Rect(480, 170, 960, 680), Kit.Hex("fbf6ea")); GUI.DrawTexture(new Rect(510, 200, 900, 506), t, ScaleMode.ScaleAndCrop); GUI.Label(new Rect(520, 730, 880, 80), cap, UI.PaperH); GUI.matrix = m; if (UI.Button(new Rect(820, 930, 280, 62), "Guardar no caderno", true)) Game.I.Close(); }
+    public void Draw() { UI.Rect(new Rect(-400, 0, 2720, 1080), new Color(0, 0, 0, .7f)); var m = GUI.matrix; float a = Mathf.Lerp(-14, -3, Mathf.SmoothStep(0, 1, (Time.unscaledTime - t0) * 2)); GUIUtility.RotateAroundPivot(a, GUI.matrix.MultiplyPoint(new Vector3(960, 520, 0))); UI.Rect(new Rect(480, 170, 960, 680), Kit.Hex("fbf6ea")); GUI.DrawTexture(new Rect(510, 200, 900, 506), t, ScaleMode.ScaleAndCrop); UI.L(new Rect(520, 730, 880, 80), cap, UI.PaperH); GUI.matrix = m; if (UI.Button(new Rect(820, 930, 280, 62), "Guardar no caderno", true)) Game.I.Close(); }
 }
 
 /// A dead car you push down the street by holding E behind it.

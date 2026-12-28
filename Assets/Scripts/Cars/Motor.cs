@@ -16,7 +16,7 @@ public partial class Motor : Assembly
 
     public static Motor Create(EngineSpec s, Transform parent, Vector3 pos)
     {
-        var g = Kit.Node(parent, pos, "motor_" + s.id); var m = g.AddComponent<Motor>(); m.spec = s; m.AddSlots(s.slots); m.wires = new int[s.n]; m.comp = new float[s.n]; m.spark = new float[s.n]; m.camTeeth = Random.Range(0, 2) == 0 ? -Random.Range(2, 6) : Random.Range(2, 6); m.ign = Random.Range(0, 2) == 0 ? 0 : 26; m.mix = Random.Range(.3f, 1f); m.beltTen = .1f; if (s.arch == "S") { m.ign = s.ign; m.beltTen = .5f; m.camTeeth = Random.Range(0, 3) - 1; for (int i = 0; i < s.n; i++) m.wires[i] = s.firing[i]; } OilPlug.On(m); return m;
+        var g = Kit.Node(parent, pos, "motor_" + s.id); var m = g.AddComponent<Motor>(); m.spec = s; m.AddSlots(s.slots); m.wires = new int[s.n]; m.comp = new float[s.n]; m.spark = new float[s.n]; m.camTeeth = Random.Range(0, 2) == 0 ? -Random.Range(2, 6) : Random.Range(2, 6); m.ign = Random.Range(0, 2) == 0 ? 0 : 26; m.mix = Random.Range(.3f, 1f); m.beltTen = .1f; if (s.arch == "S") { m.ign = s.ign; m.beltTen = .5f; m.camTeeth = Random.Range(0, 3) - 1; for (int i = 0; i < s.n; i++) m.wires[i] = s.firing[i]; } OilPlug.On(m); Dipstick.On(m); return m;
     }
     /// Factory-correct settings and fluids.
     public void Tune() { camTeeth = 0; ign = spec.ign; mix = spec.mix; beltTen = .5f; for (int i = 0; i < spec.n; i++) wires[i] = spec.firing[i]; oil = spec.oilCap; oilType = spec.oil; coolant = spec.coolCap; coolMix = 1; oilDirt = .15f; }
@@ -53,7 +53,7 @@ public partial class Motor : Assembly
     }
     public override void Adjust(Slot s, int dir)
     {
-        string f = s.def.fam; if (dir == 0) { if (AdjustPanel.Has(f)) Game.I.Open(new AdjustPanel(this, s)); else if (f == "wires") Game.I.Open(new WirePanel(this)); else if (f == "oilpan" && plug) { if (plugOut) { if (oil <= .05f) plug.Shut(); } else if (!plug.Near) Game.I.Say("O bujão fica embaixo. Suba o carro no elevador."); else plug.Open(); } return; }
+        string f = s.def.fam; if (dir == 0) { if (AdjustPanel.Has(f)) Game.I.Open(TunePanel.For(this, s)); else if (f == "wires") Game.I.Open(new WirePanel(this)); else if (f == "oilpan" && plug) { if (plugOut) { if (oil <= .05f) plug.Shut(); } else if (!plug.Near) Game.I.Say("O bujão fica embaixo. Suba o carro no elevador."); else plug.Open(); } return; }
         if (f == "timingbelt" || f == "timingchain") { if (spec.arch == "B" && Has("crankpulley")) { Game.I.Say("As engrenagens estão escondidas atrás da polia do virabrequim."); return; } camTeeth = Mathf.Clamp(camTeeth + dir, -9, 9); Sfx.At("clunk", transform.position, .4f, 1.6f); }
         else if (f == "distributor") { if (s.torque > s.def.nm * .5f) { Game.I.Say("A trava está apertada, o corpo não gira. Afrouxe um pouco."); return; } ign = Mathf.Clamp(ign + dir * .5f, -10, 45); Sfx.Play("tick", .4f); }
         else if (f == "carb") { mix = Mathf.Clamp(mix + dir * .25f, 0, 7); Sfx.Play("tick", .5f); }

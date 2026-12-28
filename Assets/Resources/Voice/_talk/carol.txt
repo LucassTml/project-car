@@ -4,7 +4,7 @@
 %idle think: O papagaio do seu Osmar aprendeu a latir. Eu não sei em que ficha eu ponho.
 %idle fun: Não tenho paciente favorito. É o Caramelo. Esquece que eu disse.
 %gift3 surprised*: Uma CAPIVARA! Olha essa carinha de paz! Ela vai atender comigo!
-%gift2 happy: Que gentileza! Vou pôr na recepção, longe da cabra.
+%gift2 happy: Ai, que dócil! Vai pra recepção, longe da cabra.
 %gift1 happy: Pra mim?! Hoje um poodle me lambeu, um gato me mordeu e você me deu presente. Dois a um!
 
 @carol_s1!
@@ -22,7 +22,7 @@ laugh*: Embaixo do cassino?! Comendo torresmo?! Ele tem uma vida social melhor q
   sad: Largaram ele na estrada, pequenininho. Aí ele escolheu a rua inteira. Dorme cada noite numa porta.
 
 @carol_01
-fun: Bicho e carro são parecidos. Nenhum dos dois diz onde dói. A gente tem que escutar.
+fun: Bicho e carro são iguais: nenhum diz onde dói, e os dois fazem cara de inocente.
 ? Mas bicho morde {+1}
   laugh*: E bateria dá choque! Empate!
 ? Qual o paciente mais difícil? {+1}
@@ -36,7 +36,7 @@ happy: Hoje nasceram cinco gatinhos na clínica! Dei nome de peça, em sua homen
   think: O Pistão já escolheu a sua oficina. Ele só não te avisou.
 
 @carol_03 [h>=1]
-sad: Às vezes não dá para salvar. Eu não sou boa nessa parte.
+sad: Tem dia que não dá para salvar. Nessa parte eu sou péssima.
 ? Ninguém é {+2}
   sad: Eu planto uma flor para cada um. O jardim da clínica está lindo. É triste e lindo.
 ? Você fica até o fim com eles {+3}

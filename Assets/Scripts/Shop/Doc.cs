@@ -10,7 +10,7 @@ public class Doc : MonoBehaviour
     Car car; GameObject body; float t, dur = 24; Girl girl; int phase;
     public static void Persist() { SaveGame.Register("doc", () => Report, s => Report = s ?? ""); }
     public static float Price(Car c) { return Mathf.Round(Mathf.Clamp(70 + c.def.price * .006f, 80, 900) / 10) * 10; }
-    public static float HintPrice(Job j) { return 15 + 15 * j.hints + 10 * j.faults.Length; }
+    public static float HintPrice(Job j) { return Mathf.Round((15 + 15 * j.hints + 10 * j.faults.Length) * Dif.Now.hint / 5) * 5; }
 
     public static void Visit(Car c)
     {

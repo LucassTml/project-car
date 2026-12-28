@@ -3,7 +3,7 @@
 %bye fun: Vá com calma, querida. Carro antigo e gente boa não se apressam.
 %idle think: O cromado de 1966 reflete melhor. A luz era outra.
 %gift3 love: Ah... Você tem o olho dos Tanaka. Seu avô também sabia escolher.
-%gift2 happy: Que delicadeza. Vai para a prateleira da frente.
+%gift2 happy: Que primor, querida. Prateleira da frente.
 %gift1 n: Ô, querida. Nem precisava embrulhar. Mas eu vou guardar o papel.
 
 @helena_q1!
@@ -13,7 +13,7 @@ happy: Senhora não, por favor, tenho trinta anos e um colar da minha avó. Foi 
 think: Minha família guardou os carros. E uma promessa: no dia em que o 27 voltasse a subir a serra, nós pagaríamos a gasolina outra vez.
 ? Por que a senhora... você acreditaria em mim? {+2}
   happy: Porque você perguntou isso em vez de perguntar quanto.
-? Quanto? {+1}
+? E quanto custa? {+1}
   laugh: Ha! Direta como um escapamento. Gosto.
 -
 n: Mas primeiro, uma prova. Meu E-Type tem um capricho que três oficinas não acharam. Vou lhe escrever. Ouça-o. Ele é inglês: reclama baixinho.
@@ -21,12 +21,12 @@ n: Mas primeiro, uma prova. Meu E-Type tem um capricho que três oficinas não a
 @helena_q2!
 love: Você ouviu? Doze anos eu esperei por esse som. Ele está... ele está sorrindo.
 hana: Era simples. Só precisava de tempo.
-happy: Tudo que é simples e exige tempo ficou raríssimo, querida.
+happy: Simples e demorado, querida. Hoje ninguém quer pagar por nenhum dos dois.
 -
 n: A Equipe 27 tem patrocínio: gasolina, pneus e um chapéu para você. A gasolina a gente discute. O chapéu, não.
 
 @helena_01
-n: Um carro novo pergunta: aonde vamos? Um carro antigo pergunta: quem é você?
+n: Carro novo liga e vai. Carro antigo, antes, quer saber quem é você.
 ? E o que você responde? {+2}
   think: Depende da estrada. Em descida, eu minto um pouco.
 ? O meu pergunta: cadê o óleo? {+1}
@@ -37,7 +37,7 @@ sad: Já me ofereceram uma fortuna pelo Porsche. O homem queria pôr numa sala c
 ? Você não vendeu, né? {+2}
   happy: Mandei-o embora a pé. Para ele se lembrar para que serve um carro.
 ? Fortuna é fortuna {+0}
-  n: E saudade é saudade. Só uma das duas se gasta.
+  n: E carro trancado no escuro cria mofo, querida. Homem também.
 
 @helena_03 [h>=2]
 think: Você já pensou no que vai deixar para alguém consertar, um dia?

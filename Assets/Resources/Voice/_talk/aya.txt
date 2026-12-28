@@ -2,12 +2,12 @@
 %hi n*: Você freou cedo na última curva. Eu ouvi daqui. [races>=1]
 %hi happy*: Ei, rival. [aya_rival]
 %bye n*: Tchau. Olhos longe, mãos leves.
-%bye n: Até a próxima volta.
+%bye n: Vai. Frio não.
 %idle n: Estou andando a pista a pé. Se o pé não conhece a curva, o carro também não.
 %idle think: Pneu frio mente. Lembre disso.
-%idle n: O silêncio antes da largada é a melhor parte. Shh.
+%idle n: Gosto do minuto antes da largada. Ninguém me pede entrevista. Shh.
 %gift3 surprised*: Uma vela dourada. ...Isso vai no painel do Supra. Do lado do meu nome.
-%gift2 happy: Útil e bonito. Raro. Obrigada.
+%gift2 happy: Útil. Bonito. Raro. Obrigada.
 %gift1 n: Leve. Bom. Peso é inimigo.
 
 @aya_q1!
@@ -42,10 +42,10 @@ n: Pergunta. Curva fechada depois de reta longa. O que você faz primeiro?
 ? Viro e rezo {+0}
   n: A grama aceita visitas. Traga lanche.
 ? Acelero {+1}
-  think: Coragem sem freio é só barulho. Mas gostei da coragem.
+  think: Gostei da coragem. O muro também vai gostar.
 
 @aya_02
-think: As pessoas acham que correr é apertar o acelerador. É soltar.
+think: Todo mundo treina acelerar. Quase ninguém treina soltar.
 ? Soltar? {+1}
   n: Soltar o freio na hora certa. Soltar o volante um grau. Soltar o medo, mas não todo.
 ? Consertar também é assim {+2}
@@ -56,7 +56,7 @@ n: Vi a sua corrida. Você chegou em {lastpos}º.
 ? E aí, o que achou? {+1}
   n: Você olha para o carro da frente. Olhe para onde ele vai estar.
 ? Foi vergonhoso {+1}
-  think: Vergonha é não largar. O resto é treino.
+  think: Vergonha passei eu: rodei na volta de apresentação. Treina que passa.
 ? Me ensina? {+2, set:aya_aula}
   happy*: Sábado. Seis da manhã. Traga café e nenhum orgulho.
 
@@ -83,11 +83,11 @@ think: Você já ficou com raiva de um carro?
 
 @aya_07 [h>=2]
 sad: Se eu te contar uma coisa, você não conta na equipe?
-? Prometo {+2, set:aya_medo}
+? Boca de chave fixa: não abre {+2, set:aya_medo}
   sad*: Eu tenho medo de chuva. A filha da moça dos guarda-chuvas. Pode rir.
   hana: Não vou rir. Medo de chuva em pista é inteligência.
-? Depende {+0}
-  n: Honesto. Então fica para outro dia.
+? Só se você contar um seu {+0}
+  n: Depende, né. Então depende de eu contar também.
 ? Eu também tenho os meus {+2, set:aya_medo}
   sad: Chuva. O meu é chuva. O carro fica leve e o mundo fica longe.
 

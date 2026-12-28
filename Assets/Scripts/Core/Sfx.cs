@@ -38,6 +38,7 @@ public class Sfx : MonoBehaviour
         Add("backfire", .4f, t => { lp = Mathf.Lerp(lp, N(), .35f); return (lp * 2.2f + S(80, t) * .8f) * Mathf.Exp(-t * 15); });
         Add("pop", .15f, t => S(500 + t * 3500, t) * Mathf.Exp(-t * 20) * .35f);
         Add("tick", .025f, t => (S(2600, t) + N() * .4f) * Mathf.Exp(-t * 220) * .4f);
+        Add("detector", .09f, t => (S(980, t) + S(1960, t) * .3f) * Mathf.Sin(Mathf.Clamp01(t / .09f) * Mathf.PI) * .35f);
         Add("spin", 1.6f, t => { lp2 = Mathf.Lerp(lp2, N(), .08f); return lp2 * 1.5f * (1 - t / 1.8f) * (.7f + .3f * S(14 * (1.3f - t * .6f), t)); });
         Add("reel", .12f, t => (S(180, t) + S(420, t) * .5f) * Mathf.Exp(-t * 34) * .5f);
         float[] win = { 523, 659, 784, 1047, 784, 1047, 1319 }; Add("win", 1.1f, t => { int i = Mathf.Min(6, (int)(t / .11f)); float u = t - i * .11f; return (Sq(win[i], t) * .12f + S(win[i], t) * .22f) * Mathf.Exp(-u * (i == 6 ? 4 : 7)); });

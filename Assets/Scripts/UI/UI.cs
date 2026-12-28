@@ -47,15 +47,34 @@ public static class UI
 
     // ---------- text ----------
     static readonly GUIContent gc = new GUIContent();
-    public static float Width(string t, GUIStyle s) { gc.text = t; return s.CalcSize(gc).x; }
-    public static float Height(string t, GUIStyle s, float w) { gc.text = t; return s.CalcHeight(gc, w); }
+    public static float Width(string t, GUIStyle s) { gc.text = Lang.T(t); return s.CalcSize(gc).x; }
+    public static float Height(string t, GUIStyle s, float w) { gc.text = Lang.T(t); return s.CalcHeight(gc, w); }
     static GUIStyle tmp; static GUIStyle Tmp(GUIStyle s, int size, TextAnchor? a, Color? c) { if (tmp == null) tmp = new GUIStyle(); tmp.font = s.font; tmp.fontSize = size > 0 ? size : s.fontSize; tmp.fontStyle = s.fontStyle; tmp.alignment = a ?? s.alignment; tmp.wordWrap = s.wordWrap; tmp.richText = true; tmp.clipping = s.clipping; tmp.normal.textColor = c.HasValue ? c.Value.gamma : s.normal.textColor; return tmp; }
     /// Text with size / alignment / colour overrides and no garbage.
-    public static void T(Rect r, string t, GUIStyle s, int size = 0, TextAnchor? a = null, Color? c = null) { GUI.Label(r, t, Tmp(s, size, a, c)); }
-    public static void Text(Rect r, string t, GUIStyle s, Color c) { GUI.Label(r, t, Tmp(s, 0, null, c)); }
+    public static void T(Rect r, string t, GUIStyle s, int size = 0, TextAnchor? a = null, Color? c = null) { var st = Tmp(s, size, a, c); GUI.Label(r, Fit(r, t, st), st); }
+    public static void Text(Rect r, string t, GUIStyle s, Color c) { var st = Tmp(s, 0, null, c); GUI.Label(r, Fit(r, t, st), st); }
+    /// GUI.Label in the player's language.
+    public static void L(Rect r, string t, GUIStyle s) { if (!Lang.En) { GUI.Label(r, t, s); Probe?.Invoke(r, t, t, s, s.fontSize); return; } var st = Tmp(s, 0, null, null); GUI.Label(r, Fit(r, t, st), st); }
+    /// Test hook: rectangle, original, shown, style, size used.
+    public static System.Action<Rect, string, string, GUIStyle, int> Probe;
+    static readonly Dictionary<(string, int, int, int, Font), int> fits = new Dictionary<(string, int, int, int, Font), int>(); static readonly GUIContent fc = new GUIContent();
+    static bool Fits(Rect r, string t, GUIStyle s) { fc.text = t; if (!s.wordWrap) return s.CalcSize(fc).x <= r.width + 4; return s.CalcHeight(fc, r.width) <= Mathf.Max(r.height, s.fontSize * 1.6f) + 4; }
+    /// The text to draw. English is often longer than Portuguese: where the Portuguese fits its box and the English does not, the letters get smaller (down to 68%).
+    static string Fit(Rect r, string t, GUIStyle s)
+    {
+        if (!Lang.En) { Probe?.Invoke(r, t, t, s, s.fontSize); return t; }
+        var e = Lang.T(t); if (string.IsNullOrEmpty(e) || e == t || r.width < 8) { Probe?.Invoke(r, t, e, s, s.fontSize); return e; }
+        var key = (e, (int)r.width, (int)r.height, s.fontSize, s.font); int size;
+        if (!fits.TryGetValue(key, out size))
+        {
+            size = s.fontSize; if (!Fits(r, e, s) && Fits(r, t, s)) { int min = Mathf.CeilToInt(size * .68f); while (s.fontSize > min && !Fits(r, e, s)) s.fontSize--; size = s.fontSize; }
+            if (fits.Count > 4000) fits.Clear(); fits[key] = size;
+        }
+        s.fontSize = size; Probe?.Invoke(r, t, e, s, size); return e;
+    }
     public static void Shadow(Rect r, string t, GUIStyle s, Color c) { Text(new Rect(r.x + 2, r.y + 2, r.width, r.height), t, s, new Color(0, 0, 0, .75f)); Text(r, t, s, c); }
     /// Thick outline, for text over the 3D picture.
-    public static void Outline(Rect r, string t, GUIStyle s, Color c, Color edge, int size = 0, TextAnchor? a = null, float w = 2.5f) { var st = Tmp(s, size, a, edge); for (int i = 0; i < 8; i++) { float q = i * Mathf.PI / 4; GUI.Label(new Rect(r.x + Mathf.Cos(q) * w, r.y + Mathf.Sin(q) * w, r.width, r.height), t, st); } st.normal.textColor = c.gamma; GUI.Label(r, t, st); }
+    public static void Outline(Rect r, string t, GUIStyle s, Color c, Color edge, int size = 0, TextAnchor? a = null, float w = 2.5f) { var st = Tmp(s, size, a, edge); t = Lang.T(t); for (int i = 0; i < 8; i++) { float q = i * Mathf.PI / 4; GUI.Label(new Rect(r.x + Mathf.Cos(q) * w, r.y + Mathf.Sin(q) * w, r.width, r.height), t, st); } st.normal.textColor = c.gamma; GUI.Label(r, t, st); }
     static GUIStyle h3w; public static GUIStyle H3Style(Color c) { if (h3w == null) h3w = new GUIStyle(H3); h3w.normal.textColor = h3w.hover.textColor = c.gamma; return h3w; }
     /// Material icon by name (see fonts.google.com/icons), e.g. "build", "home", "save".
     public static void Icon(Rect r, string name, Color c, float size = 0) { string g; if (!icon.TryGetValue(name, out g)) { g = "?"; } ic.fontSize = Mathf.RoundToInt(size > 0 ? size : r.height * .8f); ic.normal.textColor = c.gamma; GUI.Label(r, g, ic); }
@@ -100,7 +119,7 @@ public static class UI
     /// Hint line(s) with "[E] do this" turned into key caps, centred on cx. Returns height used.
     public static float Prompt(float cx, float y, string s, int size = 23, bool back = true)
     {
-        List<List<Tok>> L; if (!prompts.TryGetValue(s, out L)) { if (prompts.Count > 300) prompts.Clear(); L = new List<List<Tok>>(); foreach (var line in s.Split('\n')) { var l = new List<Tok>(); int i = 0; while (i < line.Length) { int a = line.IndexOf('[', i), b = a < 0 ? -1 : line.IndexOf(']', a); if (a < 0 || b < 0 || b - a > 18) { l.Add(new Tok { text = line.Substring(i) }); break; } if (a > i) l.Add(new Tok { text = line.Substring(i, a - i) }); l.Add(new Tok { key = line.Substring(a + 1, b - a - 1) }); i = b + 1; } for (int k = 0; k < l.Count; k++) { var t = l[k]; t.w = t.key != null ? Mathf.Max(30, (t.key == "LMB" || t.key == "RMB" ? 12 : Width(t.key, Bold) * .78f) + 18) + 8 : Width(t.text, Tmp(Center, size, null, null)); l[k] = t; } L.Add(l); } prompts[s] = L; }
+        List<List<Tok>> L; if (!prompts.TryGetValue(s, out L)) { if (prompts.Count > 300) prompts.Clear(); L = new List<List<Tok>>(); foreach (var line in Lang.T(s).Split('\n')) { var l = new List<Tok>(); int i = 0; while (i < line.Length) { int a = line.IndexOf('[', i), b = a < 0 ? -1 : line.IndexOf(']', a); if (a < 0 || b < 0 || b - a > 18) { l.Add(new Tok { text = line.Substring(i) }); break; } if (a > i) l.Add(new Tok { text = line.Substring(i, a - i) }); l.Add(new Tok { key = line.Substring(a + 1, b - a - 1) }); i = b + 1; } for (int k = 0; k < l.Count; k++) { var t = l[k]; t.w = t.key != null ? Mathf.Max(30, (t.key == "LMB" || t.key == "RMB" ? 12 : Width(t.key, Bold) * .78f) + 18) + 8 : Width(t.text, Tmp(Center, size, null, null)); l[k] = t; } L.Add(l); } prompts[s] = L; }
         float mw = 0; foreach (var l in L) { float w = 0; foreach (var t in l) w += t.w; mw = Mathf.Max(mw, w); } float lh = size * 1.62f, H = L.Count * lh + 16; if (back) Soft(new Rect(cx - mw / 2 - 24, y, mw + 48, H), .92f); float yy = y + 8; foreach (var l in L) { float w = 0; foreach (var t in l) w += t.w; float x = cx - w / 2; foreach (var t in l) { if (t.key != null) Key(x + 2, yy + (lh - 32) / 2, t.key, 30); else T(new Rect(x, yy - 1, t.w + 40, lh), t.text, Center, size, TextAnchor.MiddleLeft); x += t.w; } yy += lh; } return H;
     }
     public static bool Close(Rect panel) { return Button(new Rect(panel.xMax - 66, panel.y + 18, 46, 46), "", false, true, "close"); }

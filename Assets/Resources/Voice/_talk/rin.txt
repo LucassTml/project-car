@@ -3,7 +3,7 @@
 %bye n: Vai pela sombra. A pista agradece.
 %idle think: ...A lua está na terceira curva.
 %gift3 shy: Isto... como você sabia? ...Não responde.
-%gift2 n: Aceito. Não conta para ninguém.
+%gift2 n: Hm. Fica.
 %gift1 n: Hm. Obrigada. Acho.
 
 @rin_q1!
@@ -44,7 +44,7 @@ think: Por que você fala com os carros?
 
 @rin_03 [h>=2]
 shy: Eu tenho um caderno. Desenho todas as curvas que já fiz. Você quer... não. Esquece.
-? Quero ver {+3}
+? Mostra essa curva {+3}
   happy: ...Esta aqui é a sua. A primeira vez que você subiu. Você freou tarde. Ficou bonita.
 ? Outro dia, com calma {+1}
   n: Está bem. Ele não vai a lugar nenhum.

@@ -95,9 +95,9 @@ public class Haul : Act
     static string Cap(string s) { return char.ToUpper(s[0]) + s.Substring(1); }
 
     // ---------- the act
-    public override void Start()
+    bool timed; public override void Start()
     {
-        health = Story.Has(K("hp")) ? Story.V(K("hp")) : 100; left = Story.Has(K("t")) ? Story.V(K("t")) : seconds; Stands(); for (int i = 0; i < things.Count; i++)
+        if (!timed) { timed = true; seconds = Dif.Time_(seconds); } health = Story.Has(K("hp")) ? Story.V(K("hp")) : 100; left = Story.Has(K("t")) ? Story.V(K("t")) : seconds; Stands(); for (int i = 0; i < things.Count; i++)
         {
             var x = things[i]; int s = St(i); var g = Kit.Node(null, Ground(s == There ? Goal(x) : x.from()), "carga_" + i); x.look(g.transform); foreach (var c in g.GetComponentsInChildren<Collider>()) UnityEngine.Object.DestroyImmediate(c); x.it = g.AddComponent<CargoItem>(); x.it.haul = this; x.it.index = i; x.it.Init(x.mass); x.size = x.it.GetComponent<BoxCollider>().size.y;
             if (s == Home) { int same = things.Take(i).Count(o => Flat(o.from(), x.from()) < .6f); if (same > 0) g.transform.position = Ground(x.from() + new Vector3(.55f * same, 0, 0)); }

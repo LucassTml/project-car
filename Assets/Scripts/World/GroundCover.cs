@@ -69,7 +69,7 @@ public class GrassField : MonoBehaviour
     public bool Grows(float x, float z) { float y; return Ok(x, z, 1, out y) || Ok(x, z, 0, out y); }
     bool Ok(float x, float z, float keep, out float y)
     {
-        y = Land.Y(x, z); float gm = GroundMask.Grow(x, z); if (x > 200 || gm >= 0 && gm < .25f + keep * .7f || y < 1.7f && z < -240) return false; if (gm < 0) { if (Land.RoadDist(x, z) < 8.6f + keep * 1.6f || Land.Slope(x, z) > .75f || Land.StreamDist(x, z) < 5 && x < -330) return false; foreach (var w in Land.Worn) if (new Vector2(x - w.x, z - w.y).sqrMagnitude < w.z * w.z * .8f) return false; }
+        y = Land.Y(x, z); float gm = GroundMask.Grow(x, z); if (x > 200 || Land.RoadDist(x, z) < 5.6f || gm >= 0 && gm < .25f + keep * .7f || y < 1.7f && z < -240) return false; if (gm < 0) { if (Land.RoadDist(x, z) < 8.6f + keep * 1.6f || Land.Slope(x, z) > .75f || Land.StreamDist(x, z) < 5 && x < -330) return false; foreach (var w in Land.Worn) if (new Vector2(x - w.x, z - w.y).sqrMagnitude < w.z * w.z * .8f) return false; }
         // nearest hit only (RaycastNonAlloc gives any hit, which put grass on shop floors). Nothing may stand on it: floors, walls, pavements, parked things
         if (Physics.Raycast(new Vector3(x, y + 9, z), Vector3.down, out hit, 9.4f, 1, QueryTriggerInteraction.Ignore) && !hit.rigidbody && hit.collider.name != "terra" && hit.collider.name != "groundCollider") return false; var m = new Vector2(x + 530, z - 222); return m.sqrMagnitude > 200; /* the paved lookout is part of the ground mesh */
     }

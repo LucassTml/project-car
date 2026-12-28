@@ -33,7 +33,7 @@ public class Npc : MonoBehaviour
     }
     public static void Chat(string id, Npc n, Girl g)
     {
-        var c = Fresh(id); if (c == null) { var l = Talk.Pool(id, "idle") ?? new Line { who = id, emo = "fun", text = "Tudo na paz por aqui. E a oficina?" }; var k = new Convo { id = "_idle", npc = id }; k.lines.Add(l); TalkPanel.Start(k, id, n, g); return; }
+        var c = Fresh(id); if (c == null) { var l = Talk.Pool(id, "idle") ?? new Line { who = id, emo = "fun", text = "Aqui nada pegou fogo hoje. E na oficina?" }; var k = new Convo { id = "_idle", npc = id }; k.lines.Add(l); TalkPanel.Start(k, id, n, g); return; }
         if (Story.V("td_" + id) != Game.I.day) { Story.Set("td_" + id, Game.I.day); Story.Set("tn_" + id, 0); } Story.Add("tn_" + id, 1); TalkPanel.Start(c, id, n, g, () => Story.Love(id, 1));
     }
     public void Speak()
@@ -46,7 +46,7 @@ public class Npc : MonoBehaviour
     {
         var c = new Convo { id = "_hub", npc = id }; c.lines.Add(Talk.Pool(id, "hi") ?? new Line { who = id, emo = "happy", text = "Oi, Hana!" }); var o = new Line { choices = new List<Choice>() }; c.lines.Add(o);
         Story.Acts["_chat"] = () => { Game.I.Close(); Chat(id, n, g); }; Story.Acts["_gift"] = () => { Game.I.Close(); Game.I.Open(new GiftPanel(id, n, g)); };
-        o.choices.Add(new Choice { text = Fresh(id) != null ? "Bater um papo  ✦" : "E aí, novidades?", cmd = "act:_chat" }); foreach (var s in Services.For(id)) if (o.choices.Count < 3) { var f = s; Story.Acts["_srv" + o.choices.Count] = () => { Game.I.Close(); f.go(); }; o.choices.Add(new Choice { text = f.label, cmd = "act:_srv" + o.choices.Count }); }
+        o.choices.Add(new Choice { text = Fresh(id) != null ? "Bater um papo  ✦" : "Conta: o que você quebrou hoje?", cmd = "act:_chat" }); foreach (var s in Services.For(id)) if (o.choices.Count < 3) { var f = s; Story.Acts["_srv" + o.choices.Count] = () => { Game.I.Close(); f.go(); }; o.choices.Add(new Choice { text = f.label, cmd = "act:_srv" + o.choices.Count }); }
         if (o.choices.Count < 3 && Gifts.All.Any(x => Story.V("g_" + x.id) > 0)) o.choices.Add(new Choice { text = "Trouxe um presente", cmd = "act:_gift" }); var bye = new Choice { text = "Só passei pra dar oi" }; var bl = Talk.Pool(id, "bye"); if (bl != null) bye.then.Add(bl); o.choices.Add(bye); TalkPanel.Start(c, id, n, g);
     }
     void Update()
@@ -80,12 +80,12 @@ public class GiftPanel : IPanel
     public void OnClose() { StoryMind.I.LookAt(null); }
     public void Draw()
     {
-        var l = Gifts.All.Where(x => Story.V("g_" + x.id) > 0).ToList(); UI.Panel(new Rect(560, 300, 800, 130 + Mathf.Max(1, (l.Count + 1) / 2) * 92)); GUI.Label(new Rect(600, 318, 700, 50), "Um presente para " + Cast.Name(who), UI.H2);
+        var l = Gifts.All.Where(x => Story.V("g_" + x.id) > 0).ToList(); UI.Panel(new Rect(560, 300, 800, 130 + Mathf.Max(1, (l.Count + 1) / 2) * 92)); UI.L(new Rect(600, 318, 700, 50), "Um presente para " + Cast.Name(who), UI.H2);
         for (int i = 0; i < l.Count; i++) if (UI.Button(new Rect(600 + i % 2 * 370, 382 + i / 2 * 92, 354, 82), "<b>" + l[i].name + "</b>  x" + Story.V("g_" + l[i].id) + "\n<size=17>" + l[i].note + "</size>")) { Game.I.Close(); Give(who, l[i].id, n, g); return; }
     }
     public static void Give(string who, string gift, Npc n, Girl g)
     {
-        var c = Cast.Get(who); if (Story.V("gd_" + who) == Game.I.day) { var k0 = new Convo { id = "_gift", npc = who }; k0.lines.Add(new Line { who = who, emo = "shy", text = "Outro? Hoje já ganhei um! Guarda esse para amanhã." }); TalkPanel.Start(k0, who, n, g); return; }
-        Story.Set("gd_" + who, Game.I.day); Story.Add("g_" + gift, -1); int lvl = c.love.Split(' ').Contains(gift) ? 3 : c.like.Split(' ').Contains(gift) ? 2 : 1; var k = new Convo { id = "_gift", npc = who }; k.lines.Add(new Line { cmd = "+" + (lvl == 3 ? 4 : lvl) }); k.lines.Add(Talk.Pool(who, "gift" + lvl) ?? new Line { who = who, emo = lvl == 3 ? "surprised" : "happy", text = lvl == 3 ? "Como você sabia?! Eu AMO isso!" : lvl == 2 ? "Que carinho! Adorei." : "Ah, obrigada por lembrar de mim." }); if (lvl == 3) Story.Set("loved_" + who); StoryBus.Fire("gift:" + who, lvl); TalkPanel.Start(k, who, n, g);
+        var c = Cast.Get(who); if (Story.V("gd_" + who) == Game.I.day) { var k0 = new Convo { id = "_gift", npc = who }; k0.lines.Add(new Line { who = who, emo = "shy", text = "Outro? Calma, ainda estou namorando o primeiro. Traz amanhã." }); TalkPanel.Start(k0, who, n, g); return; }
+        Story.Set("gd_" + who, Game.I.day); Story.Add("g_" + gift, -1); int lvl = c.love.Split(' ').Contains(gift) ? 3 : c.like.Split(' ').Contains(gift) ? 2 : 1; var k = new Convo { id = "_gift", npc = who }; k.lines.Add(new Line { cmd = "+" + (lvl == 3 ? 4 : lvl) }); k.lines.Add(Talk.Pool(who, "gift" + lvl) ?? new Line { who = who, emo = lvl == 3 ? "surprised" : "happy", text = lvl == 3 ? "Para! Quem te contou?! Eu AMO isso!" : lvl == 2 ? "Ó, que coisa boa. Ganhei o dia." : "Lembrou de mim? Vou fingir que não fiquei boba." }); if (lvl == 3) Story.Set("loved_" + who); StoryBus.Fire("gift:" + who, lvl); TalkPanel.Start(k, who, n, g);
     }
 }

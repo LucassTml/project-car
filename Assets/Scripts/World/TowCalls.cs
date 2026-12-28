@@ -83,11 +83,11 @@ public static class TowService
     static void Place(TowCall c)
     {
         if (!c.pos_ && c.road != "") { var r = Roads.Get(c.road); float q = r.Length * c.at; for (int i = 0; i < 12 && (r.OnBridge(q) || Mathf.Abs(r.Turn(q - 10, 20)) > 32); i++) q = Mathf.Repeat(q + 14, r.Length - 10); float off = r.town ? 3.25f : r.half + .1f; if (c.twist == "vala") off = r.half + 4.1f; if (r.dirt) off = 1.9f; var p = r.Beside(q, off * c.side); c.pos = new Vector3(p.x, 0, p.z); c.yaw = r.Yaw(q) + (c.side > 0 ? 0 : 180); c.pos_ = true; }
-        c.d1 = Vector3.Distance(Layout.Workshop, c.pos); c.d2 = Vector3.Distance(c.pos, DestPos(c.dest)); c.par = 120 + (c.d1 + c.d2) * 1.35f / 8.5f; c.order = s.jobs;
+        c.d1 = Vector3.Distance(Layout.Workshop, c.pos); c.d2 = Vector3.Distance(c.pos, DestPos(c.dest)); c.par = (120 + (c.d1 + c.d2) * 1.35f / 8.5f) * Dif.Now.time; c.order = s.jobs;
     }
     public static string DestName(string d) { if (d == "oficina") return "a oficina"; int i = d.IndexOf('|'); return i < 0 ? d : d.Substring(i + 1); }
     public static Vector3 DestPos(string d) { if (d == "oficina") return new Vector3(-1, 0, 5); if (d[0] == '#') { var q = d.Substring(1).Split('|')[0].Split(':'); var r = Roads.Get(q[0]); return r.Beside(r.Length * float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture), 3.2f * int.Parse(q[2])); } if (d[0] == '!') { var q = d.Substring(1).Split('|')[0].Split(':'); return Land.P(float.Parse(q[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture)); } return Folk.At(d.Split('|')[0]); }
-    public static float Quote(TowCall c) { return Mathf.Round((130 + (c.d1 + c.d2) * .24f + c.bonus) / 5) * 5; }
+    public static float Quote(TowCall c) { return Mathf.Round((130 + (c.d1 + c.d2) * .24f + c.bonus) * Dif.Now.pay / 5) * 5; }
 
     public static bool Accept(TowCall c)
     {
@@ -128,7 +128,7 @@ public static class TowService
         if (c.dest == "oficina" && !dry) { yard.Add(stranded); s.yardJob.Add(c.job); stranded = null; Yard(); } End(true);
     }
     /// What the owner pays: distance, a fifth more when you were quick, less when you were late, and nothing for scratches.
-    public static float Bill(TowCall c) { float q = Quote(c); if (c.twist == "seco" && c.carText == "aqui") q *= .75f; q *= c.t < c.par ? 1.2f : c.t > c.par * 1.7f ? .75f : 1; return Mathf.Round(q * (1 - .7f * Mathf.Clamp01(Damage)) / 5) * 5; }
+    public static float Bill(TowCall c) { float q = Quote(c) / Dif.Now.pay; if (c.twist == "seco" && c.carText == "aqui") q *= .75f; q *= c.t < c.par ? 1.2f : c.t > c.par * 1.7f ? .75f : 1; return Mathf.Round(q * Dif.Now.pay * (1 - .7f * Mathf.Clamp01(Damage)) / 5) * 5; }
     static void End(bool ok) { if (Rig) Rig.dmg = 0; if (stranded) { stranded.job = null; gone.Add(stranded); stranded = null; } if (person && riding) Drop(); if (person) { var g = person; g.transform.SetParent(null, true); UnityEngine.Object.Destroy(g, ok ? 12 : 2); person = null; girl = null; } s.has = false; s.cur = null; s.next = Random.Range(420, 900); if (Route.On) Route.Clear(); if (truck && !OwnTruck) { back = true; Route.To(Lot + Vector3.forward * 7); Game.I.Say("Deixe o guincho na vaga ao lado do Pet Shop (gorjeta de R$ 25), ou largue por aí que o Seu Tião busca."); } }
     static bool back; static float left;
     /// The truck goes home: driven by the player for a tip, or by Seu Tião while nobody looks.

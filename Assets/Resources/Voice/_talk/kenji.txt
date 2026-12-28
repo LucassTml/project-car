@@ -6,8 +6,8 @@
 %idle n: Estou esperando um cliente. Ele está três minutos atrasado. Eu estou calmo. Muito calmo.
 %idle think: Já reparou que todo buraco desta rua tem exatamente o tamanho da minha roda?
 %gift3 surprised*: Este disco... Meu pai tinha um igual. Não diga nada. Só... obrigado.
-%gift2 shy: Para mim? Mas nem é meu... Hoje é que dia? Bem. Aceito.
-%gift1 n: Agradeço. Vou declarar no imposto.
+%gift2 shy: Para mim? Não consta aniversário hoje. ...Aceito mesmo assim.
+%gift1 n: Obrigado. Já entrou na planilha, aba "afeto".
 
 @kenji_q1!
 n*: Hana Tanaka. Kenji Yamada, da Yamada Performance. Bela porta. Pena que está caindo.
@@ -32,7 +32,7 @@ sad*: Ele parou. Ele estava ganhando... e parou. As mãos dele...
 ? Ele não quis que seu pai passasse vergonha {+3, set:kenji_pai}
   sad*: Trinta anos com raiva do homem que tirou meu pai do fogo. E ele deixou. Ele deixou a gente ter raiva.
 ? Eu também não sabia. Descobri hoje {+3, set:kenji_pai}
-  sad: Então somos dois netos e filhos de homens teimosos demais para conversar.
+  sad: Então a nossa família inteira prefere brigar trinta anos a tomar um café.
 ? Quer um café? Coado {+3, set:kenji_pai, set:kenji_cafe}
   shy: ...Quero. Sem máquina. Com açúcar. Muito.
 -
@@ -56,7 +56,7 @@ n: Você conserta carros de cinco mil reais. Não acha um desperdício?
 ? E você vende roda de dez mil {+1}
   n: Vendo sonho com aro dezoito. É diferente. Um pouco.
 ? Todo carro merece {+1}
-  n: Frase de caneca. Mas uma caneca bonita, admito.
+  n: Isso está escrito numa caneca. Uma caneca bonita, admito.
 
 @kenji_02
 think: Meu M3 tem dois mil itens de manutenção. Eu sei todos. Em ordem alfabética.

@@ -37,7 +37,7 @@ public class Race : MonoBehaviour
     public int Best(string id) { var r = data.rec.Find(x => x.id == id); return r == null ? 0 : r.pos; } public float BestVal(string id) { var r = data.rec.Find(x => x.id == id); return r == null ? 0 : r.val; } public float BestLap(int cls) { return data.best[cls]; }
     public bool Open_(RaceEv e) { return e.need == null || Best(e.need) > 0 && Best(e.need) <= 3 && (Events.Find(q => q.id == e.need).cars.Length > 1 || Best(e.need) == 1); } public bool Busy { get { return phase > 0; } }
     void Store(string id, int pos, float val, bool lowVal = false) { var r = data.rec.Find(x => x.id == id); if (r == null) { data.rec.Add(new Rec { id = id, pos = pos, val = val }); return; } if (pos > 0 && (r.pos == 0 || pos < r.pos)) r.pos = pos; if (lowVal ? r.val == 0 || val < r.val : val > r.val) r.val = val; }
-    void ShowBoard() { float b = 0; foreach (float x in data.best) if (x > 0 && (b == 0 || x < b)) b = x; if (Track.Board) Track.Board.text = "RECORDE DA PISTA  " + Time_(b); }
+    void ShowBoard() { float b = 0; foreach (float x in data.best) if (x > 0 && (b == 0 || x < b)) b = x; if (Track.Board) Track.Board.text = Lang.T("RECORDE DA PISTA  " + Time_(b)); }
     /// The car to race with: the one being driven, else the nearest finished car of the player around the track.
     public Car Mine() { var p = Game.I.player; if (p.Driving) return p.car; Car b = null; float bd = 190; foreach (var c in Car.All) if (c && c.owned && c.motor && !c.lifted && c.AllWheels) { float q = Vector3.Distance(c.transform.position, Track.Office); if (q < bd) { bd = q; b = c; } } return b; }
 

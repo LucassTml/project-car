@@ -92,6 +92,6 @@ public class StowPanel : IPanel
     public void Draw()
     {
         var l = c ? Stow.Of(c) : null; if (l == null || l.Count == 0) { Game.I.Close(); return; } var r = new Rect(560, 180, 800, 700); UI.CreamPanel(r); UI.T(new Rect(r.x + 50, r.y + 28, 620, 56), "Dentro " + Haul.Of(c), UI.PaperH, 36); UI.T(new Rect(r.x + 50, r.y + 80, 700, 34), l.Count + " de " + Stow.Room(c) + " lugares ocupados", UI.PaperS, 20); if (UI.Close(r)) { Game.I.Close(); return; }
-        var v = new Rect(r.x + 40, r.y + 124, 720, r.height - 160); sc = GUI.BeginScrollView(v, sc, new Rect(0, 0, 690, l.Count * 74)); for (int i = 0; i < l.Count; i++) { var q = new Rect(0, i * 74, 690, 66); UI.Chip(q, new Color(1, 1, 1, .65f), 16); GUI.Label(new Rect(q.x + 20, q.y + 18, 460, 40), l[i].Title.Replace("e5daed", "8a6a80"), UI.PaperS); if (UI.Button(new Rect(q.xMax - 186, q.y + 9, 172, 48), "Pegar", true, true)) { var it = l[i]; Game.I.Close(); Stow.Hand(it); break; } } GUI.EndScrollView();
+        var v = new Rect(r.x + 40, r.y + 124, 720, r.height - 160); sc = GUI.BeginScrollView(v, sc, new Rect(0, 0, 690, l.Count * 74)); for (int i = 0; i < l.Count; i++) { var q = new Rect(0, i * 74, 690, 66); UI.Chip(q, new Color(1, 1, 1, .65f), 16); UI.L(new Rect(q.x + 20, q.y + 18, 460, 40), l[i].Title.Replace("e5daed", "8a6a80"), UI.PaperS); if (UI.Button(new Rect(q.xMax - 186, q.y + 9, 172, 48), "Pegar", true, true)) { var it = l[i]; Game.I.Close(); Stow.Hand(it); break; } } GUI.EndScrollView();
     }
 }

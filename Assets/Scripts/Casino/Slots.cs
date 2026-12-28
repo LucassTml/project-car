@@ -113,7 +113,7 @@ public class SlotMachine : Seat
     {
         for (int i = 0; i < n; i++) { Transform c; if (coins.Count > 40) c = coins.Dequeue(); else c = Kit.Cyl(null, Vector3.zero, .017f, .004f, Art.Gold, null, false, 14, "coin").transform; if (!c) continue; coins.Enqueue(c); c.SetParent(tr, false); c.localPosition = new Vector3(Random.Range(-.03f, .03f), .27f, .30f); c.localRotation = Random.rotation; Tw.Move(c, new Vector3(Random.Range(-.17f, .17f), .186f + i % 6 * .0025f, Random.Range(.325f, .385f)), Quaternion.Euler(Random.Range(-12, 12), Random.Range(0, 360), Random.Range(-12, 12)), .28f, .03f); Sfx.At("chips", tr.position + Vector3.up * .3f, .5f, Random.Range(1.1f, 1.5f)); yield return new WaitForSeconds(.045f); }
     }
-    void Show() { if (screen) screen.text = msg + "\n<size=52>APOSTA R$ " + Bets[betIx] + (Seated ? "   •   JACKPOT " + Game.Brl(Mathf.Floor(Jackpot.Pot)) : "") + "</size>"; }
+    void Show() { if (screen) screen.text = Lang.T(msg + "\n<size=52>APOSTA R$ " + Bets[betIx] + (Seated ? "   •   JACKPOT " + Game.Brl(Mathf.Floor(Jackpot.Pot)) : "") + "</size>"); }
     void Anim()
     {
         if (!near) near = Near.On(gameObject, tr.position, 16); if (leverT >= 0) { leverT += Time.deltaTime; float k = leverT < .18f ? leverT / .18f : 1 - (leverT - .18f) / .45f; if (leverT > .63f) { leverT = -1; k = 0; } arm.localEulerAngles = new Vector3(Mathf.SmoothStep(0, 1, k) * 72, 0, 0); }

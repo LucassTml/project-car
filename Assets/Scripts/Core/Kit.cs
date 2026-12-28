@@ -122,7 +122,7 @@ public static class Kit
     public static TextMesh Text(Transform parent, Vector3 pos, string text, float size, Color c, Vector3? euler = null, TextAnchor anchor = TextAnchor.MiddleCenter, FontStyle style = FontStyle.Bold)
     {
         if (!font) { font = Resources.Load<Font>("Fonts/MPLUSRounded1c-Bold"); fontMat = new Material(Sh("Text")); fontMat.mainTexture = font.material.mainTexture; Font.textureRebuilt += f => { if (f == font && fontMat) fontMat.mainTexture = font.material.mainTexture; }; }
-        var g = Node(parent, pos, "text", euler); var t = g.AddComponent<TextMesh>(); t.font = font; t.fontSize = 72; t.fontStyle = style == FontStyle.Bold ? FontStyle.Normal : style; t.characterSize = size * .185f; t.anchor = anchor; t.alignment = TextAlignment.Center; t.color = c; t.text = text; g.GetComponent<MeshRenderer>().sharedMaterial = fontMat; return t;
+        var g = Node(parent, pos, "text", euler); var t = g.AddComponent<TextMesh>(); t.font = font; t.fontSize = 72; t.fontStyle = style == FontStyle.Bold ? FontStyle.Normal : style; t.characterSize = size * .185f; t.anchor = anchor; t.alignment = TextAlignment.Center; t.color = c; t.text = Lang.Sign(t, text); g.GetComponent<MeshRenderer>().sharedMaterial = fontMat; return t;
     }
     public static Light Lamp(Transform parent, Vector3 pos, Color c, float range, float intensity, bool shadows = false)
     {

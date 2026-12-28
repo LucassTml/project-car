@@ -1,30 +1,5 @@
 using UnityEngine;
 
 /// "How do I set this?" screens: a live picture, a gauge with the right zone, and three short steps. One for every thing that is adjusted with the screwdriver.
-public class AdjustPanel : IPanel
-{
-    readonly Motor m; readonly Slot s; readonly string f; float hold; int dir; readonly float t0 = Time.unscaledTime;
-    public AdjustPanel(Motor mo, Slot sl) { m = mo; s = sl; f = sl.def.fam; } public void OnClose() { BookStage.Hide(); }
-    public static bool Has(string fam) { return fam == "timingbelt" || fam == "timingchain" || fam == "distributor" || fam == "carb" || fam == "vbelt"; }
-    bool Timing { get { return f == "timingbelt" || f == "timingchain"; } }
-    float Value { get { return Timing ? m.camTeeth : f == "distributor" ? m.ign : f == "carb" ? m.mix : m.beltTen * 100; } }
-    float Min { get { return Timing ? -9 : f == "distributor" ? -5 : 0; } } float Max { get { return Timing ? 9 : f == "distributor" ? 35 : f == "carb" ? 6 : 100; } }
-    float A { get { return Timing ? -.4f : f == "distributor" ? m.spec.ign - 2 : f == "carb" ? m.spec.mix - .4f : 38; } } float B { get { return Timing ? .4f : f == "distributor" ? m.spec.ign + 2 : f == "carb" ? m.spec.mix + .4f : 65; } }
-    string Title { get { return Timing ? "Ponto do comando" : f == "distributor" ? "Ponto da ignição" : f == "carb" ? "Parafuso da mistura" : "Tensão da correia"; } }
-    string Page { get { return Timing ? "Acertar o ponto do comando" : f == "distributor" ? "Regular o ponto da ignição" : f == "carb" ? "Regular a mistura" : "Esticar a correia"; } }
-    string Stage { get { return Timing ? "camlive" : f == "distributor" ? "spark" : f == "carb" ? "mixlive" : "beltlive"; } }
-    string Now { get { float v = Value; return Timing ? v == 0 ? "no ponto" : Mathf.Abs(v) + (Mathf.Abs(v) == 1 ? " dente " : " dentes ") + (v > 0 ? "adiantado" : "atrasado") : f == "distributor" ? v.ToString("F1") + "°" : f == "carb" ? v.ToString("F2") + " voltas" : v.ToString("F0") + "%"; } }
-    string[] Steps { get { return Timing ? new[] { "A marca amarela da polia tem que parar na seta vermelha.", "Cada clique é um dente. Conte na direção mais curta.", "Zero dentes = no ponto. Fora disso, o pistão pode bater na válvula." } : f == "distributor" ? new[] { "Afrouxe um pouco a trava do distribuidor com a chave [2].", "Gire até a pistola marcar " + m.spec.ign + "° antes do ponto morto.", "Aperte a trava de novo, senão ele gira sozinho." } : f == "carb" ? new[] { "Para dentro (−) tira combustível. Para fora (+) põe.", "Este motor gosta de " + m.spec.mix + " voltas abertas.", "Vela branca: falta. Vela preta: sobra. Cor de tijolo: perfeito." } : new[] { "Aperte com o dedo: a correia deve ceder só um pouquinho.", "Frouxa patina, guincha e não carrega a bateria.", "Esticada demais estraga a bomba d'água e o alternador." }; } }
-    string Blocked { get { if (Timing && m.spec.arch == "B" && m.Has("crankpulley")) return "As engrenagens estão atrás da polia do virabrequim. Tire a polia primeiro."; if (f == "distributor" && s.torque > s.def.nm * .5f) return "A trava está apertada. Afrouxe um pouco com a chave [2] e volte aqui."; return null; } }
-    public void Draw()
-    {
-        if (!s.part) { Game.I.Close(); return; } float k = UI.Pop(t0); UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.08f, .03f, .1f, .5f * k)); GUI.color = new Color(1, 1, 1, k); var r = new Rect(330, 130, 1260, 800); UI.Panel(r); UI.Chip(new Rect(r.x + 28, r.y + 24, 60, 60), UI.Pink, 20); UI.Icon(new Rect(r.x + 28, r.y + 24, 60, 60), "tune", Color.white, 38); UI.T(new Rect(r.x + 106, r.y + 24, 800, 60), Title, UI.H2, 38, TextAnchor.MiddleLeft); if (UI.Close(r)) { Game.I.Close(); return; }
-        BookStage.Live = Value; BookStage.LiveGood = Mathf.InverseLerp(0, 1, 1) * (Value >= A && Value <= B ? 1 : 0); var ph = new Rect(r.x + 36, r.y + 110, 600, 408); UI.Slice(new Rect(ph.x - 8, ph.y - 8, ph.width + 16, ph.height + 16), "panel_cream", 24, 66); var tx = BookStage.Show(Stage); if (tx) GUI.DrawTexture(ph, tx, ScaleMode.ScaleAndCrop, false);
-        for (int i = 0; i < 3; i++) { var q = new Rect(r.x + 672, r.y + 112 + i * 138, 552, 124); UI.Slot(q); UI.Chip(new Rect(q.x + 16, q.y + 36, 50, 50), UI.Pink, 25); UI.T(new Rect(q.x + 16, q.y + 35, 50, 50), (i + 1).ToString(), UI.H3, 27, TextAnchor.MiddleCenter, Color.white); UI.T(new Rect(q.x + 84, q.y + 8, q.width - 100, q.height - 16), Steps[i], UI.Label, 22, TextAnchor.MiddleLeft); }
-        // gauge
-        var g = new Rect(r.x + 150, r.y + 604, 960, 26); UI.Chip(g, new Color(0, 0, 0, .5f)); float X(float v) { return g.x + 13 + (g.width - 26) * Mathf.InverseLerp(Min, Max, v); } bool ok = Value >= A && Value <= B; UI.Chip(new Rect(X(A) - 8, g.y + 3, Mathf.Max(20, X(B) - X(A) + 16), 20), UI.Green, 10); UI.T(new Rect(X((A + B) / 2) - 80, g.y - 34, 160, 28), "certo", UI.Bold, 18, TextAnchor.MiddleCenter, UI.Green); UI.Img(new Rect(X(Value) - 24, g.y - 11, 48, 48), "knob"); UI.T(new Rect(r.x + 300, g.yMax + 12, 660, 46), Now, UI.H2, 32, TextAnchor.MiddleCenter, ok ? UI.Green : UI.Yellow);
-        var why = Blocked; if (why != null) UI.T(new Rect(r.x + 60, r.y + 532, 1140, 40), why, UI.Bold, 21, TextAnchor.MiddleCenter, UI.Yellow); bool en = why == null; var bm = new Rect(r.x + 40, g.y - 22, 92, 70); var bp = new Rect(r.xMax - 132, g.y - 22, 92, 70); if (UI.Button(bm, "", true, en, "remove")) m.Adjust(s, -1); if (UI.Button(bp, "", true, en, "add")) m.Adjust(s, 1);
-        if (en && Event.current.type == EventType.Repaint) { int d = Input.GetMouseButton(0) ? bm.Contains(Event.current.mousePosition) ? -1 : bp.Contains(Event.current.mousePosition) ? 1 : 0 : 0; if (d != 0) { hold += Time.unscaledDeltaTime; if (hold > .4f) { hold -= .09f; m.Adjust(s, d); } } else hold = 0; float w = Input.mouseScrollDelta.y; if (Mathf.Abs(w) > .1f && Time.frameCount != dir) { dir = Time.frameCount; m.Adjust(s, w > 0 ? 1 : -1); } }
-        if (UI.Button(new Rect(r.x + 40, r.yMax - 84, 300, 58), "Ver no manual", false, true, "menu_book")) { BookPanel.GoTo(Page); Game.I.Open(new BookPanel()); return; } if (UI.Button(new Rect(r.xMax - 300, r.yMax - 84, 260, 58), "Pronto", true, true, "check")) { Game.I.Close(); return; } GUI.color = Color.white;
-    }
-}
+/// Which parts are adjusted, and with which screen (UI/Tuning.cs).
+public static class AdjustPanel { public static bool Has(string fam) { return fam == "timingbelt" || fam == "timingchain" || fam == "distributor" || fam == "carb" || fam == "vbelt"; } }

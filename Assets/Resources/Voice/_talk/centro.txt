@@ -10,7 +10,7 @@ happy: Entra, entra, que o cheiro foge! Você é a neta do Tanaka! Madonna, que 
 n: Prato do dia enche a barriga e dá sustança até de noite. É ciência. Italiana.
 @ivete_2 [seen=ivete_1, h>=1]
 think: Sabe por que se chama Nonna, se eu não tenho neto?
-? Por quê? {+1}
+? Só no jornal de 89? {+1}
   sad: Porque a minha tinha esse nome na porta, em Bento Gonçalves. Eu trouxe a porta. O resto eu fiz em volta.
 ? Marketing?
   laugh: Espertinha! Também.
@@ -38,7 +38,7 @@ think: Cliente vem, senta, suspira e vai embora. Eu não vendo móvel. Eu alugo 
 %hi happy: Bem-vinda! Pode sentar. Em qualquer um. É para isso.
 %idle n: Sofá bom é aquele em que você esquece o nome do filme.
 %idle fun: Aquele ali é retrátil. Eu descobri hoje. Dormindo.
-%bye n: Volte sempre. Devagar, que o chão está encerado.
+%bye n: Volte sempre. Devagar, que o chão está encerado e o seguro, vencido.
 
 @flora_1
 happy: Oi! Fala baixinho, as violetas estão dormindo. Mentira. Mas elas gostam.
@@ -94,7 +94,7 @@ think: Aqui tudo já foi carro. Aquele peso é volante de motor de Opala. A barr
 -
 %hi happy: BOM DIA! É noite? BOA NOITE! Agacha!
 %idle fun: Descansar também é treino! Mas não agora!
-%idle n: Água, sono e pão de queijo. A tríade.
+%idle n: Água, sono e pão de queijo. Nessa ordem. Tá, pão de queijo primeiro.
 %bye happy: Vai pela escada! Não tem escada? Vai de avanço!
 
 @ligia_1
@@ -112,7 +112,7 @@ think: Guardo todos os jornais da vila desde 1951. Chamam de mania. Eu chamo de 
   laugh: Eles têm medo de mim.
 -
 %hi n: Hana. Limpou os pés? Limpou as mãos? Então pode tocar.
-%idle think: A mecânica e a poesia têm o mesmo problema: sempre sobra uma peça.
+%idle think: Consertei uma torradeira seguindo um manual. Sobraram três peças e um poema.
 %idle n: Empresto livro a quem devolve. A lista é curta. Você está nela.
 %bye fun: Boa leitura. O mordomo é inocente.
 
@@ -124,16 +124,16 @@ happy: Ô, Hana! Seu avô sentava nesse banco aí. Esse mesmo que está bambo. E
   think: Que presidente era? ... Bastante.
 -
 @ze_2 [seen=ze_1]
-n: Balcão de bar é diário de cidade. Tudo passa por aqui: quem casa, quem briga, quem precisa de mecânica.
+n: Aqui no balcão eu sei quem casa, quem briga e quem está com o carro fazendo barulho.
 ? Alguém precisa de mecânica? {+1}
   fun: Todo dia. Pergunta da fofoca que eu conto de quem é.
-? E o fiado?
+? Pendura o meu?
   angry: O fiado morreu. Eu fui ao enterro. Paguei à vista.
 -
 %hi happy: Chegou a dona da oficina! Caldinho?
 %idle n: Dominó às quatro. O Seu Osvaldo rouba, a gente finge que não viu, e ele finge que ganhou.
-%idle think: Cliente bom é o que chora no ombro e lava o copo.
-%bye n: Vai com calma, que a rua não foge.
+%idle think: Cliente bom chora no ombro e depois lava o copo. O Tião só chora.
+%bye n: Vai devagar, que hoje a rua está cheia de cachorro e de cunhado.
 
 @padre_1
 happy: Hana! Entre, minha filha. Aqui também se faz revisão. A cada domingo ou dez mil pecados.
@@ -144,12 +144,12 @@ happy: Hana! Entre, minha filha. Aqui também se faz revisão. A cada domingo ou
 -
 @padre_2 [seen=padre_1]
 think: Me pedem para benzer carro toda semana. Eu benzo. Depois pergunto: e a revisão, está em dia?
-? E está? {+1}
+? E eles fazem? {+1}
   laugh: Nunca! São Cristóvão protege, mas não troca pastilha.
 ? Benze o meu elevador?
   happy: Benzo. E olho o parafuso da base.
 -
-%hi happy: A paz, Hana! E o carburador, em paz também?
+%hi happy: A paz, Hana! E o carburador, confessou alguma coisa?
 %idle n: Missa às seis da tarde. Domingo, às nove e meia. O pastel é depois.
 %idle fun: O sino está desafinado em meio tom. A Jade disse que é "conceito".
 %bye n: Vá com Deus. E com o cinto.
@@ -162,7 +162,7 @@ fun: Extra, extra! "Neta do Tanaka reabre oficina." Página cinco, do lado do ho
   laugh: A quatro era de uma abóbora de noventa quilos. Notícia é notícia.
 -
 @nelson_2 [seen=nelson_1]
-n: Internet dá a notícia rápido. Eu dou com opinião e trocado.
+n: Internet dá a notícia. Eu dou a notícia, a minha opinião e o troco em bala.
 ? E qual é a sua opinião? {+1}
   think: Sobre tudo? Senta. ... Resumindo: faltam bancos na praça e sobra buzina na rua.
 ? Tem figurinha?
@@ -171,7 +171,7 @@ n: Internet dá a notícia rápido. Eu dou com opinião e trocado.
 %hi fun: Hana! Quer a notícia boa ou a de hoje?
 %idle n: Jornal molhado serve para banana verde e para-brisa. Reciclagem.
 %idle laugh: O horóscopo sou eu que escrevo. Não espalha.
-%bye n: Até! Amanhã tem mais mundo.
+%bye n: Até! Se acontecer alguma coisa, me conta antes de sair no jornal.
 
 # ------------------------------------------------ main story
 
@@ -302,7 +302,7 @@ laugh: Nunca! Segurava a lanterna. O Tanaka dizia "não tem nada aqui", e ela di
 ? Eu faço isso também. Olho de novo {+2}
   love: Eu sei. Eu já vi. Por isso eu trago o Fusca aqui.
 ? Sinto falta dela e nem lembro dela
-  sad: Isso também é lembrar.
+  sad: Lembra, sim. Você faz a mesma cara que ela fazia.
 -
 
 @padre_v4!
@@ -358,7 +358,7 @@ n: "Nós, comerciantes do Centro..." Quem escreveu isto? Tem três erros e uma m
 -
 @faisca_v3!
 fun: Assinar? Com prazer. Essa estrelinha aqui no canto... eu já vi.
-? Onde? {+1}
+? Viu onde, seu Faísca? {+1}
   think: No adesivo de um paletó. Um senhor trouxe um rádio, há muitos anos. Rádio de carro de corrida. Pagou e nunca buscou.
 ? Numa árvore de Natal?
   laugh: Também!
@@ -375,9 +375,9 @@ happy: ASSINAR! Com a direita E com a esquerda! Vale por duas!
 surprised: Trinta e uma assinaturas. E uma pata de gato. Isso é juridicamente... encantador.
 n: Com isto o banco recusa a compra em bloco. Cada loja decide por si. E todas decidiram, pelo que vejo.
 ? Isso segura o Grupo Estrela? {+1}
-  think: Segura papel. Pessoa segura pessoa. A vendedora deles, a Valentina, também recebe ordens. Mostre a ela.
+  think: Papel segura, por um tempo. Mas a vendedora deles, a Valentina, só cumpre ordens. Mostre a ela.
 ? Obrigada, Renata
-  happy: Não agradeça. Eu também compro pão nesta rua.
+  happy: Nada de obrigada. Se fecharem a padaria, quem sofre sou eu.
 -
 @valentina_v1!
 n: Um abaixo-assinado. Num catálogo de turbina. Com molho.
@@ -437,12 +437,12 @@ laugh: Boa menina. ... O padre acha que foi culpa dele até hoje, né? Eu devia 
 ? Ainda dá tempo {+2}
   love: Dá. Hoje mesmo. Me empresta o braço.
 ? Foi há muito tempo
-  think: Coisa velha não some, Hana. Fica esperando no quintal, igual peça do Tião.
+  think: Que nada. Briga velha é igual peça no quintal do Tião: enferruja, mas não some.
 -
 
 @ivete_v4!
 love: Hana! Juntei nove mesas, uma mais torta que a outra, e hoje come todo mundo junto! Quem reclamar da toalha lava a louça!
-? O que falta? {+1}
+? Cadê o resto do povo? {+1}
   n: Gente! O padre, a Lígia, o Zé. Esses três não vêm se ninguém for buscar pela orelha.
 ? O que estamos comemorando?
   surprised: Você ainda pergunta?! ... Tudo, menina. Tudo.
@@ -555,7 +555,7 @@ surprised: Hana! O casamento é na praia, hoje, e o buquê está AQUI! A noiva n
 @flora_l2!
 happy: A foto chegou! A noiva jogou o buquê e quem pegou foi o pescador! O Seu Batista!
 ? E ele? {+1}
-  laugh: Disse que nunca pescou nada tão bonito.
+  laugh: Disse que é o primeiro que ele pega sem mentir o tamanho.
 ? Missão cumprida
   love: Cumprida e cheirosa.
 -
@@ -653,7 +653,7 @@ n: O pagamento é da caixinha das velas. Está em moedas. Perdão. É muita moed
 sad: O meu entregador fugiu com o circo. Eu achei que era ditado. Ele mandou foto. No trapézio.
 ? Me dá a moto e a lista {+1}
   happy: Padaria, bar, fliperama, cassino, posto! Joga na porta e grita "EXTRA"!
-? Hoje não {act:recusar}
+? Manda ir a pé que hoje não dá {act:recusar}
   n: Então a notícia de hoje é: "não houve jornal".
 -
 @nelson_l2!

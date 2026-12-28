@@ -53,6 +53,29 @@ Depois da primeira partida do Gol, qualquer carro seu pode ganhar outro motor.
 
 Existem doze. Uma aparece mais ou menos a cada duas semanas, em algum canto, e some em poucos dias: ferro-velho, celeiro do sítio, paiol da serra, rancho da praia, banca de antiguidades (sábado e domingo, perto da feira), lote fechado do leilão ou como agradecimento de cliente. Às vezes alguém comenta. A página "Raridades" do caderno [J] guarda a coleção e os boatos. A Helena compra ou troca por um motor inteiro.
 
+## Regular o motor (novo na versão 10)
+Chave de fenda [3], mire na peça e aperte [E]. Cada regulagem é um trabalho diferente:
+- **Ponto da ignição:** afrouxe a trava do distribuidor. A pistola de luz congela a marca branca da polia. Gire o distribuidor até a marca parar na seta vermelha e aperte a trava.
+- **Carburador:** gire o parafuso e escute. Pobre: o giro sobe e desce. Rico: galopa e solta fumaça. O certo é o giro mais alto e mais liso.
+- **Correia:** solte o parafuso do alternador, puxe a alavanca e aperte com [Espaço] sem soltar. Teste com o dedo: deve ceder de 12 a 18 mm.
+- **Comando:** solte o tensor e gire as duas rodas até as marcas amarelas pararem nas setas. O comando foge da marca, segure ele e encaixe com [Espaço]. Depois dê duas voltas na mão.
+- **Cabos de vela:** quando o rotor aponta para um terminal, um cilindro está no fim da compressão. O cabo desse cilindro vai naquele terminal, e só encaixa enquanto o rotor aponta para lá.
+- **Óleo:** a argola amarela ao lado do motor é a vareta. Olhe para ela e veja quanto tem; [E] puxa.
+
+## Dificuldade (novo na versão 10)
+Escolha no jogo novo, ou depois em Opções > Jogo.
+- **Tranquila:** começa com R$ 5.000, pagamento 125%, tempo 150%, desgaste 60%.
+- **Normal:** R$ 3.200, tudo a 100%.
+- **Difícil:** R$ 1.500, pagamento 75%, tempo 78%, desgaste 140%.
+- **Raiz:** R$ 700, pagamento 60%, tempo 65%, desgaste 180%, sem dica do [T] e sem faixa verde de torque.
+
+## Como as peças gastam
+- **Uso normal:** cada peça tem uma vida em horas de motor ligado. Vela 6 h, filtro de ar 5 h, pneu 9 h, correia dentada 13 h, bateria 15 h, embreagem 45 h, pistão 48 h, bloco 200 h. Isso leva a peça de nova até uns 35%.
+- **Maus-tratos aceleram:** ferver, faixa vermelha, óleo velho ou baixo, motor frio acelerado, andar sem filtro de ar, forçar em marcha alta e andar com o freio de mão puxado.
+- **Erro de montagem:** biela sem torque pode sair pelo bloco; bronzina faltando acaba com o virabrequim; correia dentada que arrebenta entorta válvulas; junta errada vaza água.
+- **Batida:** a partir de uns 22 km/h o radiador perde vida conforme a força (50 km/h tira uns 17%) e os pneus da frente um pouco. Buraco gasta amortecedor. Moto cai a partir de uns 20 km/h.
+- **Peça abaixo de 30%** já dá sintoma; em zero, para de funcionar.
+
 ## Horário das lojas (novo na versão 9)
 Fora do horário a cortina de aço fica abaixada. Faltando menos de três horas, dá para esperar na porta com [E]. Uma loja de que a sua missão precisa fica aberta.
 - **Vila:** Padaria 5h às 20h30, Mercadinho 7h às 21h, Borracharia 7h às 22h, Casa do Construtor 7h às 17h30, AutoPeças Akemi 8h às 19h, Pet Shop 8h às 18h30, Lotérica 8h às 18h, Barbearia 9h às 19h, Açaí 10h às 23h, Bar do Zé 10h às 2h.
@@ -1539,3 +1562,62 @@ Estacione no meio da sala e use o painel na mesa da Dina: *Amarrar*, *Ligar*, *F
 
 - **Blower e capô**: em V8 com blower, o capô ganha um recorte com uma tomada de ar de três borboletas vermelhas. Ela abre junto com o capô.
 - **Motor atrás**: Fusca, Brasília, Puma, Kombi e os Porsche têm uma tampa interna sobre o motor. Ela sobe sozinha quando você abre a tampa do motor.
+
+## Vale do Apito (novo na versão 10)
+
+No meio do mapa, entre a Serra, a Avenida Beira-Mar e a Estrada da Praia, havia só mato. Agora existe um vale com uma vila abandonada, uma pista de barro e uma história.
+
+**Como chegar.** São três estradas de terra, todas com placa e todas no mapa. Qualquer carro passa.
+
+- **Estrada da Usina**: sai da Estrada da Praia, a 70 m da vila principal. É a mais fácil.
+- **Estrada do Canavial**: sai da Avenida Beira-Mar e chega primeiro na pista.
+- **Estrada do Riacho**: sai da Serra, passa pela ponte de madeira e entra na vila pelo outro lado. Serve de atalho entre a Serra e a praia.
+
+### A Vila do Apito
+
+A Usina Boa Esperança fechou em 1987. Dá para entrar na usina, na capela, no armazém e em quase todas as casas. Cinco achados pagam uma vez cada: a lata de biscoito na casa caída, o óleo lacrado no fundo do armazém, a chave grifo na usina, o patinho embaixo da caixa d'água e o pneu atrás das casas. O banco da praça serve para cochilar até as 22h.
+
+### Pista do Barro
+
+Cruze a linha e o relógio dispara: costelas, Curva da Galinha, pedreira, Subida do Arrependimento, salto, ponte de tronco e banho de lama. Nada quebra o carro ali dentro. Das 8h às 18h, o Zito, a Lurdinha e o Gil estão por lá.
+
+- **Tampa de bronze**, até 1:05: R$ 150.
+- **Tampa de prata**, até 0:47: R$ 300 e um jogo de pneus macios.
+- **Tampa de ouro**, até 0:38: R$ 800 e uma peça rara.
+
+Na lama vão melhor a XT, as picapes, a Kombi e o Fusca. Se parar na subida, desça de ré e tente de novo.
+
+### O apito das cinco e dez
+
+**Quem dá:** Dona Neide, no Sítio da Lara. **Aparece:** com um carro seu na rua e quatro clientes da história atendidos.
+
+1. A Dona Neide nasceu na vila. Diz que a capela acende sozinha, que um rádio toca sem luz elétrica e que a galinha Clotilde volta de lá gorda.
+2. Ache três cartas do pai dela, o Zeferino, homem do apito: na mesa da casa nº 3, no balcão do armazém e no escritório da usina.
+3. Volte à capela depois das 22h. Nove velas acesas e ninguém.
+4. Siga a música até a casa nº 5. Etiqueta no rádio: cliente "S.T.".
+5. Siga as pegadas atrás da capela: uma bota e uma galinha.
+6. Abra o cadeado do galpão. A resposta está na terceira carta: o apito das cinco tocava às cinco e dez. **0510**.
+7. O fantasma é o Seu Tião. Desde 1987 ele acende as velas e troca a pilha do rádio, porque prometeu ao Zeferino não deixar a vila no escuro.
+8. Falta a língua do apito. É o gancho de latão da oficina, onde a Hana pendura o boné. Leve o gancho e um cilindro de ar da Rafa até a usina.
+9. Puxe a cordinha. O vale inteiro ouve, e quem ouviu volta. Fale com a Dona Neide na praça.
+
+**Prêmio:** R$ 900, amizade e a Kombi da Usina, uma picape verde e creme que é ótima no barro. Depois disso a vila tem luz nas janelas, moradores de dia, rádio ligado e um café de graça por dia.
+
+### O segredo do vale (o jogo não conta)
+
+O jogo nunca avisa, nem no caderno. As pistas:
+
+- A plaquinha do trole, ao lado dos trilhos: "Só sai do paiol quando o sino manda".
+- O papel na parede da capela: "Trole: isso é com o Olavo".
+- Na casa nº 6, onde morava o Olavo, o vaso lembra que a menina dele riscava a parede. Na mesma casa, a giz, sem nenhum aviso: cinco riscos, um espaço, dois riscos e um trenzinho.
+
+**Solução:** na capela, puxe a corda do sino cinco vezes seguidas, espere uns três segundos e puxe mais duas. As tábuas no fim dos trilhos, atrás da usina, correm para o lado. Lá dentro está o carro que o patrão escondeu na noite em que fugiu com os salários: um Jaguar E-Type 1966 na cor única "Açúcar Queimado". Leia o bilhete do Olavo e o carro é seu. A bateria está fraca: leve uma, ou chame o guincho.
+
+## Idioma
+- Opções, aba Jogo, "Idioma / Language" (e um botão na tela inicial): Português (padrão) ou English. Troca na hora, inclusive as placas do mundo.
+
+## Lugares com mais vida (versão 10)
+
+- **Praia do Sossego**: três quiosques novos (açaí, tapioca, pastel com caldo de cana), duchas que tiram a graxa, cadeiras para sentar e olhar o mar, lunetas no calçadão (R$ 1), carrinho de picolé, jangadas, caiaques e o Hotel Miramar. Atrás da avenida há uma rua de pedra com casas e pousadas.
+- **Centro**: a Feira do Pátio fica atrás do karaokê, entre os prédios (manga e queijo coalho). No outro pátio há uma quadra. Ao norte passa a rua de cima; entre a Vila e o Centro fica o campo do União F. C.
+- **Estradas**: Frutas da Beira (Estrada da Praia), Pamonha da Lurdes e Mel e Queijo da Serra (Estrada da Serra), capela, abrigos de ônibus, e o Sítio Boi Manso com gado antes da Vila.

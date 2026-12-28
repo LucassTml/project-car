@@ -34,6 +34,8 @@ public partial class Player : MonoBehaviour
     public void SetPitch(float p) { pitch = p; }
     bool testing; float tt, tb, ts; bool tst, thb; public void TestInput(float thr, float brk, float st, bool starter, bool hand = false) { testing = true; tt = thr; tb = brk; ts = st; tst = starter; thb = hand; }
     public void PourSound() { pourT = .2f; }
+    /// The bottle in the hand empties into this place (seen and heard).
+    public void PourInto(Vector3 at) { var f = held as FluidItem; if (f) PourFx.Pour(f, at); else PourSound(); }
 
     void Update()
     {
@@ -70,7 +72,8 @@ public partial class Player : MonoBehaviour
         {
             cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, WantFov, 1 - Mathf.Exp(-Time.deltaTime * 14)); var eye = transform.position + Vector3.up * (cc.height - .12f + (Settings.HeadBob ? Mathf.Sin(bob * 4.4f) * .014f : 0) + dip * .12f); var q = Quaternion.Euler(pitch, yaw, 0); if (third) { var c = eye + q * new Vector3(.38f, 0, 0); Vector3 want = c - q * Vector3.forward * 2.3f; RaycastHit h; if (Physics.SphereCast(c, .12f, (want - c).normalized, out h, 2.3f, ~((1 << 2) | (1 << 9) | (1 << 11)), QueryTriggerInteraction.Ignore)) want = c + (want - c).normalized * Mathf.Max(.2f, h.distance); cam.transform.position = want; } else cam.transform.position = eye; Vector3 rr, ro; RumbleNow(out rr, out ro); cam.transform.position += q * ro; cam.transform.rotation = q * Quaternion.Euler(sh + rr);
         }
-        if (held)
+        if (held && PourFx.Active && !third) PourFx.Hold(held.transform, cam.transform);
+        else if (held)
         {
             var t = held.transform; float near = third ? 0 : .78f; Vector3 p; Quaternion r = Quaternion.Euler(0, yaw, 0) * Quaternion.Euler(0, held is PartItem ? 20 : 0, 0); if (third) p = transform.position + transform.up * 1.02f + (body ? body.transform.forward : transform.forward) * .42f; else p = cam.transform.position + cam.transform.forward * near + cam.transform.right * .24f - cam.transform.up * .3f; // pulled back while a throw is being charged, never through a wall
             float cw = charging ? Mathf.SmoothStep(0, 1, charge) : 0; p -= cam.transform.forward * cw * .22f - cam.transform.up * cw * .10f; RaycastHit wh; if (!third && Physics.SphereCast(cam.transform.position, .10f, (p - cam.transform.position).normalized, out wh, (p - cam.transform.position).magnitude, ~((1 << 2) | (1 << 9) | (1 << 10) | (1 << 11)), QueryTriggerInteraction.Ignore)) p = cam.transform.position + (p - cam.transform.position).normalized * Mathf.Max(.32f, wh.distance);
@@ -109,11 +112,11 @@ public partial class Player : MonoBehaviour
             int m = Physics.SphereCastNonAlloc(ray, .09f, hits, Mathf.Min(2.4f + extra, stop + .05f), ~((1 << 2) | (1 << 10)), QueryTriggerInteraction.Collide); float ba = 9;
             for (int i = 0; i < m; i++) { var it = hits[i].collider.GetComponentInParent<Interactable>(); if (!it || it is PartItem && ((PartItem)it).slot != null || held && it == (Interactable)held || string.IsNullOrEmpty(it.Prompt(this))) continue; var cp = hits[i].collider.bounds.ClosestPoint(ray.GetPoint(hits[i].distance)); var v = cp - ray.origin; if (v.magnitude - extra > it.Range) continue; float an = Vector3.Angle(ray.direction, v); if (an < ba) { ba = an; other = it; od = v.magnitude; } }
         }
-        bool preferZone = other != null && (held is FluidItem || held && other is Stow.Door || other is CargoDoor || other is OilPlug || other is Zone && (bp == null || other.GetComponentInParent<Car>() is Car oc && oc.Flipped)); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
+        bool preferZone = other != null && (held is FluidItem || held && other is Stow.Door || other is CargoDoor || other is OilPlug || other is Dipstick || other is Zone && (bp == null || other.GetComponentInParent<Car>() is Car oc && oc.Flipped)); target = bp && !preferZone && !(held && !(held is PartItem)) ? bp : other != null ? other : (Interactable)bp; if (target && !(target == bp && ghostSlot != null)) { var pr = target.Prompt(this); if (ghostSlot == null) prompt = pr ?? ""; }
         if (target is PartItem && ((PartItem)target).slot != null) targetSlot = ((PartItem)target).slot;
         // wrench / screwdriver
         bool ratch = false; if (targetSlot != null && tool == Tool.Wrench && !held) { wrenchNm = targetSlot.torque; if (In.GetMouseButton(0)) { targetSlot.asm.Wrench(targetSlot, 1, Time.deltaTime); ratch = true; ratchDir = 1; } else if (In.GetMouseButton(1)) { targetSlot.asm.Wrench(targetSlot, -1, Time.deltaTime); ratch = true; ratchDir = -1; } } if (!ratch) ratchDir = 0;
-        if (body) body.working = ratch; if (targetSlot != null && tool == Tool.Driver && !held) { float w = In.GetAxis("Mouse ScrollWheel"); if (Mathf.Abs(w) > .01f) targetSlot.asm.Adjust(targetSlot, w > 0 ? 1 : -1); }
+        if (body) body.working = ratch;
         if (In.GetKeyDown(KeyCode.E) && target && ghostSlot == null && !(part && held == null)) { var t = target; t.Use(this); } if (In.GetKey(KeyCode.E) && target) target.Hold(this, Time.deltaTime);
         if (In.GetKeyDown(KeyCode.Q)) { var bx = held as BoxItem ?? target as BoxItem; if (bx) { if (held == bx) Drop(); bx.OpenBox(); } }
         if (held) { if (string.IsNullOrEmpty(prompt)) prompt = "Na mão:  " + held.Title + "\n<color=#e5daed>[G] soltar   segure [RMB] para jogar" + (held is BoxItem ? "   [Q] abrir" : "") + "</color>"; if (In.GetKeyDown(KeyCode.G)) { charging = false; charge = 0; Drop(); }

@@ -7,7 +7,7 @@ using UnityEngine;
 /// Hints ripen while the player is near the engine without progress, slower from chapter to chapter. [T] asks for the next one.
 public class EngineGuide : MonoBehaviour
 {
-    public static EngineGuide I; static string focus; static float stuck; static int extra, lastHave; static float near, asked; const float First = 170, Think = 60; /* seconds to try things out before [T] is offered, again after every hint */ static bool MayAsk { get { return stuck - asked >= Think; } }
+    public static EngineGuide I; static string focus; static float stuck; static int extra, lastHave; static float near, asked; const float First = 170; /* before [T] is offered there is time to try things out (Dif.think), again after every hint */ static bool MayAsk { get { return stuck - asked >= Dif.Now.think; } }
     public static void Init() { if (!I) I = new GameObject("EngineGuide").AddComponent<EngineGuide>(); focus = null; Projects.Init(); }
     /// What a family does, for the first hint. Nobody gets the name yet.
     static readonly Dictionary<string, string> kind = new Dictionary<string, string> {
@@ -19,7 +19,7 @@ public class EngineGuide : MonoBehaviour
     public static Bad Check(Slot s) { return !s.part ? Bad.Missing : !s.RightTag ? Bad.Wrong : s.part.cond <= .3f ? Bad.Worn : s.stripped ? Bad.Stripped : !s.Tight ? Bad.Loose : Bad.None; }
     static string Low(string s) { return char.ToLower(s[0]) + s.Substring(1); } static string What(Slot s) { string k; return kind.TryGetValue(s.def.fam, out k) ? k : "uma peça da parte \"" + PartDB.Fam[s.def.fam].cat.ToLower() + "\""; }
     static int Known { get { return Story.Lessons.Count(l => l == "bottom" || l == "head" || l == "oil" || l == "timing" || l == "belts" || l == "clutch" || l == "plugs"); } }
-    static int Level { get { float slow = 1 + Known * .22f; int l = stuck > First * 2.4f * slow ? 2 : stuck > First * slow ? 1 : 0; return Mathf.Min(2, l + extra); } }
+    static int Level { get { float slow = 1 + Known * .22f; int l = Dif.Now.id == 3 ? 0 : stuck > First * 2.4f * slow ? 2 : stuck > First * slow ? 1 : 0; return Mathf.Min(2, l + extra); } }
 
     /// The hint text for one group of slots.
     public static string Text(string head, List<Slot> slots, bool light = false)
@@ -41,7 +41,7 @@ public class EngineGuide : MonoBehaviour
         { "bottom", "Aprendido: a parte de baixo. Agora você sabe por que o pistão sobe, desce e não bate: tudo flutua em óleo." }, { "head", "Aprendido: a parte de cima. A junta vai antes do cabeçote, e a medida dela muda de motor para motor." }, { "oil", "" }, { "timing", "Aprendido: o ponto. Uma correia só mantém pistão e válvula sem se encontrarem." }, { "belts", "" }, { "clutch", "Aprendido: do motor até as rodas. O volante guarda o embalo, a embreagem empresta." }, { "plugs", "" } };
     /// End of a phase of the Gol: one short line, and the lesson goes into the notebook.
     public static void Learned(params string[] ls) { foreach (var l in ls) { if (Story.Has("golph_" + l)) continue; Story.Set("golph_" + l); Story.Learn(l); if (learned[l] != "") Game.I.Speak("Hana", learned[l], Cast.Face("hana")); } focus = null; stuck = asked = 0; }
-    public static void TestWait() { stuck += Think + 1; }
+    public static void TestWait() { stuck += Dif.Now.think + 1; }
 
     void Update()
     {
@@ -105,7 +105,7 @@ public class ProjectPanel : IPanel
     public void OnClose() { } public void Draw()
     {
         var l = Projects.Week(); var r = new Rect(480, 150, 960, 740); UI.CreamPanel(r); UI.T(new Rect(r.x + 50, r.y + 28, 660, 56), "Carros para montar", UI.PaperH, 38); UI.T(new Rect(r.x + 50, r.y + 82, 860, 34), "Carcaças da semana. O bloco vai no cavalete, o resto é com você.", UI.PaperS, 20); if (UI.Close(r)) { Game.I.Close(); return; } bool busy = Projects.Cur;
-        for (int i = 0; i < l.Count; i++) { var d = l[i]; var q = new Rect(r.x + 50, r.y + 132 + i * 132, 860, 118); UI.Chip(q, new Color(1, 1, 1, .65f), 20); UI.T(new Rect(q.x + 24, q.y + 14, 400, 36), d.name + "   " + d.year, UI.PaperH, 25); GUI.Label(new Rect(q.x + 24, q.y + 52, 380, 60), "Motor: " + PartDB.Engines[d.engine].title, UI.PaperS); for (int k = 0; k < 2; k++) { bool bits = k == 1; float p = Projects.Price(d, bits); if (UI.Button(new Rect(q.x + 420 + k * 218, q.y + 26, 206, 66), (bits ? "Em peças  " : "Sem motor  ") + Game.Brl(p), !bits, !busy && Game.I.money >= p)) { if (Projects.Buy(d, bits)) Game.I.Close(); return; } } }
+        for (int i = 0; i < l.Count; i++) { var d = l[i]; var q = new Rect(r.x + 50, r.y + 132 + i * 132, 860, 118); UI.Chip(q, new Color(1, 1, 1, .65f), 20); UI.T(new Rect(q.x + 24, q.y + 14, 400, 36), d.name + "   " + d.year, UI.PaperH, 25); UI.L(new Rect(q.x + 24, q.y + 52, 380, 60), "Motor: " + PartDB.Engines[d.engine].title, UI.PaperS); for (int k = 0; k < 2; k++) { bool bits = k == 1; float p = Projects.Price(d, bits); if (UI.Button(new Rect(q.x + 420 + k * 218, q.y + 26, 206, 66), (bits ? "Em peças  " : "Sem motor  ") + Game.Brl(p), !bits, !busy && Game.I.money >= p)) { if (Projects.Buy(d, bits)) Game.I.Close(); return; } } }
         if (busy) UI.T(new Rect(r.x + 50, r.yMax - 66, 860, 34), "Um de cada vez: termine primeiro o " + Projects.Cur.def.name + ".", UI.PaperS, 20);
     }
 }

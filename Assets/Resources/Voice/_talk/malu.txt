@@ -6,7 +6,7 @@
 %idle fun: Estou trocando o botão da máquina quatro. Alguém apertou com emoção demais.
 %idle think: Se a vida tivesse tela de pausa, metade dos problemas virava lanche.
 %gift3 surprised*: Um cartucho de dezesseis bits?! LACRADO?! Eu preciso sentar. Eu estou sentada. Preciso sentar mais!
-%gift2 happy: Item raro adquirido! Vai direto para a vitrine!
+%gift2 happy: Ding! Item raro! Mais mil de felicidade!
 %gift1 fun: Mais um para o inventário! Valeu, player 2!
 
 @malu_s1!
@@ -94,7 +94,7 @@ fun: Eu vi você jogando. Você inclina o corpo inteiro na curva!
 
 @malu_07 [h>=2]
 think: Um cara veio aqui oferecer dinheiro para eu trocar tudo por máquina de aposta.
-? E você? {+1}
+? E topou? {+1}
   angry*: Eu pus uma ficha na mão dele e disse: "joga uma partida". Ele perdeu na primeira fase. Foi embora entendendo.
 ? Era o Kenji? {+1}
   laugh: O Kenji? Não! O Kenji vem às quintas jogar corrida! De óculos escuros! Achando que eu não reconheço!

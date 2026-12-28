@@ -22,6 +22,14 @@ public partial class Car
         // the player stays at the bumper
         var at = transform.TransformPoint(new Vector3(0, 0, -dir * (def.len / 2 + .52f))); var d = at - p.transform.position; d.y = 0; if (d.magnitude < 1.6f && p.cc.enabled) p.cc.Move(Vector3.ClampMagnitude(d, dt * 4.5f));
     }
+    // ---------- a motorcycle has no reverse: feet on the ground, look down and hold S, and it goes back step by step
+    float walkT, walkD, sway; public bool Walking { get { return walkT > 0; } } public void Paddle() { if (Moto) walkT = .12f; }
+    void WalkBack(float dt)
+    {
+        walkT -= dt; float to = -.85f * (.75f + .25f * Mathf.Sin(walkD * 9)); rb.AddForce(transform.forward * Mathf.Clamp((to - speed) * 9, -4, 4), ForceMode.Acceleration); float o = walkD; walkD += Mathf.Abs(speed) * dt; if ((int)(o / .34f) != (int)(walkD / .34f)) { Sfx.At("step", transform.position, .5f, Random.Range(.9f, 1.05f)); sway = (int)(walkD / .34f) % 2 == 0 ? 1 : -1; }
+    }
+    /// The bike rocks a little from foot to foot.
+    public float Sway { get { return walkT > 0 ? sway * 1.6f : 0; } }
     /// Called in FixedUpdate while nobody drives.
     void PushTick(float dt)
     {

@@ -15,7 +15,7 @@ public class Region : MonoBehaviour
     static void Pl(string id, string name, string sub, float x, float z, float r) { Places.Add(new Place { id = id, name = name, sub = sub, c = new Vector3(x, 0, z), r = r }); }
     static void Names()
     {
-        Places.Clear(); Pl("mirante", "Mirante da Capivara", "dá para ver o mar, a vila e o preço da gasolina", -552, 240, 34); Pl("cachoeira", "Cachoeira do Véu", "água gelada, coragem opcional", -588, 93, 32); Pl("sitio", "Sítio da Lara", "ovos, mangas e uma galinha com opinião", -206, 214, 32); Pl("pier", "Píer da Praia", "quem não pesca, observa", -300, -332, 42); Pl("casavo", "Casinha Azul", "tem um chinelo na porta", -430, -236, 18); Pl("leilao", "Pátio de Leilões", "dou-lhe uma, dou-lhe duas...", -150, 372, 26); Pl("encontro", "Estacionamento do Encontro", "à noite vira festa", -202, 316, 24); Pl("deposito", "Depósito Entrega Já", "caixa por todo lado", -20, 300, 24); Pl("oficina", "Oficina Kawaii", "lar, doce graxa", 0, 14, 13);
+        Places.Clear(); Vale.Names(Pl); Pl("mirante", "Mirante da Capivara", "dá para ver o mar, a vila e o preço da gasolina", -552, 240, 34); Pl("cachoeira", "Cachoeira do Véu", "água gelada, coragem opcional", -588, 93, 32); Pl("sitio", "Sítio da Lara", "ovos, mangas e uma galinha com opinião", -206, 214, 32); Pl("pier", "Píer da Praia", "quem não pesca, observa", -300, -332, 42); Pl("casavo", "Casinha Azul", "tem um chinelo na porta", -430, -236, 18); Pl("leilao", "Pátio de Leilões", "dou-lhe uma, dou-lhe duas...", -150, 372, 26); Pl("encontro", "Estacionamento do Encontro", "à noite vira festa", -202, 316, 24); Pl("deposito", "Depósito Entrega Já", "caixa por todo lado", -20, 300, 24); Pl("oficina", "Oficina Kawaii", "lar, doce graxa", 0, 14, 13);
     }
     public static Place At(Vector3 p)
     {
@@ -28,7 +28,7 @@ public class Region : MonoBehaviour
     // ---------- areas that are built later ----------
     public class Area
     {
-        public string id; public Vector3 c; public float r, show = 330; public Transform st, dyn; readonly List<Action> jobs = new List<Action>(); public bool Built, soon; public string step = ""; public Renderer[] rs; bool on = true; public readonly List<Light> lamps = new List<Light>(); IEnumerator run; public float cell = 64; public readonly List<Light> inner = new List<Light>(); public readonly List<Transform> rooms = new List<Transform>();
+        public string id; public Vector3 c; public float r, show = 330, low; /* drawing distance at the lowest quality: 0 = the same, below 0 = not there at all */ public Transform st, dyn; readonly List<Action> jobs = new List<Action>(); public bool Built, soon; public string step = ""; public Renderer[] rs; bool on = true; public readonly List<Light> lamps = new List<Light>(); IEnumerator run; public float cell = 64; public readonly List<Light> inner = new List<Light>(); public readonly List<Transform> rooms = new List<Transform>();
         /// Adds a small piece of work. Keep each one under a few milliseconds.
         public Area Do(Action a) { jobs.Add(a); return this; }
         public float Dist(Vector3 p) { return Mathf.Max(0, new Vector2(p.x - c.x, p.z - c.z).magnitude - r); }
@@ -40,7 +40,10 @@ public class Region : MonoBehaviour
         }
         int at = -1; /// Far away places appear and vanish in small portions over several frames: all at once was a visible stutter while driving.
         public bool Portion() { if (at < 0 || rs == null) return false; int n = 0; while (at < rs.Length && n++ < 160) { var q = rs[at++]; if (q) q.forceRenderingOff = !on; } if (at < rs.Length || n > 0) return true; at = -1; if (dyn.gameObject.activeSelf != on) { float t0 = Time.realtimeSinceStartup; dyn.gameObject.SetActive(on); float ms = (Time.realtimeSinceStartup - t0) * 1000; if (ms > 6) Debug.Log("[slow] " + id + (on ? " on " : " off ") + ms.ToString("F0") + " ms, " + dyn.childCount + " children"); } return true; }
-        public void See(Vector3 p, bool night) { bool s = Dist(p) < show + (on ? 12 : 0); if (s != on) { on = s; at = 0; if (rs == null) dyn.gameObject.SetActive(s); } foreach (var l in inner) if (l) { bool on2 = (l.transform.position - p).sqrMagnitude < (night ? 6400 : 900); if (l.enabled != on2) l.enabled = on2; } bool lit = night && Dist(p) < 130; foreach (var l in lamps) if (l && l.enabled != lit) l.enabled = lit; }
+        Renderer[] leaf; int leafQ = -1;
+        /// The leaf cards of the woods are most of what a weak PC draws out there: at the lowest quality only the nearer trees keep them.
+        void Leaves(Vector3 p) { if (rs == null || !id.StartsWith("mata")) return; if (leaf == null) leaf = Array.FindAll(rs, r => r && r.sharedMaterial && r.sharedMaterial.HasProperty("_MainTex") && r.sharedMaterial.mainTexture && r.sharedMaterial.mainTexture.name.StartsWith("w_leaf")); int q = Gfx.Quality == 0 ? 0 : 1; if (q == 1 && leafQ == 1) return; leafQ = q; foreach (var r in leaf) if (r) { bool w = q == 1 || r.bounds.SqrDistance(p) < 60 * 60; if (r.enabled != w) r.enabled = w; } }
+        public void See(Vector3 p, bool night) { Leaves(p); float far = low != 0 && Gfx.Quality == 0 ? low : show; if (low < 0 && rs != null && st.gameObject.activeSelf == (far < 0)) st.gameObject.SetActive(far > 0); bool s = Dist(p) < far + (on ? 12 : 0); if (s != on) { on = s; at = 0; if (rs == null) dyn.gameObject.SetActive(s); } foreach (var l in inner) if (l) { bool on2 = (l.transform.position - p).sqrMagnitude < (night ? 6400 : 900); if (l.enabled != on2) l.enabled = on2; } bool lit = night && Dist(p) < 130; foreach (var l in lamps) if (l && l.enabled != lit) l.enabled = lit; }
     }
     public static bool AllIn { get { return I && I.allIn && Areas.TrueForAll(a => a.Built); } }
     public static readonly List<Area> Areas = new List<Area>(); public static Region I; static Transform host;
@@ -53,7 +56,7 @@ public class Region : MonoBehaviour
     public static void Reset() { Areas.Clear(); Names(); }
     public static void Build(Transform root, Transform ground, Transform st)
     {
-        host = Kit.Node(root, Vector3.zero, "Regions").transform; I = host.gameObject.AddComponent<Region>(); Serra.Plan(); Beach.Plan(); Centro.Plan(); VilaShops.Plan();
+        host = Kit.Node(root, Vector3.zero, "Regions").transform; I = host.gameObject.AddComponent<Region>(); ValeVila.Plan(); ValePark.Plan(); ValeCare.Make(); Serra.Plan(); Beach.Plan(); Centro.Plan(); VilaShops.Plan(); Fill.Plan();
         WorldTests.Register(); ShopTest.Register(); SelfTest.Do["regions"] = Now; SelfTest.Do["where"] = () => Debug.Log("[region] " + Name(Game.I.player.transform.position));
     }
     /// Builds everything at once (tests, or when a saved game starts out there).

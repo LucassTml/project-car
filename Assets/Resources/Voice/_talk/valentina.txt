@@ -4,7 +4,7 @@
 %idle n: Boa tarde, posso... ah, é só um passarinho. Bem-vindo, passarinho.
 %gift3 love: Ninguém traz presente para vendedora. Ninguém. Você quebrou o meu roteiro.
 %gift2 shy: Espera. É meu? Assim, sem trocar por nada? ...Obrigada.
-%gift1 happy: Que gentileza! Posso oferecer um chaveiro em contrapartida?
+%gift1 happy: Aceito! Posso lhe oferecer um chaveiro de entrada e mais onze parcelas?
 
 @valentina_q1!
 n: Hana. Feche a porta, por favor. E finja que está olhando o conversível.
@@ -24,7 +24,7 @@ fun: Posso adivinhar o seu carro ideal em três perguntas. Praia ou serra?
   happy: Conversível. Pequeno. Vermelho ou azul. Acertei a cor ou errei a cor?
 ? Serra {+1}
   think: Tração atrás, freio grande. Você sorri em curva, não em reta.
-? Oficina {+2}
+? Cheiro de graxa {+2}
   laugh: Ah. Então o seu carro ideal é qualquer um que esteja quebrado.
 
 @valentina_02 [h>=1]

@@ -159,7 +159,7 @@ public class Pedestrian : MonoBehaviour
     public static void Gather(Vector3 c) { if (blocked == null) Survey(); float me = Town.Nearest(c); int i = 0; foreach (var p in all) { if (!p.away) p.Leave(); p.away = true; for (int k = 0; k < 6; k++) if (p.Enter(me + (i % 2 == 0 ? 1 : -1) * (4 + i * 1.6f) + k, c)) break; i++; } }
     public static void Empty() { Limit = 0; foreach (var p in all) if (!p.away) p.Leave(); }
     static float shout;
-    static readonly string[] Mad = { "Ô, a calçada é minha!", "Tirou carta onde, no bingo?!", "Meu coração! E eu nem tomei café ainda...", "Calma, piloto! Isso aqui não é Interlagos!", "Se amassar meu pastel, você paga outro!", "Freio serve pra isso, viu?", "Tá com pressa? Saísse ontem!", "Anotei a placa! Quer dizer, metade dela.", "Vou contar pra Cris, hein!" };
+    static readonly string[] Mad = { "Ô! A calçada é minha, a rua é sua!", "Tirou carta onde, no bingo?!", "Ai, meu coração! Em jejum, Hana!", "Ô, Senninha! Aqui tem gente a pé!", "Meu pastel! Quase foi o pastel!", "O pedal do meio! O do MEIO!", "Vai tirar o pai da forca, é?", "Anotei a placa! Quer dizer, metade dela.", "Cris! CRIS! ...Nunca tá quando precisa." };
 
     void Greet(Player p)
     {
@@ -168,26 +168,26 @@ public class Pedestrian : MonoBehaviour
     }
     void Down() { if (st == S.Talk && girl.pose == Pose.Wave) girl.pose = Pose.Idle; }
     static string Pick(string[] a) { return a[Random.Range(0, a.Length)]; }
-    static readonly string[] Morning = { "Bom dia, Hana! Já passou café aí?", "Bom diaaa! O pão da Yuki acabou de sair, corre!", "Dia! Hoje eu acordei antes do galo. Ele ficou ofendido." };
-    static readonly string[] Night = { "Boa noite! Cuidado com o cassino, hein. A casa sempre ganha.", "Você ainda tá trabalhando? Vai dormir, menina!", "De noite essa rua fica bonita com o neon, né?", "Boa noite! Se ouvir um violão, sou eu. Desculpa desde já." };
-    static readonly string[] Rain = { "E eu que lavei a calçada hoje de manhã...", "Chuva de verão: dez minutos e volta o sol.", "Meu guarda-chuva só abre quando não chove. Milagre hoje!" };
-    static readonly string[] Any = { "Oi, Hana! O carro do seu avô ainda anda?", "Barulho no carro eu resolvo aumentando o som.", "Meu carro faz téc-téc-téc. Isso é bom ou é caro?", "Rapaz, esse calor tá fritando ovo no capô!", "Dizem que a Akemi sabe o código de toda peça de cabeça. Medo.", "Você viu o Caramelo? Ele me deve um chinelo.", "Já reparou que oficina boa tem calendário velho?", "A gasolina subiu de novo. Vou comprar um patinete.", "Se eu ganhar no cassino, compro um Opala. Se perder, compro um pastel.", "Tô procurando vaga faz vinte minutos. E eu tô a pé!", "Minha sogra disse que a luz do óleo é decoração.", "Sua oficina tá ficando linda! Seu avô ia chorar. De alegria, claro." };
+    static readonly string[] Morning = { "Dia, Hana! Se tiver café sobrando, eu aceito.", "Saiu fornada na Yuki! Corre que eu já peguei duas!", "Dia! Hoje eu acordei antes do galo. Ele ficou ofendido." };
+    static readonly string[] Night = { "Boa noite! Eu não vou no cassino. De novo. Hoje.", "Com essa hora e essa graxa? Banho e cama!", "De noite, com esse neon, até o buraco da rua fica bonito.", "Boa noite! Se ouvir um violão, sou eu. Desculpa desde já." };
+    static readonly string[] Rain = { "Lavei a calçada de manhã. São Pedro viu e riu.", "Chuva de verão é assim: dura até a gente achar o guarda-chuva.", "Meu guarda-chuva abriu! Na chuva! Anota a data!" };
+    static readonly string[] Any = { "Hana! E o Gol do velho, já saiu do lugar?", "Meu carro não faz barulho. Meu rádio é que não deixa.", "Meu carro faz téc-téc. Quanto custa um téc?", "Calor desses, meu banco vira chapa de lanche.", "Pedi um parafuso pra Akemi. Ela perguntou o passo. Saí correndo.", "Você viu o Caramelo? Ele me deve um chinelo.", "Calendário da sua oficina ainda tá em março, sabia?", "Gasolina subiu. Meu carro agora é enfeite de garagem.", "Se eu ganhar no cassino, compro um Opala. Se perder, compro um pastel.", "Tô procurando vaga faz vinte minutos. E eu tô a pé!", "Minha sogra disse que a luz do óleo é decoração.", "A sua oficina tá um brinco! Seu avô ia reclamar, de tão feliz." };
     static string[] Lines(string id)
     {
         switch (id)
         {
-            case "ped01": return new[] { "Reunião às nove, ônibus às nove. Alguém vai perder.", "Se perguntarem, eu já saí do escritório, tá?", "Meu chefe tem um carro igual àquele. Finge que não conhece a gente." };
-            case "ped02": return new[] { "Tenho prova de física. Torque é força vezes braço, né? Me salva!", "Minha mochila pesa mais que um cabeçote.", "Quando eu crescer quero um Gol quadrado. Pera, eu já cresci." };
-            case "ped03": return new[] { "Ô minha filha, você tá comendo direito? Tá magrinha!", "O mamão tá em promoção na barraca da Lara, aproveita!", "Eu troquei pneu sozinha em 1982. De salto!" };
-            case "ped04": return new[] { "Cinco... quilômetros... só falta... o resto!", "Correr é de graça. O joelho é que é caro.", "Já deu três voltas no bairro. Eu, não o relógio." };
-            case "ped05": return new[] { "A praia fica a 90 km, mas a vibe tá aqui, ó.", "Cabe uma prancha num Fusca? Cabem duas, se você acreditar.", "Relaxa, parafuso também precisa de um tempinho." };
-            case "ped06": return new[] { "Conheci seu avô. Ele consertava rádio com durepox e fé.", "No meu tempo carburador se regulava de ouvido!", "Dominó às quatro no Bar do Zé. Não conta pra Neide." };
-            case "ped07": return new[] { "Já tentou desligar e ligar o carro de novo?", "Eu trabalho com suporte. O meu carro também pede socorro.", "Sexta-feira! Quer dizer... hoje é sexta, né?" };
-            case "ped08": return new[] { "Postura, Hana! Agacha com o joelho, não com as costas!", "Trocar pneu é treino de perna. Fica a dica.", "Bebeu água hoje? E o radiador, bebeu?" };
+            case "ped01": return new[] { "Só um minutinho! Reunião às nove, ônibus às nove...", "Só um minutinho: se perguntarem, eu tô em reunião.", "Só um minutinho atrás do poste. Aquele carro é do meu chefe." };
+            case "ped02": return new[] { "Tenho prova de física. Torque é força vezes braço, né? Me salva!", "Tipo, minha mochila pesa mais que um cabeçote.", "Tipo, quando eu crescer quero um Gol quadrado. Pera." };
+            case "ped03": return new[] { "Ô minha filha, você tá comendo direito? Tá magrinha!", "Ô minha filha, mamão na Lara! Solta o intestino e o bolso!", "Ô minha filha, troquei pneu em 1982. De salto!" };
+            case "ped04": return new[] { "Cinco... quilômetros... só falta... o resto!", "Uf... correr... é de graça... uf... joelho não...", "Uf... terceira volta... ou primeira... muito longa..." };
+            case "ped05": return new[] { "A praia é logo ali e eu aqui, de sapato.", "Aí, ó: num Fusca cabem duas pranchas. Se tiver fé.", "Relaxa! Parafuso enferrujado passa anos parado e ninguém cobra dele." };
+            case "ped06": return new[] { "No meu tempo, seu avô consertava rádio com durepox. E pegava.", "No meu tempo carburador se regulava de ouvido!", "No meu tempo dominó era às quatro. Ainda é. Não conta pra Neide." };
+            case "ped07": return new[] { "Já desligou e ligou? Então abre um chamado.", "Eu trabalho com suporte. Chego em casa e o carro também quer abrir um chamado.", "Hoje é sexta? Se não for, eu já respondi e-mail errado." };
+            case "ped08": return new[] { "Postura, Hana! Agacha com o joelho, não com as costas!", "Vai trocar pneu? Três séries de cada lado!", "Bora, água! Você e o radiador, juntos!" };
             case "ped09": return new[] { "Seu motor tá em 6/8. Isso aí é samba-rock puro!", "Hoje tem som no Bar do Zé. Traz a chave de roda que vira agogô.", "Tava compondo uma: 'Meu amor é flex'." };
-            case "ped10": return new[] { "Plantão de doze horas. Se eu dormir em pé, me vira de lado.", "Mão cortada? Lava com sabão e para de teimosia!", "Batimento do seu motor tá 900 por minuto. Pra motor, tá ótimo." };
-            case "ped11": return new[] { "Pinto o cabelo com a mesma cor do líquido de arrefecimento.", "Bonito esse ronco. É escapamento ou é furo mesmo?", "Punk não morreu, só trocou a correia dentada." };
-            case "ped12": return new[] { "As crianças tão com a avó. Escuta... silêncio. Que maravilha.", "Eu ia arrumar o carro eu mesmo. Aí sobraram seis parafusos.", "Churrasco domingo! Leva gelo. E carne. E o carvão." };
+            case "ped10": return new[] { "Doze horas de plantão. Se eu dormir em pé, anota o horário.", "Mão cortada? Lava com sabão e para de teimosia!", "Batimento do seu motor tá 900 por minuto. Pra motor, tá ótimo." };
+            case "ped11": return new[] { "Pinto o cabelo com a mesma cor do líquido de arrefecimento.", "Que ronco, mano! Furo artístico!", "Punk não morreu, só trocou a correia dentada." };
+            case "ped12": return new[] { "As crianças tão com a avó. Escuta... silêncio. Que maravilha.", "Eu ia arrumar o carro eu mesmo. Aí sobraram seis parafusos.", "Churrasco domingo! Traz gelo, carne e criança que não seja minha." };
         }
         return new string[0];
     }

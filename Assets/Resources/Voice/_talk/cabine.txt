@@ -6,7 +6,7 @@ fun: Aqui embaixo tem dois rolos. O carro anda, a sala não. O rolo sente a for�
 ? E para que serve? {+1}
   think: Para saber a verdade. Todo dono diz um número. O rolo diz outro. Eu fico com os dois num caderno.
 ? Dá para cair do rolo?
-  laugh: Uma vez. Por isso as cintas são laranja. É para eu lembrar.
+  laugh: Uma vez. Daí as cintas laranja: é para eu não esquecer de novo.
 -
 n: Entre, estacione no meio e use o painel da mesa. O resto eu amarro.
 
@@ -20,18 +20,18 @@ think: Duas linhas. A rosa é a potência, a azul é o torque. O torque é o emp
 
 @dina_3 [seen=dina_2]
 n: Eu nunca digo qual é o defeito. Eu digo o que eu vi. Fumaça, cheiro, uma batidinha.
-? Por quê? {+1}
+? Nem um palpitezinho? {+1}
   shy: Porque uma vez eu disse, e errei. O moço trocou o motor inteiro. Era uma vela.
 ? Podia facilitar...
   laugh: Podia. Mas aí a mecânica seria eu.
 -
 
 %hi happy: Hana! Cuidado com o rolo. Ele não morde, mas arrasta.
-%hi fun: Trouxe cavalos hoje? Eu trouxe a régua.
+%hi fun: Anotado: você chegou. Trouxe cavalos?
 %idle think: Medi o Gol de um senhor que jurava ter cem. Tinha sessenta e um. Ele pediu para medir de novo, com ele do lado de fora.
 %idle fun: O ventilador grande se chama Sérgio. Não lembro por quê.
 %idle n: Motor quente mente um pouco. Motor frio mente mais.
-%bye happy: Volta com mais cilindros!
+%bye happy: Anotado: foi embora. Volta com número novo!
 
 @dina_dprova1!
 shy: Hana, o dinamômetro está pronto. Acho. Ele ligou, pelo menos, e nada voou.
@@ -173,7 +173,7 @@ surprised: Eu vou chorar ao vivo. Não, corta. Não corta! Deixa!
 @lara_pvan1!
 laugh: Flor, ontem uma senhora entrou no meu furgão e pediu para medir a pressão.
 ? É que ele é branco {+1}
-  happy: Pois é! Pinta de outra cor e escreve MANGA na lateral, bem grande. E uma frase embaixo, que você escreve melhor que eu.
+  happy: Pois é! Pinta de outra cor e escreve MANGA na lateral, bem grande. E uma frase embaixo, que você tem a letra melhor.
   n: E um bagageiro com caixote em cima. Fruta tem que chegar antes do carro.
 ? Mede a pressão dela, ué {act:recusar}
   laugh: Eu medi! Doze por oito e meia dúzia de mangas.

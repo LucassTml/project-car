@@ -4,12 +4,12 @@
 %hi happy*: Ah. É você. Ainda bem. [h>=3]
 %bye n*: Vá pela sombra. E não esqueça o torquímetro.
 %bye happy*: Volte quando quebrar alguma coisa. Ou antes. [h>=2]
-%idle n: Estou conferindo o estoque. Faltam três arruelas. Eu sei exatamente quais.
+%idle n: Item um: conferir o estoque. Item dois: achar três arruelas. Item três: achar quem pegou.
 %idle think: Se um cliente te disser "é só uma coisinha", cobre o dobro.
 %idle fun: O Caramelo dorme em cima dos filtros de ar. Virou controle de qualidade.
 %gift3 surprised*: Café da serra... Torra média. Você prestou atenção. Que perigo.
 %gift2 shy: Isso é... atencioso. Vou pôr atrás do balcão, onde ninguém mexe.
-%gift1 n: Ah. Para mim? Espera, vou abrir uma pasta nova: "coisas que a Hana me deu".
+%gift1 n: Para mim? Registrado. Pasta "Hana", item um. Não ria, pode haver um dois.
 
 @akemi_q1!
 n*: Então você é a neta do Tanaka. Achei que fosse mais alta.
@@ -90,7 +90,7 @@ n: Você tem cara de quem não tomou café.
 @akemi_04 [h>=1]
 think: Posso perguntar uma coisa? Por que você não vendeu a oficina?
 ? Porque é do Vovô {+1}
-  n: Era. Agora é sua. Coisa herdada só fica de pé se a gente escolher ela de novo.
+  n: Era. Agora é sua. E herança que ninguém escolhe vira depósito.
 ? Porque eu quero aprender {+2}
   happy*: Resposta certa. Tem gente que passa a vida sem uma resposta certa.
 ? Ninguém ofereceu um preço bom ainda {+0}
@@ -98,12 +98,12 @@ think: Posso perguntar uma coisa? Por que você não vendeu a oficina?
 
 @akemi_05 [h>=1]
 n: Eu trabalhava numa montadora. Doze anos. Motores. Tinha crachá, sala e uma planta de plástico.
-? Por que saiu? {+2, set:akemi_ex}
+? E largou tudo por quê? {+2, set:akemi_ex}
   sad*: Achei um defeito num projeto. Pediram para eu não ter achado. Eu tinha achado.
   n: Saí na sexta. Na segunda aluguei este balcão. A planta ficou lá. Era de plástico, sobreviveu.
 ? A planta era de plástico mesmo? {+1, set:akemi_ex}
   laugh: Doze anos regando. Descobri no último dia. Diz muito sobre a empresa.
-? Sente falta? {+1, set:akemi_ex}
+? Saudade do crachá? {+1, set:akemi_ex}
   think: Dos números, sim. Das reuniões sobre reuniões, nem um pouco.
 
 @akemi_06 [h>=2]
@@ -116,18 +116,18 @@ fun: Teste surpresa. Motor gira forte e não pega. Três coisas para conferir.
   laugh*: Também é um método. O da Rafa, por exemplo.
 
 @akemi_07 [h>=2, night]
-think: Gosto da loja fechada. O silêncio das peças é um silêncio organizado.
+think: Gosto da loja fechada. Ninguém pergunta se tem peça de Gol mais barata.
 ? Quer companhia? {+2}
   shy*: Pode ficar. Só não organize nada. Eu sei onde cada coisa está.
 ? Isso é meio triste, Akemi {+1}
-  n: É meio triste. É meio bonito. As duas coisas cabem na mesma gaveta.
+  n: Um pouco. Mas pelo menos as gavetas estão em ordem.
 ? Eu ouço as peças falando {+1}
   laugh: Então durma, Hana. Imediatamente.
 
 @akemi_08 [h>=2, akemi_ex]
 think: O tal defeito que eu achei. Três anos depois fizeram recall. Mandaram uma carta com um elogio genérico.
 ? Eles deviam pedir desculpas {+2}
-  sad: Deviam. Mas os carros foram consertados. Era isso que eu queria. Eu me repito isso às vezes.
+  sad: Deviam. Mas os carros foram consertados. Já ganhei o que eu queria. Quase todo.
 ? Você salvou gente {+2}
   shy*: Eu fiz uma conta e não aceitei apagar. Mas obrigada por dizer desse jeito.
 ? E o que você fez com a carta? {+1}
@@ -158,10 +158,10 @@ nar: É uma plaquinha de alumínio, gravada à mão: "Li a etiqueta".
 think: A Jô ligou. Ela quer que eu volte a fazer os números da equipe. Meio período.
 ? Vai! {+3, set:akemi_volta}
   happy*: Você respondeu antes de eu terminar. Isso também é uma resposta.
-? E a loja? {+2}
+? Quem vai vender arruela? {+2}
   n: A loja continua. A Íris pode ficar no balcão às terças. Ela já leu todas as etiquetas. Por prazer.
 ? Está com medo? {+2, set:akemi_volta}
-  sad: Um pouco. Da última vez que eu gostei de um trabalho, doeu sair. Mas ficar parada também é um tipo de ferrugem.
+  sad: Um pouco. Da última vez que gostei de um emprego, doeu sair. Mas parada eu enferrujo.
 
 @akemi_12 [h>=4]
 shy: Hana. Você sabe que é a primeira pessoa que senta deste lado do balcão, né?

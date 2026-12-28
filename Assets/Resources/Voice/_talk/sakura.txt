@@ -4,9 +4,9 @@
 %bye n*: Vá com cuidado. A sorte gosta de quem vai embora cedo.
 %bye happy: Volte. A cadeira do canto é sua.
 %idle think: Estou contando as cartas de um baralho novo. Sempre tem cinquenta e duas. É reconfortante.
-%idle fun: Um conselho grátis: nunca aposte o que você precisa para o café da manhã.
+%idle fun: Conselho grátis: o dinheiro do pão você não traz para dentro daqui.
 %gift3 surprised*: Este chá... O Tanaka comprava deste. Na mesma lata. Você não sabia. Ou sabia?
-%gift2 happy: Encantador. Você tem o gosto do seu avô e modos bem melhores.
+%gift2 happy: Encantador, querida. O gosto do seu avô, com muito mais modos.
 %gift1 fun: Que gentil. Vou guardar na gaveta das coisas honestas. Ela é pequena.
 
 @sakura_q1!
@@ -34,7 +34,7 @@ n: É para o aniversário da Luna. Ela acha que ninguém lembra. É a nossa úni
 @sakura_01
 fun: Todos acham que eu ganho dinheiro com a sorte. Eu ganho com a impaciência.
 ? E eu, sou impaciente? {+1}
-  think: Com pessoas, sim. Com parafusos, nunca. Continue assim.
+  think: Com gente, muito. Com parafuso, nada. Podia ser pior.
 ? Isso é triste {+1}
   sad: Um pouco. Por isso o chá é de graça.
 
@@ -56,7 +56,7 @@ n: Conheço um homem pelo jeito que ele guarda a cadeira. Seu avô guardava a de
 
 @sakura_04 [h>=1]
 think: Vou te contar o segredo do cassino. Está pronta?
-? Estou {+1, set:sakura_carta}
+? Dá as cartas {+1, set:sakura_carta}
   sad*: Eu nunca joguei. Nem uma vez. Eu tenho pavor de perder.
 ? Prefiro não saber {+2}
   surprised*: ...Você é a primeira pessoa que recusa. Que coisa refrescante. Quase conto de novo.
@@ -94,7 +94,7 @@ think: Sabe o que eu vejo daqui? A pessoa entra contando o que vai comprar. Sai 
 @sakura_09 [h>=2, done=c3b]
 sad*: Agora você sabe a história inteira.
 ? Por que a senhora não contou ao Kenji? {+2}
-  sad: Porque o seu avô me pediu. E porque eu fui covarde, que é um pedido que a gente faz para si mesma.
+  sad: Porque o seu avô me pediu. E porque fui covarde. Essa parte ninguém precisou pedir.
 ? Obrigada por guardar a fita {+2}
   happy: Guardei a fita, a foto e mais uma coisa. Grande. Amarela. Embaixo de uma capa. Tudo a seu tempo.
 

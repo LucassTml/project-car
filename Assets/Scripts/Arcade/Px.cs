@@ -55,11 +55,11 @@ public class Px
     public void Strip(Spr s, float scroll, int y, int y1 = 9999) { int o = Mathf.FloorToInt(Mathf.Repeat(scroll, s.w)); for (int j = Mathf.Max(0, -y); j < s.h && y + j < Mathf.Min(H, y1); j++) { int a = (s.y + j) * AW + s.x, d = I(0, y + j), u = o; for (int i = 0; i < W; i++, d++) { var c = A[a + u]; if (c.a > 127) b[d] = c; if (++u == s.w) u = 0; } } }
     // ---- text. font 0 small, 1 big, 2 huge
     static readonly Spr none = new Spr(); static Spr G(int f, char c) { Spr s; return font[f].TryGetValue(c, out s) ? s : none; }
-    public static int TextW(string t, int f = 0) { int w = 0; foreach (char c in t) w += G(f, c).w; return w; }
+    public static int TextW(string t, int f = 0) { t = Lang.T(t); int w = 0; foreach (char c in t) w += G(f, c).w; return w; }
     /// align 0 left, 1 centre, 2 right
     public void Text(string t, float x, float y, Color32 c, int f = 0, int align = 0, bool shadow = true)
     {
-        float x0 = align == 0 ? x : align == 1 ? x - TextW(t, f) / 2 : x - TextW(t, f); var k = new Color32(24, 12, 34, 255); if (shadow) { float q = x0; int d = f == 0 ? 1 : 2; foreach (char ch in t) { var g = G(f, ch); if (g.w > 0) { Draw(g, q + d, y + d, false, k); if (f > 0) { Draw(g, q - 1, y, false, k); Draw(g, q + 1, y, false, k); Draw(g, q, y - 1, false, k); } } q += g.w; } }
+        t = Lang.T(t); float x0 = align == 0 ? x : align == 1 ? x - TextW(t, f) / 2 : x - TextW(t, f); var k = new Color32(24, 12, 34, 255); if (shadow) { float q = x0; int d = f == 0 ? 1 : 2; foreach (char ch in t) { var g = G(f, ch); if (g.w > 0) { Draw(g, q + d, y + d, false, k); if (f > 0) { Draw(g, q - 1, y, false, k); Draw(g, q + 1, y, false, k); Draw(g, q, y - 1, false, k); } } q += g.w; } }
         foreach (char ch in t) { var g = G(f, ch); if (g.w > 0) Draw(g, x0, y, false, c); x0 += g.w; }
     }
 }

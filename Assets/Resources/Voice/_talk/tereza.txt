@@ -7,8 +7,8 @@
 %idle think: Hoje o joelho disse que vai chover. O joelho erra menos que o jornal.
 %idle happy: Ensinei a tabuada para metade dessa cidade. A outra metade usa calculadora.
 %gift3 surprised*: Girassóis! Ai, minha filha... Fazia tempo que eu não ganhava flor de alguém vivo.
-%gift2 happy: Que delicadeza! Vou dividir com as visitas. Mentira, vou esconder.
-%gift1 fun: Ô, meu bem! Vou pôr na estante, do lado da taça de 1974. Pode tirar a poeira da taça, se quiser.
+%gift2 happy: Dez! Com louvor! As visitas não vão nem ver.
+%gift1 fun: Ô, meu bem, nota dez! Vai pra estante, do lado da taça de 1974.
 %tut_lid think*: Isso, a tampa é atrás! O motor do Fusca fica atrás. Todo mundo procura na frente.
 %tut_book happy*: Ah, o livro do seu avô! Ele dizia: quem lê, desmonta uma vez só.
 %tut_old surprised*: Nossa, está pretinha! Até eu, que não entendo, entendo que isso não está bom.
@@ -101,7 +101,7 @@ fun: Seu avô me consertava o Fusca e eu pagava com bolo de fubá. Era um bom si
 
 @tereza_04 [h>=1]
 sad: Esse Fusca foi presente de casamento. Do meu Osvaldo. Ele pintou um coração embaixo do tapete.
-? Que lindo {+2, set:tereza_amor}
+? Seu Osvaldo era dos bons {+2, set:tereza_amor}
   sad*: Está lá até hoje. Meio apagado. Eu também estou meio apagada, e ele não ia ligar.
 ? Cadê o seu Osvaldo? {+1, set:tereza_amor}
   sad: Foi antes de mim, faz nove anos. Era distraído. Aposto que está me esperando na fila errada.
@@ -120,7 +120,7 @@ think: Você já almoçou hoje? E não vale pastel.
 
 @tereza_06 [h>=1]
 fun: Ontem vieram me vender um carro elétrico. O moço falou, falou, falou.
-? E a senhora? {+1}
+? E o motor, tinha? {+1}
   laugh: Pedi para ele abrir a tampa de trás. Não tinha motor lá. Eu disse: "meu filho, roubaram".
 ? Elétrico é o futuro {+1}
   think: Pode ser. Mas o futuro não faz tof-tof-tof de manhã.
