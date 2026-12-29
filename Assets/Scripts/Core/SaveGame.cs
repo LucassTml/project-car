@@ -83,7 +83,7 @@ public static class SaveGame
     {
         try
         {
-            var d = JsonUtility.FromJson<Data>(File.ReadAllText(PathName)); var g = Game.I; g.money = d.money; g.hour = d.hour; g.hunger = d.hunger; g.fatigue = d.fatigue; g.rep = d.rep; g.day = d.day; g.jobsDone = d.jobs; g.collected = new HashSet<string>(d.collected); g.ledger.AddRange(d.ledger); Jobs.I.offers.AddRange(d.offers);
+            var d = JsonUtility.FromJson<Data>(File.ReadAllText(PathName)); var g = Game.I; g.money = d.money; g.hour = d.hour; g.hunger = d.hunger; g.fatigue = d.fatigue; Game.Raw = true; g.rep = d.rep; Game.Raw = false; g.day = d.day; g.jobsDone = d.jobs; g.collected = new HashSet<string>(d.collected); g.ledger.AddRange(d.ledger); Jobs.I.offers.AddRange(d.offers);
             var made = new List<Car>(); foreach (var s in d.cars) { var c = Make(s); made.Add(c); if (s.job) { Jobs.I.car = c; c.job = d.job; } }
             if (d.hasJob) { Jobs.I.cur = d.job; if (d.job.state != JobState.Coming) Jobs.I.SpawnNpc(); } if (d.stand) Workshop.PutOnStand(MakeMotor(d.motor, Workshop.Stand)); foreach (var o in d.orders) Deliveries.I.orders.Add(new Deliveries.Order { ids = o.ids, left = o.left });
             foreach (var i in d.items) { var c = Item(i); if (c && i.inCar > 0 && i.inCar <= made.Count) Stow.Put(c, made[i.inCar - 1], true, true); }

@@ -87,7 +87,7 @@ public static class TowService
     }
     public static string DestName(string d) { if (d == "oficina") return "a oficina"; int i = d.IndexOf('|'); return i < 0 ? d : d.Substring(i + 1); }
     public static Vector3 DestPos(string d) { if (d == "oficina") return new Vector3(-1, 0, 5); if (d[0] == '#') { var q = d.Substring(1).Split('|')[0].Split(':'); var r = Roads.Get(q[0]); return r.Beside(r.Length * float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture), 3.2f * int.Parse(q[2])); } if (d[0] == '!') { var q = d.Substring(1).Split('|')[0].Split(':'); return Land.P(float.Parse(q[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture)); } return Folk.At(d.Split('|')[0]); }
-    public static float Quote(TowCall c) { return Mathf.Round((130 + (c.d1 + c.d2) * .24f + c.bonus) * Dif.Now.pay / 5) * 5; }
+    public static float Quote(TowCall c) { return Mathf.Round((185 + (c.d1 + c.d2) * .24f + c.bonus) * Dif.Now.pay / 5) * 5; }
 
     public static bool Accept(TowCall c)
     {

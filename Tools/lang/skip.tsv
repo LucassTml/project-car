@@ -1139,3 +1139,46 @@ rare:*
 gift:*
 fish:*
 Feats
+show:oilpan,radiator,brakesF,fueltank
+CallCar
+skid {0}
+{0} f{1} s{2} N{3}
+{0} air
+s:{0}
+f:{0}
+b:{0}
+plate{0}
+flag{0}
+{0}f
+{ "{0}", new[] { {1} } },
+pote{0}_{1}_{2}_{3}
+<color=#
+%\n<color=#
+layer{0}
+loose{0}
+p:{0}
+a:{0}
+p{0}
+Tired
+Scrap
+Window
+Cloth
+quintais{0}_{1}
+mf_{0}_g{1}
+mf_{0}_dica
+done=tutorial, sj>=2
+done=a_pesca, done=ag_rede, sj>=6
+done=ag_encalhado, sj>=6
+done=ag_rede, sj>=7
+done=ag_encalhado, sj>=9
+done=ag_rede, sj>=5
+AguaBaixo
+AguaRaio
+TownStatic
+TownSmall
+HomeStatic
+BoothStatic
+GarageStatic
+Autodromo
+AguaTampa
+Boats

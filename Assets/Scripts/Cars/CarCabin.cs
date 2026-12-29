@@ -40,7 +40,7 @@ public partial class Car
     }
     // ---- story events
     static readonly HashSet<string> firsts = new HashSet<string>(); float trip; bool tripped, wasRun;
-    public static void Persist() { SaveGame.Register("carFirsts", () => string.Join(",", firsts), t => { firsts.Clear(); if (!string.IsNullOrEmpty(t)) foreach (var x in t.Split(',')) firsts.Add(x); }); }
+    public static void Persist() { Scanner.Persist(); SaveGame.Register("carFirsts", () => string.Join(",", firsts), t => { firsts.Clear(); if (!string.IsNullOrEmpty(t)) foreach (var x in t.Split(',')) firsts.Add(x); }); }
     void Started() { bool r = motor.running; if (r && !wasRun && owned && firsts.Add(def.id)) StoryBus.Fire("first_start:" + def.id); wasRun = r; }
     void Trip(float m) { if (!driver) return; trip += m; if (trip > 1000 && !tripped) { tripped = true; StoryBus.Fire("test_drive:" + def.id, trip / 1000); } }
     /// A vehicle that appears on top of the player pushes her to its side: someone standing inside a collider could walk through it.
@@ -74,7 +74,7 @@ public class CarMirrors : MonoBehaviour
         var p = Game.I ? Game.I.player : null; if (!p || Game.I.title) return; if ((scan -= Time.deltaTime) < 0 || p.car != cur && p.car) { scan = .4f; Car want = null; if (Gfx.Mirrors) { if (p.car) { if (!p.third) want = p.car; } else { float best = 3.2f; foreach (var c in Car.All) if (c && c.gameObject.activeInHierarchy) { float d = Vector3.Distance(c.transform.position + c.transform.up * .8f + c.transform.forward * c.def.prof[5], p.transform.position); if (d < best) { best = d; want = c; } } } } if (want != cur) { Show(cur, false); cur = want; Show(cur, true); } }
         if (!cur) return;
         // the inside mirror gets 40 pictures a second, each outside one 24, whatever the frame rate; never two in one frame
-        float now = Time.unscaledTime; int pick = -1; float late = 0; for (int i = 0; i < 3; i++) { var r = cur.body.mirrors[i]; if (!r || !r.isVisible) continue; float q = (now - drawn[i]) * (i == 1 ? 40 : 24); if (q >= 1 && q > late) { late = q; pick = i; } } if (pick >= 0) { drawn[pick] = now; Draw(pick, cur.body.mirrors[pick], p); }
+        float now = Time.unscaledTime; int pick = -1; float late = 0; for (int i = 0; i < 3; i++) { var r = cur.body.mirrors[i]; if (!r || !r.isVisible) continue; float q = (now - drawn[i]) * (i == 1 ? 40 : 24) * (Gfx.Fast == 0 ? 1 : Gfx.Fast == 1 ? .6f : .35f); if (q >= 1 && q > late) { late = q; pick = i; } } if (pick >= 0) { drawn[pick] = now; Draw(pick, cur.body.mirrors[pick], p); }
     }
     public static RenderTexture Picture(int i) { return rt[i]; }
     static void Show(Car c, bool on) { if (!c || c.body == null) return; for (int i = 0; i < 3; i++) { var r = c.body.mirrors[i]; if (!r) continue; if (!cam[i]) { cam[i] = Gfx.MirrorCam("mirror" + i, i == 1 ? 768 : 320, i == 1 ? 192 : 200, i == 1 ? 14 : 24, out rt[i]); cam[i].farClipPlane = 180; cam[i].layerCullDistances = Game.I.player.cam.layerCullDistances; cam[i].layerCullSpherical = true; } if (on) { var b = r.localBounds.size; cam[i].aspect = b.y > .01f ? Mathf.Clamp(b.x / b.y, .8f, 5) : 1.6f; } mpb.Clear(); mpb.SetTexture(Tex, rt[i]); mpb.SetFloat(On, on ? 1 : 0); r.SetPropertyBlock(on ? mpb : null); } }

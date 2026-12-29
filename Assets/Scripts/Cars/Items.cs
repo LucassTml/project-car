@@ -43,7 +43,7 @@ public class PartItem : Carryable
     public override string Title { get { return def.name + "  <color=#e5daed>(" + Word(cond) + ")</color>"; } }
     public override string Prompt(Player p)
     {
-        if (slot == null) return base.Prompt(p);
+        if (slot == null) return p.tool == Tool.Scan && Scanner.Owned && !p.held && !stowed ? Scanner.Prompt(this, p) : base.Prompt(p);
         return slot.asm.PromptFor(slot, p);
     }
     public override void Use(Player p) { if (slot == null) base.Use(p); else slot.asm.UseSlot(slot, p); }
@@ -55,6 +55,7 @@ public class FluidItem : Carryable
     public string type; public float litres, cap; /* where it runs out, and the cap */ public Vector3 Spout; public GameObject Cap; public bool Big;   // type: oil:20W50, coolant, etanol, gasolina, brake
     public static FluidItem Make(string type, float litres, float cap, Vector3 pos)
     {
+        if (type == WashKit.Id) return WashKit.New(litres, pos);
         var g = new GameObject("fluid_" + type); g.transform.position = pos; var f = g.AddComponent<FluidItem>(); f.type = type; f.litres = litres; f.cap = cap; var t = g.transform;
         // models from Tools/liquid_models.py, front (label and spout) towards -Z; the cap is separate because it comes off
         bool fuel = type == "etanol" || type == "gasolina", oil = type.StartsWith("oil"), brake = type == "brake"; float k = fuel ? cap < 8 ? .66f : 1 : oil ? cap < 1.6f ? .74f : 1 : 1; f.Big = fuel; Kit.Model("Models/world/" + (fuel ? "galao_" + type : oil ? "frasco_oleo" : brake ? "frasco_freio" : "frasco_agua"), t, Vector3.zero, 0, k);

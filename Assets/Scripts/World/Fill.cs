@@ -13,7 +13,7 @@ public static partial class Fill
     static Transform N(Transform p, float x, float z, float yaw, string name = "node") { return Bits.N(p, x, z, yaw, name); }
     static readonly string[] Wall = { "f7e08a", "a9d6e5", "f4c28a", "e8a0a0", "f4efe2", "b7dba0", "d9b8e8", "ffd0a8" }, Band = { "1a6f9a", "8c3b2a", "2f8f83", "b5532f", "28527a", "6a3f80", "3f6f3a", "8c3b2a" };
 
-    public static void Plan() { BeachPlan(); CentroPlan(); RoadPlan(); Horizon(); }
+    public static void Plan() { BeachPlan(); CentroPlan(); RoadPlan(); Horizon(); Patio.Plan(); Vida.Plan(); Beiras.Plan(); }
     static Region.Area Extra(string id, float x, float z, float r, float show, float low = -1) { var a = Region.New(id, x, z, r, show); a.low = low; return a; }
 
     // ---------- pieces ----------

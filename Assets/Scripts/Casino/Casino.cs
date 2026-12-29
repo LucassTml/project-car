@@ -6,7 +6,9 @@ public static class Casino
 {
     public static Talker Bar; static float net;
     /// Pay a bet. False when the player cannot afford it.
-    public static bool Take(float v, string why) { if (!Game.I.Pay(v, why)) return false; net -= v; return true; }
+    /// The house does not know a new face: small bets first, more with fame. Keeps an early lucky night from paying for the whole game.
+    public static float Limit { get { float r = Game.I.rep; return Creative.On || Settings.Testing ? 1e9f : r < 15 ? 100 : r < 35 ? 250 : r < 60 ? 500 : 5000; } }
+    public static bool Take(float v, string why) { if (v > Limit) { Game.I.Say("Limite por aposta para você: " + Game.Brl(Limit) + ". Ele sobe com a sua fama.", UI.Yellow); Sfx.Play("error", .6f); return false; } if (!Game.I.Pay(v, why)) return false; net -= v; return true; }
     public static void Give(float v, string why) { net += v; Game.I.Earn(v, why); }
 
     public static Transform Fun(Transform p, string model, Vector3 at, float yaw = 0, bool collider = false, float scale = 1) { return Kit.Model("Models/fun/" + model, p, at, yaw, scale, collider).transform; }

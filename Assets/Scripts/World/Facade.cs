@@ -22,12 +22,12 @@ public static class Facade
     /// style: 0 plain, 1 wooden shutters, 2 little ledge above
     public static void Window(Transform p, float x, float y, float z, float w, float h, Material frame, bool grille, bool lit, bool box, int style = 0)
     {
-        int id = Mathf.Abs(Mathf.RoundToInt(x * 13 + y * 7 + p.position.x * 3 + p.position.z)); var f = new MB(); var g = new MB(); float l = x - w / 2, r = x + w / 2, t = y + h; const float A = .085f;
+        int id = Mathf.Abs(Mathf.RoundToInt(x * 13 + y * 7 + p.position.x * 3 + p.position.z)); var f = new MB(); var g = new MB(); float l = x - w / 2, r = x + w / 2, t = y + h; lit |= id % 5 < 2; /* its own hours, see BR/Window */ const float A = .085f;
         Bar(f, l - A, l, y - .02f, t + A, z - .085f, z, 225, 255); Bar(f, r, r + A, y - .02f, t + A, z - .085f, z, 225, 255); Bar(f, l, r, t, t + A, z - .085f, z, 200, 255, true); Bar(f, l - A - .05f, r + A + .05f, y - .085f, y - .015f, z - .15f, z, 235, 255);
         if (style == 2) { Bar(f, l - A - .10f, r + A + .10f, t + A + .02f, t + A + .08f, z - .20f, z, 215, 255); }
         // two leaves with a cross bar, set back behind the surround
         float s = .038f; Bar(f, x - .035f, x + .035f, y, t, z - .058f, z - .02f, 235, 190, false); foreach (float q in new[] { l, r - s }) Bar(f, q, q + s, y, t, z - .050f, z - .02f, 235, 190, false); Bar(f, l + s, r - s, y + h * .70f, y + h * .70f + .032f, z - .046f, z - .02f, 225, 225); Bar(f, l + s, r - s, y, y + s, z - .050f, z - .02f, 235, 235); Put(p, f, frame);
-        Plate(g, l, r, y, t, z - .012f, 255, 120); Put(p, g, lit ? Town.LampMat : M("35464f", .88f, .1f));
+        Plate(g, l, r, y, t, z - .012f, 255, 120); if (lit) for (int i = 0; i < 4; i++) { var wc = g.c[i]; wc.g = (byte)(id * 73 % 250); wc.b = (byte)(id * 37 % 251); g.c[i] = wc; } Put(p, g, lit ? Town.WinMat : M("35464f", .88f, .1f));
         // curtains drawn to the sides, with folds
         var c = new MB(); float cw = w * (.20f + id % 3 * .05f); foreach (int q in new[] { -1, 1 }) for (int i = 0; i < 4; i++) { float a0 = (q < 0 ? l + s : r - s) - q * cw * i / 4, a1 = (q < 0 ? l + s : r - s) - q * cw * (i + 1) / 4; float n0 = i % 2 == 0 ? .020f : .031f, n1 = i % 2 == 0 ? .031f : .020f; float yb = y + s; c.Quad(new Vector3(a0, yb, z - n0), new Vector3(a1, yb, z - n1), new Vector3(a1, t, z - n1), new Vector3(a0, t, z - n0), Vector3.back); byte k0 = (byte)(i % 2 == 0 ? 165 : 245), k1 = (byte)(i % 2 == 0 ? 245 : 165); c.c.Add(new Color32(k0, 0, 0, 255)); c.c.Add(new Color32(k1, 0, 0, 255)); c.c.Add(new Color32((byte)(k1 * .7f), 0, 0, 255)); c.c.Add(new Color32((byte)(k0 * .7f), 0, 0, 255)); }
         Put(p, c, M(Cloth[Mathf.Abs(Mathf.RoundToInt(p.position.x)) % 5], .1f), "detail");

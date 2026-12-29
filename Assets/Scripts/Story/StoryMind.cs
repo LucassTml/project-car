@@ -8,7 +8,8 @@ using UnityEngine;
 public class StoryMind : MonoBehaviour
 {
     static bool Truck_() { var c = Game.I.player.car; return TowService.Truck && (c == TowService.Truck || !c && (TowService.Truck.transform.position - Game.I.player.transform.position).magnitude < 45); }
-    public static StoryMind I; Girl look; float lookW, tick, turnBack; Vector3 fromPos; Quaternion fromRot; float fromFov; Transform turned; Quaternion turnedRot; bool hadBody; float trackerA; string lastObj; float objT; readonly Dictionary<Car, PartItem> batt = new Dictionary<Car, PartItem>(); public static bool ShowTracker = true;
+    public static StoryMind I; Girl look; float lookW, tick, turnBack; Vector3 fromPos; Quaternion fromRot; float fromFov; Transform turned; Quaternion turnedRot; Vector3 turnedAt; /// This person is in a conversation with the player right now.
+    public static bool Talks(Transform t) { return I && I.look && I.turned && (I.turned == t || I.turned.IsChildOf(t) || t.IsChildOf(I.turned)); } bool hadBody; float trackerA; string lastObj; float objT; readonly Dictionary<Car, PartItem> batt = new Dictionary<Car, PartItem>(); public static bool ShowTracker = true;
     void Awake() { I = this; }
     public void ResetAll() { batt.Clear(); look = null; seenAt = 0; lookW = 0; Jobs.I.ResetScene(); Tutorial.Reset(); Minis.Reset(); }
     public void NewGame() { Story.Set("chapter", 0); Tutorial.Begin(); }
@@ -32,7 +33,7 @@ public class StoryMind : MonoBehaviour
     public void LookAt(Girl g)
     {
         var p = Game.I.player; if (g == null) { if (look) { turnBack = 1.2f; } look = null; Gfx.Focus(0); if (p) p.ForceView(); return; }
-        look = g; var root = g.GetComponentInParent<Npc>() ? g.GetComponentInParent<Npc>().transform : g.transform; if ((g.pose == Pose.Idle || g.pose == Pose.Wave) && !g.GetComponentInParent<Car>()) { if (turned != root) { turned = root; turnedRot = root.rotation; } } else turned = null; if (lookW < .01f) { fromPos = p.cam.transform.position; fromRot = p.cam.transform.rotation; fromFov = p.cam.fieldOfView; }
+        look = g; var root = g.GetComponentInParent<Npc>() ? g.GetComponentInParent<Npc>().transform : g.transform; if ((g.pose == Pose.Idle || g.pose == Pose.Wave) && !g.GetComponentInParent<Car>()) { if (turned != root) { turned = root; turnedRot = root.rotation; } turnedAt = root.position; } else turned = null; if (lookW < .01f) { fromPos = p.cam.transform.position; fromRot = p.cam.transform.rotation; fromFov = p.cam.fieldOfView; }
         if (p.body && !p.Driving) p.body.SetHidden(true);
     }
     static Transform Head(Girl g) { var r = g.GetComponent<GirlRig>(); if (r && r.boneNames != null) { int i = Array.IndexOf(r.boneNames, "head"); if (i >= 0 && r.bones[i]) return r.bones[i]; } return g.transform; }
@@ -40,6 +41,7 @@ public class StoryMind : MonoBehaviour
     void LateUpdate()
     {
         var g = Game.I; if (g.title || !g.player || !g.player.cam) return; float dt = Time.unscaledDeltaTime; lookW = Mathf.MoveTowards(lookW, look ? 1 : 0, dt * (look ? 1.9f : 3.2f));
+        if (turned && !look) { var wk = turned.GetComponentInParent<Walker>(); if (!wk) wk = turned.GetComponentInChildren<Walker>(); if (wk && wk.enabled || (turned.position - turnedAt).sqrMagnitude > .01f) turned = null; } /* somebody who walks off after the talk looks where they go, not where they stood before */
         if (turned) { if (look) { var d = g.player.transform.position - turned.position; d.y = 0; if (d.sqrMagnitude > .1f) turned.rotation = Quaternion.RotateTowards(turned.rotation, Quaternion.LookRotation(d), 220 * dt); } else { turnBack -= dt; turned.rotation = Quaternion.RotateTowards(turned.rotation, turnedRot, 160 * dt); if (turnBack < 0) { turned.rotation = turnedRot; turned = null; } } }
         if (lookW <= 0) return; var cam = g.player.cam; if (look) { if (headOf != look) { headOf = look; head = Head(look); } aim = head.position + Vector3.up * .06f; }
         var from = g.player.transform.position; from.y = aim.y; var dir = aim - from; dir.y = 0; if (dir.sqrMagnitude < .04f) dir = cam.transform.forward; dir.Normalize(); var right = Vector3.Cross(Vector3.up, dir); Vector3 pos = aim - dir * 1.45f + right * .16f + Vector3.up * .05f; RaycastHit h; if (Physics.Linecast(aim - dir * .3f, pos, out h, 1, QueryTriggerInteraction.Ignore) && (!look || !h.collider.transform.IsChildOf(look.transform.root) && !look.transform.IsChildOf(h.collider.transform))) pos = h.point + dir * .1f;

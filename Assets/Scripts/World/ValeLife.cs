@@ -15,6 +15,15 @@ public class ValeLife : MonoBehaviour
     static GameObject Hot(Transform p, Vector3 at, Vector3 size, string name, Func<string> prompt, Action use, float range = 2.6f) { var g = Kit.Node(p, at, name); var b = g.AddComponent<BoxCollider>(); b.size = size; b.isTrigger = true; Simple.On(g, prompt, _ => use(), range); return g; }
     void Read(Vector3 at, Vector3 size, string prompt, string say) { Hot(dyn, at, size, "ler", () => "[E] " + prompt, () => { Game.I.Say(say, UI.Cream); Sfx.Play("paper"); }); }
 
+    /// Paper label glued on the front of a box, as big as the box allows. The name used to hang in the air and vanished in the turned boxes.
+    static void Tag(GameObject g, int side, string name)
+    {
+        var b = Kit.LocalBounds(g); float k = g.transform.localScale.x, w = Mathf.Min(b.size.x * k - .05f, .46f), z = side > 0 ? b.max.z : b.min.z; var q = Kit.Node(g.transform.parent, g.transform.TransformPoint(new Vector3(b.center.x, b.center.y, z)) - g.transform.parent.position, "etiqueta").transform; q.position = g.transform.TransformPoint(new Vector3(b.center.x, b.center.y, z)); q.rotation = g.transform.rotation * Quaternion.Euler(0, side > 0 ? 180 : 0, 0);
+        Kit.Box(q, new Vector3(0, 0, -.008f), new Vector3(w, .13f, .006f), M("f0e6c8", .05f), false); Fit(Kit.Text(q, new Vector3(0, 0, -.016f), name, .08f, Kit.Hex("2a1d14")), w - .04f);
+    }
+    /// Makes a text narrower than w metres.
+    public static TextMesh Fit(TextMesh t, float w) { float x = t.GetComponent<Renderer>().localBounds.size.x; if (x > w) t.characterSize *= w / x; return t; }
+
     void Build()
     {
         // ---- chapel: bell with a rope, candles after ten at night
@@ -27,7 +36,7 @@ public class ValeLife : MonoBehaviour
         Hot(dyn, rp + Vector3.up * .12f, new Vector3(.6f, .4f, .4f), "radio", () => Quests.IsActive("vale") && ValeMist.StepNow == 3 ? null : "[E] Mexer no rádio", () => { Sfx.Play("switch"); Game.I.Say(Night ? "Só pega uma estação. Ela só toca música de quem está com saudade." : "Pilhas novas. Numa vila abandonada desde 1987. Hum.", UI.Cream); });
         // ---- the locked shed: two doors, boxes with names, the pick-up under its tarp
         var sh = Kit.Node(dyn, ValeVila.Na(ValeVila.Galpao, 0, 0, .02f), "galpao").transform; shedL = Leaf(sh, -1.4f, 1); shedR = Leaf(sh, 1.4f, -1); box = Kit.Node(sh, Vector3.zero, "caixas").transform; string[] fam = { "Família Prado", "Zeferino", "Dona Tonica", "Os gêmeos", "Seu Olavo", "Benedita", "Jurandir", "Família Lima", "A professora", "Quirino", "Dirce", "Sem nome (gato?)" };
-        for (int i = 0; i < 12; i++) { var at = i < 9 ? new Vector3(-3.15f, .73f + i / 3 * .7f, 1.5f + i % 3 * 1.5f) : new Vector3(-1.4f + (i - 9) * 1.4f, 1.43f, 5.62f); float yaw = i < 9 ? 90 : 0; Deco.Prop(i % 4 == 3 ? "wooden_crate_01" : "cardboard_box_01", box, at, yaw + i * 9 % 14 - 7, i % 4 == 3 ? .8f : 1.1f); var tx = Kit.Text(box, at + (i < 9 ? new Vector3(.27f, .16f, 0) : new Vector3(0, .16f, -.27f)), fam[i], .075f, Kit.Hex("2a1d14"), new Vector3(0, i < 9 ? 270 : 0, 0)); }
+        for (int i = 0; i < 12; i++) { var at = i < 9 ? new Vector3(-3.15f, .73f + i / 3 * .7f, 1.5f + i % 3 * 1.5f) : new Vector3(-1.4f + (i - 9) * 1.4f, 1.43f, 5.62f); float yaw = i < 9 ? 90 : 0; Tag(Deco.Prop(i % 4 == 3 ? "wooden_crate_01" : "cardboard_box_01", box, at, yaw + i * 9 % 14 - 7, i % 4 == 3 ? .8f : 1.1f), i < 9 ? 1 : -1, fam[i]); }
         Deco.Prop("painted_wooden_chair_01", sh, new Vector3(-1.75f, .06f, 3.9f), 150); Deco.Prop("modified_thermos", sh, new Vector3(-2.95f, .73f, 4.9f)); Kit.Lamp(box, new Vector3(-.6f, 2.5f, 3), Kit.Hex("ffc27a"), 8, 1.6f); Kit.Ball(box, new Vector3(-.6f, 2.72f, 3), Vector3.one * .09f, Kit.Glow(Kit.Hex("ffc27a"), 2.4f)); Deco.Prop("hanging_industrial_lamp", box, new Vector3(-.6f, 2.72f, 3), 0, .7f);
         lockGo = Kit.Node(sh, new Vector3(0, 1.15f, -.1f), "cadeado"); Kit.Box(lockGo.transform, Vector3.zero, new Vector3(.12f, .1f, .05f), M("c79a3c", .7f, .8f), false); Kit.Torus(lockGo.transform, new Vector3(0, .06f, 0), .04f, .012f, M("aab2b8", .6f, .8f), new Vector3(90, 0, 0)); for (int i = 0; i < 9; i++) Kit.Box(lockGo.transform, new Vector3(-.28f + i * .07f, .07f + Mathf.Abs(i - 4) * .02f, .01f), new Vector3(.055f, .03f, .02f), M("7d8387", .5f, .7f), false, new Vector3(0, 0, i * 40));
         Hot(lockGo.transform, new Vector3(0, .1f, -.05f), new Vector3(.8f, .7f, .3f), "tranca", () => Shed ? null : "[E] Olhar o cadeado", () => ValeMist.Lock(), 2.8f);

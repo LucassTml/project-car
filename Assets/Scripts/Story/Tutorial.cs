@@ -8,11 +8,14 @@ public static class Tutorial
     static readonly HashSet<string> said = new HashSet<string>(); static float lost; static bool turned; static Vector3 mark; static bool hasMark;
     public static Car C { get { return Jobs.I.cur != null && Jobs.I.cur.story == "tutorial" ? Jobs.I.car : null; } }
     public static void Reset() { said.Clear(); lost = 0; turned = false; }
+    static void Bus(string e, float v) { if (e.StartsWith("fluids_seen") && C) Story.Set("tut_fluids"); }
     public static void Begin()
     {
+        StoryBus.OnEvent -= Bus; StoryBus.OnEvent += Bus;
         var s = Campaign.Job("tutorial"); var j = Campaign.Offer(s); j.state = JobState.Waiting; j.colorH = .66f; j.tow = false; Jobs.I.offers.Clear(); Jobs.I.cur = j; Jobs.I.car = Jobs.I.Build(j); Jobs.I.car.Paint = Kit.Hex("7fc6d6"); Jobs.I.car.fuel = 22; Jobs.I.SpawnNpc(); Jobs.I.BodyRoot.transform.SetPositionAndRotation(new Vector3(3.1f, 0, 10.6f), Quaternion.Euler(0, 200, 0));
         BoxItem.Make(new List<string> { NewCoil.id }, new Vector3(4.7f, .05f, 10.2f)); Quests.Begin("tutorial");
     }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Hook() { StoryBus.OnEvent -= Bus; StoryBus.OnEvent += Bus; }
     static Slot Coil { get { var c = C; return c ? c["coil"] ?? (c.motor ? c.motor["coil"] : null) : null; } }
     static PartDef NewCoil { get { var s = Coil; return PartDB.Right(s.def); } }
     static bool Fixed(Slot s) { return s.part && s.part.cond > .5f; }
@@ -39,6 +42,7 @@ public static class Tutorial
         if (fix)
         {
             if (s.stripped) return At("A rosca espanou! Tire a bobina e encaixe de novo.", at); if (!s.Tight) { Bark("tut_fit"); return At(p.tool != Tool.Wrench ? "Pegue a chave de boca: tecla [2]." : "Mire na bobina e segure o botão ESQUERDO até " + s.def.nm.ToString("F0") + " N·m. Pare aí, sem exagero!", at); }
+            if (!Story.Has("tut_fluids") && !p.Driving && !(c.motor && c.motor.running)) { Bark("tut_fluid"); if (!c.BayOpen || !c.pots || !c.pots.Brake) return At("Antes da partida, olhe os líquidos: mire na tampa do tanque, na lateral do Fusca.", c.TankMouth); return At("Antes da partida, olhe os líquidos: mire no potinho transparente do freio, ao lado do motor. Ele mostra tudo que o carro tem.", c.pots.Brake.transform.position + Vector3.up * .05f); }
             Bark("tut_tight"); if (!p.Driving) return At("Agora a hora da verdade: entre no Fusca pela porta [E].", c.transform.TransformPoint(new Vector3(-c.def.wid / 2, 1, c.SeatPos(0).z + .2f))); return !c.ignitionOn ? "Ligue a ignição com [I]." : "Segure [K] para dar a partida.";
         }
         if (s.part)

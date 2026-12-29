@@ -12,8 +12,11 @@ public partial class Car
     public static bool TestNear; public List<string> TestSigns() { symT = 0; Symptoms(); var l = new List<string>(); foreach (var n in noises) if (n.Value.want > .03f) l.Add(n.Key); foreach (var id in new[] { "oil", "battery", "temp", "engine", "brake" }) if (LampState(id) > .1f) l.Add("lamp " + id); if (drip && drip.emission.rateOverTime.constant > .5f) l.Add("steam"); return l; }
     static float Max(float a, float b, float c = 0) { return Mathf.Max(a, Mathf.Max(b, c)); }
 
+    /// On the hook or on the bed of the tow truck: no engine, no lamps, no rolling, no noises.
+    public bool carried; public void Carry(bool on) { carried = on; if (!on) return; ignitionOn = false; starterHeld = false; lightMode = 0; throttle = 0; speed = 0; if (motor) { motor.running = false; motor.rpm = 0; } skid.volume = 0; foreach (var n in noises.Values) { n.want = 0; if (n.a) { n.a.volume = 0; n.a.Pause(); } } }
     void Symptoms()
     {
+        if (carried) return;
         var p = Game.I.player; bool near = TestNear || driver || p && (p.transform.position - transform.position).sqrMagnitude < 900; if (!near && noises.Count == 0) return; float dt = Time.deltaTime; symT -= dt;
         if (symT <= 0)
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 /// What is on screen while playing: hints, tools, status and the instruments in third person.
 public static class Hud
 {
-    static readonly string[] TN = { "Mãos", "Chave", "Fenda", "Lanterna" }, TI = { "back_hand", "build", "hardware", "flashlight_on" }; static readonly float[] sel = new float[4]; static float money, moneyT; static readonly string[] num = new string[9001]; static float fps, fpsT; static int frames; static string fpsS = "";
+    static readonly string[] TN = { "Mãos", "Chave", "Fenda", "Lanterna", "Scanner" }, TI = { "back_hand", "build", "hardware", "flashlight_on", "troubleshoot" }; static readonly float[] sel = new float[4]; static float money, moneyT; static readonly string[] num = new string[9001]; static float fps, fpsT; static int frames; static string fpsS = "";
     /// Hide everything for cutscenes and close-up games.
     public static bool Hide;
     static string N(float v) { int i = Mathf.Clamp(Mathf.RoundToInt(v), 0, 9000); return num[i] ?? (num[i] = i.ToString()); }
@@ -14,8 +14,8 @@ public static class Hud
         if (g.panel == null && !g.paused)
         {
             bool hot = p.target || p.ghostSlot != null; if (!p.Driving) { float cs = hot ? 13 : 7; UI.Img(new Rect(960 - cs / 2 - 1.5f, 540 - cs / 2 - 1.5f, cs + 3, cs + 3), "dot", new Color(.15f, .05f, .15f, .55f)); UI.Img(new Rect(960 - cs / 2, 540 - cs / 2, cs, cs), "dot", hot ? UI.Pink : Color.white); }
-            if (!string.IsNullOrEmpty(p.prompt)) UI.Prompt(960, p.Driving ? 800 : 604, p.prompt); if (p.Driving && p.aimMirror >= 0 && !p.third) UI.Prompt(960, 700, p.MirrorHeld ? "Mova o mouse para ajustar o espelho" : "Segure o clique para ajustar o espelho   (botão do meio: volta ao normal)"); if (p.Driving && p.car && Settings.DriveHints && Settings.Hints) DriveKeys(p, p.car);
-            if (!p.Driving) { Plate(p); ToolBar(p); PartWatch.Draw(p); FitBox(p); if (p.charging) Throw(p); }
+            if (!string.IsNullOrEmpty(p.prompt)) UI.Prompt(960, p.Driving || Boats.Riding ? 800 : 604, p.prompt); if (p.Driving && p.aimMirror >= 0 && !p.third) UI.Prompt(960, 700, p.MirrorHeld ? "Mova o mouse para ajustar o espelho" : "Segure o clique para ajustar o espelho   (botão do meio: volta ao normal)"); if (p.Driving && p.car && Settings.DriveHints && Settings.Hints) DriveKeys(p, p.car);
+            if (!p.Driving) { Plate(p); ToolBar(p); PartWatch.Draw(p); Scanner.Draw(p); FitBox(p); if (p.charging) Throw(p); }
             if (p.wrenchNm >= 0) Dial(p.wrenchNm, p.targetSlot);
         }
         // status card
@@ -23,7 +23,7 @@ public static class Hud
         // status: no box, just type and hairlines
         float pop = Mathf.Clamp01(moneyT - Time.unscaledTime); int hh = (int)g.hour, mm = (int)((g.hour - hh) * 60) / 10 * 10; bool night = g.hour > 18.2f || g.hour < 5.8f; UI.Img(new Rect(1500, -60, 560, 260), "soft", new Color(0, 0, 0, .42f));
         UI.T(new Rect(1500, 20, 392, 44), Money(money), UI.H2, 38, TextAnchor.MiddleRight, Color.Lerp(UI.Cream, UI.Green, pop)); UI.T(new Rect(1500, 60, 392, 28), Clock(g.day, hh, mm), UI.H3, 22, TextAnchor.MiddleRight, night ? UI.Blue : Kit.Hex("d9d0c2")); UI.Rect(new Rect(1892 + 8, 28, 3, 58), UI.Pink);
-        Need(1716, 98, "restaurant", g.hunger / 100, Kit.Hex("ff9f43"), g.hunger > 80); Need(1778, 98, "bedtime", g.fatigue / 100, Kit.Hex("7d8bff"), g.fatigue > 80); Need(1840, 98, "star", g.rep / 100, UI.Pink, false);
+        Need(1716, 98, "restaurant", g.hunger / 100, Kit.Hex("ff9f43"), g.hunger > 80); Need(1778, 98, "bedtime", g.fatigue / 100, Kit.Hex("7d8bff"), g.fatigue > 80); Need(1840, 98, "star", g.rep / 100, UI.Pink, false); string[] nn = { "fome", "sono", "fama" }; for (int i = 0; i < 3; i++) UI.T(new Rect(1706 + i * 62, 112, 72, 18), nn[i], UI.Tiny, 14, TextAnchor.MiddleCenter, new Color(1, .97f, .9f, .62f));
         if (p.Driving && p.car && p.car.Mod("nitro")) { var nr = new Rect(1400, 1010, 220, 40); UI.Icon(new Rect(nr.x + 8, nr.y, 34, 40), "bolt", p.car.nitroOn ? UI.Yellow : UI.Blue, 28); UI.Bar(new Rect(nr.x + 46, nr.y + 13, 160, 14), p.car.nitro / 5, p.car.nitroOn ? UI.Yellow : UI.Blue); }
         if (p.Driving && p.car && (p.third || p.car.def.kind == Kind.Moto)) Dash(p.car); // cars have real gauges in first person
     }
@@ -65,8 +65,8 @@ public static class Hud
     static void ToolBar(Player p)
     {
         float dt = Time.unscaledDeltaTime; int cur = (int)p.tool; if (cur != barSel || p.TorchOn != barTorch) { barSel = cur; barTorch = p.TorchOn; barT = Time.unscaledTime; } bool busy = p.targetSlot != null || Time.unscaledTime - barT < 2.4f; barA = Mathf.MoveTowards(barA, busy ? 1 : .42f, dt * 3); GUI.color = new Color(1, 1, 1, barA);
-        const float W = 62, H = 46; var r = new Rect(960 - W * 2, 1016, W * 4, H); UI.Rect(r, new Color(.07f, .06f, .09f, .72f)); float tx = r.x + cur * W; barX = barX < 0 ? tx : Mathf.Lerp(barX, tx, 1 - Mathf.Exp(-dt * 16)); UI.Rect(new Rect(barX, r.yMax - 3, W, 3), UI.Pink); UI.Rect(new Rect(barX, r.y, W, H - 3), new Color(1, 1, 1, .07f));
-        for (int i = 0; i < 4; i++) { bool on = i == 3 ? p.TorchOn : cur == i; var q = new Rect(r.x + i * W, r.y, W, H - 2); if (i > 0) UI.Rect(new Rect(q.x, q.y + 12, 1, H - 24), new Color(1, 1, 1, .12f)); UI.Icon(q, TI[i], i == 3 && on ? UI.Yellow : on ? UI.Cream : new Color(1, .97f, .93f, .5f), 25); UI.T(new Rect(q.x + 5, q.y + 1, 16, 16), N(i + 1), UI.H3, 14, TextAnchor.MiddleLeft, new Color(1, 1, 1, on ? .9f : .4f)); }
+        const float W = 62, H = 46; int nt = Scanner.Owned ? 5 : 4; /* 5 = the scanner */ var r = new Rect(960 - W * nt / 2, 1016, W * nt, H); UI.Rect(r, new Color(.07f, .06f, .09f, .72f)); float tx = r.x + cur * W; barX = barX < 0 ? tx : Mathf.Lerp(barX, tx, 1 - Mathf.Exp(-dt * 16)); UI.Rect(new Rect(barX, r.yMax - 3, W, 3), UI.Pink); UI.Rect(new Rect(barX, r.y, W, H - 3), new Color(1, 1, 1, .07f));
+        for (int i = 0; i < nt; i++) { bool on = i == 3 ? p.TorchOn : cur == i; var q = new Rect(r.x + i * W, r.y, W, H - 2); if (i > 0) UI.Rect(new Rect(q.x, q.y + 12, 1, H - 24), new Color(1, 1, 1, .12f)); UI.Icon(q, TI[i], i == 3 && on ? UI.Yellow : on ? UI.Cream : new Color(1, .97f, .93f, .5f), 25); UI.T(new Rect(q.x + 5, q.y + 1, 16, 16), N(i + 1), UI.H3, 14, TextAnchor.MiddleLeft, new Color(1, 1, 1, on ? .9f : .4f)); }
         float k = Mathf.Clamp01(2.4f - (Time.unscaledTime - barT)); if (k > 0) { GUI.color = new Color(1, 1, 1, k); UI.Outline(new Rect(760, 964, 400, 32), TN[cur], UI.Bold, Color.white, new Color(.2f, .05f, .2f, .8f), 21, TextAnchor.MiddleCenter, 2); } GUI.color = Color.white;
     }
     /// Where the part in the hand goes, and what is still in the way.

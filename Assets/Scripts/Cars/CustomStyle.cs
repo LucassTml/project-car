@@ -8,7 +8,7 @@ using UnityEngine;
 /// One sticker on the livery: placed on a face of the car (0 left, 1 right, 2 top, 3 front, 4 back) in metres (x to the right, y up, as the viewer of that face sees it).
 public class Stamp
 {
-    public string kind = "i:favorite", c1 = "ff6fa8", c2 = "ffffff", text = ""; public int face; public float x, y, size = .3f, rot; public bool flip, mirror, edge = true;
+    public string kind = "i:favorite", c1 = "ff6fa8", c2 = "ffffff", text = ""; public int face; public float x, y, size = .3f, rot, alpha = 1; public bool flip, mirror, edge = true;
     public Stamp Copy() { return (Stamp)MemberwiseClone(); }
 }
 
@@ -24,16 +24,18 @@ public class Style
     public Color Z(string k) { string v; if (!d.TryGetValue(k, out v)) return Color.clear; return Kit.Hex(v); }
     public string Text
     {
-        get { var b = new StringBuilder(); foreach (var k in d) b.Append(k.Key).Append('=').Append(Esc(k.Value)).Append('\n'); foreach (var s in stamps) b.Append("*").Append(string.Join("|", s.kind, s.c1, s.c2, Esc(s.text), s.face.ToString(), s.x.ToString("0.###", I), s.y.ToString("0.###", I), s.size.ToString("0.###", I), s.rot.ToString("0.#", I), (s.flip ? "f" : "") + (s.mirror ? "m" : "") + (s.edge ? "e" : ""))).Append('\n'); return b.ToString(); }
+        get { var b = new StringBuilder(); foreach (var k in d) b.Append(k.Key).Append('=').Append(Esc(k.Value)).Append('\n'); foreach (var s in stamps) b.Append("*").Append(string.Join("|", s.kind, s.c1, s.c2, Esc(s.text), s.face.ToString(), s.x.ToString("0.###", I), s.y.ToString("0.###", I), s.size.ToString("0.###", I), s.rot.ToString("0.#", I), (s.flip ? "f" : "") + (s.mirror ? "m" : "") + (s.edge ? "e" : ""), s.alpha.ToString("0.##", I))).Append('\n'); return b.ToString(); }
         set
         {
             d.Clear(); stamps.Clear(); if (string.IsNullOrEmpty(value)) return; foreach (var l in value.Split('\n'))
             {
-                if (l.Length < 2) continue; if (l[0] == '*') { var q = l.Substring(1).Split('|'); if (q.Length < 10) continue; try { stamps.Add(new Stamp { kind = q[0], c1 = q[1], c2 = q[2], text = q[3], face = Mathf.Clamp(int.Parse(q[4], I), 0, 4), x = float.Parse(q[5], I), y = float.Parse(q[6], I), size = float.Parse(q[7], I), rot = float.Parse(q[8], I), flip = q[9].Contains("f"), mirror = q[9].Contains("m"), edge = q[9].Contains("e") }); } catch (FormatException) { } continue; }
+                if (l.Length < 2) continue; if (l[0] == '*') { var q = l.Substring(1).Split('|'); if (q.Length < 10) continue; try { stamps.Add(new Stamp { kind = q[0], c1 = q[1], c2 = q[2], text = q[3], face = Mathf.Clamp(int.Parse(q[4], I), 0, 4), x = float.Parse(q[5], I), y = float.Parse(q[6], I), size = float.Parse(q[7], I), rot = float.Parse(q[8], I), flip = q[9].Contains("f"), mirror = q[9].Contains("m"), edge = q[9].Contains("e"), alpha = q.Length > 10 ? Mathf.Clamp(float.Parse(q[10], I), .1f, 1) : 1 }); } catch (FormatException) { } continue; }
                 int e = l.IndexOf('='); if (e > 0) d[l.Substring(0, e)] = l.Substring(e + 1);
             }
         }
     }
+    /// Is this girl (null = any) on the car as a movable sticker of at least this size?
+    public bool HasGirl(string id, float size) { return stamps.Any(p => (p.kind[0] == 'a' || p.kind[0] == 'p' || p.kind[0] == 'g') && p.size >= size && (id == null || p.kind.Substring(2).Split('+')[0] == id)); }
     static string Esc(string s) { return (s ?? "").Replace('|', '/').Replace('\n', ' ').Replace('\r', ' '); }
     public Style() { } public Style(string t) { Text = t; } public Style Clone() { return new Style(Text); }
     public Color Neon { get { return C("neon", "ff4fa8"); } }
@@ -101,7 +103,7 @@ public class Style
         var l = new List<Line>(); foreach (var k in from.d.Keys.Union(to.d.Keys)) { string a = from[k], b = to[k]; if (a == b) continue; var o = Of(k); if (o == null) continue; float p = PriceOf(k, b); string nm = o.name; if (o.kind == 'l' && b != "") { var q = Array.Find(o.vals, x => x.v == b); nm = q == null ? nm : o.name + ": " + q.name; } else if (b == "" || b == "-") nm = "Tirar: " + o.name.ToLower(); if (p > 0 || o.paint || o.need == null) l.Add(new Line { name = nm, price = p, paint = o.paint }); }
         int n = to.stamps.Count - from.stamps.Count; if (n > 0) l.Add(new Line { name = n + (n == 1 ? " adesivo" : " adesivos"), price = to.stamps.Skip(from.stamps.Count).Sum(StampPrice) }); return l;
     }
-    public static float StampPrice(Stamp s) { return Mathf.Round((s.kind[0] == 'g' || s.kind[0] == 'p' ? 90 : 30) * (1 + s.size)); }
+    public static float StampPrice(Stamp s) { return Mathf.Round((s.kind[0] == 'a' ? 160 : s.kind[0] == 'g' || s.kind[0] == 'p' ? 90 : s.kind[0] == 'b' || s.kind[0] == 's' ? 45 : 30) * (1 + s.size)); }
     /// 0..1 how much work went into this look (car show, conversations).
     public float Work(Car c) { if (Empty) return 0; float w = 0; foreach (var k in d) { var o = Of(k.Key); if (o == null || k.Value == "-") continue; float p = PriceOf(k.Key, k.Value); w += o.paint ? .07f : p > 0 ? .06f : .01f; } w += Mathf.Min(.2f, stamps.Count * .04f); return Mathf.Clamp01(w); }
 

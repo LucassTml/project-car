@@ -6,14 +6,15 @@ using UnityEngine;
 /// The game reads keys, mouse and axes through this class (it hides UnityEngine.Input), so a game controller can press the same keys. See Pad.
 public static class Input
 {
-    public static bool GetKey(KeyCode k) { return UnityEngine.Input.GetKey(k) || Pad.Held(k); }
-    public static bool GetKeyDown(KeyCode k) { return UnityEngine.Input.GetKeyDown(k) || Pad.Down(k); }
-    public static bool GetKeyUp(KeyCode k) { return UnityEngine.Input.GetKeyUp(k) || Pad.Up(k); }
+    public static bool GetKey(KeyCode k) { return UnityEngine.Input.GetKey(Binds.Real(k)) || Pad.Held(k); }
+    public static bool GetKeyDown(KeyCode k) { return UnityEngine.Input.GetKeyDown(Binds.Real(k)) || Pad.Down(k); }
+    public static bool GetKeyUp(KeyCode k) { return UnityEngine.Input.GetKeyUp(Binds.Real(k)) || Pad.Up(k); }
     public static bool GetMouseButton(int b) { return UnityEngine.Input.GetMouseButton(b) || Pad.Held(KeyCode.Mouse0 + b); }
     public static bool GetMouseButtonDown(int b) { return UnityEngine.Input.GetMouseButtonDown(b) || Pad.Down(KeyCode.Mouse0 + b); }
     public static bool GetMouseButtonUp(int b) { return UnityEngine.Input.GetMouseButtonUp(b) || Pad.Up(KeyCode.Mouse0 + b); }
     public static float GetAxis(string a) { return UnityEngine.Input.GetAxis(a) + Pad.Axis(a); }
-    public static float GetAxisRaw(string a) { float v = UnityEngine.Input.GetAxisRaw(a) + Pad.Axis(a); return a[0] == 'M' ? v : Mathf.Clamp(v, -1, 1); }
+    static float Two(KeyCode p, KeyCode n, KeyCode p2, KeyCode n2) { return (UnityEngine.Input.GetKey(Binds.Real(p)) || UnityEngine.Input.GetKey(p2) ? 1 : 0) - (UnityEngine.Input.GetKey(Binds.Real(n)) || UnityEngine.Input.GetKey(n2) ? 1 : 0); }
+    public static float GetAxisRaw(string a) { float v = (Binds.Any && a == "Vertical" ? Two(KeyCode.W, KeyCode.S, KeyCode.UpArrow, KeyCode.DownArrow) : Binds.Any && a == "Horizontal" ? Two(KeyCode.D, KeyCode.A, KeyCode.RightArrow, KeyCode.LeftArrow) : UnityEngine.Input.GetAxisRaw(a)) + Pad.Axis(a); return a[0] == 'M' ? v : Mathf.Clamp(v, -1, 1); }
     public static Vector3? testMouse; public static Vector3 mousePosition { get { return testMouse ?? UnityEngine.Input.mousePosition; } } public static Vector2 mouseScrollDelta { get { return UnityEngine.Input.mouseScrollDelta; } } public static string inputString { get { return UnityEngine.Input.inputString; } }
     public static bool anyKey { get { return UnityEngine.Input.anyKey || Pad.Any; } } public static bool anyKeyDown { get { return UnityEngine.Input.anyKeyDown || Pad.AnyDown; } }
 }
@@ -48,7 +49,7 @@ public class Pad : MonoBehaviour
     }
     static Mode Where()
     {
-        var g = Game.I; if (!g || g.title || g.paused || Dev.Open) return Mode.Menu; if (g.panel is Cabinet || g.panel is Pinball || g.panel is Claw) return Mode.Arcade; if (g.panel is Seat) return Mode.Table; if (g.panel != null || WorldMap.Point) return Mode.Menu; if (WorldMap.Over != null && !g.player.Driving) return Mode.Menu; return g.player && g.player.Driving ? Mode.Drive : Mode.Walk;
+        var g = Game.I; if (!g || g.title || g.paused || Dev.Open) return Mode.Menu; if (g.panel is Cabinet || g.panel is Pinball || g.panel is Claw || g.panel is PraiaJogo) return Mode.Arcade; if (g.panel is Seat) return Mode.Table; if (g.panel != null || WorldMap.Point) return Mode.Menu; if (WorldMap.Over != null && !g.player.Driving) return Mode.Menu; return g.player && g.player.Driving ? Mode.Drive : Mode.Walk;
     }
     void Update()
     {
@@ -59,7 +60,7 @@ public class Pad : MonoBehaviour
         {
             case Mode.Walk:
                 K(B.A, KeyCode.E); K(B.B_, KeyCode.G); K(B.X, KeyCode.Q); K(B.Y, KeyCode.Space); K(B.RT, KeyCode.Mouse0); K(B.LT, KeyCode.Mouse1); K(B.Up, KeyCode.F); K(B.Left, KeyCode.B); K(B.Right, KeyCode.J); K(B.Down, KeyCode.X); if (New(B.L3)) run = !run; if (ls.magnitude < .3f) run = false; if (run) Key(KeyCode.LeftShift); if (New(B.R3)) crouch = !crouch; if (crouch) Key(KeyCode.LeftControl);
-                if (p && p.tool == Tool.Driver && p.targetSlot != null && !p.held) wheel = New(B.RB) ? .1f : New(B.LB) ? -.1f : 0; else if (p && (New(B.RB) || New(B.LB))) Key(KeyCode.Alpha1 + ((int)p.tool + (New(B.RB) ? 1 : 2)) % 3); if (p && Hit(B.Left | B.Right) && p.held == null && p.prompt.Contains("[A] [D]")) { } break;
+                if (p && p.tool == Tool.Driver && p.targetSlot != null && !p.held) wheel = New(B.RB) ? .1f : New(B.LB) ? -.1f : 0; else if (p && (New(B.RB) || New(B.LB))) Key(NextTool(p.tool, New(B.RB) ? 1 : -1)); if (p && Hit(B.Left | B.Right) && p.held == null && p.prompt.Contains("[A] [D]")) { } break;
             case Mode.Drive:
                 var c = p.car; bool on = c && c.motor && c.motor.running; K(B.RB, KeyCode.R); K(B.LB, KeyCode.F); K(B.B_, KeyCode.C); K(B.Y, KeyCode.E); K(B.R3, KeyCode.V); K(B.Up, KeyCode.L); K(B.Left, KeyCode.Z); K(B.Right, KeyCode.X); K(B.Down, KeyCode.Q); K(B.L3, c && c.Mod("nitro") ? KeyCode.LeftShift : KeyCode.H);
                 if (c && c.Flipped) K(B.A, KeyCode.Backspace); else K(B.A, KeyCode.Space); if (on || off) { if (New(B.X)) { Key(KeyCode.I); off = true; } if (!Hit(B.X)) off = false; } else K(B.X, KeyCode.K); break;
@@ -68,6 +69,8 @@ public class Pad : MonoBehaviour
             case Mode.Menu: Pointer(dt); if (New(B.B_) || New(B.Start)) Key(KeyCode.Escape); if (New(B.Back)) Key(KeyCode.Tab); stepT -= dt; var d = new Vector2((Hit(B.Right) ? 1 : 0) - (Hit(B.Left) ? 1 : 0), (Hit(B.Down) ? 1 : 0) - (Hit(B.Up) ? 1 : 0)); if (d == Vector2.zero) stepT = 0; else if (stepT <= 0) { stepT = New(B.Up | B.Down | B.Left | B.Right) ? .32f : .13f; Jump(d); } break;
         }
     }
+    /// Hands, torque wrench, screwdriver and, when bought, the scanner (the torch has its own button).
+    static KeyCode NextTool(Tool t, int d) { int n = Scanner.Owned ? 4 : 3, i = t == Tool.Scan ? 3 : t == Tool.Light ? 0 : (int)t; i = (i + d + n) % n; return i == 3 ? KeyCode.Alpha5 : KeyCode.Alpha1 + i; }
     static bool off; static void Key(KeyCode k) { held.Add(k); } static void Two(KeyCode a, KeyCode b) { held.Add(a); held.Add(b); } static void K(B b, KeyCode k) { if (Hit(b)) held.Add(k); }
     static void Dir() { if (Hit(B.Up) || ls.y > .45f) Two(KeyCode.W, KeyCode.UpArrow); if (Hit(B.Down) || ls.y < -.45f) Two(KeyCode.S, KeyCode.DownArrow); if (Hit(B.Left) || ls.x < -.45f) Two(KeyCode.A, KeyCode.LeftArrow); if (Hit(B.Right) || ls.x > .45f) Two(KeyCode.D, KeyCode.RightArrow); }
     static void Set(bool on) { if (Active == on) return; Active = on; UI.ForgetPrompts(); if (!on) { run = crouch = false; Release(); } }

@@ -92,7 +92,7 @@ public partial class Girl
     // -------- the poses
     void Solve(float dt)
     {
-        float t = Time.time + seed, br = Mathf.Sin(t * 1.55f * Mathf.Lerp(.8f, 1.2f, energy - .5f)), slow = N(.13f, 3), sx = 0, sy = 0, sz = 0, hYaw = 0, hRoll = 0; bool sit = pose == Pose.Sit || seated || pose == Pose.Drink, ride = FindCar(dt), fk = ride || pose == Pose.Drive || pose == Pose.Ride || pose == Pose.SitGround, move = wSpeed > .12f && !sit && !fk, snap = dt >= .5f; Motion(dt, move); gTy = gTz = 0; kneeOut = 0; hipT = hipRest; T[LSh] = T[RSh] = Quaternion.identity; Fingers(true, 16); Fingers(false, 16); lookX = lookY = 0; hop = 0; crossed = false; gaitOff = Vector3.zero; Pose p = pose; T[Hips] = Quaternion.identity;
+        float t = Time.time + seed, br = Mathf.Sin(t * 1.55f * Mathf.Lerp(.8f, 1.2f, energy - .5f)), slow = N(.13f, 3), sx = 0, sy = 0, sz = 0, hYaw = 0, hRoll = 0; bool sit = pose == Pose.Sit || seated || pose == Pose.Drink, ride = FindCar(dt), fk = ride || pose == Pose.Drive || pose == Pose.Ride || pose == Pose.SitGround || pose == Pose.Swim, move = wSpeed > .12f && !sit && !fk, snap = dt >= .5f; Motion(dt, move); gTy = gTz = 0; kneeOut = 0; hipT = hipRest; T[LSh] = T[RSh] = Quaternion.identity; Fingers(true, 16); Fingers(false, 16); lookX = lookY = 0; hop = 0; crossed = false; gaitOff = Vector3.zero; Pose p = pose; T[Hips] = Quaternion.identity;
         if (!sit && !fk)
         {
             // standing: weight moves from one foot to the other, feet stay planted
@@ -109,6 +109,7 @@ public partial class Girl
             }
         }
         if (bike != null && p == Pose.Ride) BikeSolve(dt, ref sx, ref sy, ref sz);
+        else if (p == Pose.Swim) SwimSolve(dt, t, ref sx, ref sy, ref sz);
         else if (ride) RideSolve(dt, t, br, ref sx, ref sy, ref sz);
         else if (sit || p == Pose.SitGround || p == Pose.Drive || p == Pose.Ride)
         {
@@ -318,7 +319,7 @@ public partial class Girl
     }
     void Level()
     {
-        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; if (cheap) d = Mathf.Max(d * 1.7f, 16); int q = Gfx.Quality; d *= q == 0 ? 1.8f : q == 1 ? 1.3f : 1; int n = Lod(d); if (n < lod && Lod(d * 1.06f) >= lod) n = lod; if (n != lod || q != farQ) { bool fr = n == 3 || n == 2 && q == 0; if (fr != far) Far(fr); farQ = q; lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
+        var cam = Game.I && Game.I.player && Game.I.player.cam && Game.I.player.cam.isActiveAndEnabled ? Game.I.player.cam : Camera.main; if (!cam || isPlayer || AllVisible) { lod = 0; vis = true; return; } float f = cam.fieldOfView / 60, d = Vector3.Distance(cam.transform.position, transform.position) * f; if (cheap) d = Mathf.Max(d * 1.7f, 16); int q = Gfx.Quality; d *= q == 0 || Gfx.Fast == 2 ? 1.8f : q == 1 || Gfx.Fast == 1 ? 1.35f : 1; int n = Lod(d); if (n < lod && Lod(d * 1.06f) >= lod) n = lod; if (n != lod || q != farQ) { bool fr = n == 3 || n == 2 && q == 0; if (fr != far) Far(fr); farQ = q; lod = n; lightDirty = true; } bool v = false; foreach (var r in rends) if (r && r.isVisible) { v = true; break; } vis = v || d < 3 || frame < 20;
     }
     static int Lod(float d) { return d < 7 ? 0 : d < 15 ? 1 : d < 27 ? 2 : 3; }
     bool far; int farQ = -1;

@@ -31,7 +31,8 @@ public class Game : MonoBehaviour
     public static Game I;
     public float money = 3200; public int day = 1; public float hour = 8f;     // 0..24
     float ateAt; public float hunger = 10, fatigue = 5, dirt = 0;                          // 0 good .. 100 bad
-    public float rep = 0;                                                      // reputation 0..100
+    float rep_; /// Fame 0..100. The more one has, the slower it grows: the first good jobs make a name, the last points take real work.
+    public float rep { get { return rep_; } set { rep_ = Mathf.Clamp(value > rep_ && Boot.Ready && !Raw ? rep_ + (value - rep_) * Mathf.Lerp(1, .32f, rep_ / 100) : value, 0, 100); } } public static bool Raw; /* set while a save is loaded */                                                    // reputation 0..100
     public int jobsDone;
     public Player player; public IPanel panel;
     public readonly List<string> ledger = new List<string>();
@@ -68,18 +69,20 @@ public class Game : MonoBehaviour
             if (hunger < ateAt - 6) Voice.React("hana", "eat"); ateAt = hunger = Mathf.Min(100, hunger + Time.deltaTime * .0125f * Dif.Now.hunger); fatigue = Mathf.Min(100, fatigue + Time.deltaTime * .03f);
             if (hour >= 24) { hour -= 24; NextDay(); }
         }
-        if (Input.GetKeyDown(KeyCode.Escape) && !title) { if (WorldMap.Over != null && !paused) WorldMap.Over = null; else if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
+        if (Input.GetKeyDown(KeyCode.Escape) && !title && !Binds.Busy) { if (WorldMap.Over != null && !paused) WorldMap.Over = null; else if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
         bool free = Busy || WorldMap.Over != null || WorldMap.Point; Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; Cursor.visible = free;
         Time.timeScale = paused ? 0 : TestSpeed; AudioListener.pause = paused; /* engines, rain and voices used to hang on their last note */
         if (fade > 0) fade = Mathf.Max(0, fade - Time.unscaledDeltaTime * .8f);
     }
     void NextDay() { day++; if (OnNewDay != null) OnNewDay(); Say("Dia " + day + " — bom dia!", Kit.Hex("ffe08a")); }
-    public void Sleep()
+    public void Sleep(string how = null)
     {
+        int was = day;
         float target = 7; if (hour < target && hour > 3) hour = target; else { if (hour >= target) { hour = target; NextDay(); } else hour = target; }
-        fatigue = 0; hunger = Mathf.Min(100, hunger + 12); fade = 1; SaveGame.SaveTo(0); Resources.UnloadUnusedAssets(); Say("Dormiu bem! Jogo salvo.", Kit.Hex("a8ffb0"));
+        fatigue = 0; hunger = Mathf.Min(100, hunger + 12); fade = 1; SaveGame.SaveTo(0); Resources.UnloadUnusedAssets(); Say(how != null ? "Jogo salvo." : "Dormiu bem! Jogo salvo.", Kit.Hex("a8ffb0")); if (!Settings.Testing || DayTest) Open(new DayPanel(was, how ?? "Você dormiu bem. O jogo foi salvo."));
     }
 
+    public static bool DayTest;
     void OnGUI()
     {
         UI.Begin(); GUI.depth = 0; if (fade > 0 && !title) UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(0, 0, 0, fade));

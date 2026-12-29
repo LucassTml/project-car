@@ -27,7 +27,7 @@ public static partial class Town
     public static readonly List<Vector3> Potholes = new List<Vector3>();          // each about .6 m radius
     public static readonly List<Light> StreetLights = new List<Light>();          // max 14, disabled at start
     public static readonly List<float> Lombadas = new List<float>();              // path distances of the speed bumps
-    public static Material LampMat, Road; public static Vector3 JunkyardCounter;
+    public static Material LampMat, Road; static Material win; /* windows with their own hours, shader BR/Window */ public static Material WinMat { get { if (!win) win = new Material(Kit.Sh("Window")) { name = "janela_acesa" }; return win; } } public static Vector3 JunkyardCounter;
     public static readonly Dictionary<Material, float> Planar = new Dictionary<Material, float>(); // materials whose UVs are projected from world space when merged (metres per repeat)
 
     static System.Random rng = new System.Random(7); public static void Seed(int s) { rng = new System.Random(s); }
@@ -41,7 +41,7 @@ public static partial class Town
         Buildings.Init(); MakePath(); Roads.Define(); Region.Reset();
         Transform ground = Kit.Node(root, Vector3.zero, "TownGround").transform, st = Kit.Node(root, Vector3.zero, "TownStatic").transform, dyn = Kit.Node(root, Vector3.zero, "TownDynamic").transform;
         Occupy(-12, 12, 4, 26); Booth.Reserve(); Occupy(31, 65, -33, -4); Occupy(84, 116, -34, -4); Occupy(12, 28, 4, 21); Occupy(150, 210, 62, 78); Occupy(207, 245, 170, 196);
-        Ground(ground); Streets(ground, st); Buildings.All(st, dyn); Furniture(st); Morro(st); TrackRoad(ground, st); Roads.Build(ground, st); Nature(st); Region.Build(root, ground, st);
+        Ground(ground); Streets(ground, st); Vida.Lots.Clear(); Buildings.All(st, dyn); Vida.Yards(st, true); Furniture(st); Morro(st); TrackRoad(ground, st); Roads.Build(ground, st); Nature(st); Region.Build(root, ground, st);
         foreach (var r in ground.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         Merge(st, 64); dyn.gameObject.AddComponent<TownView>();
         People(dyn); Traffic.SpawnAll(dyn); Dog.Spawn(dyn, new Vector3(5.4f, 0, 6.2f)); SelfTest.Do["dogsit"] = () => Dog.I.Command("senta"); SelfTest.Do["doglie"] = () => Dog.I.Command("deita"); SelfTest.Do["dogpaw"] = () => Dog.I.Command("pata"); SelfTest.Do["dogcome"] = () => Dog.I.Command("vem"); SelfTest.Do["dogpanel"] = () => Game.I.Open(new DogPanel());
@@ -96,6 +96,8 @@ public static partial class Town
     static readonly List<Rect> occupied = new List<Rect>();
     public static void Occupy(float x0, float x1, float z0, float z1) { occupied.Add(Rect.MinMaxRect(x0, z0, x1, z1)); }
     public static void Occupy(Transform n, float x0, float x1, float z0, float z1) { Vector3 a = n.TransformPoint(new Vector3(x0, 0, z0)), b = n.TransformPoint(new Vector3(x1, 0, z1)); Occupy(Mathf.Min(a.x, b.x), Mathf.Max(a.x, b.x), Mathf.Min(a.z, b.z), Mathf.Max(a.z, b.z)); }
+    /// Free ground for a back yard: no road, no house, nothing reserved.
+    public static bool Clear(float x, float z) { return Free(x, z, .2f); }
     static bool Free(float x, float z, float margin)
     {
         if (Land.RoadDist(x, z) < 8.5f + margin) return false; float road = 8 + margin; if (Mathf.Abs(x) < 150 + road && z > -road && z < 140 + road && (Mathf.Abs(x) > 150 - road || z < road || z > 140 - road)) return false;
@@ -236,7 +238,7 @@ public static partial class Town
             {
                 float x = m.x + R(-58, 58), z = m.y + face * R(-14, 66), h = Land.Y(x, z); if (h < 2.5f || x < -96) continue; float w = R(4, 7.5f), d = R(4, 6), fl = 2.8f * (1 + rng.Next(3)), y = h - 1.5f, lo = h; foreach (int ex in new[] { -1, 1 }) foreach (int ez in new[] { -1, 1 }) lo = Mathf.Min(lo, Land.Y(x + ex * (w / 2 + .5f), z + ez * (d / 2 + .5f))); lo -= y + .4f; if (lo < -4.5f) continue; /* walls go down to the lowest corner: on the steep side the houses hung in the air */
                 var n = Kit.Node(st, new Vector3(x, y, z), "barraco", new Vector3(0, R(-14, 14) + (face > 0 ? 180 : 0), 0)).transform; Kit.Box(n, new Vector3(0, (fl + .5f + Mathf.Min(lo, -.5f)) / 2, 0), new Vector3(w, fl + .5f - Mathf.Min(lo, -.5f), d), walls[i % walls.Length], false); Kit.Box(n, new Vector3(0, fl + .55f, 0), new Vector3(w + .4f, .18f, d + .4f), slab, false);
-                for (float yy = 1.9f; yy < fl; yy += 2.8f) for (int c = 0; c < 2; c++) Kit.Box(n, new Vector3((c - .5f) * w * .5f, yy, -d / 2), new Vector3(1, 1.1f, .08f), R(0, 1) < .55f ? LampMat : dark, false);
+                for (float yy = 1.9f; yy < fl; yy += 2.8f) for (int c = 0; c < 2; c++) Kit.Box(n, new Vector3((c - .5f) * w * .5f, yy, -d / 2), new Vector3(1, 1.1f, .08f), R(0, 1) < .55f ? WinMat : dark, false);
                 if (i % 3 == 0) Kit.Cone(n, new Vector3(w * .25f, fl + 1.1f, 0), .55f, .7f, .9f, tank, null, 10);
             }
         }

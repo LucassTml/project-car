@@ -10,6 +10,7 @@ static class FolkData
 
     public static void Make()
     {
+        Vida.People();
         // ---------- shopkeepers: the counter all day; the first shift is also where a mission finds them at night
         foreach (var q in new[] { "farmacia farmacia", "caio turbo", "renata banco", "felipe karaoke" }) { var v = q.Split(' '); Folk.R(v[0]).S("0-24 " + v[1] + ".balcao"); }
         Folk.P("ivete").S("0-24 cantina.balcao"); Folk.P("rogerio").S("0-24 moveis.balcao"); Folk.P("flora").S("0-24 floricultura.balcao"); Folk.P("faisca").S("0-24 eletronica.balcao"); Folk.P("brigite").S("0-24 academia.balcao HandsOnHips"); Folk.P("ligia").S("0-24 livraria.balcao"); Folk.P("ze").S("0-24 boteco.balcao"); Folk.P("padre").S("0-24 igreja.balcao HandsBehind"); Folk.P("nelson").S("0-24 banca.balcao");

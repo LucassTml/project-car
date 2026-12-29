@@ -4,6 +4,8 @@ using UnityEngine;
 /// Small comforts around a car: closing a lid by its raised edge, a work light in the open bay, and putting a car back on its wheels.
 public partial class Car
 {
+    /// Slip of the four wheels, load and skid loudness (tests).
+    public string SlipText() { string s = "skid " + skid.volume.ToString("F2"); for (int i = 0; i < 4; i++) { WheelHit h; if (wc[i].enabled && wc[i].GetGroundHit(out h)) s += "  " + WN[i].Substring(5) + " f" + h.forwardSlip.ToString("F2") + " s" + h.sidewaysSlip.ToString("F2") + " N" + (h.force / 1000).ToString("F1"); else s += "  " + WN[i].Substring(5) + " air"; } return s; }
     // ---------- lids: the usual place at the edge of the body, and the raised lid itself
     void LidHandles(string lidName)
     {

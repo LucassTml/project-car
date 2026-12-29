@@ -92,9 +92,35 @@ No computador da oficina, em **Banco**, ou com a Renata, no Centro.
 - **Desconto automático:** se marcado, o banco tira o valor da conta no vencimento, se houver dinheiro.
 - **Não pagou:** a cobrança vem buscar a Hana e **o jogo salvo é perdido**, com todos os espaços que têm esse empréstimo. Salvamentos de antes do empréstimo ficam.
 
+## Fome, sono e fama (melhor na versão 12)
+Os três números ficam embaixo do dinheiro. A pausa (`Esc`) explica cada um.
+- **Fome:** acima de 80 a Hana anda mais devagar; acima de 95 não corre. Coma na padaria, no boteco, na cantina ou no quiosque.
+- **Sono:** a partir de 85 as bordas da tela escurecem e os olhos piscam. Aos 100 ela desmaia, acorda em casa no dia seguinte e paga um táxi (até R$ 40). Ao volante, ela encosta o carro antes. Energético e café ajudam.
+- **Fama (a estrela):** de 0 a 100. Sobe com serviço bem feito, missões, corridas e exposições, cada vez mais devagar. Traz clientes com carros melhores, que pagam mais, e libera apostas maiores no cassino. Cai quando um conserto dá errado.
+- **Resumo do dia:** ao dormir, mostra quanto entrou e saiu, o que chega e o que vence.
+
+## Mapa, marcações e chamar o carro (novo na versão 12)
+- **Marcações:** dois cliques no mapa põem uma marcação sua, com nome, desenho e cor. Clique nela para mudar, traçar o caminho ou apagar. Cabem 40.
+- **Tamanho:** no carro, puxe o canto de baixo do mapa. O mapa pequeno muda em Opções > Jogo, e a roda do mouse aproxima (segurando `U`).
+- **Chamar carro:** no mapa, alguém traz um carro seu até a rua mais perto, por um preço que depende da distância. O carro precisa andar e ter combustível.
+
+## Teclas e desempenho (novo na versão 12)
+- **Trocar teclas:** Opções > Controles. Clique numa linha e aperte a tecla nova. As dicas da tela mudam junto.
+- **Mais FPS:** Opções > Imagem. "Sim" deixa a imagem quase igual e bem mais leve. "Máximo" corta tudo o que pesa.
+
 ## Conquistas e anotações (novo na versão 11)
 - **Conquistas:** no menu principal e na pausa. São do perfil, então não somem com um jogo perdido. Algumas são secretas.
-- **Bloco de anotações:** `N`, a pé. É a mesma lista dos Lembretes do computador, e pode ficar presa no canto da tela.
+- **Bloco de anotações:** `N`, a pé. É a mesma lista dos Lembretes do computador, e pode ficar presa no canto da tela. `Shift + Enter` pula uma linha dentro da mesma nota.
+
+## Líquidos, lavagem, adesivos e scanner (novo na versão 12)
+
+- **Líquidos à vista:** todo carro tem no cofre do motor um pote transparente de água (tampa azul) e um de fluido de freio (tampa amarela), com o nível aparecendo. Mire em um deles, ou na tampa do tanque, e veja a lista de tudo: óleo, água, freio e combustível, com a quantidade e uma palavra clara (cheio, bom, pela metade, baixo, vazio). Para completar, mire no pote com o frasco certo e segure E. Moto tem o potinho do freio no guidão. A Dona Tereza explica isso no tutorial.
+- **Lavar na mão:** compre o kit de lavagem (R$ 42, seis lavagens) na Akemi, no posto ou no computador. Balde na mão, botão esquerdo esfrega, botão direito joga água. Vale para os seus carros e para os dos clientes. Cliente que recebe o carro limpo dá mais gorjeta, carro limpo vende melhor e faz mais pontos na exposição.
+- **Adesivos na cabine:** aba Adesivos. Escolha uma figura, forma, bandeira, marca, letra ou menina, leve o mouse até o carro (ela aparece no lugar) e clique. Arraste para mover, roda do mouse para o tamanho, Q e E ou botão direito para girar, setas para ajuste fino, Delete para tirar, Ctrl+Z para desfazer. Dá para espelhar do outro lado, mudar cor, contorno e opacidade, copiar e escolher quem fica por cima. A arte das meninas, o número e o letreiro têm o botão "Soltar para mover com o mouse".
+- **Site de peças para vários carros:** no alto da AutoPeças Akemi aparecem todos os carros em que você está trabalhando e o motor do cavalete. Clique para ligar ou desligar cada um. Cada peça mostra em quais deles serve. No balcão, "O que falta" com "Todos" junta a lista de todos os carros.
+- **Scanner Olho Vivo:** aparece à venda na Turbo & Cia e no computador depois de 14 serviços e 40 de fama, por R$ 7.800. É a ferramenta 5: aponte para uma peça, presa ou solta, e leia o tipo exato, para que motor é, se é original ou paralela, o estado, o aperto e se está no lugar errado. Apontado para o motor, lista também as peças escondidas lá dentro.
+- **Guincho:** carro no gancho ou na plataforma fica desligado e em silêncio.
+- **Conquistas novas:** Na mão é mais gostoso, Mão enrugada (dez lavagens), Designer de lataria (cinco adesivos num visual) e Raio X de graxa (comprar o scanner).
 
 ## Horário das lojas (novo na versão 9)
 Fora do horário a cortina de aço fica abaixada. Faltando menos de três horas, dá para esperar na porta com [E]. Uma loja de que a sua missão precisa fica aberta.
@@ -134,7 +160,8 @@ Cada capítulo começa sozinho quando a condição é cumprida. O objetivo apare
 1. Fale com a Dona Tereza, aceite o serviço e abra o capô do Fusca.
 2. Consulte o livro na página da bobina, pegue a chave e solte a bobina.
 3. Abra a caixa, ponha a bobina nova e aperte no torque.
-4. Entre no carro, ligue o motor, desligue e devolva a chave para ela.
+4. Olhe os líquidos: mire no potinho transparente do freio, ao lado do motor (ou na tampa do tanque), até a lista aparecer.
+5. Entre no carro, ligue o motor, desligue e devolva a chave para ela.
 
 **Recompensa:** pagamento do conserto e a lição "ignição".
 
@@ -1686,3 +1713,61 @@ O jogo nunca avisa, nem no caderno. As pistas:
 - **Praia do Sossego**: três quiosques novos (açaí, tapioca, pastel com caldo de cana), duchas que tiram a graxa, cadeiras para sentar e olhar o mar, lunetas no calçadão (R$ 1), carrinho de picolé, jangadas, caiaques e o Hotel Miramar. Atrás da avenida há uma rua de pedra com casas e pousadas.
 - **Centro**: a Feira do Pátio fica atrás do karaokê, entre os prédios (manga e queijo coalho). No outro pátio há uma quadra. Ao norte passa a rua de cima; entre a Vila e o Centro fica o campo do União F. C.
 - **Estradas**: Frutas da Beira (Estrada da Praia), Pamonha da Lurdes e Mel e Queijo da Serra (Estrada da Serra), capela, abrigos de ônibus, e o Sítio Boi Manso com gado antes da Vila.
+
+## O mar (novo na versão 12)
+
+### Nadar
+
+- Água funda carrega você: a cabeça fica de fora e **W A S D** nadam. **Shift** nada forte, **Ctrl** mergulha, **Espaço** sobe. **V** mostra por fora.
+- Embaixo da água há fôlego para uns 28 segundos. Se acabar, a Hana sobe sozinha. Ninguém se afoga.
+- Nadar cansa. Cansada demais, ou longe demais da praia, alguém busca você de barco e deixa na areia.
+- Para sair pelo píer ou pelo trapiche: chegue perto e aperte **Espaço**, ou use a escada com **[E]**.
+- **Carro, moto ou bicicleta no mar**: o motor apaga, o carro boia uns segundos e afunda. Você sai nadando. O guincho do mar deixa o carro na avenida da praia por R$ 180 (menos, se você não tiver). Nada que estava dentro se perde, e ele volta lavado.
+
+### Barcos da Dalva
+
+O trapiche novo fica na praia, à direita do píer (olhando para o mar). Fale com a Dalva e escolha "Quero alugar um barco". O preço vale por 4 horas do jogo, com combustível. Se passar da hora, começa outra rodada.
+
+| Barco | Preço | Velocidade | Bom para |
+|---|---|---|---|
+| Lancha | R$ 140 | 48 km/h | tudo |
+| Jet ski | R$ 180 | 68 km/h | chegar molhada e rápido. Sem acelerar, quase não vira |
+| Caiaque a motor | R$ 60 | 19 km/h | o canal do mangue |
+
+- **[E]** sobe e desce, **W/S** acelera e dá ré, **A/D** vira, **V** troca a câmera, **H** buzina. Na areia o barco para de leve. Bater em pedra ou poste empurra o barco de volta.
+- O barco alugado aparece no mapa e fica salvo no lugar onde você deixou.
+- Ficou sem barco numa ilha? Cada uma tem um rádio laranja: a Dalva busca você por R$ 40.
+
+### Lugares que só têm caminho de água
+
+- **Ilha do Farol**, ao sul: o Seu Ondino, a torre e o facho que gira à noite.
+- **Bar do Meio**, num banco de areia: bolinho de siri, suco de caju, a Bebel e o Duarte.
+- **Canal do Mangue**, a oeste: caranguejos e uma palafita antiga. *(Spoiler: no caixote da palafita há dinheiro e um bilhete, uma vez só.)*
+
+### Missões do mar e da praia
+
+Todas têm conversa, uma brincadeira nova e podem ser repetidas se der errado. **[Esc]** sai de qualquer brincadeira. O barco da missão é emprestado, não custa nada.
+
+| Missão | Com quem | Aparece quando | O que se faz | Paga |
+|---|---|---|---|---|
+| O motor chamado Alfredo | Dalva, trapiche | capítulo "A oficina reabriu" feito e 2 serviços | Junte vela, cabo e gasolina no trapiche. Abra o afogador até uns 70%, puxe a corda com **Espaço** e solte no verde. Com o motor pegando, feche o afogador aos poucos e ache a mistura de ouvido: fumaça preta é gasolina demais, estouro é de menos. | R$ 230 |
+| A rede que pesca sozinha | Seu Batista, píer | depois do Alfredo | Lancha até seis lixos. Pare, segure o botão esquerdo para a força, solte para jogar o gancho. Puxe e descanse, senão a corda escapa. | R$ 290 |
+| A regra é não cair | Tati, na areia | 2 serviços | Altinha: fique embaixo da bola e clique quando o círculo fechar. Doze toques, três quedas. | R$ 90 |
+| Cinco sinos no vento | Zeca Rabiola, na areia | 4 serviços | Pipa: **Espaço** puxa e sobe, **W** dá linha, **S** recolhe. Encoste nos cinco sinos. Não puxe sem parar. | R$ 120 |
+| Dezenove anos sem perder | Seu Batista, píer | pesca e rede feitas, 6 serviços | Concurso: jogue perto das sombras grandes, fisgue quando a boia afundar, deite a vara para o lado contrário do peixe. Mais de 12,5 kg vence. | R$ 260 |
+| Boa Vontade não falta | Dalva | depois da rede | Reboque da traineira: puxe quando a onda levantar o barco, alivie quando ela baixar. Três cabos. | R$ 330 |
+| O troféu é uma calota | Duarte, Bar do Meio | depois do reboque, 6 serviços | Regata de caiaque a motor, nove pares de boias. **Shift** rema junto (cansa os braços), atrás de outro caiaque você anda mais. Só vale o primeiro lugar. | R$ 420 |
+| Um flamingo, um jacaré e meia melancia | Mirela, torre da praia | depois da rede, 7 serviços | Resgate de jet ski: quatro banhistas, um por vez, contra o relógio. Chegue devagar, senão a onda vira a boia. | R$ 350 |
+| Quem chega gritando não vê golfinho | Lia, ponta do trapiche | depois da rede, 5 serviços | Acompanhe os golfinhos entre 10 e 30 metros, devagar. Quando confiam, chegam perto: fotografe três saltos. | R$ 280 |
+| Vidro francês, pedra brasileira | Dalva | depois do reboque, 9 serviços, à noite | Leve a lâmpada ao farol. O facho mostra as pedras quando passa. Depois afine a buzina: gire a válvula até as duas notas pararem de brigar e a água do copo ficar lisa. | R$ 460 |
+
+### Conquistas do mar
+
+Quem tem boca nada (500 m a nado) · Terra à vista (os três lugares) · Quem conta o tempo não tem medo (farol) · Calota de ouro (regata) · O Vírgula voltou (golfinhos) · uma secreta *(leve um carro para nadar)*.
+
+## Lugares com mais vida (versão 12)
+
+- **Ferro-velho do Tião**: refeito. Pilhas de carros prensados, carcaças inteiras, guindaste com ímã, galpão dos motores, portas enfileiradas e pneus separados. A balança do chão pesa você e o carro que parar em cima dela. O Bolinha mora na casinha ao lado do barracão e aceita visita.
+- **Pátio de Leilões, Estacionamento do Encontro e acesso do Autódromo**: lotes numerados, contêineres, bancos de palete, tambor com fogo à noite, faixas e bandeiras.
+- **Vila e Centro**: quintais com varal, horta, churrasqueira e rede; vizinhos na calçada de manhã e no fim da tarde; amarelinha de giz na praça; mercadoria na porta das lojas em horário comercial. À noite cada casa acende e apaga a luz na sua hora.
+- **Bichos**: pombos que voam quando você chega perto, urubus sobre o ferro-velho e a Serra, dois gatos novos.

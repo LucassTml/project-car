@@ -101,7 +101,7 @@ public static partial class Centro
 
     static void Entry()
     {
-        var a = Region.New("entrada", -53, 195, 34, 380); string[] wc = { "f7e08a", "e8a0a0", "f4efe2", "d9b8e8", "a9d6e5", "ffbf69" }; for (int k = 0; k < 6; k++) { int i = k; a.Do(() => { bool l = i % 2 == 0; float z = 170 + i / 2 * 17; Buildings.House(a.st, l ? -61.3f : -44.2f, z, l ? -90 : 90, 11, 9.5f, 1 + (i + i / 2) % 2, wc[i], "8c3b2a", i % 3 == 0 ? 1 : 0, false); }); } a.Do(() => { foreach (float z in new[] { 165f, 182, 199, 216 }) { Bits.Post(a, new Vector3(-47.6f, g, z), 90, z < 170 || z > 190 && z < 210); Kit.Box(a.st, new Vector3(-58.6f, g + .015f, z + 8), new Vector3(1, .03f, 1), M("4a3524", .05f), false); Town.Tree(a.st, new Vector3(-58.6f, g, z + 8), 1, .85f); } });
+        var a = Region.New("entrada", -53, 195, 34, 380); string[] wc = { "f7e08a", "e8a0a0", "f4efe2", "d9b8e8", "a9d6e5", "ffbf69" }; for (int k = 0; k < 6; k++) { int i = k; a.Do(() => { bool l = i % 2 == 0; float z = 170 + i / 2 * 17; Buildings.House(a.st, l ? -61.3f : -44.2f, z, l ? -90 : 90, 11, 9.5f, 1 + (i + i / 2) % 2, wc[i], "8c3b2a", i % 3 == 0 ? 1 : 0, false); }); } a.Do(() => { foreach (float z in new[] { 165f, 182, 199, 216 }) { Bits.Post(a, new Vector3(-47.6f, g, z), 90, z < 170 || z > 190 && z < 210); Kit.Box(a.st, new Vector3(-58.6f, g + .015f, z + 8), new Vector3(1, .03f, 1), M("4a3524", .05f), false); Town.Tree(a.st, new Vector3(-58.6f, g, z + 8), 1, .85f); } }); a.Do(() => Vida.Yards(a.st));
     }
 }
 /// The show cars are only there in the evening.

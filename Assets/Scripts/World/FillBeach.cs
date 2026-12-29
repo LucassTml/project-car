@@ -49,7 +49,7 @@ public static partial class Fill
         // things people left lying about
         a.Do(() => { string[] c = { "e8447c", "f2b81e", "2f8f83", "4aa3d8", "e0701f", "7a3fa0" }; for (int i = 0; i < 26; i++) { float x = R(-400, -160), z = R(-298, -283); if (Mathf.Abs(x + 340) < 11 || Mathf.Abs(x + 300) < 5 || Mathf.Abs(x + 215) < 7 || Mathf.Abs(x + 255) < 6) continue; var n = N(st, x, z, R(0, 360), "coisas"); if (i % 3 == 0) Kit.Box(n, new Vector3(0, .025f, 0), new Vector3(.95f, .02f, 1.8f), M(c[i % 6], .05f), false); else if (i % 3 == 1) { Kit.Cone(n, new Vector3(0, .12f, 0), .1f, .14f, .24f, M(c[i % 6], .5f), null, 10); Kit.Ball(n, new Vector3(.35f, .13f, .1f), Vector3.one * .27f, M(c[(i + 2) % 6], .4f)); } else foreach (int s in new[] { -1, 1 }) Kit.Box(n, new Vector3(s * .11f, .03f, s * .05f), new Vector3(.1f, .035f, .26f), M(c[i % 6], .2f), false, new Vector3(0, s * 9, 0)); } });
         // swimmers' line
-        a.Do(() => { for (int i = 0; i < 26; i++) { float x = -396 + i * 9.6f; if (Mathf.Abs(x + 300) < 9) continue; Kit.Ball(st, new Vector3(x, Land.Sea + .08f, -322 + Mathf.Sin(i * .8f) * 1.5f), new Vector3(.6f, .5f, .6f), M(i % 2 == 0 ? "e2562a" : "f4f4f0", .4f)); } });
+        a.Do(() => { for (int i = 0; i < 26; i++) { float x = -396 + i * 9.6f; if (Mathf.Abs(x + 300) < 9 || Mathf.Abs(x + 199) < 15) continue; /* the pier and the boat jetty */ Kit.Ball(st, new Vector3(x, Land.Sea + .08f, -322 + Mathf.Sin(i * .8f) * 1.5f), new Vector3(.6f, .5f, .6f), M(i % 2 == 0 ? "e2562a" : "f4f4f0", .4f)); } });
     }
     static void Raft(Transform st, Vector3 at, float yaw, string sail, string name)
     {

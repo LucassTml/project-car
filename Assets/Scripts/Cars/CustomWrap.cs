@@ -31,6 +31,12 @@ public class BodyRay
         }
         return bi < 0 ? new Hit() : new Hit { ok = true, p = o + d * best, n = n[bi], part = part[bi] };
     }
+    /// Points spread evenly over the outside of the body (paint and windows), for counting how much of it is clean.
+    public void Probe(int count, out List<Vector3> P, out List<Vector3> Q)
+    {
+        P = new List<Vector3>(); Q = new List<Vector3>(); float sum = 0; var area = new float[a.Length]; for (int i = 0; i < a.Length; i++) { if (kind[i] == 2) continue; var q = a[i] + (e1[i] + e2[i]) / 3; if (n[i].y < -.3f || q.x * n[i].x < -.05f || q.y < .25f) continue; sum += area[i] = Vector3.Cross(e1[i], e2[i]).magnitude; } if (sum <= 0) return;
+        float step = sum / count, at = step / 2, run = 0; for (int i = 0; i < a.Length && P.Count < count; i++) { if (area[i] <= 0) continue; run += area[i]; if (run < at) continue; while (at <= run) at += step; var q = a[i] + (e1[i] + e2[i]) / 3; var h = Cast(q + n[i] * 1.2f, -n[i], 0); if (h.ok && (h.p - q).magnitude < .05f) { P.Add(q); Q.Add(n[i]); } }
+    }
     public Hit Top(float x, float z, int what = 0) { return Cast(new Vector3(x, 4, z), Vector3.down, what); } public Hit Side(float s, float y, float z, int what = 1) { return Cast(new Vector3(s * 3, y, z), new Vector3(-s, 0, 0), what); }
     public Hit Front(float x, float y, int what = 1) { return Cast(new Vector3(x, y, 5), Vector3.back, what); } public Hit Back(float x, float y, int what = 1) { return Cast(new Vector3(x, y, -5), Vector3.forward, what); }
 }
@@ -42,7 +48,7 @@ public partial class Girl
 }
 
 /// Draws stripes, flames, letters and stickers of a Style into one texture that the paint shader projects onto the car from five sides. Redrawn only when something changed.
-public class Wrap
+public partial class Wrap
 {
     public RenderTexture rt, banner, plate; readonly CarDef d; readonly BodyRay ray; public readonly float L, W, H; Style s; static Material mat; static readonly Dictionary<string, Texture2D> masks = new Dictionary<string, Texture2D>(); static Dictionary<string, string> glyph; public static int Select = -1; static readonly Color Ink = Kit.Hex("1a1418");
     public Wrap(CarDef def) { d = def; ray = BodyRay.Of(def); L = d.len + .24f; W = d.wid + .2f; H = d.hgt + .12f; }
@@ -172,16 +178,6 @@ public class Wrap
         });
     }
     // ---------------- free stickers
-    public static readonly string[] Signs = { "favorite", "star", "auto_awesome", "pets", "cruelty_free", "bolt", "local_fire_department", "whatshot", "local_florist", "filter_vintage", "ac_unit", "wb_sunny", "nightlight_round", "cloud", "music_note", "headphones", "rocket_launch", "sports_esports", "local_cafe", "ramen_dining", "icecream", "cake", "local_pizza", "lunch_dining", "anchor", "surfing", "beach_access", "skateboarding", "sports_soccer", "emoji_events", "diamond", "military_tech", "build", "settings", "speed", "flag", "sports_score", "warning", "dangerous", "sick", "sentiment_very_satisfied", "face_retouching_natural", "smart_toy", "vpn_key", "eco", "bubble_chart", "looks", "emoji_nature", "bug_report", "egg_alt", "savings", "thumb_up" };
-    void Put(Stamp p, bool sel)
-    {
-        One(p, p.face, p.x, p.flip); if (p.mirror) { int f = p.face < 2 ? 1 - p.face : p.face; One(p, f, -p.x, p.kind[0] == 't' ? p.flip : !p.flip); }
-        if (!sel) return; Face(p.face); float w = p.size * .62f + .02f, h = w; if (p.kind[0] == 't') { float k; w = Wide(FontOf(p.kind.Substring(2)), p.text, p.size * .5f, out k) / 2 + .04f; h = p.size * .36f; } var c = Color.white; foreach (int i in new[] { -1, 1 }) { Rot(p, 0, i * h, w, .006f, Ink); Rot(p, i * w, 0, .006f, h, Ink); Rot(p, 0, i * h, w, .003f, c); Rot(p, i * w, 0, .003f, h, c); foreach (int j in new[] { -1, 1 }) Rot(p, i * w, j * h, .013f, .013f, Kit.Hex("ff6fa8")); }
-    }
+    public static readonly string[] Signs = { "favorite", "star", "auto_awesome", "pets", "cruelty_free", "bolt", "local_fire_department", "whatshot", "local_florist", "filter_vintage", "ac_unit", "wb_sunny", "nightlight_round", "cloud", "music_note", "headphones", "rocket_launch", "sports_esports", "local_cafe", "ramen_dining", "icecream", "cake", "local_pizza", "lunch_dining", "anchor", "surfing", "beach_access", "skateboarding", "sports_soccer", "emoji_events", "diamond", "military_tech", "build", "settings", "speed", "flag", "sports_score", "warning", "dangerous", "sick", "sentiment_very_satisfied", "face_retouching_natural", "smart_toy", "vpn_key", "eco", "bubble_chart", "looks", "emoji_nature", "bug_report", "egg_alt", "savings", "thumb_up", "sentiment_satisfied", "mood", "mood_bad", "psychology", "theater_comedy", "sports_martial_arts", "sports_motorsports", "car_repair", "castle", "temple_buddhist", "rice_bowl", "set_meal", "emoji_food_beverage", "local_bar", "spa", "yard", "park", "agriculture", "sailing", "waves", "water_drop", "thunderstorm", "flight", "train", "satellite", "public", "radio", "mic", "piano", "nightlife", "celebration", "casino", "toys", "extension", "palette", "brush", "photo_camera", "visibility", "shield", "verified", "hive", "pest_control", "change_history", "hexagon", "circle", "square", "double_arrow" };
     void Rot(Stamp p, float x, float y, float hw, float hh, Color c) { float s = Mathf.Sin(p.rot * Mathf.Deg2Rad), k = Mathf.Cos(p.rot * Mathf.Deg2Rad); Pic(Texture2D.whiteTexture, p.x + x * k - y * s, p.y + x * s + y * k, hw * 2, hh * 2, p.rot, c); }
-    void One(Stamp p, int f, float a, bool flip)
-    {
-        Face(f); string k = p.kind.Substring(2); float rot = p.mirror && a != p.x ? -p.rot : p.rot; Color c = Kit.Hex(p.c1), e = Kit.Hex(p.c2);
-        switch (p.kind[0]) { case 'i': Sign(k, a, p.y, p.size, rot, c, p.edge ? e : (Color?)null, flip); break; case 't': Txt(FontOf(k), p.text, a, p.y, p.size * .5f, rot, c, 4, p.edge ? e : (Color?)null, .1f); break; case 'g': { var q = k.Split('+'); Pic(Girl.Chibi(q[0], q.Length > 1 ? q[1] : "happy"), a, p.y, p.size * 1.25f, p.size * 1.25f, rot, Color.white, flip); break; } case 'p': Pic(Girl.Poster(k, 2), a, p.y, p.size * 1.2f, p.size * 1.2f, rot, Color.white, flip); break; }
-    }
 }

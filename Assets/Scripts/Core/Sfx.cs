@@ -42,6 +42,7 @@ public class Sfx : MonoBehaviour
         Add("spin", 1.6f, t => { lp2 = Mathf.Lerp(lp2, N(), .08f); return lp2 * 1.5f * (1 - t / 1.8f) * (.7f + .3f * S(14 * (1.3f - t * .6f), t)); });
         Add("reel", .12f, t => (S(180, t) + S(420, t) * .5f) * Mathf.Exp(-t * 34) * .5f);
         float[] win = { 523, 659, 784, 1047, 784, 1047, 1319 }; Add("win", 1.1f, t => { int i = Mathf.Min(6, (int)(t / .11f)); float u = t - i * .11f; return (Sq(win[i], t) * .12f + S(win[i], t) * .22f) * Mathf.Exp(-u * (i == 6 ? 4 : 7)); });
+        float[] fe = { 784, 988, 1175, 1568 }; Add("feat", 1.5f, t => { float v = 0; for (int i = 0; i < 4; i++) { float u = t - i * .085f; if (u < 0) continue; v += (S(fe[i], u) * .5f + S(fe[i] * 2.01f, u) * .22f + S(fe[i] * 3.98f, u) * .10f * Mathf.Exp(-u * 9)) * Mathf.Exp(-u * (i == 3 ? 3.2f : 6)) * Mathf.Clamp01(u * 260); } return v * .26f; });
         Add("lose", .7f, t => S(t < .2f ? 392 : t < .4f ? 330 : 262, t) * .22f * Mathf.Exp(-Mathf.Repeat(t, .2f) * 5));
         Add("card", .09f, t => N() * Mathf.Sin(t / .09f * Mathf.PI) * .28f);
         Add("chips", .2f, t => (S(3100, t) + S(4270, t)) * Mathf.Exp(-Mathf.Repeat(t, .055f) * 95) * .2f);
@@ -58,6 +59,8 @@ public class Sfx : MonoBehaviour
         Add("idle", .16f, t => { float p = Mathf.Repeat(t * 25, 1); lp = Mathf.Lerp(lp, N(), .12f); return (Mathf.Exp(-p * 5) * S(62.5f, t) * .9f + S(125, t) * .22f + S(50, t) * .35f + lp * .35f * Mathf.Exp(-p * 3)) * .75f; }, true);
         Add("knock", .16f, t => (S(700, t) + S(1330, t) * .6f) * Mathf.Exp(-Mathf.Repeat(t, .08f) * 85) * .8f, true);
         Add("fire", 1f, t => { lp = Mathf.Lerp(lp, N(), .06f); return lp * 1.7f + (rng.NextDouble() < .0012 ? N() : 0); }, true);
+        Add("hydraulic", 1f, t => { lp = Mathf.Lerp(lp, N(), .06f); return (S(98, t) * .16f + S(196, t) * .10f + S(294, t) * .05f) * (.9f + .1f * S(12, t)) + lp * .22f; }, true);
+        Add("scrub", .8f, t => { lp = Mathf.Lerp(lp, N(), .35f); float k = Mathf.Repeat(t, .2f) / .2f; return (N() - lp) * (.10f + .22f * Mathf.Pow(Mathf.Sin(k * Mathf.PI), 2)); }, true);
         Add("hiss", 1f, t => { lp = Mathf.Lerp(lp, N(), .7f); return (N() - lp) * .35f; }, true);
         Add("skid", .4f, t => (Saw(620 + 25 * S(5, t), t) * .12f + N() * .16f), true);
         Add("birds", .1f, t => 0, true); Add("crickets", .1f, t => 0, true); // silent: Soundscape plays the noise of each place now

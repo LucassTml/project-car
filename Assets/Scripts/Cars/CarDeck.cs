@@ -10,6 +10,8 @@ public static class CarDeck
     static readonly Dictionary<string, D> Table = new Dictionary<string, D> {
         { "fusca", new D(-.96f, -1.17f, .89f, .56f) }, { "brasilia", new D(-1.31f, -1.84f, .85f, .66f) }, { "puma", new D(-.93f, -1.62f, .765f, .64f) }, { "p911", new D(-1.03f, -1.62f, .80f, .56f) }, { "gt3", new D(-1.07f, -1.86f, .80f, .62f) },
         { "kombi", new D(-1.25f, -2.10f, .82f, .72f) }, { "furgao", new D(-1.25f, -2.10f, .82f, .72f) }, { "kombipk", new D(-1.25f, -2.10f, .82f, .72f) }, { "besta", new D(-1.25f, -2.16f, .84f, .72f) }, { "sprinter", new D(-1.25f, -2.56f, .84f, .80f) } };
+    /// Front and rear edge of the opening (z), or false when this body has no such cover.
+    public static bool Range(string id, out float front, out float rear) { D q; bool ok = Table.TryGetValue(id, out q); front = q.a; rear = q.b; return ok; }
     static Material mat, rib;
 
     public static Transform Make(CarDef d, Transform root, List<Renderer> list)

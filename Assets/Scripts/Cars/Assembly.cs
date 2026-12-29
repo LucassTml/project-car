@@ -54,7 +54,7 @@ public abstract class Assembly : MonoBehaviour
 
     public string PromptFor(Slot s, Player p)
     {
-        if (!Reach(s)) return null; string t = "<b>" + Label(s) + "</b>  " + (s.part.seen || s.part.cond < .06f || Coach.Early ? "<color=#b5adbd>(" + PartItem.Word(s.part.cond) + (s.stripped ? ", rosca espanada" : "") + ")</color>" : s.stripped ? "<color=#b5adbd>(rosca espanada)</color>" : ""); // a fitted part does not say how worn it is: take it out and look, or read the symptoms
+        if (!Reach(s)) return null; if (p.tool == Tool.Scan && Scanner.Owned) return Scanner.Prompt(s.part, p); string t = "<b>" + Label(s) + "</b>  " + (s.part.seen || s.part.cond < .06f || Coach.Early ? "<color=#b5adbd>(" + PartItem.Word(s.part.cond) + (s.stripped ? ", rosca espanada" : "") + ")</color>" : s.stripped ? "<color=#b5adbd>(rosca espanada)</color>" : ""); // a fitted part does not say how worn it is: take it out and look, or read the symptoms
         if (p.tool == Tool.Wrench) return t + (s.def.nm > 0 ? "\n[Botão esq.] apertar   [Botão dir.] afrouxar   " + s.def.bolts + (s.def.bolts > 1 ? " parafusos" : " parafuso") : "\nNada para apertar aqui");
         if (p.tool == Tool.Driver) { var a = AdjustText(s); return t + "\n" + (a ?? "Nada para regular aqui"); }
         return t + (p.held ? "" : "\n[E] tirar");

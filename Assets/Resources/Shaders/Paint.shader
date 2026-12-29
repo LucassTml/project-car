@@ -2,7 +2,7 @@
 // Vertex colour: r = shade of folded edges, g = second colour.
 Shader "BR/Paint" {
  Properties { _Color("Color",Color)=(.8,.1,.1,1) _Color2("Second",Color)=(.9,.9,.85,1) _Flake("Flake",Range(0,1))=.3 _Glossiness("Smooth",Range(0,1))=.93 _Dirt("Dirt",Range(0,1))=0 _Rust("Rust",Range(0,1))=0 _Fade("Sun fade",Range(0,1))=0 _Wb("Half wheelbase",Float)=1.2
-  [HideInInspector] _Wrap("Livery",2D)="black"{} }
+  [HideInInspector] _Wrap("Livery",2D)="black"{} [HideInInspector] _WashTex("Wash",2D)="white"{} [HideInInspector] _WashOn("Wash on",Float)=0 }
  SubShader { Tags{"RenderType"="Opaque"} LOD 200
  CGPROGRAM
  #pragma surface surf StandardSpecular fullforwardshadows addshadow vertex:vert
@@ -17,7 +17,9 @@ Shader "BR/Paint" {
    if(m==2) h-=x*fr*.42; else if(m==3) h+=p.z*.16; else if(m==4) return saturate((h-p.y)*2.2+.5); else if(m==7) h+=sin(p.z*3.4)*.055; d=h-p.y; }
   float w=max(fwidth(d),.0008); edge=saturate((.012-abs(d))/w+.5); return saturate(d/w+.5); }
  half4 Livery(float3 p,float3 n){ float2 us=n.x>0?float2(p.z+_WrapA.x,p.y):float2(_WrapA.x-p.z,p.y+_WrapA.y), ut=float2(p.z+_WrapA.x,_WrapA.z-p.x+2*_WrapA.y), uf=n.z>0?float2(2*_WrapA.x+_WrapA.z-p.x,p.y):float2(2*_WrapA.x+_WrapA.z+p.x,p.y+_WrapA.y);
-  float2 k=_WrapB.xy; half4 a=tex2D(_Wrap,us*k)*smoothstep(.36,.42,abs(n.x)), f=tex2D(_Wrap,uf*k)*smoothstep(.52,.58,abs(n.z)), t=tex2D(_Wrap,ut*k)*smoothstep(.50,.56,n.y); half4 w=a+f*(1-a.a); return t+w*(1-t.a); }
+  // only outward faces: not the inner side of a door, the cabin or the load bed
+  half ox=smoothstep(-.12,-.02,p.x*sign(n.x)), oz=smoothstep(-.35,-.2,p.z*sign(n.z));
+  float2 k=_WrapB.xy; half4 a=tex2D(_Wrap,us*k)*smoothstep(.36,.42,abs(n.x))*ox, f=tex2D(_Wrap,uf*k)*smoothstep(.52,.58,abs(n.z))*oz, t=tex2D(_Wrap,ut*k)*smoothstep(.50,.56,n.y); half4 w=a+f*(1-a.a); return t+w*(1-t.a); }
  #endif
  fixed4 _Color,_Color2; half _Flake,_Glossiness,_Rust,_Fade;
  struct Input { float3 op; float3 on; float3 worldPos; float3 viewDir; float4 vc; };
@@ -45,6 +47,7 @@ Shader "BR/Paint" {
   #else
   half3 sp3=spec;
   #endif
+  half fo=Suds(IN.op,WashAt(IN.op,n).g); base=lerp(base,SudsCol(IN.op),fo); sp3=lerp(sp3,.04,fo); sm=lerp(sm,.45,fo);
   half ed=lerp(.25,1,IN.vc.r); o.Albedo=base*ed; o.Specular=sp3*ed; o.Smoothness=sm; o.Occlusion=RoomOcc(IN.worldPos)*ed; o.Alpha=1;
  }
  ENDCG }

@@ -9,7 +9,7 @@ public static class Beach
     static Vector3 V(float x, float z, float y = 0) { return new Vector3(x, Y0 + y, z); }
     public static readonly Vector3 PierEnd = new Vector3(-300, 1.3f, -343), VoHouse = new Vector3(-424, .9f, -246), Quiosque = new Vector3(-255, .9f, -280), Fuel = new Vector3(-392, .9f, -247), Peixaria = new Vector3(-296, .9f, -254);
 
-    public static void Plan() { Avenue(); Village(); Sand(); Pier(); Blue(); Toys.Beach(); }
+    public static void Plan() { Avenue(); Village(); Sand(); Pier(); Blue(); Toys.Beach(); AguaMapa.Plan(); }
 
     /// The stream and the ends of the promenade: nothing is planted there.
     static bool Gap(float x) { return Mathf.Abs(x + 340) < 8.5f || x > -152.5f || x < -407.5f; }
@@ -54,7 +54,7 @@ public static class Beach
     static void Sand()
     {
         var a = Region.New("areia", -280, -290, 125, 330); var st = a.st; string[] c1 = { "e8447c", "f2b81e", "2f8f83", "4aa3d8", "e0701f", "7a3fa0" };
-        for (int k = 0; k < 6; k++) { int i = k; a.Do(() => { for (int j = 0; j < 5; j++) { float x = -398 + i * 41 + j * 8 + Town.R(-2, 2), z = Town.R(-296, -281); if (Mathf.Abs(x + 340) < 9 || Mathf.Abs(x + 300) < 5 || Mathf.Abs(x + 215) < 12 || Mathf.Abs(x + 255) < 7 && z > -286 || Mathf.Abs(x + 320) < 5) continue; Bits.Umbrella(st, Land.P(x, z), c1[(i + j) % 6], "f7f3e8", Town.R(0, 1) < .75f); if (Town.R(0, 1) < .5f) Kit.Box(st, Land.P(x + 1.6f, z - 1.2f, .02f), new Vector3(.9f, .02f, 1.7f), M(c1[(i + j + 2) % 6], .05f), false, new Vector3(0, Town.R(-30, 30), 0)); if (Town.R(0, 1) < .3f) { var q = Land.P(x - 1.5f, z - 1); Kit.Box(st, q + Vector3.up * .2f, new Vector3(.55f, .38f, .36f), M("d8342c", .5f), true); Kit.Box(st, q + Vector3.up * .42f, new Vector3(.58f, .07f, .39f), M("f4f4f0", .5f), false); } } }); }
+        for (int k = 0; k < 6; k++) { int i = k; a.Do(() => { for (int j = 0; j < 5; j++) { float x = -398 + i * 41 + j * 8 + Town.R(-2, 2), z = Town.R(-296, -281); if (Mathf.Abs(x + 340) < 9 || Mathf.Abs(x + 300) < 5 || Mathf.Abs(x + 215) < 12 || Mathf.Abs(x + 198) < 5 || Mathf.Abs(x + 255) < 7 && z > -286 || Mathf.Abs(x + 320) < 5) continue; Bits.Umbrella(st, Land.P(x, z), c1[(i + j) % 6], "f7f3e8", Town.R(0, 1) < .75f); if (Town.R(0, 1) < .5f) Kit.Box(st, Land.P(x + 1.6f, z - 1.2f, .02f), new Vector3(.9f, .02f, 1.7f), M(c1[(i + j + 2) % 6], .05f), false, new Vector3(0, Town.R(-30, 30), 0)); if (Town.R(0, 1) < .3f) { var q = Land.P(x - 1.5f, z - 1); Kit.Box(st, q + Vector3.up * .2f, new Vector3(.55f, .38f, .36f), M("d8342c", .5f), true); Kit.Box(st, q + Vector3.up * .42f, new Vector3(.58f, .07f, .39f), M("f4f4f0", .5f), false); } } }); }
         a.Do(() => // volleyball
         { float z = -290; foreach (float x in new[] { -220f, -210 }) Kit.Cyl(st, Land.P(x, z, 1.2f), .05f, 2.7f, M("e9e4d4", .3f), null, true, 8); var net = Buildings.Fence; Kit.Card(st, Land.P(-215, z, 2.0f), new Vector2(10, .9f), net); foreach (float s in new[] { 2.44f, 1.56f }) Kit.Box(st, Land.P(-215, z, s), new Vector3(10, .06f, .03f), M("f2b81e"), false); foreach (var q in new[] { new Vector4(-215, -285, 10, .1f), new Vector4(-215, -295, 10, .1f), new Vector4(-220, -290, .1f, 10), new Vector4(-210, -290, .1f, 10) }) { var o = Kit.Box(st, Land.P(q.x, q.y, .012f), new Vector3(q.z, .015f, q.w), M("2f6fb0"), false); if (q.w > 1) o.transform.localEulerAngles = new Vector3(2.7f, 0, 0); } Kit.Ball(st, Land.P(-212, -287, .14f), Vector3.one * .26f, M("f6e34a", .3f)); });
         a.Do(() => // lifeguard tower

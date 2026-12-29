@@ -5,7 +5,7 @@ using UnityEngine;
 public enum Pose
 {
     Idle, Sit, Wave, Lean, Deal, Dance, Carry, Drive, Work, Cheer,
-    Phone, Call, ArmsCrossed, HandsOnHips, Think, Shy, HandsBehind, Talk, Laugh, Clap, Point, Shock, Bow, Stretch, Sweep, Umbrella, OpenDoor, GetOut, Type, Drink, Ride, SitGround, PickUp
+    Phone, Call, ArmsCrossed, HandsOnHips, Think, Shy, HandsBehind, Talk, Laugh, Clap, Point, Shock, Bow, Stretch, Sweep, Umbrella, OpenDoor, GetOut, Type, Drink, Ride, SitGround, PickUp, Swim
 }
 
 /// A character's body: loading, talking, expressions, pictures. Movement lives in GirlAnim.cs, light in GirlLight.cs.
