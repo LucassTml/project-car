@@ -12,7 +12,11 @@ public static class Lang
     static bool en, loaded;
     public static void Set(bool english)
     {
-        if (english == en) return; en = english; if (en) Load(); UI.ForgetPrompts();
+        if (english == en) return; en = english; if (en) Load(); UI.ForgetPrompts(); Again();
+    }
+    /// Writes all world signs once more (other language, other player).
+    public static void Again()
+    {
         for (int i = signs.Count - 1; i >= 0; i--)
         {
             var s = signs[i]; if (!s.mesh) { signs.RemoveAt(i); continue; }
@@ -81,10 +85,10 @@ public static class Lang
     // ---------- lookup ----------
     public static string T(string pt)
     {
-        if (!en || string.IsNullOrEmpty(pt)) return pt;
-        string r; if (cache.TryGetValue(pt, out r)) { if (Seen != null) Seen(pt, r); return r; }
+        if (string.IsNullOrEmpty(pt)) return pt; if (!en) return Quem.Fix(pt);
+        string r; if (cache.TryGetValue(pt, out r)) { if (Seen != null) Seen(pt, r); return Quem.Fix(r); }
         if (!Find(pt, 0, out r)) { r = pt; if (Missed != null && !english.Contains(pt)) Missed.Add(pt); }
-        if (cache.Count > 12000) cache.Clear(); cache[pt] = r; if (Seen != null) Seen(pt, r); return r;
+        if (cache.Count > 12000) cache.Clear(); cache[pt] = r; if (Seen != null) Seen(pt, r); return Quem.Fix(r);
     }
     static bool Find(string s, int depth, out string r)
     {

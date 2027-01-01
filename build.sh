@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Build/OficinaKawaii.exe. At most two Unity editors run at once on this machine (memory), so this may wait for a free slot.
+# Builds Build/Project B-Car.exe. At most two Unity editors run at once on this machine (memory), so this may wait for a free slot.
 cd "$(dirname "$0")"; L="$(cygpath -u "$TEMP")/oficina_unity"; mkdir -p "$L"
 while :; do for s in 1 2; do if mkdir "$L/slot$s" 2>/dev/null; then SLOT="$L/slot$s"; break 2; fi; o=$(cat "$L/slot$s/pid" 2>/dev/null); if [ -n "$o" ] && ! kill -0 "$o" 2>/dev/null; then rm -rf "$L/slot$s"; fi; done; sleep 3; done
 echo $$ > "$SLOT/pid"; trap 'rm -rf "$SLOT"' EXIT

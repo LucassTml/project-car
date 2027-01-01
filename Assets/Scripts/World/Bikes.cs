@@ -77,7 +77,7 @@ public class Bikes : MonoBehaviour
         Prepare(); b.go = Kit.Node(transform, b.pos, "bicicleta"); b.t = b.go.transform; var p = Tone(b); var g = b.go.AddComponent<LODGroup>();
         var near = new[] { R(b.t, paint, p, true), R(b.t, dark, mD, true), R(b.t, steel, mS, false), R(b.t, glass, mL, false), R(b.t, tail, mT, false) }; var low = new[] { R(b.t, lowP, p, false), R(b.t, lowD, mD, false) }; g.SetLODs(new[] { new LOD(.085f, near), new LOD(.010f, low) }); g.RecalculateBounds();
         var c = b.go.AddComponent<BoxCollider>(); c.center = new Vector3(0, .55f, .02f); c.size = new Vector3(.5f, 1.05f, 1.75f); c.isTrigger = true; if (!b.away) { b.pos = Slot(b); b.yaw = b.home.yaw; } Show(b);
-        Simple.On(b.go, () => b == Ridden || Riding ? null : b.away ? "[E] Pedalar\n<color=#e5daed>volta sozinha para o ponto \"" + b.home.name + "\"</color>" : "[E] Pegar a bicicleta\n<color=#e5daed>grátis; deixe onde quiser</color>", x => x.Mount(b), 2.6f); CarBoxes.Extras.Add(new CarBoxes.Extra { t = b.t, hx = .16f, hz = .85f });
+        Simple.On(b.go, () => b == Ridden || Riding ? null : b.away ? "[E] Pedalar\n<color=#e2dcc8>volta sozinha para o ponto \"" + b.home.name + "\"</color>" : "[E] Pegar a bicicleta\n<color=#e2dcc8>grátis; deixe onde quiser</color>", x => x.Mount(b), 2.6f); CarBoxes.Extras.Add(new CarBoxes.Extra { t = b.t, hx = .16f, hz = .85f });
     }
     /// Concrete pad, hoops and the sign.
     void Rack(Station s)

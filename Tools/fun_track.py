@@ -29,10 +29,10 @@ def crowd():
     for i in range(10):
         x=-4.5+i*1.0+r.uniform(-.12,.12); m=mat('C=%s;s=.15'%r.choice(cl)); s=mat('C=%s;s=.3'%r.choice(sk)); h=mat('C=%s;s=.4'%r.choice(hr)); j=r.uniform(-.03,.05); box('b',(x,.0,.36+j),(.38,.22,.52),m,.07,seg=1); box('l',(x,-.24,.09+j),(.34,.42,.15),mat('C=%s;s=.15'%r.choice(['2a3450','3a3a40','6a5a48'])),.04,seg=1); ball('h',(x,-.02,.78+j),(.2,.21,.24),s,seg=8); ball('hr',(x,.02,.83+j),(.23,.22,.2),h,seg=8)
         up=r.random()<.45
-        for q in (-1,1): o=box('a',(x+q*.24,-.04,.86+j if up else .38+j),(.09,.1,.46),s if up else m,.03,seg=1); o.rotation_euler[1]=math.radians(q*(14 if up else -8))
+        for q in (-1,1): o=box('a',(x+q*.205,-.04,.86+j if up else .38+j),(.09,.1,.46),s if up else m,.03,seg=1); o.rotation_euler[1]=math.radians(q*(14 if up else -8))
         if r.random()<.25:
             fm=mat('C=%s;s=.2'%r.choice(['2f9f5a','f0c020','e8402e'])); fr=r.uniform(-20,20)
-            if up: box('fl',(x+.36,-.04,1.15+j),(.4,.02,.26),fm,rot=(0,fr,0))  # held in the raised hand
+            if up: box('fl',(x+.31,-.04,1.13+j),(.4,.02,.26),fm,rot=(0,fr,0))  # held in the raised hand
 def pitbox():
     # one 6 m bay, 8 m deep, front at -Y
     w=mat(WHT); c=mat('P=garage_floor;m=2.5'); box('fl',(0,0,.03),(6,8,.06),c); 
@@ -45,12 +45,12 @@ def pitbox():
     for i in range(7): box('bx',(.7+i*.3,3.7,1.72+(i%2)*.0),(.2,.24,.2),mat('C=%s;s=.4'%['f0c020','2456b0','c8242c'][i%3]),.01)
     box('lamp',(0,0,3.95),(2.4,.2,.05),glow('fff4e0',2)); 
 def tower():
-    w=mat(WHT); g=mat('G=4a708a70'); k=mat(BLK); box('a',(0,0,2),(9,7,4),w,.03); box('b',(0,0,5.6),(9.6,7.6,.24),mat(CON),.02); box('gl',(0,0,4.75),(8.8,6.8,1.5),g); box('in',(0,.5,4.7),(7,4.5,1.3),mat('C=3a4250;s=.3')); 
+    w=mat(WHT); g=mat('G=4a708a70'); k=mat(BLK); box('a',(0,0,2),(9,7,4),w,.03); box('b',(0,0,5.6),(9.6,7.6,.24),mat(CON),.02); box('gl',(0,0,4.75),(8.8,6.8,1.5),g); box('in',(0,.5,4.64),(7,4.5,1.3),mat('C=3a4250;s=.3')); 
     for x in (-4.4,-2.2,0,2.2,4.4):
         for y in (-3.4,3.4): box('m',(x,y,4.75),(.1,.1,1.6),k)
     box('c',(0,.8,7.1),(4.4,4.4,2.8),w,.03); box('gl2',(0,.8,7.5),(4.5,4.5,1.2),g); box('r2',(0,.8,8.6),(5,5,.2),mat(RED_),.02); box('band',(0,-3.53,3.6),(9.02,.06,.5),mat(RED_)); box('door',(2.6,-3.52,1.1),(1.4,.08,2.2),k,.01); box('dg',(2.6,-3.57,1.25),(1.1,.03,1.6),g); box('win',(-1.6,-3.52,1.7),(4,.08,1.3),k,.01); box('wg',(-1.6,-3.57,1.7),(3.8,.03,1.1),mat('C=2a3a48;s=.9;m=.2'))
     box('aw',(0,-4.3,2.75),(9.2,1.7,.1),mat(RED_),.02,rot=(6,0,0)); tube('an',[(1.6,1.5,8.6),(1.6,1.5,12)],.04,mat(ST),smooth=False)
-    for i in range(3): lathe('dish',(-1.4+i*.9,2.2,9.2),[(.0,0),(.25,.04),(.4,.14)],w,rot=(-60,0,i*40),sides=16)
+    for i in range(3): lathe('dish',(-1.4+i*.9,2.2,8.99),[(.0,0),(.25,.04),(.4,.14)],w,rot=(-60,0,i*40),sides=16)
 def tyrewall():
     k=mat(BLK)
     for i in range(6):

@@ -11,12 +11,12 @@ public partial class BookPanel
     /// A glued photo of anything that already is a texture, or of an icon when there is none.
     public static void Glue(Rect r, Texture t, Color bg, string cap, float tilt, string icon = null, bool fit = false, Color? tint = null)
     {
-        var m = GUI.matrix; GUIUtility.RotateAroundPivot(tilt, GUI.matrix.MultiplyPoint(r.center)); UI.Slice(r, "polaroid", 14, 26); var q = new Rect(r.x + 12, r.y + 12, r.width - 24, r.height - (cap != null ? 50 : 24)); UI.Rect(q, bg); if (t) UI.Img(q, t, tint, fit ? ScaleMode.ScaleToFit : ScaleMode.ScaleAndCrop); else UI.Icon(q, icon ?? "photo", new Color(1, 1, 1, .92f), q.height * .6f); if (cap != null) UI.T(new Rect(r.x + 8, r.yMax - 41, r.width - 16, 34), cap, UI.Hand, UI.Width(cap, UI.Hand) * 22 / Mathf.Max(1, UI.Hand.fontSize) > r.width - 20 ? 16 : 22, TextAnchor.MiddleCenter, Kit.Hex("5a3a4a")); UI.Img(new Rect(r.center.x - 50, r.y - 16, 100, 32), "tape"); GUI.matrix = m;
+        var m = GUI.matrix; GUIUtility.RotateAroundPivot(tilt, GUI.matrix.MultiplyPoint(r.center)); UI.Slice(r, "polaroid", 14, 26); var q = new Rect(r.x + 12, r.y + 12, r.width - 24, r.height - (cap != null ? 50 : 24)); UI.Rect(q, bg); if (t) UI.Img(q, t, tint, fit ? ScaleMode.ScaleToFit : ScaleMode.ScaleAndCrop); else UI.Icon(q, icon ?? "photo", new Color(1, 1, 1, .92f), q.height * .6f); if (cap != null) UI.T(new Rect(r.x + 8, r.yMax - 41, r.width - 16, 34), cap, UI.Hand, UI.Width(cap, UI.Hand) * 22 / Mathf.Max(1, UI.Hand.fontSize) > r.width - 20 ? 16 : 22, TextAnchor.MiddleCenter, UI.Dk(.21f, 1)); UI.Img(new Rect(r.center.x - 50, r.y - 16, 100, 32), "tape"); GUI.matrix = m;
     }
     /// A piece of the Vila's map with a pin on the place.
     public static void Place(Rect r, Vector3 at, string cap, float tilt)
     {
-        var m = GUI.matrix; GUIUtility.RotateAroundPivot(tilt, GUI.matrix.MultiplyPoint(r.center)); UI.Slice(r, "polaroid", 14, 26); var q = new Rect(r.x + 12, r.y + 12, r.width - 24, r.height - 50); var W = WorldMap.World; const float M = 240; float w = M / W.width, h = M * q.height / q.width / W.height, u = (at.x - W.xMin) / W.width, v = (at.z - W.yMin) / W.height, x = Mathf.Clamp(u - w / 2, 0, 1 - w), y = Mathf.Clamp(v - h / 2, 0, 1 - h); GUI.DrawTextureWithTexCoords(q, WorldMap.Paper(), new Rect(x, y, w, h)); var p = new Vector2(q.x + Mathf.Clamp01((u - x) / w) * q.width, q.yMax - Mathf.Clamp01((v - y) / h) * q.height); UI.Icon(new Rect(p.x - 20, p.y - 38, 42, 42), "place", new Color(.3f, .05f, .15f, .5f), 42); UI.Icon(new Rect(p.x - 21, p.y - 40, 42, 42), "place", UI.Pink, 40); UI.T(new Rect(r.x + 8, r.yMax - 41, r.width - 16, 34), cap, UI.Hand, 20, TextAnchor.MiddleCenter, Kit.Hex("5a3a4a")); GUI.matrix = m;
+        var m = GUI.matrix; GUIUtility.RotateAroundPivot(tilt, GUI.matrix.MultiplyPoint(r.center)); UI.Slice(r, "polaroid", 14, 26); var q = new Rect(r.x + 12, r.y + 12, r.width - 24, r.height - 50); var W = WorldMap.World; const float M = 240; float w = M / W.width, h = M * q.height / q.width / W.height, u = (at.x - W.xMin) / W.width, v = (at.z - W.yMin) / W.height, x = Mathf.Clamp(u - w / 2, 0, 1 - w), y = Mathf.Clamp(v - h / 2, 0, 1 - h); GUI.DrawTextureWithTexCoords(q, WorldMap.Paper(), new Rect(x, y, w, h)); var p = new Vector2(q.x + Mathf.Clamp01((u - x) / w) * q.width, q.yMax - Mathf.Clamp01((v - y) / h) * q.height); UI.Icon(new Rect(p.x - 20, p.y - 38, 42, 42), "place", UI.Dk(.20f, .5f), 42); UI.Icon(new Rect(p.x - 21, p.y - 40, 42, 42), "place", UI.Pink, 40); UI.T(new Rect(r.x + 8, r.yMax - 41, r.width - 16, 34), cap, UI.Hand, 20, TextAnchor.MiddleCenter, UI.Dk(.21f, 1)); GUI.matrix = m;
     }
 }
 public partial class Notebook
@@ -33,7 +33,7 @@ public partial class Notebook
     }
     static void PaperPhoto(Rect r, string k)
     {
-        int i = k.IndexOf(':'); string a = k.Substring(0, i), b = k.Substring(i + 1); if (a == "girl") BookPanel.Glue(r, Cast.Face(b), Cast.Get(b).color, Cast.Name(b), 1.5f); else if (a == "icon") BookPanel.Glue(r, null, Kit.Hex("e79ab8"), null, 1.5f, b); else BookPanel.Live(new Rect(r.x, r.y, r.width, r.height - 54), k, a == "car" ? PartDB.Car(b).name.Split('"')[0] : null, 1.5f);
+        int i = k.IndexOf(':'); string a = k.Substring(0, i), b = k.Substring(i + 1); if (a == "girl") BookPanel.Glue(r, Cast.Chibi(b, "happy"), Cast.Get(b).color, Cast.Name(b), 1.5f); else if (a == "icon") BookPanel.Glue(r, null, UI.Muted, null, 1.5f, b); else BookPanel.Live(new Rect(r.x, r.y, r.width, r.height - 54), k, a == "car" ? PartDB.Car(b).name.Split('"')[0] : null, 1.5f);
     }
     /// Who and where of a mission, glued to the right of its text.
     static void GoalPhotos(Quest d, Quests.Run a, float x, float y)

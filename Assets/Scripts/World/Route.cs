@@ -5,7 +5,7 @@ using UnityEngine;
 public class Route : MonoBehaviour
 {
     public static Route I; public static bool On; public static Vector3 Goal; public static float Left; public static readonly List<Vector3> Path = new List<Vector3>();
-    struct Node { public Vector3 p; public List<int> to; } static readonly List<Node> net = new List<Node>(); static Texture2D sheet; static Color32[] px; const int W = 1024, H = 715;
+    struct Node { public Vector3 p; public List<int> to; } static readonly List<Node> net = new List<Node>(); static Texture2D sheet; static Color32[] px; const int W = 1024; static readonly int H = Mathf.RoundToInt(W * WorldMap.World.height / WorldMap.World.width); /* the sheet always has the shape of the map: with a fixed height the line was drawn beside the roads after the map had grown */
     float think, drawnAt = 1e9f; int at;
 
     static Vector3 Me { get { var p = Game.I.player; return p.Driving ? p.car.transform.position : p.transform.position; } }
@@ -47,9 +47,10 @@ public class Route : MonoBehaviour
     /// The line as a see-through sheet of the same size as the map's paper.
     void Paint()
     {
-        drawnAt = Left; if (!sheet) { sheet = new Texture2D(W, H, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave }; px = new Color32[W * H]; } System.Array.Clear(px, 0, px.Length); var R = WorldMap.World; float k = W / R.width; var dark = new Color32(120, 20, 70, 255); var pink = new Color32(255, 80, 150, 255);
+        drawnAt = Left; if (!sheet) { sheet = new Texture2D(W, H, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave }; px = new Color32[W * H]; } System.Array.Clear(px, 0, px.Length); var R = WorldMap.World; float k = W / R.width; Color32 dark = new Color32(70, 8, 8, 255), pink = Look.Kawaii ? new Color32(255, 80, 150, 255) : new Color32(226, 38, 30, 255); /* red: nothing else on the map is */
         for (int pass = 0; pass < 2; pass++) for (int i = at; i < Path.Count - 1; i++) { var a = i == at ? Me : Path[i]; var b = Path[i + 1]; float d = Flat(a, b); for (float s = 0; s <= d; s += 1) { var p = Vector3.Lerp(a, b, s / Mathf.Max(.01f, d)); int cx = (int)((p.x - R.xMin) * k), cy = (int)((p.z - R.yMin) * k), r = pass == 0 ? 4 : 2; for (int y = -r; y <= r; y++) for (int x = -r; x <= r; x++) if (x * x + y * y <= r * r + 1 && cx + x >= 0 && cx + x < W && cy + y >= 0 && cy + y < H) px[(cy + y) * W + cx + x] = pass == 0 ? dark : pink; } }
         sheet.SetPixels32(px); sheet.Apply(false);
     }
+    public static bool Shape() { return sheet && Mathf.Abs(sheet.height / (float)sheet.width - WorldMap.World.height / WorldMap.World.width) < .002f; }
     public static void Draw(Rect r) { if (On && sheet) GUI.DrawTexture(r, sheet); }
 }

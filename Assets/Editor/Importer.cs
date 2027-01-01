@@ -9,7 +9,7 @@ public class Importer : AssetPostprocessor
     void OnPreprocessTexture()
     {
         if (!Mine) return; var t = (TextureImporter)assetImporter; string n = System.IO.Path.GetFileNameWithoutExtension(assetPath); bool pic = assetPath.Contains("/Pic/");
-        t.maxTextureSize = assetPath.Contains("w_goods_d") ? 4096 : pic ? 2048 : 1024; t.anisoLevel = pic ? 1 : 8; t.mipmapEnabled = !pic; t.wrapMode = pic ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; t.textureCompression = pic ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed; t.alphaIsTransparency = pic; if (pic) t.npotScale = TextureImporterNPOTScale.None;
+        t.maxTextureSize = assetPath.Contains("w_goods_d") ? 4096 : pic || n.StartsWith("v_") ? 2048 : 1024; t.anisoLevel = pic ? 1 : 8; t.mipmapEnabled = !pic; t.wrapMode = pic ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; t.textureCompression = pic ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed; t.alphaIsTransparency = pic; if (pic) t.npotScale = TextureImporterNPOTScale.None;
         if (n.EndsWith("_n")) t.textureType = TextureImporterType.NormalMap; if (n.EndsWith("_arm")) t.sRGBTexture = false;
     }
     void OnPreprocessModel()

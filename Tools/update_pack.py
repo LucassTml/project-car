@@ -3,7 +3,7 @@
 Every file is cut into pieces at places that depend only on its content, so two versions share most pieces even when data moves.
 Writes <game folder>/versao.json (what this copy consists of), <out>/versao.json (the same, for the download page) and <out>/<name>.pack (all pieces, one after another).
 The game compares its own list with the new one and downloads only the pieces it does not have."""
-import sys, os, json, hashlib, zlib, datetime, concurrent.futures as cf
+import sys, os, re, json, hashlib, zlib, datetime, concurrent.futures as cf
 import numpy as np
 MIN, MAX, BITS, STEP = 1 << 16, 1 << 20, 18, 1 << 23
 pool = cf.ThreadPoolExecutor(8)      # numpy, sha256 and zlib all let other threads run
@@ -30,7 +30,7 @@ def files(root):
             if q != 'versao.json' and not q.startswith('atualizacao/') and 'DoNotShip' not in q and 'BackUpThisFolder' not in q: yield q, p
 if __name__ == '__main__':
     root, ver, out, base = sys.argv[1:5]; notes = open(sys.argv[5], encoding='utf-8').read().strip() if len(sys.argv) > 5 else ''
-    os.makedirs(out, exist_ok=True); name = 'OficinaKawaii-%s.pack' % ver; seen = {}; pos = 0; fl = []
+    os.makedirs(out, exist_ok=True); name = 'ProjectB-Car-%s.pack' % ver; seen = {}; pos = 0; fl = []
     with open(os.path.join(out, name), 'wb') as pack:
         for q, p in sorted(files(root)):
             sha, n, cs = pieces(p)
@@ -38,7 +38,8 @@ if __name__ == '__main__':
             for h, raw in cs:
                 if h not in seen and h not in new: new[h] = raw
             for h, c in zip(new, pool.map(squeeze, new.values())): pack.write(c); seen[h] = (pos, len(c)); pos += len(c)
-            fl.append({'p': q, 'n': n, 's': sha, 'c': ' '.join('%s:%d:%d:%d' % (h, len(raw), *seen[h]) for h, raw in cs)})
+            # copies that are updated from 12.0 or older keep their old file name, so the list always uses that one (Updater.Lo turns it round)
+            q = re.sub(r'^Project B-Car(\.exe$|_Data/)', r'OficinaKawaii\1', q); fl.append({'p': q, 'n': n, 's': sha, 'c': ' '.join('%s:%d:%d:%d' % (h, len(raw), *seen[h]) for h, raw in cs)})
     m = {'version': ver, 'date': datetime.date.today().isoformat(), 'notes': notes, 'pack': base.rstrip('/') + '/' + name, 'size': pos, 'files': fl}; t = json.dumps(m, ensure_ascii=False)
     for d in (root, out): open(os.path.join(d, 'versao.json'), 'w', encoding='utf-8', newline='\n').write(t)
     print('%d files, %d pieces, pack %.0f MB, list %.0f KB' % (len(fl), len(seen), pos / 1e6, len(t) / 1e3))

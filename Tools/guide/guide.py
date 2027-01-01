@@ -46,7 +46,7 @@ raw=open(story,encoding='utf-8').read(); raw=re.sub(r'^\d+\. (\.\.\.|…)\s*\n',
 def pic(before,f,cap):
     global raw
     if before in raw: raw=raw.replace(before,'![%s](%s)\n\n%s'%(cap,f,before),1)
-pic('## Onde estão as pessoas','centro.jpg','O Centro, com a Farmácia Vida Longa e a Turbo & Cia.'); pic('## O que cada loja faz por você','encontro.jpg','O encontro de carros, todo dia das 19h às 4h.'); pic('## Missões principais, em ordem','igreja.jpg','A praça e a igreja da Vila Kawaii.'); pic('### V1. ','cantina.jpg','A Cantina da Nonna Ivete, onde a segunda metade da história se resolve à mesa.')
+pic('## Onde estão as pessoas','centro.jpg','O Centro, com a Farmácia Vida Longa e a Turbo & Cia.'); pic('## O que cada loja faz por você','encontro.jpg','O encontro de carros, todo dia das 19h às 4h.'); pic('## Missões principais, em ordem','igreja.jpg','A praça e a igreja da Vila Ipê.'); pic('### V1. ','cantina.jpg','A Cantina da Nonna Ivete, onde a segunda metade da história se resolve à mesa.')
 pic('## Vale do Apito','vale.jpg','A Usina Boa Esperança, fechada desde 1987.'); pic('### Pista do Barro','barro.jpg','A Pista do Barro, com o Zito no cronômetro das 8h às 18h.'); pic('## Cabine de pintura e dinamômetro','cabine.jpg','A cabine: tudo aparece na hora, no carro de verdade.'); pic('### Achados','achado.jpg','Um dos seis achados, atrás do moinho velho.'); pic('### Corujas da Serra','corujas.jpg','As Corujas se encontram no Mirante, das 21h às 3h.')
 num=[0]
 def head(m):
@@ -63,7 +63,7 @@ f=os.path.join(root,'Assets','Resources','Fonts'); fonts={n.lower():n for n in o
 def font(*k): return next((url(os.path.join(f,fonts[n])) for n in fonts if all(x in n for x in k) and n.endswith(('.ttf','.otf'))),'')
 index=''.join('<a class="t%d" href="#%s"><span>%s</span></a>'%(n,a,inline(t)) for n,t,a,p in toc if n<=3)
 cover=next((url(os.path.join(pics,n)) for n in ('capa.jpg','capa.png') if os.path.exists(os.path.join(pics,n))),'')
-page='''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Oficina Kawaii: guia do jogo</title><style>
+page='''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Project B-Car: guia do jogo</title><style>
 @font-face{font-family:C;src:url("%s");font-weight:400}@font-face{font-family:C;src:url("%s");font-weight:700}@font-face{font-family:D;src:url("%s");font-weight:700}
 @page{size:A4;margin:17mm 16mm 17mm}@page:first{margin:0}*{box-sizing:border-box}body{font:10.4pt/1.5 C,sans-serif;color:#2b1d2c;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cover{height:296.5mm;position:relative;background:#1d1420 center/cover no-repeat;color:#fff;break-after:page;overflow:hidden}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,25,.10) 35%%,rgba(20,10,25,.92) 82%%)}.cover div{position:absolute;left:18mm;right:18mm;bottom:22mm;z-index:1}.cover img{width:112mm;display:block;margin-bottom:6mm}.cover h1{font:700 30pt/1.1 D;margin:0;color:#fff;border:0;padding:0;break-before:auto}.cover p{font-size:13pt;margin:3mm 0 0;color:#ffd3e4}

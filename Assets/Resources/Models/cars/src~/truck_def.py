@@ -12,7 +12,7 @@ def guincho():
         s.seals(); s.bumper(True, .60, .20, CHR, .08, r=.4); s.grille(gr, 3, trim('6a6d72', .5, .3), .06, DARK, CHR, 1); s.lampbox('front', hl, CHR); s.lampbox('front', ic, CHR); belt(s, ws[0] - .19, doors[1] + .04, part='door.trim'); s.handle(doors[1] + .13, by - .105, CHR, .13, 'bar'); s.mirror(ws[0] - .25, by - .005, BLK, (.19, .30), 'box', .10); s.wipers(y=by - .015); s.plate(True, .60, .082); s.badge('CHEVROLET', 'front', 0, 1.03, .075); s.wheel('steel', .23, 'e9e7e0', cap=CHR)
         add = lambda m, k, p=f: s.bag.add(p, *m, **k); bx = lambda c, z, k, r=.01, p=f, R=None: add(rbox(c, z, r, R), k, p); hi = not s.lod
         for q, x in ((90, 1), (-90, -1)):
-            for t, y, k, sz in (('GUINCHO', 1.06, trim('1c1c20', .4), .135), ('KAWAII', .90, trim('d8457c', .4), .15)): X = s.sh.at('side', (doors[0] + doors[1]) / 2 - .02, y)[0][0]; add(text(t, sz, (x * (X + .003), y, (doors[0] + doors[1]) / 2 - .02), rot(q, 'y'), .004), k, 'door' + '.trim' if x > 0 else 'door.trim') if hi and False else s.bag.add('doorR.trim' if x > 0 else 'doorL.trim', *text(t, sz, (x * (X + .003), y, (doors[0] + doors[1]) / 2 - .02), rot(q, 'y'), .004), **k) if hi else 0
+            for t, y, k, sz in (('GUINCHO', 1.06, trim('1c1c20', .4), .135), ('24 HORAS', .90, trim('e07a1f', .4), .13)): X = s.sh.at('side', (doors[0] + doors[1]) / 2 - .02, y)[0][0]; add(text(t, sz, (x * (X + .003), y, (doors[0] + doors[1]) / 2 - .02), rot(q, 'y'), .004), k, 'door' + '.trim' if x > 0 else 'door.trim') if hi and False else s.bag.add('doorR.trim' if x > 0 else 'doorL.trim', *text(t, sz, (x * (X + .003), y, (doors[0] + doors[1]) / 2 - .02), rot(q, 'y'), .004), **k) if hi else 0
         # roof: light bar stand
         bx((0, 1.905, .30 + e), (1.10, .05, .20), BLK, .02); [bx((x, 1.89, .30 + e), (.05, .06, .12), FR) for x in (-.40, .40)]
         # frame
@@ -49,7 +49,7 @@ def guincho():
         for y in (.30, .64): bx((0, D + y, z1 - .04), (2.16, .06, .06), OR, .012, b)
         for i in range(12 if hi else 0): bx((-1.0 + i * 2 / 11, D + .47, z1 - .04), (.014, .30, .014), FR, .003, b)
         bx((0, D + .05, z1 - .30), (.62, .06, .34), FR, .01, b); [bx((x, D + .16, z1 - .30), (.035, .24, .26), OR, .01, b) for x in (-.26, .26)]; add(cyl((0, D + .17, z1 - .30), .045, .50, 'x', 14), PL, b); add(cyl((0, D + .17, z1 - .30), .082, .36, 'x', 18), trim('8a8274', .35, .5), b); bx((.40, D + .16, z1 - .30), (.22, .16, .18), trim('d8b01c', .4), .02, b)
-        if hi: s.bag.add(b, *text('GUINCHO KAWAII', .17, (0, D + .47, z1 - .066), rot(180, 'y'), .006), **WH); s.bag.add(b, *text('SEMPRE ALGUÉM TE PUXA', .062, (0, D - .012, z0 + .14), rot(180, 'y') @ rot(0, 'x'), .003), **WH) if False else 0
+        if hi: s.bag.add(b, *text('GUINCHO DA VILA', .17, (0, D + .47, z1 - .066), rot(180, 'y'), .006), **WH); s.bag.add(b, *text('SEMPRE ALGUÉM TE PUXA', .062, (0, D - .012, z0 + .14), rot(180, 'y') @ rot(0, 'x'), .003), **WH) if False else 0
         s.bag.pivot['bed'] = HINGE
     sh.two = lambda X, N: (X[:, 1] < .82).astype(float)
     k = spec(sh, gl, dr, [], fit, wb, wr, ar, [lp('hl', 'front', hl, HEADR), lp('ic', 'front', ic, IND), Panel('gr', 'front', gr, 'hole'), Panel('hood', 'top', lidpoly(sh, 1.06 + e, .84, .82))], axf=a, axr=a, belt=by - .005, p5=ws[0] - .03, cabz=(ws[0], bk + .06), bench=[], wstop=1.785, nofloor=True, uy=.26, piv=dict(hood=(0, float(sh.deck(1.06 + e)) + .01, 1.06 + e), bed=HINGE), paint=('f1efe8', 'e8641c'),

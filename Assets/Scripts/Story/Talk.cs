@@ -95,7 +95,7 @@ public class TalkPanel : IPanel
     }
     void Show(Line l)
     {
-        line = l; text = Story.Fill(l.text); shown = 0; t0 = Time.unscaledTime; cps = 48; var g = l.who == main ? body : Npc.Body(l.who); if (l.who != "nar" && l.who != "hana" && g) { g.Emote(Cast.Expr(l.emo), 6); }
+        line = l; text = Story.Fill(l.text); if (l.who == "hana") text = Quem.Own(text); shown = 0; t0 = Time.unscaledTime; cps = 48; var g = l.who == main ? body : Npc.Body(l.who); if (l.who != "nar" && l.who != "hana" && g) { g.Emote(Cast.Expr(l.emo), 6); }
         float len = Voice.Say(l.who, l, g); if (len > .5f) cps = Mathf.Max(18, text.Length / len); 
     }
     public void Pick(int i) { if (opts == null || i < 0 || i >= opts.Count || shown < text.Length) return; var o = opts[i]; opts = null; Commit(); Sfx.Play("click"); Run(o.cmd); if (Game.I.panel != this) return; stack.Push(new KeyValuePair<List<Line>, int>(o.then, 0)); Next(); }
@@ -115,15 +115,15 @@ public class TalkPanel : IPanel
     {
         if (line == null) return; if (txt == null) { txt = new GUIStyle(UI.Label) { fontSize = 29 }; nm = new GUIStyle(UI.H3) { alignment = TextAnchor.MiddleCenter, fontSize = 28 }; num = new GUIStyle(UI.Center) { fontSize = 24, fontStyle = FontStyle.Bold }; }
         float a = Mathf.Clamp01((Time.unscaledTime - opened) * 5), dy = (1 - a) * 60; string who = line.who == "nar" ? main : line.who; var ci = Cast.Get(who); var col = ci.color;
-        Skin.Fade(new Rect(-700, 660 + dy, 3320, 420), new Color(.05f, .02f, .07f, .85f));
+        Skin.Fade(new Rect(-700, 660 + dy, 3320, 420), UI.Dk(.00f, .85f));
         // portrait card
         var card = new Rect(236, 640 + dy, 330, 390); Skin.Box(card, col, 22); Skin.Box(new Rect(card.x + 6, card.y + 6, card.width - 12, card.height - 12), Color.Lerp(col, Color.white, .55f), 18); var face = Cast.Face(who, line.emo); if (face) { float k = Mathf.Sin(Time.unscaledTime * 1.6f) * 3; GUI.BeginGroup(new Rect(card.x + 6, card.y + 6, card.width - 12, card.height - 12)); GUI.DrawTexture(new Rect(-24, 6 + k, 366, 384), face, ScaleMode.ScaleAndCrop); GUI.EndGroup(); }
         // text
-        var r = new Rect(590, 800 + dy, 1100, 230); Skin.Box(r, new Color(.10f, .065f, .14f, .96f), 24); Skin.Box(new Rect(r.x + 24, r.y - 22, 260, 44), col, 24); UI.Text(new Rect(r.x + 24, r.y - 24, 260, 44), ci.name, nm, Kit.Hex("20122a")); if (who != "hana") Hearts(new Rect(r.x + 300, r.y + 8, 200, 24), Story.HeartLevel(who)); if (phone) UI.L(new Rect(r.xMax - 210, r.y + 8, 190, 30), "ao telefone", UI.Tiny);
+        var r = new Rect(590, 800 + dy, 1100, 230); Skin.Box(r, UI.Dk(.04f, .96f), 24); Skin.Box(new Rect(r.x + 24, r.y - 22, 260, 44), col, 24); UI.Text(new Rect(r.x + 24, r.y - 24, 260, 44), ci.name, nm, UI.Dk(.04f, 1)); if (who != "hana") Hearts(new Rect(r.x + 300, r.y + 8, 200, 24), Story.HeartLevel(who)); if (phone) UI.L(new Rect(r.xMax - 210, r.y + 8, 190, 30), "ao telefone", UI.Tiny);
         int n = Mathf.Clamp((int)shown, 0, text.Length); UI.L(new Rect(r.x + 34, r.y + 40, r.width - 68, 170), n >= text.Length ? text : text.Substring(0, n) + "<color=#00000000>" + text.Substring(n) + "</color>", txt);
         if (n >= text.Length && opts == null) UI.Text(new Rect(r.xMax - 150, r.yMax - 42 + Mathf.Sin(Time.unscaledTime * 5) * 3, 130, 34), "[E]  ▼", UI.Small, col);
         if (heartNote != null && Time.unscaledTime - heartT < 1.8f) { float u = Time.unscaledTime - heartT; UI.Shadow(new Rect(card.x + 90, card.y - 40 - u * 40, 200, 50), heartNote, UI.H2, heartNote[0] == '+' ? UI.Pink : Kit.Hex("8a9ac0")); }
-        if (opts != null && n >= text.Length) { float y = r.y - 50 - opts.Count * 68; for (int i = 0; i < opts.Count; i++) { var q = new Rect(1030, y + i * 68, 660, 60); bool hot = q.Contains(Event.current.mousePosition); Skin.Box(q, hot ? Kit.Hex("ff7fb5") : new Color(.16f, .10f, .22f, .97f), 20); Skin.Box(new Rect(q.x + 10, q.y + 10, 40, 40), hot ? Color.white : col, 20); UI.Text(new Rect(q.x + 10, q.y + 10, 40, 40), (i + 1).ToString(), num, Kit.Hex("20122a")); UI.Text(new Rect(q.x + 64, q.y, q.width - 76, 60), Story.Fill(opts[i].text), Skin.Opt, hot ? Kit.Hex("20122a") : UI.Cream); if (GUI.Button(q, GUIContent.none, GUIStyle.none)) { Pick(i); return; } } }
+        if (opts != null && n >= text.Length) { float y = r.y - 50 - opts.Count * 68; for (int i = 0; i < opts.Count; i++) { var q = new Rect(1030, y + i * 68, 660, 60); bool hot = q.Contains(Event.current.mousePosition); Skin.Box(q, hot ? UI.Pink : UI.Dk(.12f, .97f), 20); Skin.Box(new Rect(q.x + 10, q.y + 10, 40, 40), hot ? Color.white : col, 20); UI.Text(new Rect(q.x + 10, q.y + 10, 40, 40), (i + 1).ToString(), num, UI.Dk(.04f, 1)); UI.Text(new Rect(q.x + 64, q.y, q.width - 76, 60), Quem.Own(Story.Fill(opts[i].text)), Skin.Opt, hot ? UI.Dk(.04f, 1) : UI.Cream); if (GUI.Button(q, GUIContent.none, GUIStyle.none)) { Pick(i); return; } } }
         else if (Event.current.type == EventType.MouseDown && Event.current.button == 0 && Time.unscaledTime - opened > .3f) { Event.current.Use(); Advance(); }
     }
     public static void Hearts(Rect r, int level) { for (int i = 0; i < 5; i++) UI.Text(new Rect(r.x + i * 30, r.y - 6, 34, 36), "♥", UI.H3, i < level ? UI.Pink : new Color(1, 1, 1, .18f)); }

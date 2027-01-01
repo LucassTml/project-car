@@ -9,7 +9,7 @@ public class Pinball : Seat, IEscape
     public static Pinball I; public static bool Bot; const float R = .0132f, G = 1.75f; enum S { Idle, Play, Over }
     class Ball { public Vector2 p, v; public bool lane = true; public Transform t; public float held, still; } class Seg { public Vector2 a, b; public float e = .45f, kick; public int id = -1; public Material m; public float glow; } class Bump { public Vector2 c; public float r; public Transform cap; public Material m; public float glow; } class Flip { public Vector2 p; public float side, ang, w; public Transform t; public bool on; }
     readonly List<Ball> balls = new List<Ball>(); readonly List<Seg> segs = new List<Seg>(); readonly List<Bump> bumps = new List<Bump>(); readonly Flip[] fl = new Flip[2]; Transform pf, plunger; AudioSource fx, roll; S st = S.Idle; int score, left, mult = 1, rank, won, combo; float saveT, pull, tiltT, nudge, overT, comboT, msgT, acc, holeCd; string msg = ""; bool paused, letters6; readonly bool[] lit = new bool[6], lane = new bool[3]; readonly Material[] litM = new Material[6], laneM = new Material[3]; Material holeM; readonly TextMesh[] letter = new TextMesh[6]; static readonly Vector2 Hole = new Vector2(-.02f, .505f); static readonly float[] LaneU = { -.10f, -.02f, .06f };
-    const string Word = "KAWAII";
+    const string Word = "FUSCAO";
 
     public static void Build(Transform dyn, Vector3 at, float yaw)
     {
@@ -35,7 +35,7 @@ public class Pinball : Seat, IEscape
         for (int i = 0; i < 6; i++) { bool l = i < 3; float v = .60f - (i % 3) * .058f; var a = new Vector2(l ? -.250f : .211f, v + .021f); var b = new Vector2(a.x, v - .021f); litM[i] = Glow("ffe27a", .08f); var s = new Seg { a = a, b = b, e = .55f, id = i, m = litM[i] }; segs.Add(s); Kit.Box(pf, P3((a + b) / 2, .013f), new Vector3(.006f, .024f, .040f), litM[i], false); letter[i] = Kit.Text(pf, P3(new Vector2(l ? -.222f : .182f, v), .002f), Word[i].ToString(), .030f, new Color(1, 1, 1, .5f), new Vector3(90, 0, 0)); }
         holeM = Glow("ffb347", .7f); Kit.Cyl(pf, P3(Hole, .0012f), .021f, .0024f, holeM, null, false, 24); Kit.Cyl(pf, P3(Hole, .0028f), .016f, .001f, Kit.Mat(Kit.Hex("180818"), .3f), null, false, 24); Kit.Text(pf, P3(Hole + new Vector2(0, -.038f), .002f), "CARAMELO", .014f, Kit.Hex("ffe9b0"), new Vector3(90, 0, 0));
         for (int i = 0; i < 2; i++) { float s = i == 0 ? -1 : 1; var f = fl[i] = new Flip { p = new Vector2(-.02f + s * .098f, .172f), side = s, ang = Rest }; f.t = Kit.Node(pf, P3(f.p, .012f), "flipper").transform; var m = Glow("ff5fa8", .5f); Kit.Cone(f.t, new Vector3(0, 0, .040f), .0095f, .0060f, .078f, m, new Vector3(90, 0, 0), 14); Kit.Ball(f.t, Vector3.zero, Vector3.one * .021f, m); Kit.Ball(f.t, new Vector3(0, 0, .079f), Vector3.one * .013f, m); }
-        plunger = Kit.Cyl(pf, P3(new Vector2(.242f, .018f), .012f), .010f, .030f, Kit.Mat(Kit.Hex("d8dde8"), .85f, .9f), new Vector3(90, 0, 0), false, 14).transform; Kit.Text(pf, P3(new Vector2(-.02f, .395f), .0015f), "OFICINA\nKAWAII", .034f, new Color(1, .95f, .6f, .85f), new Vector3(90, 0, 0)); Pose();
+        plunger = Kit.Cyl(pf, P3(new Vector2(.242f, .018f), .012f), .010f, .030f, Kit.Mat(Kit.Hex("d8dde8"), .85f, .9f), new Vector3(90, 0, 0), false, 14).transform; Kit.Text(pf, P3(new Vector2(-.02f, .395f), .0015f), "OFICINA\nDO VOVÔ", .034f, new Color(1, .95f, .6f, .85f), new Vector3(90, 0, 0)); Pose();
     }
     const float Rest = -30, Up = 32;
     Vector2 Tip(Flip f, float a) { float r = a * Mathf.Deg2Rad; return f.p + new Vector2(-f.side * Mathf.Cos(r), Mathf.Sin(r)) * .079f; }
@@ -50,7 +50,7 @@ public class Pinball : Seat, IEscape
     void Lights() { for (int i = 0; i < 6; i++) { litM[i].SetColor("_Emission", Kit.Hex("ffe27a") * (lit[i] ? 1.9f : .08f)); letter[i].color = lit[i] ? Kit.Hex("ffe27a") : new Color(1, 1, 1, .45f); } for (int i = 0; i < 3; i++) laneM[i].SetColor("_Emission", Kit.Hex("9af0b0") * (lane[i] ? 1.9f : .1f)); }
     void Hit(Seg s, Ball b)
     {
-        if (s.id >= 100) { s.glow = 1; Snd("jump", .5f); Add(10); return; } if (s.id < 0) return; if (!lit[s.id]) { lit[s.id] = true; Snd("item"); Add(250); Lights(); int n = 0; foreach (var l in lit) if (l) n++; if (n == 6) { for (int i = 0; i < 6; i++) lit[i] = false; letters6 = true; Snd("power"); Say("KAWAII! MULTIBOLA!"); Add(5000); Feed(true); holeCd = .6f; Lights(); StoryBus.Fire("pinball_multiball"); } } else { Add(50); Snd("ui", .5f); }
+        if (s.id >= 100) { s.glow = 1; Snd("jump", .5f); Add(10); return; } if (s.id < 0) return; if (!lit[s.id]) { lit[s.id] = true; Snd("item"); Add(250); Lights(); int n = 0; foreach (var l in lit) if (l) n++; if (n == 6) { for (int i = 0; i < 6; i++) lit[i] = false; letters6 = true; Snd("power"); Say("FUSCÃO! MULTIBOLA!"); Add(5000); Feed(true); holeCd = .6f; Lights(); StoryBus.Fire("pinball_multiball"); } } else { Add(50); Snd("ui", .5f); }
     }
     void Step(float dt)
     {

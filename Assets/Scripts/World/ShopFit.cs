@@ -5,8 +5,8 @@ using UnityEngine;
 public static class Fit
 {
     const float g = .14f; static Material M(string h, float s = .15f, float m = 0) { return Buildings.M(h, s, m); } static void Bx(Transform p, float x0, float x1, float y0, float y1, float z0, float z1, Material m, bool c = false) { Buildings.Bx(p, x0, x1, y0, y1, z0, z1, m, c); }
-    /// Node for loose furniture of a shop: merged on its own and only drawn when the player is near.
-    public static Transform Room(Region.Area a, Transform n, float near = 40) { var t = Kit.Node(a.dyn, n.position, "dentro", n.eulerAngles).transform; a.rooms.Add(t); NearRoom.On(a.dyn.gameObject, n.TransformPoint(new Vector3(0, 1, 3)), near, t.gameObject, null); return t; }
+    /// Node for loose furniture of a shop: merged on its own and drawn as soon as one can look in (ShopSight).
+    public static Transform Room(Region.Area a, Transform n, float near = 0) { var t = Kit.Node(a.dyn, n.position, "dentro", n.eulerAngles).transform; a.rooms.Add(t); ShopSight.Room(t, n); return t; }
     public static void Floor(Transform n, float w, float od, Material m, float z0 = .02f) { Bx(n, -w / 2 + .2f, w / 2 - .2f, g, g + .012f, z0, od - .055f, m); }
     /// Panelling on the three inner walls up to height h.
     public static void Panel(Transform n, float w, float od, float h, Material m, float y0 = g, float t = .07f) { float i = w / 2 - .2f; Bx(n, -i, -i + t, y0, y0 + h, .32f, od, m); Bx(n, i - t, i, y0, y0 + h, .32f, od, m); Bx(n, -i, i, y0, y0 + h, od - t, od, m); }
@@ -58,7 +58,7 @@ public static class Fit
     public static void Lantern(Transform n, float x, float y, float z = 0) { var m = M("23282b", .4f, .5f); Kit.Pipe(n, new[] { new Vector3(x, y, z), new Vector3(x, y + .12f, z - .15f), new Vector3(x, y + .02f, z - .28f) }, .012f, m, 5); Kit.Cone(n, new Vector3(x, y - .02f, z - .28f), .1f, .02f, .08f, m, null, 6); Kit.Cone(n, new Vector3(x, y - .16f, z - .28f), .05f, .085f, .2f, Town.LampMat, null, 6); Kit.Cyl(n, new Vector3(x, y - .27f, z - .28f), .05f, .02f, m, null, false, 6); }
     /// Wooden flower trough.
     public static void Planter(Transform n, float x, float z, float w, string plant = "bush_flor", string col = "8a5a34") { var m = M(col, .2f); Bx(n, x - w / 2, x + w / 2, .1f, .5f, z - .2f, z + .2f, m, true); Bx(n, x - w / 2 - .03f, x + w / 2 + .03f, .47f, .52f, z - .23f, z + .23f, m); int k = Mathf.Max(1, Mathf.RoundToInt(w / .5f)); for (int i = 0; i < k; i++) Deco.Put(plant, n, new Vector3(x - w / 2 + (i + .5f) * w / k, .44f, z), i * 77, .5f); }
-    public static void Aircon(Transform n, float x, float y, float z = 0) { Deco.Prop("exterior_aircon_unit", n, x, y, z - .24f, 0, .55f); foreach (float s in new[] { -.3f, .3f }) Bx(n, x + s - .02f, x + s + .02f, y - .05f, y, z - .45f, z, M("8b8f92", .4f, .5f)); }
+    public static void Aircon(Transform n, float x, float y, float z = 0) { Kit13.Put("ar_cond", n, new Vector3(x, y - .05f, z - .245f), 0, 1); }
 
     static readonly System.Collections.Generic.Dictionary<string, Material> pics = new System.Collections.Generic.Dictionary<string, Material>();
     /// Poster from a finished picture (Resources/Pic). Deco.Poster takes a photograph of a girl instead, which costs 90 ms: not for places that are built while you play.

@@ -1,4 +1,4 @@
-# Oficina Kawaii: a história e todas as missões
+# Project B-Car: a história e todas as missões
 
 > Aviso: este guia conta a história inteira, até o fim.
 
@@ -13,6 +13,24 @@ Quando Kenji ouve a verdade, retira a proposta. O Gol volta a funcionar depois d
 **Parte dois: a Subida.** No fundo da mala do Vovô há um cronômetro parado em quatro minutos e onze: a Subida da Serra que ele nunca terminou. O Grupo Estrela comprou o autódromo e quer fechar a estrada da serra. Só uma Subida oficial até o fim do verão mantém a estrada pública. Hana monta a nova Equipe 27 com Helena, Rin, Jade, Clara, Mel, Zoe e o próprio Kenji, prepara um carro e enfrenta a tricampeã Kaori. O cronômetro para em três minutos e cinquenta e oito.
 
 **A vila em volta.** Enquanto isso, o Centro, a igreja e o comércio têm a sua própria história: a promessa que o Vovô fez no dia em que Hana nasceu, o jornal de 1989 com uma foto cortada, o lado B da fita, o jantar do Kenji com o pai, os girassóis para a Vovó Glória, a quermesse, a carta do Grupo Estrela para comprar a rua inteira, a bênção do carro e, no fim, uma mesa torta onde cabe todo mundo.
+
+## Quem você é
+
+Ao começar um jogo novo, escolha quem ficou com a oficina. A história é a mesma, o nome e o jeito mudam:
+
+| Quem | Vantagem |
+|---|---|
+| Hana, 22 | 5% a mais nos serviços da oficina |
+| Tadeu, 31 | 10% a mais em cada guincho |
+| Dandara, 27 | bem mais difícil espanar um parafuso |
+| Joca, 24 | o sono chega 30% mais devagar |
+| Ivone, 48 | 10% de volta em peças e compras |
+| Yara, 25 | a fome chega 30% mais devagar |
+| Gilson, 56 | os carros gastam 10% menos combustível |
+
+## O visual da oficina
+
+No PC, o site **Fachada & Cia** vende visuais completos: placa, paredes, piso, móveis, luzes e as cores dos menus. Compra uma vez, troca de graça quando quiser: Oficina do Vovô (sua), Corrida clássica (R$ 2.600), Noite de rua (R$ 3.200), Limpa e moderna (R$ 2.900) e Oficina Kawaii (R$ 2.400). A casa e a garagem ficam rosa só com a Kawaii.
 
 ## Onde estão as pessoas
 
@@ -73,7 +91,7 @@ Escolha no jogo novo, ou depois em Opções > Jogo.
 - **Uso normal:** cada peça tem uma vida em horas de motor ligado. Vela 9 h, filtro de ar 7 h, pneu 19 h, correia dentada 19 h, radiador 87 h, bateria 58 h, embreagem 65 h, pistão 70 h. Desde a versão 11 tudo dura mais. Isso leva a peça de nova até uns 35%.
 - **Maus-tratos aceleram:** ferver, faixa vermelha, óleo velho ou baixo, motor frio acelerado, andar sem filtro de ar, forçar em marcha alta e andar com o freio de mão puxado.
 - **Erro de montagem:** biela sem torque pode sair pelo bloco; bronzina faltando acaba com o virabrequim; correia dentada que arrebenta entorta válvulas; junta errada vaza água.
-- **Batida:** só uma batida de frente, de uns 30 km/h para cima, machuca o radiador (50 km/h tira uns 9%, 80 km/h uns 25%). Guia, buraco e raspão na lateral não fazem nada nele. Buraco gasta amortecedor. Moto cai a partir de uns 20 km/h.
+- **Batida (mudou na versão 13):** o estrago cresce com o quadrado da velocidade e vai para o lado que bateu: na frente sofrem radiador, ventoinha, mangueiras e amortecedores; atrás, escapamento e tanque; de lado, rodas. Até uns 22 km/h não custa nada. Uma batida a 60 km/h tira uns 6% do radiador, a 100 km/h uns 27%. Nenhuma batida sozinha acaba com uma peça boa. Mas bater de novo logo depois machuca mais, e umas onze batidas a 60, ou três a 100, deixam o carro doente. Moto cai a partir de uns 20 km/h.
 - **Peça abaixo de 30%** já dá sintoma; em zero, para de funcionar.
 
 ## Regulagem errada tem preço (novo na versão 11)
@@ -91,6 +109,14 @@ No computador da oficina, em **Banco**, ou com a Renata, no Centro.
 - **Prazo:** de 5 a 25 dias. Quantia maior e mais confiança dão mais prazo. A dificuldade também muda limite, juros e prazo.
 - **Desconto automático:** se marcado, o banco tira o valor da conta no vencimento, se houver dinheiro.
 - **Não pagou:** a cobrança vem buscar a Hana e **o jogo salvo é perdido**, com todos os espaços que têm esse empréstimo. Salvamentos de antes do empréstimo ficam.
+
+## O que é novo na versão 13
+
+- **Estilo da oficina:** o jogo começa com a oficina como o Vovô deixou. No computador, o site *Fachada & Cia* vende outros estilos, até o kawaii. Eles mudam a oficina e também os menus.
+- **Quem você é:** num jogo novo você escolhe a personagem. Cada uma tem uma pequena vantagem.
+- **Dinheiro das missões:** toda missão paga alguma coisa. Nos capítulos principais é o *Envelope do Vovô*. Na dificuldade Raiz o começo é apertado, mas dá: pegue missões pequenas entre um serviço e outro.
+- **Guincho sem cinta:** carro solto rola na plataforma e cai na estrada, principalmente ao acelerar, em subida e em curva. Ele se machuca e o pagamento cai. Desça a plataforma, puxe de novo e prenda as quatro rodas (moto leva duas cintas).
+- **Mapa:** o caminho traçado é vermelho. O botão *Marcar lugar* põe uma marcação com um clique só.
 
 ## Fome, sono e fama (melhor na versão 12)
 Os três números ficam embaixo do dinheiro. A pausa (`Esc`) explica cada um.
@@ -127,6 +153,12 @@ Fora do horário a cortina de aço fica abaixada. Faltando menos de três horas,
 - **Vila:** Padaria 5h às 20h30, Mercadinho 7h às 21h, Borracharia 7h às 22h, Casa do Construtor 7h às 17h30, AutoPeças Akemi 8h às 19h, Pet Shop 8h às 18h30, Lotérica 8h às 18h, Barbearia 9h às 19h, Açaí 10h às 23h, Bar do Zé 10h às 2h.
 - **Centro:** Academia 5h30 às 23h, Farmácia 7h às 23h, Floricultura 8h às 19h, Móveis e Eletrônica 9h às 18h, Turbo & Cia e Estrela Motors 9h às 19h, Livraria 9h às 20h, Cantina 11h às 23h30, Karaokê 18h às 3h.
 - **Sempre abertos:** Posto Ipê, cassino e o computador da oficina.
+
+### Lojas reformadas (novo na versão 13)
+- Dezoito lojas ganharam interior completo: barbearia, lotérica, açaí, pet shop, mercadinhos, Casa do Construtor, academia, eletrônica, móveis, farmácia, borracharia e as lojas da praia.
+- **Conveniência Ipê (posto):** o canto da direita é de sabão, cera e fluidos para o carro. Aperte [E] nos tambores para comprar, inclusive o kit de lavagem.
+- **Surf do Lucas** abre das 8h às 19h, **Sorveteria Polo Sul** das 10h às 23h e **Peixaria Baiacu** das 7h às 22h.
+- As lojas no térreo dos prédios do Centro (cortina pintada) não abrem. Bata na cortina com [E] para saber por quê.
 
 ## Coisas no carro, motinha e Zoe (novo na versão 9)
 - **Guardar no carro:** com algo na mão, mire na porta do passageiro, no porta-malas, na caçamba ou no bagageiro da moto e aperte [E]. De mãos vazias, no porta-malas, [E] mostra a lista. Moto leva uma ou duas coisas leves, carro 9, picape 14, van 18.

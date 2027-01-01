@@ -16,7 +16,7 @@ public class NearRoom : MonoBehaviour
 /// A real mirror. The camera sits at the reflected eye and looks out through the glass, so the picture fits exactly. Only the nearest one in view is drawn.
 public class Mirror : MonoBehaviour
 {
-    static readonly List<Mirror> all = new List<Mirror>(); Camera cam; Vector3 c, N, U = Vector3.up, Rt; float w, h; Renderer glass; Renderer[] body; Girl bodyOf; int skip;
+    static readonly List<Mirror> all = new List<Mirror>(); Camera cam; Vector3 c, N, U = Vector3.up, Rt; float w, h; Renderer glass; Renderer[] body; Girl bodyOf; int skip, dressed;
     /// yaw: direction (degrees) in which the glass faces.
     public static Mirror Make(Transform p, Vector3 pos, float yaw, float w, float h, int pw, int ph)
     {
@@ -32,7 +32,7 @@ public class Mirror : MonoBehaviour
         var pl = Game.I ? Game.I.player : null; if (!pl || Game.I.title || !Gfx.Mirrors) return; var eye = pl.cam.transform; float s = Score(eye); if (s > 1e8f) return; foreach (var o in all) if (o != this && o && o.Score(eye) < s) return; if (s > 9 && ++skip % 2 == 0) return;
         Vector3 e = eye.position; float d = Vector3.Dot(e - c, N); var r = e - 2 * d * N; cam.transform.SetPositionAndRotation(r, Quaternion.LookRotation(N, U)); var v = c - r; float x = Vector3.Dot(v, Rt), y = Vector3.Dot(v, U), n = d + .004f, k = n / d; cam.projectionMatrix = Matrix4x4.Frustum((x - w / 2) * k, (x + w / 2) * k, (y - h / 2) * k, (y + h / 2) * k, n, 45);
         // in first person the body only throws a shadow; let the mirror see it
-        if (bodyOf != pl.body) { bodyOf = pl.body; body = bodyOf ? bodyOf.GetComponentsInChildren<Renderer>(true) : null; } bool hide = body != null && !pl.third && !pl.Driving; if (hide) foreach (var b in body) if (b) b.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; cam.Render(); if (hide) foreach (var b in body) if (b) b.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+        if (bodyOf != pl.body || dressed != Girl.Dressed) { bodyOf = pl.body; dressed = Girl.Dressed; body = bodyOf ? bodyOf.GetComponentsInChildren<Renderer>(true) : null; } bool hide = body != null && !pl.third && !pl.Driving; if (hide) foreach (var b in body) if (b) b.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; cam.Render(); if (hide) foreach (var b in body) if (b) b.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
     }
 }
 

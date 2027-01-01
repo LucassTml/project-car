@@ -21,7 +21,7 @@ public static class GirlArt
         I("lua", "Noite de poesia", "Luna, a lua e um blefe.", 70),
         I("sakura", "Cassino da Sakura", "A casa sempre sorri.", 75),
         I("rivais", "Rivais", "Aya contra Kaori. A arquibancada escolheu as duas.", 90, false),
-        I("banda", "Orquestra Kawaii", "Cinco meninas, nenhum instrumento.", 80, false),
+        I("banda", "Orquestra da Vila", "Cinco meninas, nenhum instrumento.", 80, false),
         I("girassol", "Girassol", "Um domingo sem capô aberto.", 60) };
 }
 public partial class Girl

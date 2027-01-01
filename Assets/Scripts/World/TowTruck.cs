@@ -50,7 +50,7 @@ public class TowRig : MonoBehaviour
     // ---------- bed
     void Bed(float dt)
     {
-        if (hooked) return; if (Mathf.Abs(car.speed) > .4f) { Game.I.Say("Pare o caminhão antes."); return; } if (load && straps != 0 && straps != Full) return; if (load && want > .5f && straps == Full && Level) { /* the straps hold the car while the bed moves */ } if (want > .5f && Level) Aim(); humT = .15f; k = Mathf.MoveTowards(k, want, dt / 3.4f); Pose(); if (Down && want > .5f || Level && want < .5f) { Sfx.At("clunk", bed.position, .9f, .6f); if (Down) StoryBus.Fire("tow_down"); }
+        if (hooked) return; if (Mathf.Abs(car.speed) > .4f) { Game.I.Say("Pare o caminhão antes."); return; } if (load && Level && straps != 0 && straps != Full) return; if (load && want > .5f && straps == Full && Level) { /* the straps hold the car while the bed moves */ } if (want > .5f && Level) Aim(); humT = .15f; k = Mathf.MoveTowards(k, want, dt / 3.4f); Pose(); if (Down && want > .5f || Level && want < .5f) { Sfx.At("clunk", bed.position, .9f, .6f); if (Down) StoryBus.Fire("tow_down"); }
     }
     /// How far the bed has to tip until its tail touches the ground here.
     void Aim() { var tail = transform.TransformPoint(new Vector3(0, 1.4f, Z0 - Slide - .1f)); tail.y = RoadLife.Ground(tail, tail.y); float g = transform.InverseTransformPoint(tail).y; tiltTo = Mathf.Clamp(Mathf.Asin(Mathf.Clamp((HingeY - .06f - g) / (HingeZ - Z0 + Slide), .02f, .5f)) * Mathf.Rad2Deg, 4, 25); }
@@ -104,10 +104,29 @@ public class TowRig : MonoBehaviour
     /// Fixes a car on the deck at once (after loading a game, tests).
     public void Attach(Car c, int strapBits, bool facingBack = false)
     {
-        if (!c) return; Colliders(c, false); if (sign == 0) sign = 1; if (facingBack) sign = -1; load = c; c.Hand(false); c.Carry(true); c.rb.isKinematic = true; c.rb.interpolation = RigidbodyInterpolation.None; c.transform.SetParent(deck, true); bool back = facingBack || Vector3.Dot(c.transform.forward, transform.forward) < 0; deckPos = new Vector3(0, 0, Seat(c)); deckRot = Quaternion.Euler(0, back ? 180 : 0, 0); Sit(); straps = 0; for (int i = 0; i < (c.Moto ? 2 : 4); i++) { float x = c.Moto ? 0 : (i % 2 == 0 ? -1 : 1) * (c.def.wid / 2 - .115f), z = (i % 2 == 0 && c.Moto || i < 2 && !c.Moto ? 1 : -1) * c.def.wb / 2 + c.def.ax; var q = deckPos + deckRot * new Vector3(x, 0, z); strapZone[i].transform.localPosition = q + Vector3.up * .3f; strapZone[i].gameObject.SetActive(true); }
+        if (!c) return; Colliders(c, false); if (sign == 0) sign = 1; if (facingBack) sign = -1; load = c; c.Hand(false); c.Carry(true); c.rb.isKinematic = true; c.rb.interpolation = RigidbodyInterpolation.None; c.transform.SetParent(deck, true); bool back = facingBack || Vector3.Dot(c.transform.forward, transform.forward) < 0; deckPos = new Vector3(0, 0, Seat(c)); deckRot = Quaternion.Euler(0, back ? 180 : 0, 0); slid = slidV = Vector3.zero; Sit(); straps = 0; for (int i = 0; i < (c.Moto ? 2 : 4); i++) { float x = c.Moto ? 0 : (i % 2 == 0 ? -1 : 1) * (c.def.wid / 2 - .115f), z = (i % 2 == 0 && c.Moto || i < 2 && !c.Moto ? 1 : -1) * c.def.wb / 2 + c.def.ax; var q = deckPos + deckRot * new Vector3(x, 0, z); strapZone[i].transform.localPosition = q + Vector3.up * .3f; strapZone[i].gameObject.SetActive(true); }
         Weight(); for (int i = 0; i < 4; i++) if ((strapBits & 1 << i) != 0) Strap(i, true, true); shake = 0;
     }
-    void Sit() { if (!load) return; var t = load.transform; if (t.parent != deck) t.SetParent(deck, true); float s = Secure ? 0 : Mathf.Sin(Time.time * 2.1f) * Mathf.Clamp01(shake) * .05f; t.localPosition = deckPos + new Vector3(s, 0, s * 1.4f); t.localRotation = deckRot; }
+    void Sit() { if (!load) return; var t = load.transform; if (t.parent != deck) t.SetParent(deck, true); float s = Secure ? 0 : Mathf.Sin(Time.time * 2.1f) * Mathf.Clamp01(shake) * .05f; t.localPosition = deckPos + slid + new Vector3(s, 0, s * 1.4f); float over = Mathf.Clamp01((Z0 + load.def.wb * .5f - (deckPos.z + slid.z)) / (load.def.wb * .5f)); t.localRotation = Quaternion.Euler(over * -11, slid.x * 9, load.Moto && !Secure ? slid.x * -70 : 0) * deckRot; }
+    // ---------- a load that nobody strapped down
+    Vector3 slid, slidV; /// What the straps in place and the tyres can hold, m/s2 lengthways and sideways. All straps: more than any driving asks for.
+    int Tied { get { int n = 0; for (int i = 0; i < 4; i++) if ((straps & 1 << i) != 0) n++; return n; } }
+    void Slide_(Vector3 acc, float speed, float dt)
+    {
+        if (!load) return; if (Secure || !Level) { slidV = Vector3.zero; if (slid != Vector3.zero && Level && Secure) { /* tied down where it stands */ } return; }
+        var f = deck.InverseTransformDirection(Vector3.down * 9.81f - acc); bool m = load.Moto; float hz = .4f + Tied * 2.8f, hx = (m ? 1.2f : 3.6f) + Tied * 2.2f; float ax = Mathf.Abs(f.x) > hx ? f.x - Mathf.Sign(f.x) * hx * .8f : 0, az = Mathf.Abs(f.z) > hz ? f.z - Mathf.Sign(f.z) * hz * .7f : 0; if (speed < .6f && slidV.sqrMagnitude < .0004f) return;
+        slidV.x = ax != 0 ? slidV.x + ax * dt : Mathf.MoveTowards(slidV.x, 0, hx * .6f * dt); slidV.z = az != 0 ? slidV.z + az * dt : Mathf.MoveTowards(slidV.z, 0, hz * .6f * dt); slidV.y = 0; slidV = Vector3.ClampMagnitude(slidV, 4); slid += slidV * dt; if (slid.z > .12f) { if (slidV.z > .5f) { Sfx.At("clunk", load.transform.position, .8f, .8f); dmg = Mathf.Min(1, dmg + .02f * slidV.z); } slid.z = .12f; slidV.z = 0; }
+        if (f.sqrMagnitude > dbgA.sqrMagnitude) dbgA = f; if (deckPos.z + slid.z < Z0 + .05f || Mathf.Abs(slid.x) > (m ? .5f : .62f)) Drop();
+    }
+    /// The load goes over the edge and lands on the road as a real car.
+    public void Drop()
+    {
+        var c = load; if (!c) return; var v = car.rb.linearVelocity + deck.TransformDirection(slidV); bool side = Mathf.Abs(slid.x) > .45f; float sx = Mathf.Sign(slid.x); straps = 0; foreach (var g in strapVis) if (g) Destroy(g); strapVis.Clear(); load = null; foreach (var z in strapZone) if (z) z.gameObject.SetActive(false); slid = slidV = Vector3.zero; c.transform.SetParent(null, true); Colliders(c, true); var tr = car.transform;
+        // clear of the truck, still at the height of the bed
+        var q = side ? c.transform.position + tr.right * sx * (c.def.wid * .5f + 1.1f) : DeckW(Z0) - tr.forward * (c.def.len / 2 + .5f); q.y = Mathf.Max(RoadLife.Ground(q, q.y + 1) + .5f, DeckW(Z0).y - .1f); c.Place(q, c.transform.eulerAngles.y); c.Carry(false); c.Hand(false); Weight(); Physics.SyncTransforms(); c.rb.isKinematic = false; c.rb.WakeUp(); c.rb.linearVelocity = Vector3.ClampMagnitude(v * .75f, 14) + (side ? tr.right * sx * 1.5f : Vector3.zero); c.rb.angularVelocity = side ? tr.forward * -sx * 1.2f : tr.right * -.5f;
+        float hurt = .06f + Mathf.Clamp01(v.magnitude / 25) * .22f; dmg = Mathf.Min(1, dmg + hurt); c.Fell(hurt); Sfx.At("explode", c.transform.position, .5f, 1.5f); Sfx.At("clunk", c.transform.position, 1, .6f); if (Game.I.player) Game.I.player.Shake(.4f); Game.I.Say("O " + c.def.name + " caiu do caminhão! Faltou prender as rodas com a cinta. Volte, desça a plataforma e carregue de novo.", UI.Red); StoryBus.Fire("tow_fell:" + c.def.id); tail = c; tailT = 40;
+    }
+    Car tail; float tailT;
     void Free(Car c, bool fast) { straps = 0; foreach (var g in strapVis) if (g) Destroy(g); strapVis.Clear(); if (load == c) load = null; foreach (var z in strapZone) if (z) z.gameObject.SetActive(false); c.transform.SetParent(null, true); Colliders(c, true); var e = c.transform.eulerAngles; var p = c.transform.position; p.y = RoadLife.Ground(p, p.y + .8f) + .02f; c.Place(p, e.y); c.Carry(false); if (!c.Moto) c.Hand(true); Weight(); Physics.SyncTransforms(); }
     void Weight()
     {
@@ -144,9 +163,9 @@ public class TowRig : MonoBehaviour
     void FixedUpdate()
     {
         if (!car) return; if (Mathf.Abs(car.rb.mass - car.TargetMass - (load ? load.def.mass : 0)) > 1) Weight(); if (car.rb.isKinematic) { lastV = vs = Vector3.zero; return; } if (hooked) { var hv = car.rb.linearVelocity; car.rb.linearVelocity = new Vector3(hv.x * .8f, hv.y, hv.z * .8f); }
-        var v = car.rb.linearVelocity; vs = Vector3.Lerp(vs, v, .22f); /* the rattle of the suspension does not count */ float a = (vs - lastV).magnitude / Time.fixedDeltaTime; lastV = vs; if (!load) { shake = 0; return; } float lim = Secure ? 9.5f : 4.2f; shake = Mathf.Lerp(shake, a > lim ? Mathf.Clamp01((a - lim) / 12) : 0, .08f); if (a > lim && v.magnitude > 1) dmg = Mathf.Min(1, dmg + (a - lim) * (Secure ? .00012f : .0009f)); if (!Secure && v.magnitude > 3 && Time.time > warnT) { warnT = Time.time + 6; Game.I.Say("O carro está solto na plataforma! Pare e prenda as cintas.", UI.Yellow); Sfx.At("clunk", load.transform.position, .7f, .8f); }
+        var v = car.rb.linearVelocity; vs = Vector3.Lerp(vs, v, .22f); /* the rattle of the suspension does not count */ float a = (vs - lastV).magnitude / Time.fixedDeltaTime; var lastS = lastV; lastV = vs; if (tail) { tailT -= Time.fixedDeltaTime; if (tailT <= 0 || tail.rb.isKinematic) { if (!tail.rb.isKinematic) tail.rb.linearVelocity = Vector3.zero; tail.Hand(!tail.Moto); tail = null; } } if (!load) { shake = 0; return; } var ac = (vs - lastS) / Time.fixedDeltaTime; Slide_(ac, v.magnitude, Time.fixedDeltaTime); if (!load) return; float lim = Secure ? 9.5f : 4.2f; shake = Mathf.Lerp(shake, a > lim ? Mathf.Clamp01((a - lim) / 12) : 0, .08f); if (a > lim && v.magnitude > 1) dmg = Mathf.Min(1, dmg + (a - lim) * (Secure ? .00012f : .0009f)); if (!Secure && v.magnitude > 3 && Time.time > warnT) { warnT = Time.time + 6; Game.I.Say("O carro está escorregando na plataforma! Pare e prenda as rodas com as cintas.", UI.Yellow); Sfx.At("clunk", load.transform.position, .7f, .8f); }
     }
-    void OnCollisionEnter(Collision c) { if (load && c.relativeVelocity.magnitude > 4 && c.collider.gameObject.layer != 9) dmg = Mathf.Min(1, dmg + c.relativeVelocity.magnitude * (Secure ? .012f : .03f)); }
+    void OnCollisionEnter(Collision c) { if (load && !Secure && Level && c.relativeVelocity.magnitude > 5.5f && c.collider.gameObject.layer != 9) { slidV += deck.InverseTransformDirection(c.relativeVelocity) * -.35f; slidV.y = 0; } if (load && c.relativeVelocity.magnitude > 4 && c.collider.gameObject.layer != 9) dmg = Mathf.Min(1, dmg + c.relativeVelocity.magnitude * (Secure ? .012f : .03f)); }
     void LateUpdate()
     {
         if (load) { if (!load.gameObject) load = null; else Sit(); } bool show = hookInHand || hooked || !load; if (rope.enabled != show) { rope.enabled = show; hook.gameObject.SetActive(show); } if (!show) return; var w = deck.TransformPoint(WinchAt - new Vector3(0, DeckY, 0)); Vector3 end; var p = Game.I.player; if (hookInHand) { var ct = p.cam.transform; end = p.third ? p.transform.position + Vector3.up : ct.position + ct.forward * .72f + ct.right * .30f - ct.up * .34f; } else if (hooked) end = hooked.transform.TransformPoint(new Vector3(0, .34f + (hooked.def.wr - .29f), sign * (hooked.def.len / 2 - .02f))); else end = DeckW(Z0 + .22f, .06f);
@@ -154,6 +173,7 @@ public class TowRig : MonoBehaviour
         hook.position = end; var dir = end - (two ? w : edge); if (dir.sqrMagnitude > .01f) hook.rotation = Quaternion.LookRotation(dir);
     }
     public Vector3 DeckTail { get { return DeckW(Z0 + .2f, .5f); } }
+    public string Slid { get { return slid.ToString("F2") + " v " + slidV.ToString("F2") + " acc " + dbgA.ToString("F2") + " deck " + deckPos.z.ToString("F2") + " tail " + Z0.ToString("F2") + " level " + Level + " secure " + Secure; } } Vector3 dbgA;
     public string Info() { return "k=" + k.ToString("F2") + " load=" + (load ? load.def.id : "-") + " hooked=" + (hooked ? hooked.def.id : "-") + " straps=" + straps + " dmg=" + dmg.ToString("F3") + " u=" + u.ToString("F1") + "/" + uEnd.ToString("F1"); }
     /// Holds the levers (tests).
     public void Pull(bool winch, float dt) { if (winch) Winch(dt); else Bed(dt); } public void Want(float w) { want = w; }

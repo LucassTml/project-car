@@ -5,13 +5,15 @@ using UnityEngine;
 
 /// One objective. It is finished when done() says so, when its event arrives, or when its conversation was held.
 public class Step { public string text, npc, convo, on; public Func<string> live; public Func<Vector3?> at; public Func<bool> done; public Func<float, bool> val; public Action start; public Func<Act> make; }
-public class Quest { public string kind = "historia", giver, where; public bool offer, repeat, chain; public int retry; public Action clean; public string id, title, desc, who, need = ""; public bool side; public int money, rep, love; public readonly List<Step> steps = new List<Step>(); public Action end; public string lesson, note; }
+public class Quest { public bool grandpa; public string kind = "historia", giver, where; public bool offer, repeat, chain; public int retry; public Action clean; public string id, title, desc, who, need = ""; public bool side; public int money, rep, love; public readonly List<Step> steps = new List<Step>(); public Action end; public string lesson, note; }
 
 public static class Quests
 {
     public class Run { public Quest def; public int step; public bool latch; public Step S { get { return step < def.steps.Count ? def.steps[step] : null; } } public string Text { get { var s = S; return s == null ? null : s.live != null ? s.live() ?? s.text : s.text; } } public Vector3? Target { get { var s = S; if (s == null) return null; if (s.at != null) return s.at(); if (s.npc != null) { var n = Missions.Where(s.npc); if (n != null) return n.Value + Vector3.up * 1.75f; } return null; } } }
     public static readonly List<Run> Active = new List<Run>(); static readonly Dictionary<string, Quest> defs = new Dictionary<string, Quest>(); public static readonly List<Quest> Order = new List<Quest>(); static string pinned;
-    public static void Init() { defs.Clear(); Order.Clear(); QuestData.Make(); foreach (var q in Order) defs[q.id] = q; }
+    public static void Init() { defs.Clear(); Order.Clear(); QuestData.Make(); foreach (var q in Order) defs[q.id] = q; foreach (var e in Pay.Split(' ')) { var k = e.Split(':'); Quest q; if (defs.TryGetValue(k[0], out q) && q.money <= 0) { q.money = int.Parse(k[1]); q.grandpa = k.Length > 2; } } }
+    /// v13: no mission works for nothing any more. ":v" = a chapter of the main story, paid from the envelopes Grandpa left behind; the rest is a thank-you that fits the work and the moment.
+    const string Pay = "c1a:150:v gol:900:v c1b:120:v c2a:180:v c2b:320:v c3a:380:v c3b:650:v festa:400:v divida:200:v c6:900:v c7b:1300:v c8a:900:v c8b:1600:v zoe0:60 mel0:140 pastel:80 chupeta:130 empurra:150 recorde:70 verso:130 panfleto:110 soneca:80 emprestado:160 h_banco:90 h_kenji:110 h_leilao:130 h_pista1:130 h_pista2:180 h_pista3:320 v2:140 v3:220 v5:480 v6:560 v9:700 a_quiz:60 s_chevette:900 mt_neblina:600";
     public static Quest Def(string id) { Quest q; return defs.TryGetValue(id, out q) ? q : null; }
     public static bool Done(string id) { return Story.Has("q_" + id); }
     public static bool IsActive(string id) { return Active.Any(r => r.def.id == id); }
@@ -58,7 +60,7 @@ public static class Quests
     static void Complete(Quest q)
     {
         Missions.Stop(q.id); if (q.clean != null) q.clean(); if (q.repeat) { Game.I.Say("Bico feito: " + q.title, UI.Green); Sfx.Play("win", .8f); if (q.end != null) q.end(); Forget(q); Story.Add("n_" + q.id, 1); StoryBus.Fire("quest:" + q.id); return; }
-        Story.Set("q_" + q.id, Mathf.Max(1, Game.I.day)); Game.I.Say("Concluído: " + q.title, UI.Green); Sfx.Play("win", .8f); if (q.money > 0) Game.I.Earn(Dif.Pay(q.money), q.title); if (q.rep > 0) Game.I.rep = Mathf.Min(100, Game.I.rep + q.rep); if (q.love > 0 && q.who != null) Story.Love(q.who, q.love); if (q.lesson != null) Story.Learn(q.lesson); if (q.note != null) Story.Note(q.note); if (q.end != null) q.end(); if (q.side) Story.Add("sidedone", 1); StoryBus.Fire("quest:" + q.id);
+        Story.Set("q_" + q.id, Mathf.Max(1, Game.I.day)); Game.I.Say("Concluído: " + q.title, UI.Green); Sfx.Play("win", .8f); if (q.money > 0) Game.I.Earn(Dif.Pay(q.money), q.grandpa ? "Envelope do Vovô: " + q.title : q.title); if (q.rep > 0) Game.I.rep = Mathf.Min(100, Game.I.rep + q.rep); if (q.love > 0 && q.who != null) Story.Love(q.who, q.love); if (q.lesson != null) Story.Learn(q.lesson); if (q.note != null) Story.Note(q.note); if (q.end != null) q.end(); if (q.side) Story.Add("sidedone", 1); StoryBus.Fire("quest:" + q.id);
     }
     public static void OnBus(string e, float v) { foreach (var r in Active) { var s = r.S; if (s != null && s.on != null && (s.on.EndsWith("*") ? e.StartsWith(s.on.TrimEnd('*')) : e == s.on) && (s.val == null || s.val(v))) r.latch = true; } }
     /// The conversation a running quest wants with this person now.

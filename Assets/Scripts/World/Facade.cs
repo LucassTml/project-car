@@ -6,7 +6,7 @@ using UnityEngine;
 public static class Facade
 {
     static Material M(string h, float s = .15f, float m = 0) { return Buildings.M(h, s, m); }
-    static readonly string[] Cloth = { "fff3e2", "f7c9d4", "cfe3f2", "f6e2a8", "d9ecd0" }, Wood = { "2f6f66", "8c3b2a", "315f7c", "5b3a26", "4c6b3a", "a84a68" };
+    static readonly string[] Cloth = { "fff3e2", "f0d8b0", "cfe3f2", "f6e2a8", "d9ecd0" }, Wood = { "2f6f66", "8c3b2a", "315f7c", "5b3a26", "4c6b3a", "7a3b2a" };
 
     /// Box without its back face; low = shading at the bottom, top = at the top (0..255).
     static void Bar(MB b, float x0, float x1, float y0, float y1, float z0, float z1, int low = 255, int top = 255, bool ends = true)
@@ -101,7 +101,7 @@ public static class Facade
     {
         foreach (int s in new[] { -1, 1 }) Turn(n, s * hw, 0, s < 0 ? 90 : -90, q => { for (int k = 0; k < floors; k++) { float y = .18f + k * 2.95f, d = b - f; foreach (float u in d > 9 ? new[] { .27f, .70f } : new[] { .36f }) { float zc = f + d * u; Window(q, s < 0 ? -zc : zc, y + ((id + k) % 2 == 0 ? 1.05f : 1.45f), 0, 1.0f, (id + k) % 2 == 0 ? 1.05f : .62f, F, false, false, false, 0); } } });
     }
-    static readonly string[,] Ads = { { "GUARANÁ CAPIVARA", "geladinho até em agosto", "1f8f4d", "fff2a8" }, { "SABÃO SAKURA", "lava até mágoa", "e8447c", "fff6f0" }, { "CAFÉ DA VILA", "acorda até motor afogado", "6b3a22", "ffe6b0" }, { "RÁDIO KAWAII", "157 FM   só modão e j-pop", "315f9c", "ffd9ec" } };
+    static readonly string[,] Ads = { { "GUARANÁ CAPIVARA", "geladinho até em agosto", "1f8f4d", "fff2a8" }, { "SABÃO TUBARÃO", "lava até mágoa", "2f7fa8", "fff6f0" }, { "CAFÉ DA VILA", "acorda até motor afogado", "6b3a22", "ffe6b0" }, { "RÁDIO DA SERRA", "157 FM   só modão e chiado", "315f9c", "ffe9c0" } };
     /// The long blank flanks of the shops: base band, ledge, high windows, a rain pipe and here and there an old painted advertisement.
     public static void ShopSides(Transform n, float hw, float d, Material B, Material F, int id)
     {

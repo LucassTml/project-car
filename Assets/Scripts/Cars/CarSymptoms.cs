@@ -16,7 +16,7 @@ public partial class Car
     public bool carried; public void Carry(bool on) { carried = on; if (!on) return; ignitionOn = false; starterHeld = false; lightMode = 0; throttle = 0; speed = 0; if (motor) { motor.running = false; motor.rpm = 0; } skid.volume = 0; foreach (var n in noises.Values) { n.want = 0; if (n.a) { n.a.volume = 0; n.a.Pause(); } } }
     void Symptoms()
     {
-        if (carried) return;
+        if (carried || !Game.I) return; // between two games there is nobody to hear it
         var p = Game.I.player; bool near = TestNear || driver || p && (p.transform.position - transform.position).sqrMagnitude < 900; if (!near && noises.Count == 0) return; float dt = Time.deltaTime; symT -= dt;
         if (symT <= 0)
         {

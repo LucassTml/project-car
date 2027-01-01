@@ -172,7 +172,7 @@ public static class Casino
         foreach (int q in new[] { -1, 1 }) foreach (int z in new[] { -1, 1 }) Kit.Box(p, new Vector3(q * 2.28f, .8f, z * .28f), new Vector3(.04f, .56f, .04f), gold, false); for (int i = 0; i < 6; i++) Decor.Chibi(p, new Vector3(1.8f - i * .72f, .545f, .02f), .4f, i);
         // gift shelves on the wall
         Kit.Box(p, new Vector3(0, 1.75f, -2.52f), new Vector3(4.8f, 2.6f, .06f), Kit.Mat(Art.PlumL, .4f), false); for (int k = 0; k < 3; k++) { float y = .95f + k * .75f; Kit.Box(p, new Vector3(0, y, -2.36f), new Vector3(4.8f, .05f, .34f), wood, false); for (int i = 0; i < 6; i++) { float x = -2 + i * .8f, h = .26f + (i * 5 + k * 3) % 4 * .05f; if ((i + k) % 2 == 0) { Decor.Chibi(p, new Vector3(x, y + .025f, -2.36f), .46f, (i + k * 2) % 6); continue; } var box = Kit.Mat(new[] { Art.Pink, Art.Violet, Kit.Hex("ffe08a"), Kit.Hex("7fd8e8") }[(i + k) % 4], .4f); Kit.Box(p, new Vector3(x, y + .025f + h / 2, -2.36f), new Vector3(.3f, h, .24f), box, false); Kit.Box(p, new Vector3(x, y + .025f + h / 2, -2.36f), new Vector3(.05f, h + .01f, .25f), Kit.Mat(Color.white, .4f), false); Kit.Torus(p, new Vector3(x, y + .06f + h, -2.36f), .035f, .012f, Kit.Mat(Color.white, .4f), new Vector3(90, 0, 0)); } }
-        Art.Merge(g); Art.Neon(s, new Vector3(0, 3.4f, -2.45f), "PRÊMIOS KAWAII", .34f, Kit.Hex("9ff3ff")); for (int i = 0; i < 6; i++) Art.Text(s, new Vector3(1.8f - i * .72f, 1.07f, .305f), "R$ " + PrizePanel.Price[i], .045f, Art.Plum);
+        Art.Merge(g); Art.Neon(s, new Vector3(0, 3.4f, -2.45f), "PRÊMIOS DA CASA", .34f, Kit.Hex("9ff3ff")); for (int i = 0; i < 6; i++) Art.Text(s, new Vector3(1.8f - i * .72f, 1.07f, .305f), "R$ " + PrizePanel.Price[i], .045f, Art.Plum);
         bia.girl = Girl.Spawn("ped10", d, new Vector3(0, 0, -.95f), 0, Pose.Wave); var panel = new PrizePanel(bia); Art.Hit(d, new Vector3(0, .55f, 0), new Vector3(4.64f, 1.1f, .64f), () => "[E] Trocar dinheiro por chibis", _ => { Game.I.Open(panel); bia.Any("Joy", "Oi oi! Chibis fresquinhas, zero quilômetro!", "Leva uma! Fica linda no painel do carro.", "Dizem que a coleção completa dá sorte. Dizem."); });
     }
 }
@@ -193,7 +193,7 @@ public class PrizePanel : IPanel
     public void OnClose() { }
     public void Draw()
     {
-        Art.Frame(new Rect(260, 70, 1400, 940), "Prêmios Kawaii"); UI.Text(new Rect(300, 170, 1320, 80), bia.line, Art.St(30, false), UI.Cream);
+        Art.Frame(new Rect(260, 70, 1400, 940), "Prêmios da Casa"); UI.Text(new Rect(300, 170, 1320, 80), bia.line, Art.St(30, false), UI.Cream);
         for (int i = 0; i < 6; i++)
         {
             var r = new Rect(300 + i % 3 * 446, 300 + i / 3 * 336, 428, 320); bool own = Game.I.collected.Contains(ids[i]); UI.Rect(r, own ? UI.Green : Art.GoldC); UI.Rect(new Rect(r.x + 4, r.y + 4, r.width - 8, r.height - 8), Kit.Hex("371540")); var f = Girl.Portrait(ids[i].Substring(6)); var q = new Rect(r.x + 16, r.y + 16, 170, 200); UI.Rect(q, Kit.Hex("ffd9e8")); if (f) GUI.DrawTexture(q, f, ScaleMode.ScaleAndCrop); else UI.Text(q, "\u2665", Art.St(110), Art.Pink);

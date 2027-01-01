@@ -72,6 +72,9 @@ public static class Cast
         if (!chibLooked) { chibLooked = true; var m = typeof(Girl).GetMethod("Chibi", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string), typeof(string) }, null); if (m != null) chib = (a, b) => (Texture)m.Invoke(null, new object[] { a, b }); }
         Texture t = chib != null ? chib(Models.ContainsKey(id) ? Models[id] : id, mood) : null; return t ? t : Face(id, mood == "love" || mood == "thumbs" ? "happy" : mood);
     }
+    public static void Forget() { faces.Clear(); }
+    /// Head of the chibi, for lists.
+    public static Texture ChibiFace(string id, string mood) { var t = Girl.ChibiFace(Models.ContainsKey(id) ? Models[id] : id, mood); return t ? t : Face(id); }
     static bool looked; static Func<string, string, Texture> bust; static readonly Dictionary<string, Texture> faces = new Dictionary<string, Texture>();
     /// Best picture we have: Girl.Bust(id, emotion) when the girls module provides it, else the portrait.
     public static Texture Face(string id, string emo = "fun")

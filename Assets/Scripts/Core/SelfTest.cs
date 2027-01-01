@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-/// Developer check, only active with:  OficinaKawaii.exe -selftest <folder> [shots|sim|drive|flow]
+/// Developer check, only active with:  Project B-Car.exe -selftest <folder> [shots|sim|drive|flow]
 /// Exercises the engine simulation, driving, jobs and saving, and writes screenshots plus a log.
 public partial class SelfTest : MonoBehaviour
 {

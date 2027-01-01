@@ -9,8 +9,9 @@ if ids == ['all']: ids = list(CARS) + list(BIKES)
 def views(sp):
     L = sp['shape'].L / 3.81 if 'shape' in sp else .6; h = sp['shape'].H / 1.38 if 'shape' in sp else .75; k = max(L, h ** .8); return dict(a=((2.9 * k, 1.35, 4.5 * k), (0, .60 * h, .12), 52), b=((-3.3 * k, 1.5, -4.3 * k), (0, .60 * h, -.1), 52), s=((6.8 * k, .95, 0), (0, .66 * h, 0), 60), f=((0, .9, 6.4 * k), (0, .62 * h, 0), 62), r=((0, 1.0, -6.4 * k), (0, .62 * h, 0), 62), t=((1.5, 4.8, 3), (0, .5, 0), 50), c=((1.25, 1.0, 3.0 * k), (.25, .55, 1.5 * k), 50), i=((-.36, sp['shape'].H - .36 if 'shape' in sp else 1, sp.get('p5', .6) - 1.05), (-.15, sp['shape'].H - .55 if 'shape' in sp else 1, 1.2), 20), w=((2.3, .55, 2.0), (.72, .4, 1.15), 50), d=((-1.5, 1.3, .6), (0, .75, .1), 24))
 def put(bag, sp, k): pass
+PL = dict(gol='VOV-1978', fusca='FUS-1300', opala='OPL-4100', kombi='FEI-0007', guincho='SOS-2424', uno='UNO-1001', chevette='CHV-1974', m3='BMW-0030', brasilia='BRA-0510')
 def one(i):
-    t = time.time(); sp = (CARS.get(i) or BIKES[i])(); carkit.MATS.clear(); bpy.ops.wm.read_factory_settings(use_empty=True); carkit._env = None; carkit._tc.clear()
+    t = time.time(); sp = (CARS.get(i) or BIKES[i])(); carkit.MATS.clear(); carkit.PLATE = PL.get(i) or '%s%s%s-%04d' % (i[0].upper(), 'ABDEKMRSTV'[len(i) * 3 % 10], 'BCGHLNPUXZ'[sum(map(ord, i)) % 10], (sum(ord(c) * 37 ** k for k, c in enumerate(i)) % 8999) + 1000); bpy.ops.wm.read_factory_settings(use_empty=True); carkit._env = None; carkit._tc.clear()
     if i in BIKES: s = sp['build'](0); s1 = sp['build'](1)
     else: s = Auto(sp); s.finish(); s1 = Auto(sp, 1); s1.finish()
     for k, v in (sp.get('piv') or {}).items(): s.bag.pivot[k] = v

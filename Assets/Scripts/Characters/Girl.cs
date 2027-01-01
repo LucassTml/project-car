@@ -32,13 +32,13 @@ public enum Pose
 
     public static Girl Spawn(string id, Transform parent, Vector3 pos, float yaw, Pose pose = Pose.Idle)
     {
-        var pf = Resources.Load<GameObject>("Girls/" + (id == "hana" ? Look.model : id)); if (!pf) return null;
+        var pf = Resources.Load<GameObject>("Girls/" + Model(id)); if (!pf) return null;
         var g = Instantiate(pf, parent, false); g.name = "girl_" + id; g.transform.localPosition = pos; g.transform.localRotation = Quaternion.Euler(0, yaw, 0);
         var c = g.AddComponent<Girl>(); c.id = id; string n; c.displayName = Names.TryGetValue(id, out n) ? n : id; c.pose = pose; c.Setup(); return c;
     }
     void Setup()
     {
-        rig = GetComponent<GirlRig>(); seed = Random.value * 50; Style(); Bones(); FaceSetup(); SpringSetup(); LightSetup(); if (id == "hana") Dress();
+        rig = GetComponent<GirlRig>(); seed = Random.value * 50; Style(); Bones(); FaceSetup(); SpringSetup(); LightSetup(); if (id == "hana") Dress(); else if (id == "hana_base" || id.StartsWith("p_")) { var h = Quem.HatOf(id); var hb = Bone("head"); var hg = h != "" && hb ? WearItem(h, hb) : null; if (hg) { worn.Add(hg); rends = new List<Renderer>(rends) { hg.GetComponent<MeshRenderer>() }.ToArray(); } }
         Solve(1); Solve(1); Write(1, 0); SpringReset();
     }
     public bool Visible { get { return vis; } }
@@ -64,7 +64,9 @@ public enum Pose
         var t = PartIcon.Snap(g.transform.position + Vector3.up * g.rig.height * targetY, Quaternion.Euler(3, 180, tilt), dist, fov, w, h, new Color(0, 0, 0, 0)); g.gameObject.SetActive(false); Destroy(g.gameObject); return t;
     }
     public static Texture Portrait(string id) { Texture2D t; string k = "p_" + id; if (pics.TryGetValue(k, out t) && t) return t; float hy = HeightOf(id); t = Shoot(id, Pose.Idle, -14, 1 - .165f / hy, 1.02f, 384, 384, "Fun", 3); if (t) pics[k] = t; return t; }
-    static float HeightOf(string id) { var p = Resources.Load<GameObject>("Girls/" + id); var r = p ? p.GetComponent<GirlRig>() : null; return r ? r.height : 1.6f; }
+    /// Whole person on a transparent ground for the choice of the player.
+    public static Texture Standing(string model) { if (model == "hana") model = "hana_base"; return Shoot(model, model != "p_joca" ? Pose.HandsOnHips : Pose.Idle, -14, 1.04f / HeightOf(model), 4.75f, 420, 860, "Fun", 0); }
+    static float HeightOf(string id) { var p = Resources.Load<GameObject>("Girls/" + Model(id)); var r = p ? p.GetComponent<GirlRig>() : null; return r ? r.height : 1.6f; }
 
     /// Large transparent half-body picture (768x1024) for the dialogue screen. emotion: "", Fun, Joy, Angry, Sorrow, Surprised, Wink, Shy, Smug. Cached (the last 24).
     public static Texture Bust(string id, string emotion = "Fun")

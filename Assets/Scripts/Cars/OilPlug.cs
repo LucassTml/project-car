@@ -29,7 +29,7 @@ public class OilPlug : Interactable
     public override string Prompt(Player p)
     {
         if (!Pan || !Near || !m.car && m.oil < .05f && !m.plugOut) return null; if (m.plugOut) return m.oil > .05f ? "Escorrendo o óleo velho...  " + m.oil.ToString("F1") + " L" : "[E] Recolocar o bujão do óleo"; if (m.oil < .05f) return "Bujão do óleo fechado. Cárter vazio:\ncomplete por cima, na tampa do motor";
-        return "[segure E] Soltar o bujão e escorrer o óleo\n<color=#e5daed>" + m.oil.ToString("F1") + " L, " + m.OilWord + "</color>";
+        return "[segure E] Soltar o bujão e escorrer o óleo\n<color=#e2dcc8>" + m.oil.ToString("F1") + " L, " + m.OilWord + "</color>";
     }
     public override void Use(Player p) { held = 0; if (Prompt(p) != null && m.plugOut && m.oil <= .05f) Shut(); }
     public override void Hold(Player p, float dt) { if (m.plugOut || m.oil < .05f || !Pan || !Near) return; float o = held; held += dt; if ((int)(o * 7) != (int)(held * 7)) Sfx.At("bolt", transform.position, .6f, 1.1f); if (held > .8f) Open(); }

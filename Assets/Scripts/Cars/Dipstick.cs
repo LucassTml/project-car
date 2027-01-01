@@ -37,7 +37,7 @@ public class Dipstick : Interactable
     public override string Prompt(Player p)
     {
         if (!Near || !m.HasSump || !m.Has("block") || p.held && !(p.held is FluidItem)) return null; if (m.running) return "Vareta do óleo: desligue o motor para medir";
-        return "Vareta do óleo   " + m.oil.ToString("F1") + " L de " + m.spec.oilCap.ToString("F1") + " L\n" + Bar(m.oil / Mathf.Max(.1f, m.spec.oilCap)) + "   " + m.OilLevel + (m.oil > .1f ? ", " + m.OilWord : "") + (m.plugOut ? "\n<color=#ffc27a>O bujão embaixo do motor está aberto</color>" : m.oilType != "" && m.oilType != m.spec.oil && m.oil > .1f ? "\n<color=#e5daed>óleo " + m.oilType + "</color>" : "") + (t < 0 ? "\n[E] Puxar e olhar" : "");
+        return "Vareta do óleo   " + m.oil.ToString("F1") + " L de " + m.spec.oilCap.ToString("F1") + " L\n" + Bar(m.oil / Mathf.Max(.1f, m.spec.oilCap)) + "   " + m.OilLevel + (m.oil > .1f ? ", " + m.OilWord : "") + (m.plugOut ? "\n<color=#ffc27a>O bujão embaixo do motor está aberto</color>" : m.oilType != "" && m.oilType != m.spec.oil && m.oil > .1f ? "\n<color=#e2dcc8>óleo " + m.oilType + "</color>" : "") + (t < 0 ? "\n[E] Puxar e olhar" : "");
     }
     public override void Use(Player p) { if (m.running || t >= 0) return; t = 0; Sfx.At("tool", transform.position, .4f, 1.4f); }
     void Update()

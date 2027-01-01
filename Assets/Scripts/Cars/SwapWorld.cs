@@ -18,7 +18,7 @@ public class SwapWorld : MonoBehaviour
             var n = Kit.Node(root, p, "palete").transform; var st = Kit.Node(n, Vector3.zero, "st").transform; for (int i = 0; i < 6; i++) Kit.Box(st, new Vector3(0, .125f, -.42f + i * .168f), new Vector3(1, .022f, .12f), wood, false); foreach (float x in new[] { -.44f, 0, .44f }) { Kit.Box(st, new Vector3(x, .065f, 0), new Vector3(.09f, .09f, .94f), wood, false); Kit.Box(st, new Vector3(x, .012f, 0), new Vector3(.1f, .018f, .96f), wood, false); }
             foreach (float z in new[] { -.16f, .16f }) Kit.Box(st, new Vector3(0, .155f, z), new Vector3(.34f, .036f, .07f), wood, false); Town.Merge(st, 0); Deco.Col(n, new Vector3(0, .07f, 0), new Vector3(1, .14f, .96f)); var pal = new Pallet { t = n }; Pallets.Add(pal); var z2 = Kit.Trigger(n, new Vector3(0, .1f, -.5f), new Vector3(1, .22f, .12f), "palete_uso"); Simple.On(z2.gameObject, () => Prompt(pal), q => Use(pal), 3);
         }
-        var w = Kit.Trigger(root, new Vector3(-7.3f, .55f, 19.9f), new Vector3(.7f, 1.1f, .7f), "solda"); Simple.On(w.gameObject, () => "[E] Soldar coxins caseiros   chapa " + Game.Brl(220) + ", 3 horas\n<color=#e5daed>encaixam qualquer troca de motor, mas tremem</color>", q => Weld(), 3);
+        var w = Kit.Trigger(root, new Vector3(-7.3f, .55f, 19.9f), new Vector3(.7f, 1.1f, .7f), "solda"); Simple.On(w.gameObject, () => "[E] Soldar coxins caseiros   chapa " + Game.Brl(220) + ", 3 horas\n<color=#e2dcc8>encaixam qualquer troca de motor, mas tremem</color>", q => Weld(), 3);
         SaveGame.Register("swap", ToJson, FromJson); Services.Add("caio", "Troca de motor: kits e conselho", () => Game.I.Open(new SwapPanel(0)), () => Story.Has("golruns")); Services.Add("tiao", "Tem motor inteiro?", () => Game.I.Open(new SwapPanel(1)), () => Story.Has("golruns")); RareWorld.Build(root);
     }
     static void Weld()
@@ -29,7 +29,7 @@ public class SwapWorld : MonoBehaviour
     // ---------------- pallets
     static string Prompt(Pallet p)
     {
-        var s = Workshop.OnStand; string a = p.m ? Swap.Name(p.m.spec) + ", " + p.m.spec.hp.ToString("F0") + " cv" : null; if (!p.m && !s) return "Palete de motor, vazio\n<color=#e5daed>guarda o motor que está no cavalete</color>"; if (p.m && s) return "Palete: " + a + "\n[E] Trocar com o motor do cavalete"; return p.m ? "Palete: " + a + "\n[E] Levar para o cavalete" : "[E] Passar o motor do cavalete para o palete";
+        var s = Workshop.OnStand; string a = p.m ? Swap.Name(p.m.spec) + ", " + p.m.spec.hp.ToString("F0") + " cv" : null; if (!p.m && !s) return "Palete de motor, vazio\n<color=#e2dcc8>guarda o motor que está no cavalete</color>"; if (p.m && s) return "Palete: " + a + "\n[E] Trocar com o motor do cavalete"; return p.m ? "Palete: " + a + "\n[E] Levar para o cavalete" : "[E] Passar o motor do cavalete para o palete";
     }
     static void Use(Pallet p)
     {

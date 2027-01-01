@@ -1,4 +1,5 @@
 """Fittings shared by all vehicles: seals, bumpers, lamps, grilles, mirrors, interior, underbody, wheels."""
+import carkit
 from carkit import *
 import panel as PN
 RUB = trim('141416', .35); BLK = trim('1b1b1e', .42); GREY = trim('3a3b3f', .4); CHR = trim('e4e7ea', .93, 1); ALU = trim('b9bdc2', .7, .9); STEEL = trim('5c6066', .5, .7, .3); DARK = trim('121214', .15); UNDER = trim('26262a', .12, 0, .6)
@@ -73,13 +74,15 @@ class Auto(Body):
             P, N = s.sh.at('front', x, y); n = 'wiper%d' % i; p = P + N * .006; s.bag.pivot[n] = tuple(p); q = [s.sh.at('front', x + side * ln * t, y + .03 + .03 * t) for t in np.linspace(.05, 1, 7)]; s.bag.add(n + '.trim', *sweep([a + b * .010 for a, b in q], [b for _, b in q], [(-.006, -.004), (-.003, .006), (.003, .006), (.006, -.004)]), **k); s.bag.add(n + '.trim', *tube([p, p + N * .02, (q[3][0] + q[3][1] * .02)], .005, 6), **k); s.bag.add(n + '.trim', *cyl(p, .014, .02, 'y', 10, .003), **k)
     def plate(s, front, y, off=.0):
         P, N = s.sh.at('front' if front else 'back', 0, y); z = P[2] + (off + .008) * (1 if front else -1); n = 'plateF' if front else 'plateR'; s.bag.pivot[n] = (0, y, z); s.bag.add('shell.trim', *rbox((0, y, z), (.40, .13, .012), .004), **trim('e9eaec', .5)); s.bag.add('shell.trim', *rbox((0, y + .050, z + .0015 * (1 if front else -1)), (.394, .026, .012), .001), **trim('1b3fa0', .5))
+        g = 1 if front else -1; s.bag.add('shell.trim', *text(carkit.PLATE, .084, (0, y - .045, z + .0088 * g), None if front else rot(180, 'y'), .0009, None), **trim('1a1b1e', .4))
         for x in (-.15, .15): s.bag.add('shell.trim', *cyl((x, y - .045, z + (.007 if front else -.007)), .006, .004, 'z', 8), **ALU)
     def badge(s, t, view, x, y, size, k=CHR, z=None, part='shell.trim', font=None):
         P, N = s.sh.at(view, x, y); R = None if view == 'front' else rot(180, 'y') if view == 'back' else rot(90, 'y'); pt = P + N * .003
         if N[1] > .25: R = (rot(math.degrees(math.asin(min(1, N[1]))) * (-1 if view == 'front' else 1), 'x') @ (R if R is not None else np.eye(3)))
         s.bag.add(part, *text(t, size, pt, R, .005, font), **k)
     def crest(s, y, r=.035, k=CHR, view='front', off=.004, z=None):
-        P, N = s.sh.at(view, 0, y); g = 1 if view == 'front' else -1; z = P[2] if z is None else z; s.bag.add('shell.trim', *lathe((0, y, z + g * off), [(r, -g * .02), (r, g * .003), (r * .86, g * .006), (r * .8, g * .002)], 'z', 24), **k); h = [(0, -r * .6)] + [(.6 * r * math.sin(t) ** 3 * 1.0, r * .6 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17 + .04 * r) for t in np.linspace(2.9, -2.9, 14)]; s.bag.add('shell.trim', *extr([(a, b) for a, b in h], 'z', 0, g * .005), **k) if False else s.bag.add('shell.trim', *move(extr(h, 'z', 0, g * .006), (0, y, z + g * off - g * .002)), **k)
+        P, N = s.sh.at(view, 0, y); g = 1 if view == 'front' else -1; z = P[2] if z is None else z; s.bag.add('shell.trim', *lathe((0, y, z + g * off), [(r, -g * .02), (r, g * .003), (r * .86, g * .006), (r * .8, g * .002)], 'z', 24), **k); h = [(r * .60 * math.cos(math.radians(60 * q + 30)), r * .60 * math.sin(math.radians(60 * q + 30))) for q in range(6)]  # a nut: the maker's sign of every car of this world
+        s.bag.add('shell.trim', *extr([(a, b) for a, b in h], 'z', 0, g * .005), **k) if False else s.bag.add('shell.trim', *move(extr(h, 'z', 0, g * .006), (0, y, z + g * off - g * .002)), **k)
     def wells(s, wx=.30):
         for c in s.xz:
             R = s.sp['ar'] + .02; x1 = s.W - s.sp.get('wx1', .035 if s.Wi == s.W else .17); x0 = s.W - wx; y0 = s.wr; m = lathe((0, y0, c), [(R, x0), (R, x1)], 'x', 16, None, 40, -90, 90); m = (m[0], -m[1], m[2][:, ::-1]); s.put('shell.trim', m, UNDER, True); s.put('shell.trim', extr([(c + R * math.cos(t), y0 + R * math.sin(t)) for t in np.linspace(0, math.pi, 14)], 'x', x0 - .004, x0), UNDER, True)

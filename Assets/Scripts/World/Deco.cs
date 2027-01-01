@@ -6,8 +6,16 @@ using UnityEngine;
 public static class Deco
 {
     /// Model made for this game (Models/world). At yaw 0 its front looks along local -Z.
-    public static GameObject Put(string name, Transform p, Vector3 pos, float yaw = 0, float scale = 1, bool collider = false) { return Kit.Model("Models/world/" + name, p, pos, yaw, scale, collider); }
+    public static GameObject Put(string name, Transform p, Vector3 pos, float yaw = 0, float scale = 1, bool collider = false) { var o = Kit.Model("Models/world/" + name, p, pos, yaw, scale, collider); if (name == "partswall" || name == "akemidesk") Dry(o); return o; }
+    /// The fittings of the part shops were pink once: petrol green, cream and amber instead.
+    static readonly string[] dry = { "d8347c:C=1f6a64;s=.4", "ff86b8:C=e8a53a;s=.4", "f4e6f0:C=efe6d2;s=.4", "ff8fc0:C=ffb43a;s=.5;e=ff9a1f;p=1.3", "3a2436:C=1c3a38;s=.5", "7a1f3f:C=7a3a1f;s=.3", "8a2f4f:C=7a4a2a;s=.6", "8a6fff:C=3fae8a;s=.4;e=3fae8a;p=1;g=0" };
+    static void Dry(GameObject o) { foreach (var r in o.GetComponentsInChildren<Renderer>()) { var m = r.sharedMaterials; for (int i = 0; i < m.Length; i++) if (m[i]) foreach (var d in dry) if (m[i].name.Contains("C=" + d.Substring(0, 6))) { m[i] = Kit.ModelMat(d.Substring(7)); break; } r.sharedMaterials = m; } }
     /// Scanned prop, same convention.
+    /// Sets a thing down on whatever stands right below it inside 'among' (a table, a crate, the floor), or on the ground.
+    public static GameObject Rest(GameObject g, Transform among, float sink = .012f)
+    {
+        var mine = g.GetComponentsInChildren<Renderer>(); if (mine.Length == 0) return g; var b = mine[0].bounds; foreach (var r in mine) b.Encapsulate(r.bounds); float top = Land.Y(b.center.x, b.center.z); foreach (var r in among.GetComponentsInChildren<Renderer>()) { if (r.transform.IsChildOf(g.transform)) continue; var o = r.bounds; if (o.min.x < b.center.x && o.max.x > b.center.x && o.min.z < b.center.z && o.max.z > b.center.z && o.max.y < b.center.y) top = Mathf.Max(top, o.max.y); } g.transform.position += Vector3.up * (top - sink - b.min.y); return g;
+    }
     public static GameObject Prop(string name, Transform p, Vector3 pos, float yaw = 0, float scale = 1, bool collider = false) { return Kit.Prop(name, p, pos, yaw, scale, collider); }
     public static GameObject Prop(string name, Transform p, float x, float y, float z, float yaw = 0, float scale = 1) { return Prop(name, p, new Vector3(x, y, z), yaw, scale); }
     public static BoxCollider Col(Transform p, Vector3 centre, Vector3 size) { var b = Kit.Node(p, centre, "col").AddComponent<BoxCollider>(); b.size = size; return b; }

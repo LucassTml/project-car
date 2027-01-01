@@ -32,7 +32,7 @@ public static partial class PcDesk
     public static void Persist() { SaveGame.Register("pc", () => JsonUtility.ToJson(s), js => { s = js != null ? JsonUtility.FromJson<S>(js) : new S(); Jukebox.Pc(string.IsNullOrEmpty(s.song) ? null : s.song); }); }
 
     // ---------- wallpaper
-    static readonly string[] Walls = { "Colina|", "Mika|mika", "Akemi|akemi", "Hana|hana", "Sakura|sakura", "Luna|luna", "Yuki|yuki", "Nina|nina", "Grafite|#33363c", "Rosa|#f0a8c6", "Azul|#3a6ea5" };
+    static readonly string[] Walls = { "Colina|", "Mika|mika", "Akemi|akemi", "Hana|hana", "Sakura|sakura", "Luna|luna", "Yuki|yuki", "Nina|nina", "Grafite|#33363c", "Rosa|#ffb25a", "Azul|#3a6ea5" };
     public static void Wall(Rect S_)
     {
         var w = Walls[Mathf.Clamp(s.wall, 0, Walls.Length - 1)].Split('|')[1]; if (w == "") { UI.Img(S_, "xp_wall"); return; } if (w[0] == '#') { UI.Rect(S_, Kit.Hex(w.Substring(1))); return; } var t = Girl.Poster(w, 0); if (!t) { UI.Img(S_, "xp_wall"); return; }
@@ -97,6 +97,6 @@ public static partial class PcDesk
     // ---------- screen saver: hearts and spanners bounce over a black screen
     static float still; static Vector2 lastM; public static bool Saver(Rect S_)
     {
-        var m = (Vector2)Input.mousePosition; if (Event.current.type == EventType.Repaint) { if ((m - lastM).sqrMagnitude > 4 || Input.anyKey) still = 0; else still += Time.unscaledDeltaTime; lastM = m; } if (!s.saver || still < 60) return false; UI.Rect(S_, Color.black); float t = Time.unscaledTime; string[] ic = { "favorite", "build", "directions_car", "pets", "star" }; for (int i = 0; i < 10; i++) { float x = Mathf.PingPong(t * (60 + i * 13) + i * 210, S_.width - 90), y = Mathf.PingPong(t * (48 + i * 9) + i * 130, S_.height - 90); UI.Icon(new Rect(S_.x + x, S_.y + y, 90, 90), ic[i % 5], Color.HSVToRGB(Mathf.Repeat(t * .05f + i * .1f, 1), .55f, 1), 60); } return true;
+        var m = (Vector2)Input.mousePosition; if (Event.current.type == EventType.Repaint) { if ((m - lastM).sqrMagnitude > 4 || Input.anyKey) still = 0; else still += Time.unscaledDeltaTime; lastM = m; } if (!s.saver || still < 60) return false; UI.Rect(S_, Color.black); float t = Time.unscaledTime; string[] ic = { "settings", "build", "directions_car", "pets", "star" }; for (int i = 0; i < 10; i++) { float x = Mathf.PingPong(t * (60 + i * 13) + i * 210, S_.width - 90), y = Mathf.PingPong(t * (48 + i * 9) + i * 130, S_.height - 90); UI.Icon(new Rect(S_.x + x, S_.y + y, 90, 90), ic[i % 5], Color.HSVToRGB(Mathf.Repeat(t * .05f + i * .1f, 1), .55f, 1), 60); } return true;
     }
 }

@@ -9,8 +9,8 @@ public partial class SelfTest
 {
     static Car booth_(string id, bool dyno = false, float yaw = 0) { foreach (var o in Car.All.ToList()) if (o && (Booth.InPaint(o.transform.position) || Booth.InDyno(o.transform.position))) o.Place(new Vector3(-300 - Car.All.IndexOf(o) * 6, .1f, -400), 0); var c = Car.Create(PartDB.Car(id), dyno ? new Vector3(4.6f, .05f, 40.6f) : Booth.Stand, yaw); c.Complete(.97f, .02f); c.owned = true; c.fuel = 30; return c; }
     static readonly string[] BoothLooks = {
-        "fusca;col=7fc6d6;two=1;c.two=f4f2ea;c.fil=17171a;rodas=x:calota;banda=branca;bag=malas;visor=sol;antena=raposa;placa=KAWAII",
-        "gol;col=c9302c;fx=anos70;c.f1=f2b62a;c.f2=f07818;c.f3=17171a;rodas=x:orbital;aro=0.72;altf=-0.05;altr=-0.05;aero=teto;lip=queixo;milha=dois;num=13;banner=OFICINA KAWAII;c.ban=17171a",
+        "fusca;col=7fc6d6;two=1;c.two=f4f2ea;c.fil=17171a;rodas=x:calota;banda=branca;bag=malas;visor=sol;antena=raposa;placa=BCAR013",
+        "gol;col=c9302c;fx=anos70;c.f1=f2b62a;c.f2=f07818;c.f3=17171a;rodas=x:orbital;aro=0.72;altf=-0.05;altr=-0.05;aero=teto;lip=queixo;milha=dois;num=13;banner=OFICINA DO VOVÔ;c.ban=17171a",
         "opala;col=17171a;chama=1;rodas=x:cruz;banda=letra;aero=pato;tomada=scoop;neon=ff6a2a;gancho=aro;altf=-0.06;altr=-0.03",
         "civic;col=ffb3d4;adesivo=aya;itlay=lado;c.ita=b9a2ee;rodas=x:split;c.roda=f6f4ee;aero=gt;lip=lamina;saia=lamina;camf=-4;camr=-5;altf=-0.06;altr=-0.06;neon=8a5ad0;vidro=.012,.014,.018,.80",
         "furgao;col=f2b62a;nome=MANGAS DA LARA;nome2=geladas, maduras e sem fiapo;c.nome=2f7d4f;bag=feira;rodas=x:ferro;c.teto=f6f4ee;visor=calha",

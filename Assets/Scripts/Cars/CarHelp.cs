@@ -11,7 +11,7 @@ public partial class Car
     {
         if (Moto || body == null) return; OnLid(body.lid, def.rear ? "boot" : "hood", () => hoodOpen ? "[E] Fechar " + lidName : null, () => hoodOpen = !hoodOpen);
         if (!body.boot || def.body == "pickup" || def.id == "c20" || def.kind == Kind.Van) return; string n = def.rear ? "o porta-malas da frente" : "o porta-malas"; float z = def.rear ? def.len / 2 + .02f : -def.len / 2 - .02f;
-        Handle("boot", new Vector3(0, .84f + (def.wr - .29f) * 2, z), new Vector3(def.wid * .5f, .22f, .24f), () => Game.I.player.held && (Game.I.player.held is CargoItem || owned) ? null : body.bootOpen ? Stow.List(this) ?? "[E] Fechar " + n : "[E] Abrir " + n + (Stow.Any(this) ? "\n<color=#e5daed>tem coisa guardada dentro</color>" : ""), p => { if (body.bootOpen && Stow.Any(this)) Stow.Show(this); else Boot(); }); OnLid(body.boot, def.rear ? "hood" : "boot", () => body.bootOpen ? "[E] Fechar " + n : null, Boot);
+        Handle("boot", new Vector3(0, .84f + (def.wr - .29f) * 2, z), new Vector3(def.wid * .5f, .22f, .24f), () => Game.I.player.held && (Game.I.player.held is CargoItem || owned) ? null : body.bootOpen ? Stow.List(this) ?? "[E] Fechar " + n : "[E] Abrir " + n + (Stow.Any(this) ? "\n<color=#e2dcc8>tem coisa guardada dentro</color>" : ""), p => { if (body.bootOpen && Stow.Any(this)) Stow.Show(this); else Boot(); }); OnLid(body.boot, def.rear ? "hood" : "boot", () => body.bootOpen ? "[E] Fechar " + n : null, Boot);
     }
     public void Boot() { body.bootOpen = !body.bootOpen; Sfx.At("clunk", transform.position, .6f, .9f); }
     void OnLid(Transform t, string part, System.Func<string> prompt, System.Action go)

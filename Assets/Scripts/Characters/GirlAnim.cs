@@ -57,7 +57,7 @@ public partial class Girl
     float skirtW; static float Skirt(string m) { switch (m) { case "ivete": case "ped03": case "tereza": return 15; case "iris": return 13; case "ligia": case "mika": case "sakura": case "hana_verao": return 10; default: return 0; } }
     void Bones()
     {
-        skirtW = Skirt(id == "hana" ? Look.model : id); for (int i = 0; i < NB; i++) B[i] = Bone(BN[i]); for (int s = 0; s < 2; s++) for (int f = 0; f < 5; f++) for (int k = 0; k < 3; k++) fing[s * 15 + f * 3 + k] = Bone((s == 0 ? "left" : "right") + FN[f] + FS[k]); eyeL = Bone("leftEye"); eyeR = Bone("rightEye"); if (eyeL) { eyeL0 = eyeL.localPosition; eyeR0 = eyeR.localPosition; }
+        skirtW = Skirt(Model(id)); for (int i = 0; i < NB; i++) B[i] = Bone(BN[i]); for (int s = 0; s < 2; s++) for (int f = 0; f < 5; f++) for (int k = 0; k < 3; k++) fing[s * 15 + f * 3 + k] = Bone((s == 0 ? "left" : "right") + FN[f] + FS[k]); eyeL = Bone("leftEye"); eyeR = Bone("rightEye"); if (eyeL) { eyeL0 = eyeL.localPosition; eyeR0 = eyeR.localPosition; }
         for (int i = 0; i < NB; i++) { T[i] = C1[i] = C2[i] = Quaternion.identity; off[i] = B[i] ? B[i].localPosition : Vector3.zero; } U = rig.height / 1.6f; hipRest = hipT = hipS = off[Hips]; upL = -off[LLL].y; loL = -off[LFo].y; legLen = Mathf.Sqrt(off[LLL].sqrMagnitude) + Mathf.Sqrt(off[LFo].sqrMagnitude); armU = off[LLA].magnitude; armL = off[LHa].magnitude; ankle = hipRest.y + off[LUL].y + off[LLL].y + off[LFo].y; lastRoot = rootWas = transform.position; yawWas = transform.eulerAngles.y; GaitStyle();
     }
 

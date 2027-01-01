@@ -11,7 +11,7 @@ public partial class Car
     /// One line per liquid: name, amount, bar, a clear word.
     public string FluidList()
     {
-        if (fluidS != "" && Time.unscaledTime < fluidT) return fluidS; fluidT = Time.unscaledTime + .2f; var b = new StringBuilder("<color=#e5daed>Líquidos: " + def.name.Split('"')[0].Trim() + "</color>"); var m = motor;
+        if (fluidS != "" && Time.unscaledTime < fluidT) return fluidS; fluidT = Time.unscaledTime + .2f; var b = new StringBuilder("<color=#e2dcc8>Líquidos: " + def.name.Split('"')[0].Trim() + "</color>"); var m = motor;
         if (!m) b.Append("\nÓleo e água: sem motor"); else { float o = m.oil / Mathf.Max(.1f, m.spec.oilCap); b.Append("\nÓleo  ").Append(m.oil.ToString("F1")).Append(" de ").Append(m.spec.oilCap.ToString("F1")).Append(" L  ").Append(Word_(o, .75f)); if (m.oil > .1f) b.Append(", ").Append(m.OilWord); b.Append("  ").Append(Bar_(o, "e0a93a")); if (m.spec.water) { float w = m.coolant / Mathf.Max(.1f, m.spec.coolCap); b.Append("\nÁgua do radiador  ").Append(m.coolant.ToString("F1")).Append(" de ").Append(m.spec.coolCap.ToString("F1")).Append(" L  ").Append(Word_(Mathf.Min(1, w), .7f)).Append("  ").Append(Bar_(w, "ff7fb5")); } else b.Append("\nÁgua: não usa, esfria com o vento"); }
         b.Append("\nFluido de freio  ").Append((brakeFluid * 100).ToString("F0")).Append("%  ").Append(Word_(brakeFluid, .6f)).Append("  ").Append(Bar_(brakeFluid, "ffe07a")); float f = fuel / Mathf.Max(1, tankCap); b.Append("\nTanque  ").Append(fuel.ToString("F1")).Append(" de ").Append(tankCap.ToString("F0")).Append(" L de ").Append(fuelType).Append("  ").Append(Word_(f, .15f)).Append("  ").Append(Bar_(f, "9fe0c0")); return fluidS = b.ToString();
     }

@@ -21,7 +21,7 @@ class H(http.server.BaseHTTPRequestHandler):
             for i in range(0, len(d), 200_000): self.wfile.write(d[i:i + 200_000]); time.sleep(.01)
         else: self.send_response(200); self.send_header('Content-Length', str(len(d))); self.end_headers(); self.wfile.write(d)
 s = http.server.ThreadingHTTPServer(('127.0.0.1', port), H); s.handle_error = lambda *a: None; threading.Thread(target=s.serve_forever, daemon=True).start()
-out = os.path.join(W, 'out'); os.makedirs(out); game = os.path.join(here, '..', 'Build', 'OficinaKawaii.exe')
+out = os.path.join(W, 'out'); os.makedirs(out); game = os.path.join(here, '..', 'Build', 'Project B-Car.exe')
 subprocess.run([sys.executable, os.path.join(here, 'hidden.py'), '80', os.path.abspath(game), '-selftest', out, 'update', '-updateurl', base, '-updatedir', old, '-screen-fullscreen', '0', '-popupwindow', '-screen-width', '1280', '-screen-height', '720', '-logFile', os.path.join(out, 'player.log')], capture_output=True)
 for i in range(40):
     if not os.path.exists(os.path.join(old, 'atualizacao', 'novo')): break

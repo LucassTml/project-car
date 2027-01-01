@@ -23,20 +23,20 @@ public static class SaveGame
     [Serializable] public class Profile { public string name = "", avatar = "hana"; public float played; public int last = -1; public string created = ""; }
     [Serializable] public class SlotInfo { public string when, title; public float money, played; public int day, jobs; }
     public const int Profiles = 6, MaxSlot = 9; public static int Cur = -1, Slot; public static Profile P;
-    public static string TestRoot; static string Root { get { return TestRoot ?? Path.Combine(Application.persistentDataPath, "perfis"); } } static string Dir(int p) { return Path.Combine(Root, p.ToString()); } static string SlotPath(int p, int k) { return Path.Combine(Dir(p), "slot_" + k + ".json"); }
-    static string PathName { get { return TestName != null ? Path.Combine(Application.persistentDataPath, TestName) : SlotPath(Mathf.Max(0, Cur), Slot); } }
+    public static string TestRoot; static string Root { get { return TestRoot ?? Path.Combine(Look.Home, "perfis"); } } static string Dir(int p) { return Path.Combine(Root, p.ToString()); } static string SlotPath(int p, int k) { return Path.Combine(Dir(p), "slot_" + k + ".json"); }
+    static string PathName { get { return TestName != null ? Path.Combine(Look.Home, TestName) : SlotPath(Mathf.Max(0, Cur), Slot); } }
     public static Profile GetProfile(int p) { try { var f = Path.Combine(Dir(p), "perfil.json"); return File.Exists(f) ? JsonUtility.FromJson<Profile>(File.ReadAllText(f)) : null; } catch (Exception e) { Debug.LogWarning(e.Message); return null; } }
     public static void SaveProfile() { if (TestName != null || Cur < 0 || P == null) return; Directory.CreateDirectory(Dir(Cur)); File.WriteAllText(Path.Combine(Dir(Cur), "perfil.json"), JsonUtility.ToJson(P)); }
     public static void Use(int p) { Cur = p; P = GetProfile(p); PlayerPrefs.SetInt("perfil", p); }
     public static void Create(int p, string name, string avatar) { Cur = p; Slot = 0; P = new Profile { name = name, avatar = avatar, created = DateTime.Now.ToString("dd/MM/yyyy") }; SaveProfile(); PlayerPrefs.SetInt("perfil", p); }
     /// Moves the profile folder aside instead of erasing it, so a wrong click can be undone by hand.
-    public static void DeleteProfile(int p) { if (!Directory.Exists(Dir(p))) return; var bin = Path.Combine(Application.persistentDataPath, "lixeira"); Directory.CreateDirectory(bin); Directory.Move(Dir(p), Path.Combine(bin, "perfil" + p + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"))); if (Cur == p) { Cur = -1; P = null; } }
+    public static void DeleteProfile(int p) { if (!Directory.Exists(Dir(p))) return; var bin = Path.Combine(Look.Home, "lixeira"); Directory.CreateDirectory(bin); Directory.Move(Dir(p), Path.Combine(bin, "perfil" + p + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"))); if (Cur == p) { Cur = -1; P = null; } }
     /// A file that belongs to the profile and not to one save (achievements). null while testing or without a profile.
     public static string ProfileFile(string name) { return TestName != null || Cur < 0 || !Directory.Exists(Dir(Cur)) ? null : Path.Combine(Dir(Cur), name); }
     /// The run is over: the save that was being played and every save of this profile that holds the same loan go to the bin folder. Saves from before the loan stay.
     public static int LoseRun(string mark)
     {
-        int n = 0; if (TestName != null) { if (File.Exists(PathName)) { File.Delete(PathName); n++; } return n; } if (Cur < 0) return 0; var bin = Path.Combine(Application.persistentDataPath, "lixeira", "cobranca_p" + Cur + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss")); for (int k = 0; k <= MaxSlot; k++) { var f = SlotPath(Cur, k); if (!File.Exists(f)) continue; bool hit = k == Slot; try { hit |= File.ReadAllText(f).Contains(mark); } catch (Exception e) { Debug.LogWarning(e.Message); } if (!hit) continue; Directory.CreateDirectory(bin); foreach (var q in new[] { f, f + ".info", Path.ChangeExtension(f, ".jpg") }) if (File.Exists(q)) File.Move(q, Path.Combine(bin, Path.GetFileName(q))); n++; }
+        int n = 0; if (TestName != null) { if (File.Exists(PathName)) { File.Delete(PathName); n++; } return n; } if (Cur < 0) return 0; var bin = Path.Combine(Look.Home, "lixeira", "cobranca_p" + Cur + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss")); for (int k = 0; k <= MaxSlot; k++) { var f = SlotPath(Cur, k); if (!File.Exists(f)) continue; bool hit = k == Slot; try { hit |= File.ReadAllText(f).Contains(mark); } catch (Exception e) { Debug.LogWarning(e.Message); } if (!hit) continue; Directory.CreateDirectory(bin); foreach (var q in new[] { f, f + ".info", Path.ChangeExtension(f, ".jpg") }) if (File.Exists(q)) File.Move(q, Path.Combine(bin, Path.GetFileName(q))); n++; }
         if (P != null) { P.last = -1; for (int k = 0; k <= MaxSlot; k++) if (File.Exists(SlotPath(Cur, k))) { P.last = k; break; } SaveProfile(); } return n;
     }
     public static SlotInfo Info(int p, int k) { try { var f = SlotPath(p, k) + ".info"; return File.Exists(f) && File.Exists(SlotPath(p, k)) ? JsonUtility.FromJson<SlotInfo>(File.ReadAllText(f)) : null; } catch { return null; } }
@@ -46,7 +46,7 @@ public static class SaveGame
     public static Func<string> Title;
     static void Extras()
     {
-        if (TestName != null || Cur < 0) return; var g = Game.I; P.last = Slot; SaveProfile(); File.WriteAllText(PathName + ".info", JsonUtility.ToJson(new SlotInfo { when = DateTime.Now.ToString("dd/MM/yyyy  HH:mm"), title = Title != null ? Title() : "Oficina Kawaii", money = g.money, day = g.day, jobs = g.jobsDone, played = P.played }));
+        if (TestName != null || Cur < 0) return; var g = Game.I; P.last = Slot; SaveProfile(); File.WriteAllText(PathName + ".info", JsonUtility.ToJson(new SlotInfo { when = DateTime.Now.ToString("dd/MM/yyyy  HH:mm"), title = Title != null ? Title() : "Oficina do Vovô", money = g.money, day = g.day, jobs = g.jobsDone, played = P.played }));
         var c = g.player.cam; if (!c) return; var rt = RenderTexture.GetTemporary(480, 270, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); var o = c.targetTexture; c.targetTexture = rt; c.Render(); c.targetTexture = o; var a = RenderTexture.active; RenderTexture.active = rt; var t = new Texture2D(480, 270, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, 480, 270), 0, 0); t.Apply(); RenderTexture.active = a; RenderTexture.ReleaseTemporary(rt); File.WriteAllBytes(Path.ChangeExtension(PathName, ".jpg"), t.EncodeToJPG(82)); UnityEngine.Object.Destroy(t);
     }
     /// Save into a chosen slot (0 = automatic).

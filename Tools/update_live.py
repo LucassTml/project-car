@@ -10,8 +10,8 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path.endswith('.pack'): self.send_response(302); self.send_header('Location', url); self.end_headers(); return
         self.send_response(200); self.send_header('Content-Length', str(len(lst))); self.end_headers(); self.wfile.write(lst)
 s = http.server.ThreadingHTTPServer(('127.0.0.1', 8932), H); threading.Thread(target=s.serve_forever, daemon=True).start(); out = os.path.join(W, 'out'); os.makedirs(out)
-exe = os.path.join(g, 'OficinaKawaii.exe'); p = subprocess.Popen([sys.executable, os.path.join(here, 'hidden.py'), '110', exe, '-selftest', out, 'update', '-updateurl', base, '-screen-fullscreen', '0', '-popupwindow', '-screen-width', '1280', '-screen-height', '720', '-logFile', os.path.join(out, 'player.log')], stdout=subprocess.DEVNULL)
-def running(): return subprocess.run(['powershell', '-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='OficinaKawaii.exe'\" | Where-Object { $_.ExecutablePath -eq '%s' } | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine -like '*selftest*')\" }" % exe], capture_output=True, text=True).stdout.split('\n')
+exe = os.path.join(g, 'Project B-Car.exe'); p = subprocess.Popen([sys.executable, os.path.join(here, 'hidden.py'), '110', exe, '-selftest', out, 'update', '-updateurl', base, '-screen-fullscreen', '0', '-popupwindow', '-screen-width', '1280', '-screen-height', '720', '-logFile', os.path.join(out, 'player.log')], stdout=subprocess.DEVNULL)
+def running(): return subprocess.run(['powershell', '-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='Project B-Car.exe'\" | Where-Object { $_.ExecutablePath -eq '%s' } | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine -like '*selftest*')\" }" % exe], capture_output=True, text=True).stdout.split('\n')
 again = None
 for i in range(60):
     time.sleep(2); q = [x.split() for x in running() if x.strip()]; n = [x for x in q if x[1] == 'False']

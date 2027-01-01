@@ -28,13 +28,13 @@ public static class TextBox
             if (on && many)
             {
                 var cp = st.GetCursorPixelPosition(r, gc, caret); float lh = Mathf.Max(8, st.lineHeight); bool up = Rep(KeyCode.UpArrow), dn = Rep(KeyCode.DownArrow); if (up || dn) { int to = st.GetCursorStringIndex(r, gc, cp + new Vector2(0, up ? -lh * .5f : lh * 1.5f)); caret = Mathf.Clamp(to, 0, v.Length); if (!Shift) mark = caret; blinkT = Time.unscaledTime; cp = st.GetCursorPixelPosition(r, gc, caret); }
-                if (caret != mark) { int a0 = Mathf.Min(caret, mark), b0 = Mathf.Max(caret, mark); for (int i = a0; i < b0; i++) { var p0 = st.GetCursorPixelPosition(r, gc, i); var p1 = st.GetCursorPixelPosition(r, gc, i + 1); if (Mathf.Abs(p1.y - p0.y) < 2 && p1.x > p0.x) UI.Rect(new Rect(p0.x, p0.y, p1.x - p0.x + .5f, lh), new Color(1, .43f, .66f, .4f)); } }
+                if (caret != mark) { int a0 = Mathf.Min(caret, mark), b0 = Mathf.Max(caret, mark); for (int i = a0; i < b0; i++) { var p0 = st.GetCursorPixelPosition(r, gc, i); var p1 = st.GetCursorPixelPosition(r, gc, i + 1); if (Mathf.Abs(p1.y - p0.y) < 2 && p1.x > p0.x) UI.Rect(new Rect(p0.x, p0.y, p1.x - p0.x + .5f, lh), UI.Acc(.4f)); } }
                 st.Draw(r, gc, false, false, false, false); if (Mathf.Repeat(Time.unscaledTime - blinkT, 1.06f) < .6f) UI.Rect(new Rect(cp.x, cp.y, 2.5f, lh), UI.Pink);
             }
             else if (on)
             {
                 float cx = st.GetCursorPixelPosition(r, gc, caret).x, L = r.x + st.padding.left, R = r.xMax - st.padding.right - 3; if (cx - scroll > R) scroll = cx - R; if (cx - scroll < L) scroll = cx - L; if (v.Length == 0) scroll = 0; scroll = Mathf.Max(0, scroll); sc = scroll;
-                float h = Mathf.Min(r.height - 10, st.fontSize * 1.5f), y = r.center.y - h / 2; if (caret != mark) { float a = st.GetCursorPixelPosition(r, gc, Mathf.Min(caret, mark)).x - sc, b = st.GetCursorPixelPosition(r, gc, Mathf.Max(caret, mark)).x - sc; a = Mathf.Max(a, r.x + 4); b = Mathf.Min(b, r.xMax - 4); UI.Rect(new Rect(a, y, b - a, h), new Color(1, .43f, .66f, .4f)); }
+                float h = Mathf.Min(r.height - 10, st.fontSize * 1.5f), y = r.center.y - h / 2; if (caret != mark) { float a = st.GetCursorPixelPosition(r, gc, Mathf.Min(caret, mark)).x - sc, b = st.GetCursorPixelPosition(r, gc, Mathf.Max(caret, mark)).x - sc; a = Mathf.Max(a, r.x + 4); b = Mathf.Min(b, r.xMax - 4); UI.Rect(new Rect(a, y, b - a, h), UI.Acc(.4f)); }
                 st.contentOffset = new Vector2(-sc, 0); st.Draw(r, gc, false, false, false, false); if (Mathf.Repeat(Time.unscaledTime - blinkT, 1.06f) < .6f) UI.Rect(new Rect(cx - sc, y, 2.5f, h), UI.Pink);
             }
             else st.Draw(r, gc, false, false, false, false);

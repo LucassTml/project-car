@@ -5,9 +5,11 @@ using UnityEngine;
 public class WorkshopFx : MonoBehaviour
 {
     List<Vector3[]> panels; Material sky; Mesh shafts; Renderer shaftR; readonly List<Vector3> v = new List<Vector3>(); readonly List<Color> c = new List<Color>(); readonly List<Vector2> uv = new List<Vector2>(); readonly List<int> tri = new List<int>(); float t; Light[] lamps; float[] power; ParticleSystem dust;
+    static WorkshopFx I; /// Strength of one lamp at night (the style changes it).
+    public static void Power(Light l, float k) { l.intensity = k; if (!I || I.lamps == null) return; int i = System.Array.IndexOf(I.lamps, l); if (i >= 0) I.power[i] = k; I.t = 0; }
     public void Init(List<Vector3[]> p, Transform dyn)
     {
-        panels = p; foreach (var r in dyn.GetComponentsInChildren<MeshRenderer>()) if (r.name == "skylight") sky = r.sharedMaterial; lamps = dyn.GetComponentsInChildren<Light>(); power = System.Array.ConvertAll(lamps, l => l.intensity);
+        I = this; panels = p; foreach (var r in dyn.GetComponentsInChildren<MeshRenderer>()) if (r.name == "skylight") sky = r.sharedMaterial; lamps = dyn.GetComponentsInChildren<Light>(); power = System.Array.ConvertAll(lamps, l => l.intensity);
         var m = new Material(Kit.Sh("Particle")); m.SetFloat("_Dst", 1); m.mainTexture = Texture2D.whiteTexture; var g = new GameObject("shafts"); g.transform.SetParent(transform, false); shafts = new Mesh(); shafts.MarkDynamic(); g.AddComponent<MeshFilter>().sharedMesh = shafts; shaftR = g.AddComponent<MeshRenderer>(); shaftR.sharedMaterial = m; shaftR.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         var d = new GameObject("dust"); d.transform.SetParent(transform, false); d.transform.localPosition = new Vector3(0, 2.4f, 15); dust = d.AddComponent<ParticleSystem>(); var mn = dust.main; mn.startLifetime = 14; mn.startSpeed = .03f; mn.startSize = new ParticleSystem.MinMaxCurve(.006f, .016f); mn.maxParticles = 220; mn.startColor = new Color(1, .93f, .75f, .5f); mn.simulationSpace = ParticleSystemSimulationSpace.World; mn.prewarm = true; var e = dust.emission; e.rateOverTime = 15; var s = dust.shape; s.shapeType = ParticleSystemShapeType.Box; s.scale = new Vector3(16, 4, 12); var n = dust.noise; n.enabled = true; n.strength = .06f; n.frequency = .3f;
         var pr = d.GetComponent<ParticleSystemRenderer>(); var dm = new Material(m); dm.mainTexture = Kit.Tex("softdot", 32, 32, (x, y) => { float r = new Vector2(x - .5f, y - .5f).magnitude * 2; return new Color(1, 1, 1, Mathf.Clamp01(1 - r)); }, false); pr.sharedMaterial = dm; dust.Play();

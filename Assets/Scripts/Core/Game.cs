@@ -48,14 +48,14 @@ public class Game : MonoBehaviour
     public bool Busy { get { return panel != null || paused || title; } }
 
     public static string Brl(float v) { return "R$ " + v.ToString("N2", new System.Globalization.CultureInfo("pt-BR")); }
-    public bool Pay(float v, string why) { if (Creative.On) return true; if (money < v) { Say("Sem dinheiro... faltam " + Brl(v - money) + ".", Kit.Hex("ff8080")); Sfx.Play("error"); return false; } money -= v; Log(-v, why); return true; }
-    public void Earn(float v, string why) { money += v; Log(v, why); Sfx.Play("cash"); }
-    void Log(float v, string why) { ledger.Insert(0, "Dia " + day + "  " + (v < 0 ? "-" : "+") + Brl(Mathf.Abs(v)) + "   " + why); if (ledger.Count > 60) ledger.RemoveAt(60); }
+    public bool Pay(float v, string why) { if (Creative.On) return true; if (money < v) { Say("Sem dinheiro... faltam " + Brl(v - money) + ".", Kit.Hex("ff8080")); Sfx.Play("error"); return false; } money -= v; Log(-v, why); Quem.Paid(v, why); return true; }
+    public void Earn(float v, string why) { money += v; Log(v, why); Quem.Earned(v, why); Sfx.Play("cash"); }
+    public void Log(float v, string why) { ledger.Insert(0, "Dia " + day + "  " + (v < 0 ? "-" : "+") + Brl(Mathf.Abs(v)) + "   " + why); if (ledger.Count > 60) ledger.RemoveAt(60); }
 
     /// Small message top-left.
     public void Say(string t, Color? c = null) { toasts.RemoveAll(x => x.t == t); toasts.Add(new Toast { born = Time.unscaledTime, t = t, until = Time.unscaledTime + 3.5f + t.Length * .05f, c = c ?? Color.white }); if (toasts.Count > 4) toasts.RemoveAt(0); }
     /// Character speech at the bottom of the screen.
-    public void Speak(string who, string line, Texture face = null) { speaker = who; subtitle = line; speakerFace = face; subtitleUntil = Time.unscaledTime + 3 + line.Length * .055f; Sfx.Play("talk"); }
+    public void Speak(string who, string line, Texture face = null) { speaker = who; subtitle = line; speakerFace = Quem.Face(who, line) ?? face; subtitleUntil = Time.unscaledTime + 3 + line.Length * .055f; Sfx.Play("talk"); }
 
     public void Open(IPanel p) { if (panel != null) panel.OnClose(); panel = p; Sfx.Play("click"); }
     public void Close() { if (panel != null) { var p = panel; panel = null; p.OnClose(); Sfx.Play("click"); } }
@@ -66,7 +66,7 @@ public class Game : MonoBehaviour
         if (!paused && !title)
         {
             hour += Time.deltaTime * minutesPerSecond / 60f;
-            if (hunger < ateAt - 6) Voice.React("hana", "eat"); ateAt = hunger = Mathf.Min(100, hunger + Time.deltaTime * .0125f * Dif.Now.hunger); fatigue = Mathf.Min(100, fatigue + Time.deltaTime * .03f);
+            if (hunger < ateAt - 6) Voice.React("hana", "eat"); ateAt = hunger = Mathf.Min(100, hunger + Time.deltaTime * .0125f * Dif.Now.hunger * Quem.Now.hunger); fatigue = Mathf.Min(100, fatigue + Time.deltaTime * .03f * Quem.Now.sleep);
             if (hour >= 24) { hour -= 24; NextDay(); }
         }
         if (Input.GetKeyDown(KeyCode.Escape) && !title && !Binds.Busy) { if (WorldMap.Over != null && !paused) WorldMap.Over = null; else if (panel != null) { var ep = panel as IEscape; if (ep == null || !ep.OnEscape()) Close(); } else if (paused) { if (!Menu.EscBack()) paused = false; } else { Menu.ResetPause(); paused = true; } }
@@ -91,7 +91,7 @@ public class Game : MonoBehaviour
         float y = 28;
         for (int i = 0; i < toasts.Count; i++)
         {
-            var to = toasts[i]; if (Time.unscaledTime > to.until) { toasts.RemoveAt(i--); continue; } float w = Mathf.Min(UI.Width(to.t, UI.Label), 760), h = UI.Height(to.t, UI.Label, w + 2), k = Mathf.Clamp01((Time.unscaledTime - to.born) * 5) * Mathf.Clamp01((to.until - Time.unscaledTime) * 3); k = 1 - (1 - k) * (1 - k); GUI.color = new Color(1, 1, 1, k); var tr = new Rect(24 - (1 - k) * 70, y, w + 66, h + 18); UI.Soft(tr); UI.Img(new Rect(tr.x + 14, tr.center.y - 11, 22, 22), to.c == Color.white ? "heart" : "star", to.c == Color.white ? UI.Pink : to.c); UI.L(new Rect(tr.x + 46, y + 8, w + 4, h), to.t, UI.Label); GUI.color = Color.white; y += (h + 28) * k;
+            var to = toasts[i]; if (Time.unscaledTime > to.until) { toasts.RemoveAt(i--); continue; } float w = Mathf.Min(UI.Width(to.t, UI.Label), 760), h = UI.Height(to.t, UI.Label, w + 2), k = Mathf.Clamp01((Time.unscaledTime - to.born) * 5) * Mathf.Clamp01((to.until - Time.unscaledTime) * 3); k = 1 - (1 - k) * (1 - k); GUI.color = new Color(1, 1, 1, k); var tr = new Rect(24 - (1 - k) * 70, y, w + 66, h + 18); UI.Soft(tr); if (Look.Kawaii) UI.Img(new Rect(tr.x + 14, tr.center.y - 11, 22, 22), to.c == Color.white ? "heart" : "star", to.c == Color.white ? UI.Pink : to.c); else { UI.Rect(new Rect(tr.x + 1, tr.y + 5, 4, tr.height - 10), to.c == Color.white ? UI.Pink : to.c); UI.Icon(new Rect(tr.x + 12, tr.center.y - 13, 26, 26), "settings", to.c == Color.white ? UI.Muted : to.c, 22); } UI.L(new Rect(tr.x + 46, y + 8, w + 4, h), to.t, UI.Label); GUI.color = Color.white; y += (h + 28) * k;
         }
         ToastBottom = y;
         if (Time.unscaledTime < subtitleUntil && panel == null && Settings.Subtitles)

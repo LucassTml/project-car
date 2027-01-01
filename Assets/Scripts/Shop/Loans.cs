@@ -56,7 +56,7 @@ public static class Loans
 
     // ---------- the visit
     static void Start() { dying = 0; sent = false; Hud.Hide = true; Game.I.Close(); StoryBus.Fire("loan_death"); Sfx.Play("horn", .5f, .55f); }
-    static readonly string[] lines = { "", "Um carro preto para na frente da oficina.\nNinguém desce por um bom tempo.", "Toc, toc, toc.", "\"Boa noite, dona Hana. É sobre o contrato.\"", "Ninguém mais viu a Hana na Vila Kawaii.\n\nO banco ficou com a oficina. O Caramelo ainda espera na porta." };
+    static readonly string[] lines = { "", "Um carro preto para na frente da oficina.\nNinguém desce por um bom tempo.", "Toc, toc, toc.", "\"Boa noite, dona Hana. É sobre o contrato.\"", "Ninguém mais viu a Hana na Vila Ipê.\n\nO banco ficou com a oficina. O Caramelo ainda espera na porta." };
     static readonly float[] at = { 0, 1.6f, 6.4f, 9.2f, 13.4f, 21 };
     static void Die()
     {
@@ -65,7 +65,7 @@ public static class Loans
     }
     public static void Gui()
     {
-        if (dying < 0) { var b = Banner; var g = Game.I; if (b == null || Hud.Hide || g.panel != null || g.paused) return; UI.Begin(); var r = new Rect(1920 - 24 - 380, 128, 380, 40); Skin.Box(r, new Color(.36f, .06f, .10f, .86f), 10); UI.T(r, b, UI.Bold, 19, TextAnchor.MiddleCenter, Color.white); return; }
+        if (dying < 0) { var b = Banner; var g = Game.I; if (b == null || Hud.Hide || g.panel != null || g.paused) return; UI.Begin(); var r = new Rect(1920 - 24 - 380, 128, 380, 40); Skin.Box(r, UI.Dk(.26f, .86f), 10); UI.T(r, b, UI.Bold, 19, TextAnchor.MiddleCenter, Color.white); return; }
         UI.Begin(); GUI.depth = -20; UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(0, 0, 0, Mathf.Clamp01(dying / 1.4f))); int i = 0; while (i < 4 && dying > at[i + 1]) i++; float a = Mathf.Clamp01((dying - at[i]) * 1.6f) * Mathf.Clamp01((at[i + 1] - dying) * 1.6f); UI.T(new Rect(360, 400, 1200, 300), lines[i], UI.H2, 36, TextAnchor.MiddleCenter, new Color(1, .96f, .9f, a)); if (i == 4) UI.T(new Rect(360, 760, 1200, 40), "Este jogo salvo foi perdido.", UI.Small, 20, TextAnchor.MiddleCenter, new Color(1, .5f, .5f, a));
     }
 

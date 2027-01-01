@@ -1287,7 +1287,7 @@ Encosta no ouvido. O pessoal fala que é o mar, mas para mim é um seis cilindro
 Se a sua oficina fosse na praia, como seria o nome?	talk/clara.txt
 Oficina Maré Alta	talk/clara.txt
 Eu pinto a placa! Com um pistão surfando!	talk/clara.txt
-Continuaria Oficina Kawaii	talk/clara.txt
+Continuaria Oficina do Vovô	talk/clara.txt
 Com areia dentro. Aí eu trabalhava com você.	talk/clara.txt
 Eu economizei para um amortecedor novo e acabei comprando um caderno. Quero aprender motor direito. Do livro. Você me empresta o do seu avô?	talk/clara.txt
 Vem ler lá na oficina	talk/clara.txt
@@ -4309,13 +4309,13 @@ CIDADE À NOITE	Arcade/GameRodovia.cs
 FINO! +400	Arcade/GameRodovia.cs
 CHECKPOINT	Arcade/GameRodovia.cs
 TEMPO	Arcade/GameRodovia.cs
-KAWAII	Arcade/Pinball.cs
+FUSCAO	Arcade/Pinball.cs
 [E] Jogar Pinball da Hana	Arcade/Pinball.cs
 CARAMELO	Arcade/Pinball.cs
-OFICINA\nKAWAII	Arcade/Pinball.cs
+OFICINA\nDO VOVÔ	Arcade/Pinball.cs
 Pinball da Hana	Arcade/Pinball.cs
 Bola 1 de 3	Arcade/Pinball.cs
-KAWAII! MULTIBOLA!	Arcade/Pinball.cs
+FUSCÃO! MULTIBOLA!	Arcade/Pinball.cs
 Multiplicador x{0}	Arcade/Pinball.cs
 Caramelo achou! +{0}	Arcade/Pinball.cs
 Só uma bola agora	Arcade/Pinball.cs
@@ -4415,6 +4415,11 @@ Nada para regular aqui	Cars/Assembly.cs
 [E] tirar	Cars/Assembly.cs
 CREC. Um parafuso desistiu. Essa peça nunca mais segura o torque.	Cars/Assembly.cs
 Ghost	Cars/Assembly.cs
+Isso fez um barulho caro.	Cars/Blows.cs
+Alguma coisa bateu seco lá embaixo.	Cars/Blows.cs
+Alguma coisa estalou lá na frente.	Cars/Blows.cs
+Alguma coisa estalou lá atrás.	Cars/Blows.cs
+O volante tremeu com a pancada.	Cars/Blows.cs
 etanol	Cars/Car.cs
 a tampa do motor	Cars/Car.cs
 o capô	Cars/Car.cs
@@ -4477,7 +4482,7 @@ skid {0}	Cars/CarHelp.cs
 o porta-malas da frente	Cars/CarHelp.cs
 o porta-malas	Cars/CarHelp.cs
 [E] Abrir {0}{1}	Cars/CarHelp.cs
-<color=#e5daed>tem coisa guardada dentro</color>	Cars/CarHelp.cs
+<color=#e2dcc8>tem coisa guardada dentro</color>	Cars/CarHelp.cs
 [Backspace] Desvirar o carro	Cars/CarHelp.cs
 Desvirando...  {0}%	Cars/CarHelp.cs
 [segure E] Desvirar {0}{1}	Cars/CarHelp.cs
@@ -4666,7 +4671,7 @@ Azul Pavão	Cars/CustomStyle.cs
 Azul Copacabana	Cars/CustomStyle.cs
 Azul Netuno	Cars/CustomStyle.cs
 Roxo Ametista	Cars/CustomStyle.cs
-Rosa Kawaii	Cars/CustomStyle.cs
+Rosa-choque	Cars/CustomStyle.cs
 Rosa Bebê	Cars/CustomStyle.cs
 Turquesa	Cars/CustomStyle.cs
 Cor da lataria	Cars/CustomStyle.cs
@@ -4942,11 +4947,11 @@ Tirar: {0}	Cars/CustomStyle.cs
 Joy	Cars/CustomWrap.cs
 Stamp	Cars/CustomWrap.cs
 fire{0}	Cars/CustomWrap.cs
-VILA KAWAII	Cars/CustomWrap.cs
+VILA IPÊ	Cars/CustomWrap.cs
 Vareta do óleo: desligue o motor para medir	Cars/Dipstick.cs
 Vareta do óleo   {0} L de {1} L\n{2}   {3}{4}{5}{6}	Cars/Dipstick.cs
 <color=#ffc27a>O bujão embaixo do motor está aberto</color>	Cars/Dipstick.cs
-<color=#e5daed>óleo {0}</color>	Cars/Dipstick.cs
+<color=#e2dcc8>óleo {0}</color>	Cars/Dipstick.cs
 [E] Puxar e olhar	Cars/Dipstick.cs
 Ford 302 V8 (Maverick)	Cars/EnginesVF.cs
 gasolina	Cars/EnginesVF.cs
@@ -4978,7 +4983,7 @@ crankpulley alternator	Cars/EnginesVF.cs
 <color=#ffc27a>baixo</color>	Cars/Fluids.cs
 <color=#fff0a8>pela metade</color>	Cars/Fluids.cs
 <color=#a8ffb0>bom</color>	Cars/Fluids.cs
-<color=#e5daed>Líquidos: {0}</color>	Cars/Fluids.cs
+<color=#e2dcc8>Líquidos: {0}</color>	Cars/Fluids.cs
 Óleo e água: sem motor	Cars/Fluids.cs
 Óleo	Cars/Fluids.cs
 Água do radiador	Cars/Fluids.cs
@@ -5091,7 +5096,7 @@ entre as marcas	Cars/OilPlug.cs
 Escorrendo o óleo velho...  {0} L	Cars/OilPlug.cs
 [E] Recolocar o bujão do óleo	Cars/OilPlug.cs
 Bujão do óleo fechado. Cárter vazio:\ncomplete por cima, na tampa do motor	Cars/OilPlug.cs
-[segure E] Soltar o bujão e escorrer o óleo\n<color=#e5daed>{0} L, {1}</color>	Cars/OilPlug.cs
+[segure E] Soltar o bujão e escorrer o óleo\n<color=#e2dcc8>{0} L, {1}</color>	Cars/OilPlug.cs
 Bujão no lugar. Agora o filtro, e óleo novo pela tampa em cima do motor.	Cars/OilPlug.cs
 Bujão no lugar.	Cars/OilPlug.cs
 Escorreu tudo. Recoloque o bujão embaixo do motor.	Cars/OilPlug.cs
@@ -5572,7 +5577,7 @@ Fiat Fiorino Furgão	Cars/PartDB.cs
 Um Uno que engoliu um armário.	Cars/PartDB.cs
 Kia Besta "convertida"	Cars/PartDB.cs
 O diesel morreu, o dono pôs um motor de Kombi atrás. Funciona!	Cars/PartDB.cs
-Lotação Vila Kawaii	Cars/PartDB.cs
+Lotação Vila Ipê	Cars/PartDB.cs
 Dezesseis lugares, vinte e três passageiros e um motor de Fusca valente.	Cars/PartDB.cs
 Honda CG 125	Cars/PartDB.cs
 Leva pizza, remédio, recado. O Brasil anda nela.	Cars/PartDB.cs
@@ -5746,14 +5751,14 @@ Agregados: radiador, mangueiras, escapamento e o que mais ele usar em volta.	Car
 Os paletes da oficina estão ocupados.	Cars/SwapPanel.cs
 Vender o {0} do palete: {1}	Cars/SwapPanel.cs
 SwapWorld	Cars/SwapWorld.cs
-[E] Soldar coxins caseiros   chapa {0}, 3 horas\n<color=#e5daed>encaixam qualquer troca de motor, mas tremem</color>	Cars/SwapWorld.cs
+[E] Soldar coxins caseiros   chapa {0}, 3 horas\n<color=#e2dcc8>encaixam qualquer troca de motor, mas tremem</color>	Cars/SwapWorld.cs
 Troca de motor: kits e conselho	Cars/SwapWorld.cs
 Tem motor inteiro?	Cars/SwapWorld.cs
 Solte o que está na mão antes de soldar.	Cars/SwapWorld.cs
 Chapa e eletrodo	Cars/SwapWorld.cs
 Três horas, duas bolhas no dedo e quatro coxins tortos. Mas são seus.	Cars/SwapWorld.cs
 {0}, {1} cv	Cars/SwapWorld.cs
-Palete de motor, vazio\n<color=#e5daed>guarda o motor que está no cavalete</color>	Cars/SwapWorld.cs
+Palete de motor, vazio\n<color=#e2dcc8>guarda o motor que está no cavalete</color>	Cars/SwapWorld.cs
 Palete: {0}\n[E] Trocar com o motor do cavalete	Cars/SwapWorld.cs
 Palete: {0}\n[E] Levar para o cavalete	Cars/SwapWorld.cs
 [E] Passar o motor do cavalete para o palete	Cars/SwapWorld.cs
@@ -5767,12 +5772,12 @@ Balde, sabão e esponja  ({0})	Cars/Wash.cs
 acabou o sabão	Cars/Wash.cs
 dá para 1 lavagem	Cars/Wash.cs
 dá para {0} lavagens	Cars/Wash.cs
-Na mão:  {0}\n<color=#e5daed>Chegue perto de um carro sujo. [G] soltar</color>	Cars/Wash.cs
+Na mão:  {0}\n<color=#e2dcc8>Chegue perto de um carro sujo. [G] soltar</color>	Cars/Wash.cs
 {0}\n<color=#a8ffb0>Já está limpinho</color>	Cars/Wash.cs
-Acabou o sabão\n<color=#e5daed>Na Akemi, no posto ou no computador tem outro</color>	Cars/Wash.cs
+Acabou o sabão\n<color=#e2dcc8>Na Akemi, no posto ou no computador tem outro</color>	Cars/Wash.cs
 Lavando: {0}{1}\n{2}	Cars/Wash.cs
 <color=#a8ffb0>Tudo ensaboado!</color> Segure o botão direito e tire a espuma{0}	Cars/Wash.cs
-<color=#e5daed>Segure o botão esquerdo e esfregue   [botão direito] jogar água</color>	Cars/Wash.cs
+<color=#e2dcc8>Segure o botão esquerdo e esfregue   [botão direito] jogar água</color>	Cars/Wash.cs
 A lavagem do {0} ficou pela metade. A espuma secou.	Cars/Wash.cs
 Brilhando! {0} vai notar, e a gorjeta também.	Cars/Wash.cs
 A dona	Cars/Wash.cs
@@ -5930,7 +5935,7 @@ Clique em até 6 números	Casino/BoardGames.cs
 [C] Limpar	Casino/BoardGames.cs
 [R] Surpresinha	Casino/BoardGames.cs
 [Espaço] Comprar uma	Casino/BoardGames.cs
-Raspadinha Kawaii	Casino/BoardGames.cs
+Raspadinha da Vila	Casino/BoardGames.cs
 Compre um cartão e raspe com o [mouse] (segure o botão).\nTrês figuras iguais dão prêmio: sete 50x, estrela 10x, coração 5x, flor 2x, cone 1x.\nAs outras figuras são só bonitinhas. [Espaço] raspa tudo de uma vez.	Casino/BoardGames.cs
 RASPADINHA	Casino/BoardGames.cs
 3 iguais = prêmio	Casino/BoardGames.cs
@@ -6052,7 +6057,7 @@ SALDO	Casino/Casino.cs
 Caixa: nenhum ganho ou perda por enquanto.	Casino/Casino.cs
 Caixa: você está ganhando {0}. Que tal parar por aqui?	Casino/Casino.cs
 Caixa: você já perdeu {0}. Jogue com responsabilidade!	Casino/Casino.cs
-PRÊMIOS KAWAII	Casino/Casino.cs
+PRÊMIOS DA CASA	Casino/Casino.cs
 [E] Trocar dinheiro por chibis	Casino/Casino.cs
 Oi oi! Chibis fresquinhas, zero quilômetro!	Casino/Casino.cs
 Leva uma! Fica linda no painel do carro.	Casino/Casino.cs
@@ -6066,7 +6071,7 @@ Edição ouro da roleta	Casino/Casino.cs
 Embaralha de verdade*	Casino/Casino.cs
 Com cachecol de inverno	Casino/Casino.cs
 Com laço de presente	Casino/Casino.cs
-Prêmios Kawaii	Casino/Casino.cs
+Prêmios da Casa	Casino/Casino.cs
 Chibi {0}	Casino/Casino.cs
 Já é sua!	Casino/Casino.cs
 Comprar	Casino/Casino.cs
@@ -6291,12 +6296,13 @@ Cassino da Sakura	Characters/GirlArt.cs
 A casa sempre sorri.	Characters/GirlArt.cs
 Rivais	Characters/GirlArt.cs
 Aya contra Kaori. A arquibancada escolheu as duas.	Characters/GirlArt.cs
-Orquestra Kawaii	Characters/GirlArt.cs
+Orquestra da Vila	Characters/GirlArt.cs
 Cinco meninas, nenhum instrumento.	Characters/GirlArt.cs
 Girassol	Characters/GirlArt.cs
 Um domingo sem capô aberto.	Characters/GirlArt.cs
 {0} floor {1} cush {2} back {3} roof {4} wall {5} rim {6} knob {7} grip {8} peg {9}	Characters/GirlCar.cs
 c_{0}_{1}	Characters/GirlChibi.cs
+cf_{0}_{1}	Characters/GirlChibi.cs
 Sleepy	Characters/GirlChibi.cs
 Smug	Characters/GirlChibi.cs
 Wink	Characters/GirlChibi.cs
@@ -6307,9 +6313,11 @@ ears:headphones,eyes:sunglasses	Characters/GirlLook.cs
 eyes:sunglasses,back:backpack	Characters/GirlLook.cs
 eyes:sunglasses,ears:headphones	Characters/GirlLook.cs
 hat:cap,eyes:sunglasses,back:backpack	Characters/GirlLook.cs
+Hana dos velhos tempos	Characters/GirlLook.cs
+Cabelo rosa, macacão azul e uma margarida atrás da orelha. Como nas primeiras fotos.	Characters/GirlLook.cs
 Macacão de corrida rosa	Characters/GirlLook.cs
 Número 08. Deixa você 0,3 segundo mais rápida, na sua cabeça.	Characters/GirlLook.cs
-Uniforme da Oficina Kawaii	Characters/GirlLook.cs
+Uniforme rosa da oficina	Characters/GirlLook.cs
 Com o nome bordado nas costas e dois bolsos para parafuso perdido.	Characters/GirlLook.cs
 Jaqueta de colegial VRUM	Characters/GirlLook.cs
 Couro nas mangas, estrela nas costas, atitude no meio.	Characters/GirlLook.cs
@@ -6317,6 +6325,8 @@ Vestido de girassol	Characters/GirlLook.cs
 Para o dia em que o carro quebrado é problema de outra pessoa.	Characters/GirlLook.cs
 Moletom MIAU	Characters/GirlLook.cs
 Tão macio que o Caramelo vai querer dormir nele.	Characters/GirlLook.cs
+Tinta de cabelo: rosa-chiclete	Characters/GirlLook.cs
+A cor de quem não tem medo de graxa.	Characters/GirlLook.cs
 Tinta de cabelo: azul-piscina	Characters/GirlLook.cs
 Sai com a chuva. Mentira, não sai.	Characters/GirlLook.cs
 Tinta de cabelo: menta	Characters/GirlLook.cs
@@ -6343,7 +6353,7 @@ Aumenta a inteligência aparente em 40%.	Characters/GirlLook.cs
 Tudo fica cor-de-rosa. Até o orçamento.	Characters/GirlLook.cs
 Óculos escuros	Characters/GirlLook.cs
 Ninguém vê você dormindo na recepção.	Characters/GirlLook.cs
-Fone Kawaii Station	Characters/GirlLook.cs
+Fone Station	Characters/GirlLook.cs
 J-pop sem parar, chefe sem ouvir.	Characters/GirlLook.cs
 Mochila rosa	Characters/GirlLook.cs
 Cabe um alternador e um lanche. Já testamos.	Characters/GirlLook.cs
@@ -6353,6 +6363,144 @@ Luvas cor-de-rosa	Characters/GirlLook.cs
 Protegem a mão e o esmalte.	Characters/GirlLook.cs
 Luvas de piloto	Characters/GirlLook.cs
 Aderência total no volante e no pastel.	Characters/GirlLook.cs
+22 anos	Characters/Quem.cs
+Neta do Vovô, criada debaixo de um Fusca. Aprende rápido e fala com os motores.	Characters/Quem.cs
+A vila já conhece: 5% a mais nos serviços da oficina.	Characters/Quem.cs
+Tadeu	Characters/Quem.cs
+31 anos	Characters/Quem.cs
+Dirigiu guincho por dez anos. Tem paciência para barro e para cliente.	Characters/Quem.cs
+Mão boa no reboque: 10% a mais em cada guincho.	Characters/Quem.cs
+Dandara	Characters/Quem.cs
+27 anos	Characters/Quem.cs
+Mecânica de pista. Trocava um câmbio em onze minutos e ainda reclamava do tempo.	Characters/Quem.cs
+Mão firme: bem mais difícil espanar um parafuso.	Characters/Quem.cs
+Joca	Characters/Quem.cs
+24 anos	Characters/Quem.cs
+Estudava à noite, consertava de madrugada. Ninguém nunca o viu dormir.	Characters/Quem.cs
+Coruja: o sono chega 30% mais devagar.	Characters/Quem.cs
+Ivone	Characters/Quem.cs
+48 anos	Characters/Quem.cs
+Trinta anos de balcão de autopeças. Sabe o preço de tudo e a desculpa de todos.	Characters/Quem.cs
+Pechincha: 10% de volta em peças e compras na cidade.	Characters/Quem.cs
+Yara	Characters/Quem.cs
+25 anos	Characters/Quem.cs
+Aprendeu em motor de barco, rio acima, onde a peça demora um mês para chegar.	Characters/Quem.cs
+Come pouco e dura muito: a fome chega 30% mais devagar.	Characters/Quem.cs
+Gilson	Characters/Quem.cs
+56 anos	Characters/Quem.cs
+Motorista de ônibus aposentado. Aposentou do ônibus, não da graxa.	Characters/Quem.cs
+Pé leve: os carros gastam 10% menos combustível.	Characters/Quem.cs
+[Dd]a	Characters/Quem.cs
+[Nn]a	Characters/Quem.cs
+[Pp]ela	Characters/Quem.cs
+[Pp]ra	Characters/Quem.cs
+DA	Characters/Quem.cs
+NA	Characters/Quem.cs
+PRA	Characters/Quem.cs
+PELA) )?(?:Hana(a*)	Characters/Quem.cs
+do	Characters/Quem.cs
+Do	Characters/Quem.cs
+no	Characters/Quem.cs
+No	Characters/Quem.cs
+Pelo	Characters/Quem.cs
+Pro	Characters/Quem.cs
+Ao	Characters/Quem.cs
+DO	Characters/Quem.cs
+NO	Characters/Quem.cs
+PRO	Characters/Quem.cs
+PELO	Characters/Quem.cs
+\\bbem vinda\\b=>bem vindo	Characters/Quem.cs
+\\bminha filha(?=[,.!?…:]	Characters/Quem.cs
+$)=>meu filho	Characters/Quem.cs
+\\bminha neta\\b(?! ganhar)=>meu neto	Characters/Quem.cs
+\\ba neta d(?!a Princesa)=>o neto d	Characters/Quem.cs
+\\bé neta d=>é neto d	Characters/Quem.cs
+\\bsou neta d=>sou neto d	Characters/Quem.cs
+\\bneta (?=do Vovô	Characters/Quem.cs
+do seu	Characters/Quem.cs
+do Tanaka	Characters/Quem.cs
+do Japa	Characters/Quem.cs
+do velho)=>neto	Characters/Quem.cs
+\\bÔ,? menina\\b=>Ô, rapaz	Characters/Quem.cs
+\\? )menina(?=[,.!?…])=>rapaz	Characters/Quem.cs
+\\n)Menina(?=[,.!?…])=>Rapaz	Characters/Quem.cs
+\\bboa menina\\b=>bom rapaz	Characters/Quem.cs
+\\bmenina esperta\\b=>rapaz esperto	Characters/Quem.cs
+\\bessa menina nasceu\\b=>esse menino nasceu	Characters/Quem.cs
+\\baté a menina precisar\\b=>até o menino precisar	Characters/Quem.cs
+\\? )moça(?=[,.!?…])=>moço	Characters/Quem.cs
+\\n)Moça(?=[,.!?…])=>Moço	Characters/Quem.cs
+\\bdia, moça da\\b=>dia, moço da	Characters/Quem.cs
+\\ba moça d(?=[ao] (?:oficina	Characters/Quem.cs
+Vovô	Characters/Quem.cs
+Gol))=>o moço d	Characters/Quem.cs
+\\bA MOÇA D(?=[AO] )=>O MOÇO D	Characters/Quem.cs
+\\bpra moça d(?=[ao] )=>pro moço d	Characters/Quem.cs
+\\bcontrate essa moça\\b=>contrate esse moço	Characters/Quem.cs
+\\besta moça com\\b=>este moço com	Characters/Quem.cs
+(?<=, )querida\\b=>querido	Characters/Quem.cs
+\\bQuerida(?=[, ])=>Querido	Characters/Quem.cs
+\\ba campeã!=>o campeão!	Characters/Quem.cs
+(?<=, )guria\\b=>guri	Characters/Quem.cs
+(?<=, )teimosa\\b=>teimoso	Characters/Quem.cs
+(?<=, )amiga(?=[,.!?])=>amigo	Characters/Quem.cs
+[:.!?] )Amiga,=>Amigo,	Characters/Quem.cs
+(?<=, )filha(?=[,.!?])=>filho	Characters/Quem.cs
+\\bvocê é (louca	Characters/Quem.cs
+maluca)=>você é louco	Characters/Quem.cs
+\\bvocê é corajosa=>você é corajoso	Characters/Quem.cs
+\\bvocê fica linda=>você fica lindo	Characters/Quem.cs
+\\bvocê tá linda=>você tá lindo	Characters/Quem.cs
+\\bvocê ficou famosa=>você ficou famoso	Characters/Quem.cs
+\\bvocê mesma\\b=>você mesmo	Characters/Quem.cs
+\\bcontra você mesma=>contra você mesmo	Characters/Quem.cs
+\\bestá contratada=>está contratado	Characters/Quem.cs
+\\bestá sentada\\?=>está sentado?	Characters/Quem.cs
+\\bestá pronta\\?=>está pronto?	Characters/Quem.cs
+\\bdeve estar orgulhosa=>deve estar orgulhoso	Characters/Quem.cs
+\\bnem uma de nós=>nem um de nós	Characters/Quem.cs
+\\ba dona da oficina=>o dono da oficina	Characters/Quem.cs
+\\bA dona da casa é você=>O dono da casa é você	Characters/Quem.cs
+\\bquando ela tiver graxa=>quando ele tiver graxa	Characters/Quem.cs
+\\bolha ela! A doutora=>olha ele! O doutor	Characters/Quem.cs
+\\bMagrinha, mão suja=>Mão suja	Characters/Quem.cs
+\\bvolte inteira=>volte inteiro	Characters/Quem.cs
+\\bvocê acordou descansada=>você acordou descansado	Characters/Quem.cs
+\\bcansada demais=>cansado demais	Characters/Quem.cs
+\\byoung lady\\b=>young man	Characters/Quem.cs
+\\bgood girl\\b=>good lad	Characters/Quem.cs
+(?<=, )girl(?=[,.!?])=>lad	Characters/Quem.cs
+\\bthe girl from the=>the guy from the	Characters/Quem.cs
+(?<=, )miss(?=[,.!?])=>mister	Characters/Quem.cs
+\\bmy girl(?=[,.!?])=>my boy	Characters/Quem.cs
+\\beu mesma\\b=>eu mesmo	Characters/Quem.cs
+\\bmim mesma\\b=>mim mesmo	Characters/Quem.cs
+\\bmecânica d(?=[aeo]s? )=>mecânico d	Characters/Quem.cs
+\\bsou a mecânica\\b=>sou o mecânico	Characters/Quem.cs
+dívida	Characters/Quem.cs
+cobrança	Characters/Quem.cs
+empréstimo	Characters/Quem.cs
+inscrição	Characters/Quem.cs
+caça	Characters/Quem.cs
+chega!	Characters/Quem.cs
+não pega	Characters/Quem.cs
+sério?	Characters/Quem.cs
+meu deus	Characters/Quem.cs
+fumaça	Characters/Quem.cs
+te amo	Characters/Quem.cs
+abraço	Characters/Quem.cs
+será	Characters/Quem.cs
+acho que	Characters/Quem.cs
+por quê	Characters/Quem.cs
+pronto	Characters/Quem.cs
+fechado	Characters/Quem.cs
+parabéns	Characters/Quem.cs
+mandou bem	Characters/Quem.cs
+deixa comigo	Characters/Quem.cs
+QUEM FICOU COM A OFICINA?	Characters/Quem.cs
+Voltar	Characters/Quem.cs
+Jogar com {0}	Characters/Quem.cs
+Só dá para escolher ao começar um jogo.	Characters/Quem.cs
 Para a frente / acelerar	Core/Binds.cs
 Para trás / frear	Core/Binds.cs
 Para a esquerda	Core/Binds.cs
@@ -6667,6 +6815,17 @@ fr{0}_{1}_{2}	Core/Kit.cs
 tor{0}_{1}_{2}	Core/Kit.cs
 lathe{0}	Core/Kit.cs
 ext{0}	Core/Kit.cs
+Oficina do Vovô	Core/Look.cs
+Chapa pintada, azulejo gasto e cheiro de graxa. Do jeito que ele deixou.	Core/Look.cs
+Corrida clássica	Core/Look.cs
+Azul-claro e laranja, faixas, números de porta e placas esmaltadas.	Core/Look.cs
+Noite de rua	Core/Look.cs
+Grafite, asfalto escuro e neon vermelho e azul.	Core/Look.cs
+Limpa e moderna	Core/Look.cs
+Cinza, branco, luz boa e tudo no lugar. Dura até o primeiro vazamento.	Core/Look.cs
+Oficina Kawaii	Core/Look.cs
+Rosa, neon, gatinho na placa e sofá de coração. O motor não liga para isso.	Core/Look.cs
+Software\\Oficina Kawaii\\Oficina Kawaii	Core/Look.cs
 Pad	Core/Pad.cs
 Pad1	Core/Pad.cs
 Pad2	Core/Pad.cs
@@ -6722,9 +6881,9 @@ Polaroid	Core/Photo.cs
 Corações	Core/Photo.cs
 Cinema	Core/Photo.cs
 Vertical	Core/Photo.cs
-Salva em Imagens > Oficina Kawaii	Core/Photo.cs
+Salva em Imagens > Project B-Car	Core/Photo.cs
 Não consegui salvar a foto.	Core/Photo.cs
-Oficina Kawaii, dia {0}	Core/Photo.cs
+Oficina do Vovô, dia {0}	Core/Photo.cs
 Pose	Core/Photo.cs
 Expressão	Core/Photo.cs
 Moldura	Core/Photo.cs
@@ -6737,11 +6896,11 @@ Fechar	Core/Photo.cs
 Player	Core/Player.cs
 Cam	Core/Player.cs
 MainCamera	Core/Player.cs
-[LMB] Encaixar aqui   <color=#e5daed>{0}</color>	Core/Player.cs
+[LMB] Encaixar aqui   <color=#e2dcc8>{0}</color>	Core/Player.cs
 Essa peça precisa de regulagem: chave de fenda [3], mire nela e aperte [E].	Core/Player.cs
 fit:{0}	Core/Player.cs
 Encaixado, só com os dedos. Agora aperte com a chave [2] até {0} N·m.	Core/Player.cs
-Na mão:  {0}\n<color=#e5daed>[G] soltar   segure [RMB] para jogar{1}</color>	Core/Player.cs
+Na mão:  {0}\n<color=#e2dcc8>[G] soltar   segure [RMB] para jogar{1}</color>	Core/Player.cs
 [Q] abrir	Core/Player.cs
 Limpinho.	Core/Player.cs
 motor no cavalete	Core/Player.cs
@@ -6754,7 +6913,7 @@ Tem peça na frente: tire <b>{0}</b>	Core/Player.cs
 O lugar está brilhando no {0}. Mire nele e clique	Core/Player.cs
 O {0} já tem essa peça	Core/Player.cs
 Leve até um carro ou motor que use essa peça	Core/Player.cs
-Na mão:  {0}\n<color=#e5daed>Leve até um carro e segure [E] para instalar</color>	Core/Player.cs
+Na mão:  {0}\n<color=#e2dcc8>Leve até um carro e segure [E] para instalar</color>	Core/Player.cs
 Instalando {0}...  {1}%	Core/Player.cs
 segure [E]  Instalar {0} no {1}	Core/Player.cs
 Largue isso primeiro [G].	Core/PlayerDrive.cs
@@ -6773,7 +6932,7 @@ O guincho	Core/RoadLife.cs
 Pedir um guincho	Core/RoadLife.cs
 Corujas da Serra	Core/RoadLife.cs
 Achados	Core/RoadLife.cs
-Estrada Kawaii	Core/RoadLife.cs
+Estrada 24h	Core/RoadLife.cs
 Gente parada por aí	Core/RoadLife.cs
 Em andamento: {0}, {1}	Core/RoadLife.cs
 Desistir	Core/RoadLife.cs
@@ -6800,7 +6959,6 @@ Todos os seus carros já estão perto da oficina.	Core/RoadLife.cs
 RoadCam	Core/RoadLife.cs
 {0}.info	Core/SaveGame.cs
 dd/MM/yyyy  HH:mm	Core/SaveGame.cs
-Oficina Kawaii	Core/SaveGame.cs
 {0}.tmp	Core/SaveGame.cs
 Não consegui salvar o jogo!	Core/SaveGame.cs
 {0} × {1}	Core/Settings.cs
@@ -6854,6 +7012,7 @@ O que mais pesou	Core/Tired.cs
 Nem um centavo mudou de dono.	Core/Tired.cs
 Para hoje	Core/Tired.cs
 Começar o dia	Core/Tired.cs
+OficinaKawaii	Core/Updater.cs
 Updater	Core/Updater.cs
 A página de atualizações ainda não tem nenhuma versão.	Core/Updater.cs
 Sem resposta da página de atualizações. Confira a internet.	Core/Updater.cs
@@ -6880,11 +7039,11 @@ O download parou no meio. O que já baixou fica guardado: tente de novo.	Core/Up
 :troca\n{0}robocopy.exe "atualizacao\\novo" "." /E /IS /IT /R:8 /W:1 /NFL /NDL /NJH /NJS >"atualizacao\\troca.log"\nif errorlevel 8 (set /a n+=1 & if %n% LSS 5 ({1}ping.exe -n 3 127.0.0.1 >nul & goto troca) else goto fim)	Core/Updater.cs
 del /q "{0}" 2>nul	Core/Updater.cs
 rmdir /s /q "atualizacao\\novo"\nrmdir /s /q "atualizacao\\pedacos"\n:fim\n{0}exit	Core/Updater.cs
-start "" "OficinaKawaii.exe"	Core/Updater.cs
+start "" "{0}.exe"	Core/Updater.cs
 /c ""{0}""	Core/Updater.cs
 Não consegui começar a troca ({0}).	Core/Updater.cs
 Sua versão: <b>{0}</b>{1}	Core/Updater.cs
-Mais nova: <b>{0}</b>  <color=#b9a6c6>{1}</color>	Core/Updater.cs
+Mais nova: <b>{0}</b>  <color=#aaa593>{1}</color>	Core/Updater.cs
 Perguntando se tem novidade...	Core/Updater.cs
 Você já está com a versão mais nova. Pode ir sujar as mãos.	Core/Updater.cs
 Aperte o botão para procurar uma versão nova.	Core/Updater.cs
@@ -6932,8 +7091,10 @@ Peças	Shop/Computer.cs
 AutoPeças Akemi	Shop/Computer.cs
 Doutora do Motor	Shop/Computer.cs
 Doutora do Motor - diagnóstico em domicílio	Shop/Computer.cs
-Loja Kawaii	Shop/Computer.cs
-Loja Kawaii - tudo que você não precisa (mas quer)	Shop/Computer.cs
+Loja Capricho	Shop/Computer.cs
+Loja Capricho - tudo que você não precisa (mas quer)	Shop/Computer.cs
+Fachada & Cia	Shop/Computer.cs
+Fachada & Cia: visuais para oficina	Shop/Computer.cs
 DesapegaCar	Shop/Computer.cs
 DesapegaCar - quem procura, acha defeito	Shop/Computer.cs
 Estética do Bairro	Shop/Computer.cs
@@ -6944,13 +7105,13 @@ Banco	Shop/Computer.cs
 Banco do Brasilzinho - Internet Banking	Shop/Computer.cs
 Papinho	Shop/Computer.cs
 Papinho Messenger	Shop/Computer.cs
-Estrada Kawaii - guincho, achados e corujas	Shop/Computer.cs
+Estrada 24h - guincho, achados e corujas	Shop/Computer.cs
 Calendário	Shop/Computer.cs
 Calendário da Vila	Shop/Computer.cs
 Campo Minado	Shop/Computer.cs
 Lembretes	Shop/Computer.cs
 Lembretes - Bloco de Notas	Shop/Computer.cs
-Kawaiiamp	Shop/Computer.cs
+Graxamp	Shop/Computer.cs
 Calculadora	Shop/Computer.cs
 Aparência	Shop/Computer.cs
 Propriedades de vídeo	Shop/Computer.cs
@@ -6959,8 +7120,8 @@ Tahoma	Shop/Computer.cs
 Verdana	Shop/Computer.cs
 Segoe UI	Shop/Computer.cs
 pc{0}{1}	Shop/Computer.cs
-Kawaii<color=#ff8fbf>OS</color> <size=30>xp</size>	Shop/Computer.cs
-- Kawaii Explorer	Shop/Computer.cs
+Graxa<color=#ffb25a>OS</color> <size=30>xp</size>	Shop/Computer.cs
+- Graxa Explorer	Shop/Computer.cs
 Endereço	Shop/Computer.cs
 Ir	Shop/Computer.cs
 <i>iniciar</i>	Shop/Computer.cs
@@ -7292,6 +7453,34 @@ Alguma peça que era boa não é mais. Pense no que você apertou demais ou deix
 Recoloque: {0}.	Shop/Doc.cs
 Aperte: {0}{1}.	Shop/Doc.cs
 ({0} N·m)	Shop/Doc.cs
+Fachada & Cia: {0}	Shop/Fachada.cs
+estilo:{0}	Shop/Fachada.cs
+Placa pintada à mão com quatro luminárias	Shop/Fachada.cs
+Azulejo verde, paredes creme e piso de cimento	Shop/Fachada.cs
+Escrivaninha de aço, sofá de couro e ventilador	Shop/Fachada.cs
+Placa com quadriculado e números de porta	Shop/Fachada.cs
+Faixa laranja em volta da sala, piso claro	Shop/Fachada.cs
+Bancos de corrida, troféus, capacetes e mesa de pneu	Shop/Fachada.cs
+Neon vermelho e azul	Shop/Fachada.cs
+Grafites, paredes escuras e fitas de luz	Shop/Fachada.cs
+Sofá de paletes, caixas de som e um semáforo que ninguém devolveu	Shop/Fachada.cs
+Letras claras de alumínio	Shop/Fachada.cs
+Parede branca, piso epóxi e luz de hospital	Shop/Fachada.cs
+Armários brancos, bancada longa e sofá cinza	Shop/Fachada.cs
+Neon rosa com coração e gatinho	Shop/Fachada.cs
+Cantinho rosa, tapete fofo e luzinhas	Shop/Fachada.cs
+Cadeira gamer, sofá, pelúcia e pôsteres da turma	Shop/Fachada.cs
+Visuais para oficina. Medimos, pintamos e penduramos a placa enquanto você toma um café.	Shop/Fachada.cs
+É o visual de hoje	Shop/Fachada.cs
+Já é seu, de herança	Shop/Fachada.cs
+Já é seu. Trocar é de graça	Shop/Fachada.cs
+Em uso	Shop/Fachada.cs
+Usar este visual	Shop/Fachada.cs
+Pronto! A equipe já foi embora e só deixou uma escada.	Shop/Fachada.cs
+Comprar e instalar	Shop/Fachada.cs
+Instalado. A placa ficou reta, conferimos duas vezes.	Shop/Fachada.cs
+em uso	Shop/Fachada.cs
+Comprou uma vez, é seu para sempre. Trocamos quantas vezes quiser. As cores dos menus vão junto.	Shop/Fachada.cs
 plug wires	Shop/Faults.cs
 Na lenta ele treme, como se um cilindro estivesse de folga.	Shop/Faults.cs
 Treme parado e melhora um pouquinho acelerando. Só um lado do motor parece preguiçoso.	Shop/Faults.cs
@@ -7656,7 +7845,7 @@ Empréstimo vence hoje: {0}	Shop/Loans.cs
 Um carro preto para na frente da oficina.\nNinguém desce por um bom tempo.	Shop/Loans.cs
 Toc, toc, toc.	Shop/Loans.cs
 "Boa noite, dona Hana. É sobre o contrato."	Shop/Loans.cs
-Ninguém mais viu a Hana na Vila Kawaii.\n\nO banco ficou com a oficina. O Caramelo ainda espera na porta.	Shop/Loans.cs
+Ninguém mais viu a Hana na Vila Ipê.\n\nO banco ficou com a oficina. O Caramelo ainda espera na porta.	Shop/Loans.cs
 Este jogo salvo foi perdido.	Shop/Loans.cs
 Empréstimo pessoal	Shop/Loans.cs
 Confiança do banco: {0}	Shop/Loans.cs
@@ -8781,9 +8970,7 @@ O tempo acabou!	Story/Cargo.cs
 Tempo	Story/Cargo.cs
 mf_{0}_c{1}	Story/Cargo.cs
 na	Story/Cargo.cs
-no	Story/Cargo.cs
 da	Story/Cargo.cs
-do	Story/Cargo.cs
 no bagageiro da moto	Story/Cargo.cs
 na caçamba {0}	Story/Cargo.cs
 [E] Pôr {0} {1}	Story/Cargo.cs
@@ -9196,7 +9383,6 @@ Carcaça: {0}	Story/EngineGuide.cs
 {0}: está na frente da oficina. O bloco vai para o cavalete assim que ele estiver livre.	Story/EngineGuide.cs
 O bloco do {0} está no cavalete. Mãos à obra!	Story/EngineGuide.cs
 Projeto concluído: {0}!  Reputação +5	Story/EngineGuide.cs
-Vovô	Story/EngineGuide.cs
 Ouvi daqui, pelo telefone. Esse você montou sem mim. Esse é seu.	Story/EngineGuide.cs
 Mais um que levantou da cama. Você já perdeu a conta? Eu não.	Story/EngineGuide.cs
 Eu vendi sucata e você me devolve um carro. Isso é feitiçaria ou é torque?	Story/EngineGuide.cs
@@ -10489,7 +10675,8 @@ Siga a pista do Caramelo.	Story/QuestData.cs
 Uma página solta	Story/QuestData.cs
 {0}: recolha do chão.	Story/QuestData.cs
 A SUBIDA\n\n\nTrês minutos e cinquenta e oito.\n\nA estrada da serra continua aberta. Tem uma placa nova na última curva, pintada à mão: 27.\n\nA Kaori aparece às quintas. Ela come o pão devagar agora.\n\nA Rin desenhou todas vocês no caderno. Não mostra para ninguém.\n\nA Mel pôs um turbo na cafeteira. Funciona.\n\nA Valentina dirigiu um dos carros. Com lenço no cabelo.\n\nO Kenji levou o pai até a mureta. Os dois ficaram um tempo lá.\n\nE o cronômetro está na parede da oficina, andando.\nAlguém dá corda nele todo dia.\n\n\n\nObrigada por jogar até aqui.\nA porta continua aberta.	Story/QuestData.cs
-OFICINA KAWAII\n\n\nO Vovô voltou a morar na casa da esquina.\nEle não aperta mais parafuso. Ele aponta.\n\nO Kenji estaciona o M3 na sua frente toda sexta. Para o café, diz ele.\n\nA Akemi pendurou uma foto sua atrás do balcão. Nega até hoje.\n\nA Dona Tereza ensina a rua inteira a dirigir no Azulão.\n\nO Caramelo tomou banho. Uma vez.\n\nE o Gol...\no Gol nunca mais ficou parado.\n\n\n\nObrigada por jogar.\nA oficina continua aberta: tem sempre mais um carro na porta.	Story/QuestData.cs
+OFICINA DO VOVÔ\n\n\nO Vovô voltou a morar na casa da esquina.\nEle não aperta mais parafuso. Ele aponta.\n\nO Kenji estaciona o M3 na sua frente toda sexta. Para o café, diz ele.\n\nA Akemi pendurou uma foto sua atrás do balcão. Nega até hoje.\n\nA Dona Tereza ensina a rua inteira a dirigir no Azulão.\n\nO Caramelo tomou banho. Uma vez.\n\nE o Gol...\no Gol nunca mais ficou parado.\n\n\n\nObrigada por jogar.\nA oficina continua aberta: tem sempre mais um carro na porta.	Story/QuestData.cs
+c1a:150:v gol:900:v c1b:120:v c2a:180:v c2b:320:v c3a:380:v c3b:650:v festa:400:v divida:200:v c6:900:v c7b:1300:v c8a:900:v c8b:1600:v zoe0:60 mel0:140 pastel:80 chupeta:130 empurra:150 recorde:70 verso:130 panfleto:110 soneca:80 emprestado:160 h_banco:90 h_kenji:110 h_leilao:130 h_pista1:130 h_pista2:180 h_pista3:320 v2:140 v3:220 v5:480 v6:560 v9:700 a_quiz:60 s_chevette:900 mt_neblina:600	Story/Quests.cs
 História	Story/Quests.cs
 Entregas e caronas	Story/Quests.cs
 Corridas	Story/Quests.cs
@@ -10506,6 +10693,7 @@ Fale com {0}{1}.	Story/Quests.cs
 Bico feito: {0}	Story/Quests.cs
 quest:{0}	Story/Quests.cs
 Concluído: {0}	Story/Quests.cs
+Envelope do Vovô: {0}	Story/Quests.cs
 Converse com {0}.	Story/Quests.cs
 {0} vai ligar. [C] atende o celular.	Story/Quests.cs
 Celeiro da Estrada Velha	Story/RoadBarns.cs
@@ -11538,7 +11726,7 @@ RETÃO DE TESTE	Track/Strip.cs
 máxima	Track/Strip.cs
 Pare e arranque para medir de novo	Track/Strip.cs
 mata{0}	Track/StripScene.cs
-OFICINA KAWAII	Track/StripScene.cs
+OFICINA DO VOVÔ	Track/StripScene.cs
 FERRO VELHO	Track/StripScene.cs
 RAFA PNEUS	Track/StripScene.cs
 BAR DO ZÉ	Track/StripScene.cs
@@ -11732,7 +11920,6 @@ Nenhum carro seu por enquanto.	UI/Book.cs
 não usa essa peça	UI/Book.cs
 Procurar...	UI/Book.cs
 Índice	UI/Book.cs
-Voltar	UI/Book.cs
 Vela branca: falta combustível	UI/Book.cs
 Cor de tijolo: no ponto	UI/Book.cs
 Vela preta: combustível demais	UI/Book.cs
@@ -12194,7 +12381,6 @@ Quem vai jogar?	UI/Menu.cs
 Novo perfil	UI/Menu.cs
 {0} de jogo\nDesde {1}	UI/Menu.cs
 Dia {0}  ·  {1} consertos	UI/Menu.cs
-Em uso	UI/Menu.cs
 Apagar o perfil "{0}" e todos os jogos salvos dele?	UI/Menu.cs
 Tudo liberado, sem dinheiro e sem história. Cada garagem tem o seu próprio jogo salvo.	UI/Menu.cs
 Garagem {0}	UI/Menu.cs
@@ -12449,7 +12635,9 @@ tampa do distribuidor	UI/Tuning.cs
 Barlow-Medium	UI/UI.cs
 Barlow-SemiBold	UI/UI.cs
 BarlowCondensed-Bold	UI/UI.cs
+SairaStencilOne-Regular	UI/UI.cs
 BarlowCondensed-SemiBold	UI/UI.cs
+SairaCondensed-SemiBold	UI/UI.cs
 M PLUS Rounded 1c	UI/UI.cs
 Yu Gothic UI	UI/UI.cs
 Segoe UI Symbol	UI/UI.cs
@@ -12515,6 +12703,32 @@ Largue isso primeiro [G]. O barco já tem peso demais.	World/AguaNado.cs
 Tire a mão do acelerador primeiro.	World/AguaNado.cs
 [W] [S] motor    [A] [D] virar    [E] descer    [V] ver de fora	World/AguaNado.cs
 [W] [S] acelerar e ré    [A] [D] virar    [E] descer    [V] ver de fora    [H] buzina	World/AguaNado.cs
+EXPEDIÇÃO	World/Arredores.cs
+buzine e tenha fé	World/Arredores.cs
+DOCA\n{0}	World/Arredores.cs
+LEILÃO TODA SEXTA	World/Arredores.cs
+carros • motos • sucata boa	World/Arredores.cs
+VENHA VER ANTES	World/Arredores.cs
+depois não adianta reclamar	World/Arredores.cs
+MARÉ ALTA	World/Arredores.cs
+combustíveis	World/Arredores.cs
+GASOLINA	World/Arredores.cs
+ÁLCOOL	World/Arredores.cs
+DIESEL	World/Arredores.cs
+PNEUS AKEMI	World/Arredores.cs
+ÓLEO CAPIVARA	World/Arredores.cs
+VELAS FAÍSCA	World/Arredores.cs
+BATERIAS TROVÃO	World/Arredores.cs
+RÁDIO MARÉ 98,3	World/Arredores.cs
+FILTROS SOPRO	World/Arredores.cs
+ESTRELA MOTORS	World/Arredores.cs
+carros de luxo e clássicos	World/Arredores.cs
+entrada pela frente, por favor	World/Arredores.cs
+OFICINA LIVRE	World/Arredores.cs
+FREIE COM O CORAÇÃO	World/Arredores.cs
+SOM BAIXO: 0 A 11	World/Arredores.cs
+AQUI SÓ RACHA A CONTA	World/Arredores.cs
+DEVAGAR TAMBÉM CHEGA	World/Arredores.cs
 Sabe de carro velho esquecido?	World/Barn.cs
 think: {0}\nhana: Vou dar uma olhada.	World/Barn.cs
 Vender um achado restaurado	World/Barn.cs
@@ -12656,8 +12870,8 @@ A bicicleta que você deixou aqui volta para o ponto "{0}" em menos de uma hora.
 C={0};s=.6	World/Bikes.cs
 C=c9ced4;s=.7;m=.85	World/Bikes.cs
 C=fff4d0;s=.9	World/Bikes.cs
-[E] Pedalar\n<color=#e5daed>volta sozinha para o ponto "{0}"</color>	World/Bikes.cs
-[E] Pegar a bicicleta\n<color=#e5daed>grátis; deixe onde quiser</color>	World/Bikes.cs
+[E] Pedalar\n<color=#e2dcc8>volta sozinha para o ponto "{0}"</color>	World/Bikes.cs
+[E] Pegar a bicicleta\n<color=#e2dcc8>grátis; deixe onde quiser</color>	World/Bikes.cs
 Pontos de bicicleta usados: {0} de {1}.	World/Bikes.cs
 As duas mãos no guidão: largue isso primeiro [G].	World/BikesRide.cs
 [E] descer    [H] campainha    [L] farol    [Shift] pedalar forte	World/BikesRide.cs
@@ -12679,7 +12893,6 @@ rock{0}	World/Bits.cs
 mata{0}{1}	World/Bits.cs
 folhas{0}	World/Bits.cs
 ETANOL	World/Bits.cs
-GASOLINA	World/Bits.cs
 AguaTampa	World/BoatShapes.cs
 PATINETE	World/BoatShapes.cs
 DALVA 03	World/BoatShapes.cs
@@ -12724,7 +12937,7 @@ DEVAGAR  •  TINTA FRESCA	World/Booth.cs
 filtro	World/Booth.cs
 EXAUSTÃO	World/Booth.cs
 MISTURA	World/Booth.cs
-Cabine de pintura\n<color=#e5daed>traga um carro, moto ou van aqui para dentro</color>	World/Booth.cs
+Cabine de pintura\n<color=#e2dcc8>traga um carro, moto ou van aqui para dentro</color>	World/Booth.cs
 Cabine: {0}	World/Booth.cs
 [E] Pintar e personalizar   {0}	World/Booth.cs
 A cabine está vazia. O portão abre pelo botão, e o carro entra dirigindo ou empurrado.	World/Booth.cs
@@ -12732,17 +12945,17 @@ tambor	World/Booth.cs
 ACREDITE NO ROLO	World/Booth.cs
 o catálogo é só um poema	World/Booth.cs
 [E] Painel do dinamômetro   {0}	World/Booth.cs
-[E] Painel do dinamômetro\n<color=#e5daed>traga um carro ou uma moto para o rolo</color>	World/Booth.cs
+[E] Painel do dinamômetro\n<color=#e2dcc8>traga um carro ou uma moto para o rolo</color>	World/Booth.cs
 Dina	World/Booth.cs
 Operadora do dinamômetro	World/Booth.cs
 Sala do dinamômetro, nos fundos da oficina	World/Booth.cs
 Fez física para medir estrelas. Acabou medindo Chevette. Diz que os dois fazem barulho igual, visto de longe.	World/Booth.cs
 livro relogio	World/Booth.cs
 CABINE	World/Booth.cs
-Cabine de pintura\n<color=#e5daed>crie um veículo primeiro</color>	World/Booth.cs
+Cabine de pintura\n<color=#e2dcc8>crie um veículo primeiro</color>	World/Booth.cs
 DINO	World/Booth.cs
 [E] Levar para o dinamômetro   {0}	World/Booth.cs
-Dinamômetro\n<color=#e5daed>crie um veículo primeiro</color>	World/Booth.cs
+Dinamômetro\n<color=#e2dcc8>crie um veículo primeiro</color>	World/Booth.cs
 Sala do dinamômetro. Para voltar: [Y], Pista, Oficina criativa.	World/Booth.cs
 golruns{0}	World/BoothJobs.cs
 {0}_p{1}1	World/BoothJobs.cs
@@ -12906,7 +13119,7 @@ flip{0}	World/BoothStick.cs
 para cima	World/BoothStick.cs
 para baixo	World/BoothStick.cs
 Hmm, {0}! Delícia.	World/Buildings.cs
-Guaraná\nKawaii	World/Buildings.cs
+Guaraná\nCapivara	World/Buildings.cs
 [E] Bomba: {0}{1}/L	World/BuildingsPlaces.cs
 Etanol	World/BuildingsPlaces.cs
 Gasolina	World/BuildingsPlaces.cs
@@ -12920,7 +13133,6 @@ Açaí da Praia	World/BuildingsPlaces.cs
 na tigela ou no copo	World/BuildingsPlaces.cs
 Pet Shop Caramelo	World/BuildingsPlaces.cs
 banho, tosa e carinho	World/BuildingsPlaces.cs
-Oficina Kawaii ♥	World/BuildingsPlaces.cs
 Hexa vem!	World/BuildingsPlaces.cs
 Casa do Construtor	World/BuildingsPlaces.cs
 cimento • areia • tijolo	World/BuildingsPlaces.cs
@@ -12962,7 +13174,7 @@ Posto Ipê	World/BuildingsPlaces.cs
 Gasolina Comum	World/BuildingsPlaces.cs
 Diesel S10	World/BuildingsPlaces.cs
 Conveniência Ipê	World/BuildingsPlaces.cs
-gelo • carvão • lanches	World/BuildingsPlaces.cs
+gelo • lanches • sabão para carro	World/BuildingsPlaces.cs
 Guaraná lata	World/BuildingsPlaces.cs
 Pão de queijo (de ontem)	World/BuildingsPlaces.cs
 AR E ÁGUA\ngrátis	World/BuildingsPlaces.cs
@@ -12970,13 +13182,10 @@ N. Sra. dos Motores • 1887	World/BuildingsPlaces.cs
 CAMPINHO DO HEXA	World/BuildingsPlaces.cs
 domingo 9h • perdeu, paga o pastel	World/BuildingsPlaces.cs
 [E] Chutar!	World/BuildingsPlaces.cs
-Corte R$ 25 • Opinião não solicitada: grátis	World/BuildingsPlaces.cs
 BANANA R$ 4,99	World/BuildingsPlaces.cs
-CAIXA {0}	World/BuildingsPlaces.cs
-MEGA-SENA	World/BuildingsPlaces.cs
-acumulou: R$ 87 milhões (e um sonho)	World/BuildingsPlaces.cs
 Açaí na tigela	World/BuildingsPlaces.cs
-Adote um\ncaramelo!	World/BuildingsPlaces.cs
+Reboco	World/CasarioKit.cs
+reboco {0}	World/CasarioKit.cs
 CENTRO	World/Centro.cs
 estacione onde der, reze onde puder	World/Centro.cs
 BANCO  •  LEILÃO	World/Centro.cs
@@ -12996,14 +13205,6 @@ Grudou no dente. Valeu a pena.	World/Centro.cs
 -92,348.5,0,14,12,5,9fd0c0,2f6f66	World/Centro.cs
 -72,348.5,0,15,12,7,ffbf69,8c3b2a	World/Centro.cs
 -189.5,256,-90,14,12,4,e9eef2,28527a	World/Centro.cs
-Lotérica Mão Fria:28527a	World/Centro.cs
-Salão Tesoura Louca:e8447c	World/Centro.cs
-Sapataria do Cacá:6b3f22	World/Centro.cs
-Pastel do Chan:c92f2f	World/Centro.cs
-Ótica Vê Bem:2f6fb0	World/Centro.cs
-Armarinho Zuzu:7a3fa0	World/Centro.cs
-Xerox & Cia:3a3a42	World/Centro.cs
-Papelaria Caderno:e0701f	World/Centro.cs
 PÁTIO DE LEILÕES	World/Centro.cs
 toda sexta • no estado • sem choro	World/Centro.cs
 DOU-LHE UMA...	World/Centro.cs
@@ -13121,6 +13322,10 @@ Três peixes: Biela, Pistão e Retentor. O Retentor vaza.	World/Cosmetica.cs
 Biela chega primeiro. Retentor deixa cair metade.	World/Cosmetica.cs
 Céu de estrelas no quarto	World/Cosmetica.cs
 Um projetor barato e o universo inteiro no teto.	World/Cosmetica.cs
+ff86b8:C=e8a53a;s=.4	World/Deco.cs
+f4e6f0:C=efe6d2;s=.4	World/Deco.cs
+ff8fc0:C=ffb43a;s=.5;e=ff9a1f;p=1.3	World/Deco.cs
+8a6fff:C=3fae8a;s=.4;e=3fae8a;p=1;g=0	World/Deco.cs
 T={0}	World/Deco.cs
 PbrFloor	World/Deco.cs
 [E] Fazer carinho no Caramelo\nsegure [E]: comandos{0}	World/Dog.cs
@@ -13216,14 +13421,18 @@ Puxadas guardadas	World/DynoPanel.cs
 marque até 5 para comparar	World/DynoPanel.cs
 Nada ainda. O papel está em branco e a Dina está ansiosa.	World/DynoPanel.cs
 dia {0}{1}	World/DynoPanel.cs
+C={0}{1}	World/Estilo.cs
+MECÂNICA EM GERAL	World/Estilo.cs
+Fusca • Gol • Opala • Kombi\ndesde 1978  ♥  fiado só amanhã	World/Estilo.cs
+LIXO	World/EstiloCasa.cs
 GUARANÁ CAPIVARA	World/Facade.cs
 geladinho até em agosto	World/Facade.cs
-SABÃO SAKURA	World/Facade.cs
+SABÃO TUBARÃO	World/Facade.cs
 lava até mágoa	World/Facade.cs
 CAFÉ DA VILA	World/Facade.cs
 acorda até motor afogado	World/Facade.cs
-RÁDIO KAWAII	World/Facade.cs
-157 FM   só modão e j-pop	World/Facade.cs
+RÁDIO DA SERRA	World/Facade.cs
+157 FM   só modão e chiado	World/Facade.cs
 Falls	World/Falls.cs
 CACHOEIRA DO VÉU	World/Falls.cs
 não alimente os micos (eles cobram)	World/Falls.cs
@@ -13534,11 +13743,9 @@ Clínica do Sorriso	World/FillCentro.cs
 o dente é seu, a gente cuida	World/FillCentro.cs
 CAFÉ DA SERRA	World/FillCentro.cs
 acorda até motor velho	World/FillCentro.cs
-PNEUS AKEMI	World/FillCentro.cs
 redondos desde 1987	World/FillCentro.cs
 SABÃO CORUJA	World/FillCentro.cs
 lava até consciência	World/FillCentro.cs
-RÁDIO MARÉ 98,3	World/FillCentro.cs
 só sucesso, só chiado	World/FillCentro.cs
 GUARANÁ JABUTI	World/FillCentro.cs
 devagar se vai doce	World/FillCentro.cs
@@ -13581,6 +13788,7 @@ O queijo é da cabra, o mel é da briga.	World/FillRoads.cs
 capao{0}	World/FillRoads.cs
 Grass	World/GroundCover.cs
 GARAGEM DA HANA	World/HomeGarage.cs
+carro velho é carro com história	World/HomeGarage.cs
 boa viagem, volte inteira ♥	World/HomeGarage.cs
 [E] Abrir o portão {0}	World/HomeGarage.cs
 P{0}	World/HomeGarage.cs
@@ -13798,7 +14006,7 @@ MIRANTE	World/Serra.cs
 logo ali, à esquerda  ◄	World/Serra.cs
 estacione no recuo  ►	World/Serra.cs
 sinta o cheiro de sal	World/Serra.cs
-VILA KAWAII  1,9 km	World/Serra.cs
+VILA IPÊ  1,9 km	World/Serra.cs
 S. Cristóvão, olhai pelos freios	World/Serra.cs
 CAPIVARA MECÂNICA	World/Serra.cs
 obra do povo da vila, 1989	World/Serra.cs
@@ -13856,6 +14064,12 @@ O Seu Faísca desligou tudo na tomada. Tudo mesmo.	World/ShopHours.cs
 Karao	World/ShopHours.cs
 Ninguém canta bem antes das seis da tarde. Nem depois.	World/ShopHours.cs
 O ferro também descansa.	World/ShopHours.cs
+Surf	World/ShopHours.cs
+O Lucas foi ver se o mar ainda está lá.	World/ShopHours.cs
+Sorvet	World/ShopHours.cs
+Os sabores também precisam dormir. No freezer.	World/ShopHours.cs
+Peixaria	World/ShopHours.cs
+O peixe acabou. O pirão também.	World/ShopHours.cs
 Livraria	World/ShopHours.cs
 As histórias estão dormindo de orelha dobrada.	World/ShopHours.cs
 {0}h{1}	World/ShopHours.cs
@@ -13867,9 +14081,127 @@ aberto das {0}	World/ShopHours.cs
 às {0}	World/ShopHours.cs
 {0}  •  fechado\n{1}	World/ShopHours.cs
 [E] Esperar abrir ({0})	World/ShopHours.cs
-<color=#e5daed>Abre às {0}</color>   [E] Bater	World/ShopHours.cs
+<color=#e2dcc8>Abre às {0}</color>   [E] Bater	World/ShopHours.cs
 O tempo passou, e a cortina subiu.	World/ShopHours.cs
 {0} está fechando. Hora de ir.	World/ShopHours.cs
+Padaria:padaria:ffe6a8:75	World/ShopKit.cs
+Bar do:bar:7c2420:68	World/ShopKit.cs
+Ipê:ipe:1f5a56:215	World/ShopKit.cs
+Akemi:akemi:f0b830:52	World/ShopKit.cs
+Borracharia:borracharia:f0b830:68	World/ShopKit.cs
+Barbearia:barbearia:28548c:68	World/ShopKit.cs
+Dois Irmãos:irmaos:efe3c4:75	World/ShopKit.cs
+Boa Sorte:loterica:f2d23a:215	World/ShopKit.cs
+Açaí:acai:b8d84a:52	World/ShopKit.cs
+Pet Shop:pet:ffe6a8:75	World/ShopKit.cs
+Construtor:construtor:efe3c4:68	World/ShopKit.cs
+do Mar:convmar:efe3c4:215	World/ShopKit.cs
+Surf:surf:1f5a56:75	World/ShopKit.cs
+Sorvet:sorveteria:2f8f83:52	World/ShopKit.cs
+Peixaria:peixaria:efe3c4:75	World/ShopKit.cs
+Maré:mare:efe3c4:68	World/ShopKit.cs
+Farmácia:farmacia:2f6f4f:215	World/ShopKit.cs
+Turbo:turbo:ffb070:90	World/ShopKit.cs
+Cantina:cantina:ffe6a8:75	World/ShopKit.cs
+Móveis:moveis:dcc48a:52	World/ShopKit.cs
+Flori:flori:efe3c4:75	World/ShopKit.cs
+Eletr:eletronica:f0b830:90	World/ShopKit.cs
+Karao:karaoke:ffd84d:90	World/ShopKit.cs
+Academia:academia:f0b830:52	World/ShopKit.cs
+Livraria:livraria:ffe6a8:75	World/ShopKit.cs
+Mão Fria:maofria:efe3c4:215	World/ShopKit.cs
+Tesoura:tesoura:7c2420:52	World/ShopKit.cs
+Cacá:caca:f0b830:75	World/ShopKit.cs
+Chan:chan:f0b830:68	World/ShopKit.cs
+Ótica:otica:28548c:52	World/ShopKit.cs
+Zuzu:zuzu:efe3c4:75	World/ShopKit.cs
+Xerox:xerox:efe3c4:68	World/ShopKit.cs
+Papelaria:papelaria:e2702a:90	World/ShopKit.cs
+ShopSight	World/ShopSight.cs
+bancada_barb -2.2 4.7; bancada_barb 0 4.7; bancada_barb 2.2 4.7; cadeira_barb -2.2 3.5 180; cadeira_barb 0 3.55 168; cadeira_barb 2.2 3.5 200; cadeiras_espera -2.95 1.95 -90; toalheiro 3.05 3.0 90; balcao_verm 2.55 1.75 90 0 .8; @caixa_reg 2.55 1.5 90 .84 .8; @suporte_revista 2.95 .75 90; vent_parede -3.15 3.7 -90 2.0; relogio_loja 1.1 4.9 0 2.3; vent_parede 3.18 4.2 90 2.0; folhinha 3.2 1.3 90 1.6; #q_barba 3.17 2.3 90 1.75 .72; #c_corte -3.17 1.5 -90 1.65 .85; #c_navalha -3.17 2.6 -90 1.65 .75; ventilador 0 2.2 0 2.85; @jornal -2.95 1.4 20 .48 .8; @xarope 2.55 2.1 0 .84; @creme 2.55 2.25 0 .84; extintor13 -3.05 .5 -90 .5	World/Shops13.cs
+[E] Sentar na cadeira do Nelson	World/Shops13.cs
+Só as pontas? Todo mundo diz isso. Todo mundo sai com mullet.	World/Shops13.cs
+Graxa no cabelo segura mais que gel. Fica a dica.	World/Shops13.cs
+Meu pai cortou o cabelo do prefeito. Uma vez. O prefeito mudou de cidade.	World/Shops13.cs
+guiche -2.4 3.35; guiche -.8 3.35; guiche .8 3.35; guiche 2.4 3.35; mesa_volantes -3.1 1.7 -90; mesa_volantes 3.1 1.7 90; fila13 -1.1 2.05 90; fila13 1.35 2.05 90; painel_mega 0 3.28 0 2.44; porquinho -1.35 3.05 200 1.05; porquinho 1.4 3.05 160 1.05 .7; #c_mega -3.5 2.75 -90 1.75 .85; #q_loteria 3.5 2.7 90 1.75 .7; relogio_loja -2.6 3.28 0 2.55; folhinha 3.52 3.45 90 1.6; vent_parede 3.45 1.0 90 2.2; extintor13 -3.4 .5 -90 .5; #c_oferta 3.5 .7 90 1.7 .6	World/Shops13.cs
+SONHOS	World/Shops13.cs
+[E] Conferir o bilhete	World/Shops13.cs
+Moça do caixa	World/Shops13.cs
+Acertou dois números. Um deles era o do CEP.	World/Shops13.cs
+Não foi dessa vez. Também não foi da outra.	World/Shops13.cs
+Se ganhar, lembra de mim. Meu nome está no crachá, bem grande.	World/Shops13.cs
+coberturas -2.0 3.3; maquina_acai -3.2 4.55; maquina_acai -2.55 4.55; liquidificador .3 4.6 0 .95; liquidificador .7 4.6 0 .95; liquidificador 1.1 4.6 0 .95; copos_pilha 1.9 4.6 0 .95; copos_pilha -.7 3.3 0 1.06; geladeira2 3.05 4.5; banco_giro -.5 2.55; banco_giro .4 2.5; banco_giro 1.3 2.55; #q_acai .3 4.88 0 2.05 .75; #c_acai -1.35 4.88 0 1.95 .9; #c_acai 3.7 2.4 90 1.6 .8; relogio_loja 1.6 4.9 0 2.1; vent_parede -3.72 2.6 -90 2.1; ~@laranja 1.55 3.3 0 1.06 1.2; ~@manga 1.7 3.2 0 1.06 1.2; ~@melancia -.2 4.6 0 .95 .9	World/Shops13.cs
+[E] Olhar as coberturas	World/Shops13.cs
+Placa do balcão	World/Shops13.cs
+Três coberturas grátis. A quarta custa a sua dignidade.	World/Shops13.cs
+Paçoca, granola, leite condensado. Dieta é segunda-feira.	World/Shops13.cs
+gaiolas -4.0 3.55 -90; aquarios -2.6 4.18; caminhas -2.75 1.2 0 .02; caminhas -2.0 1.15 40 .02 .8; casinha_cao -3.75 2.0 -62; saco_racao -.95 4.2; saco_racao -.45 4.22 4; saco_racao -.7 3.98 -6 0 .9; saco_gato .1 4.22; saco_gato .52 4.2 5; saco_areia .95 4.22; coleiras 3.0 4.41 0 1.35; potes_pet 3.4 2.85 0 .95 .8; bolas_pet 2.55 2.8 0 .95 .8; gaiola_ave 1.55 4.1; banheira_pet 3.95 1.45 90; mesa_tosa 2.2 1.1 0 0 .8; #q_pet 4.17 3.5 90 1.85 .7; #c_racao -4.17 2.3 -90 1.75 .8; relogio_loja .2 4.4 0 2.45; #c_racao .25 4.38 0 1.55 .7; ~@racao_saco 3.55 4.2 0 0 1; ~@conserva_racao 3.2 2.9 0 .95 1.2; ~@conserva_racao 2.95 2.95 20 .95 1.2	World/Shops13.cs
+[E] Espiar as gaiolas	World/Shops13.cs
+Hamster nº 4	World/Shops13.cs
+Ele olha para você. Você olha para ele. Ele venceu.	World/Shops13.cs
+A plaquinha diz: não alimentar. O hamster diz: por favor.	World/Shops13.cs
+Quarto dia sem fugir. Recorde da casa.	World/Shops13.cs
+tintas -4.1 5.2; painel_ferram -1.7 5.4 0 1.0; loucas -2.6 3.2 0 0 .9; pallet_cimento -4.55 1.15; pallet_tijolo -3.2 1.15; pallet_bloco 4.45 1.3 90; carrinho_mao 2.9 1.45 24; tubos -4.98 3.2 -90 0 .75; portas_expo 3.7 5.15; escada13 1.6 5.05; betoneira 1.75 2.1 -30 0 .9; balcao_azul 3.6 3.55; @caixa_reg 4.2 3.55 180 1.06 .85; balanca13 3.0 3.5 0 1.045; #q_obra 5.17 3.6 90 1.75 .85; #c_ferram 5.17 2.3 90 1.7 .85; relogio_loja .4 5.4 0 2.3; vent_parede -5.15 4.4 -90 2.2; pallet_cimento .35 4.75 0 0 .85; extintor13 5.1 .6 90 .5; folhinha .4 5.42 0 1.55; #c_ferram -5.17 1.6 -90 1.75 .8	World/Shops13.cs
+monte_areia -7.4 1.6 0 -.14; pallet_tijolo 6.6 1.1 90 -.14; carrinho_mao -6.3 -.1 -60 -.14 1	World/Shops13.cs
+[E] Pedir um orçamento	World/Shops13.cs
+Balconista	World/Shops13.cs
+Reforma? Então multiplique por dois. E o prazo também.	World/Shops13.cs
+Tem a peça, só não tem a parte que encaixa nela.	World/Shops13.cs
+Cimento em pó é o que temos. Pronto, só com água e coragem.	World/Shops13.cs
+freezer_ilha -5.35 1.6 -90; balcao_petrol 4.05 2.15 0 -.035; @caixa_reg 4.6 2.1 180 1.01 .8; leitor 4.2 2.1 0 1.01; cesta_compras -1.3 .75; #c_revista -5.65 2.7 -90 1.6 .75; relogio_loja 2.05 3.9 0 2.35; #c_cera 2.35 3.88 0 1.35 .72; #c_sabao 5.67 1.35 90 1.6 .85; extintor13 5.6 .5 90 .5; vent_parede -5.65 3.2 -90 2.2; #c_cera 1.72 3.3 90 1.7 .85	World/Shops13.cs
+tambores 4.65 3.6 0 0 .85; escovas 5.7 2.9 90 1.25 .85; mangueira 5.62 2.05 90 1.0; lavadora 2.35 .75 160; aspirador13 5.25 .85 -60; baldes 4.55 .62 180; ceras 2.95 3.75 0 1.02; #q_lava 4.75 3.88 0 1.9 .62	World/Shops13.cs
+SABÃO, CERA E BRILHO	World/Shops13.cs
+[E] Comprar sabão, cera e fluidos	World/Shops13.cs
+freezer_gelo -5.4 -.5 0 -.105 .95; saco_carvao .55 -.45 8 -.105; saco_carvao .95 -.5 -6 -.105; ~saco_carvao .72 -.44 2 .42 .95	World/Shops13.cs
+geladeira3 2.35 5.55; freezer_ilha -5.1 2.6 -90; cesta_compras 2.6 1.2 0; carrinho 5.15 1.0 180; carrinho 5.15 1.45 180; leitor 3.95 2.15 0 1.02; balanca13 4.75 2.2 180 1.02; banca_legume -5.05 4.5 -90 0 .9; #c_oferta -5.35 1.2 -90 1.8 .8; relogio_loja 4.1 5.85 0 2.35; #c_oferta 5.35 4.4 90 1.8 .8; vent_parede 5.35 3.3 90 2.2; extintor13 5.3 .45 90 .6	World/Shops13.cs
+balanceadora -4.3 2.75 -90; tanque_teste .75 4.35 12; rodas_expo -4.68 5.75 -90 1.35 .9; #q_borr 4.7 5.9 90 1.75 .8; relogio_loja .9 6.92 0 2.4; extintor13 4.65 1.9 90 .5; vent_parede -4.7 4.4 -90 2.3; folhinha 1.0 6.93 0 1.6	World/Shops13.cs
+pneu_deitado 4.45 -.55 0 -.02; pneu_deitado -3.5 -.6 0 -.02	World/Shops13.cs
+geladeira2 -1.45 3.2; freezer_ilha -3.85 1.75 -90; balcao_azul 2.75 1.35; @caixa_reg 3.3 1.35 180 1.05 .8; #c_sorvete -4.17 2.9 -90 1.6 .7; rede_parede 4.18 2.2 90 1.75 .7; saco_carvao 2.1 3.25; saco_carvao 2.5 3.28 6; saco_sal 2.95 3.3; saco_sal 3.3 3.28 -5; #c_peixe 2.7 3.48 0 1.6 .75; relogio_loja 3.6 3.5 0 2.2; cesta_compras -2.2 .8	World/Shops13.cs
+freezer_gelo -3.6 -.55 0 -.04 .95	World/Shops13.cs
+rack_prancha -2.6 4.55; ~prancha0 -3.55 4.5 0 .1; ~prancha1 -2.98 4.5 0 .1; ~prancha3 -2.4 4.5 0 .1; ~prancha2 -1.85 4.5 0 .1; bancada_shape -3.1 2.6 0 0 .95; arara_surf 3.0 1.2; arara_surf 3.95 2.9 90; balcao_madeira 1.7 3.75; @caixa_reg 2.3 3.75 180 1.05 .8; parafinas .95 3.65 0 1.045; oculos 1.5 3.75 0 1.045; skates .4 4.88 0 1.0; #q_surf 2.2 4.88 0 1.95 .75; #c_onda 3.6 4.88 0 1.85 .85; #c_onda -4.17 3.4 -90 1.8 .85; manequim -1.95 .75; vent_parede 4.17 4.3 90 2.2; relogio_loja 1.2 4.9 0 2.2; ~prancha4 -4.1 1.35 -90 .02 .95	World/Shops13.cs
+prancha{0}	World/Shops13.cs
+vitrine_sorvete -1.45 3.35; balcao_petrol 1.9 3.35; casquinhas 2.5 3.3 0 1.045 1.1; taca 1.05 3.25 0 1.045 1.2; taca 1.2 3.4 40 1.045 1.2; @caixa_reg 2.05 3.4 180 1.045 .8; maquina_acai -3.25 4.55; liquidificador -.6 4.65 0 .95; liquidificador -.2 4.65 0 .95; copos_pilha .3 4.65 0 .95; geladeira2 3.05 4.5; banco_giro 1.2 2.6; banco_giro 2.0 2.55; banco_giro 2.8 2.6; #q_gelo -.1 4.88 0 2.05 .8; #c_sorvete -1.55 4.88 0 1.95 .9; #c_sorvete 3.67 2.2 90 1.65 .85; relogio_loja 1.3 4.9 0 2.2; vent_parede -3.67 2.5 -90 2.2; freezer_ilha -3.35 1.9 -90	World/Shops13.cs
+casquinha_gigante -3.35 -.62 0 -.03 .9	World/Shops13.cs
+bancada_peixe -2.7 3.55; tanque_lagosta -4.85 1.55 -90; fogao_ind 3.9 5.5; facas -2.2 5.88 0 1.75; rede_parede -3.9 5.85 0 1.75; balcao_azul .4 3.6 0 0 .8; balanca13 .1 3.6 0 .84; @caixa_reg .8 3.6 180 .84 .75; freezer_gelo 4.95 3.9 90 0 .9; #q_peixe .5 5.9 0 1.95 .85; #c_peixe -5.17 3.4 -90 1.85 .9; #c_peixe 5.17 2.3 90 1.85 .8; relogio_loja 1.9 5.92 0 2.2; vent_parede 5.17 5.0 90 2.3	World/Shops13.cs
+geladeira3 1.0 4.6; geladeira2 2.75 4.6; banca_fruta -4.3 2.0 -90; banca_legume 1.6 1.0 0 0 .9; balcao_verm 3.55 2.3; @caixa_reg 4.1 2.3 180 1.05 .8; balanca13 3.0 2.3 180 1.05; saco_carvao 4.4 4.6; saco_carvao 4.0 4.62 7; saco_sal 4.5 4.15 90; #c_oferta 4.67 3.3 90 1.75 .85; #c_oferta -4.67 3.4 -90 1.75 .8; relogio_loja 4.0 4.9 0 2.3; cesta_compras 2.6 .7; vent_parede 4.67 1.4 90 2.2	World/Shops13.cs
+vitrine_perfume -4.95 4.35 -90 0 .95; fraldas -2.55 1.55 0 0 .85; pressao 1.75 4.15 0 1.02; #c_perfume -5.17 3.35 -90 1.8 .75; relogio_loja 4.55 5.87 0 2.6; extintor13 5.1 1.6 90 .5; folhinha 5.14 5.0 90 1.8	World/Shops13.cs
+cama_casal -3.7 1.5 -90 .012 .92; guarda_roupa -.5 5.6; luminaria_pe -4.45 5.4; luminaria_pe .55 4.6; abajur 3.55 5.2 0 .58 .8; tapetes_rolo 4.2 2.75 90 0 .75; #c_sofa -4.67 3.6 -90 1.75 .85; relogio_loja 3.3 5.87 0 2.3; cadeira13 1.35 2.5 150	World/Shops13.cs
+parede_tv 3.1 5.6 0 0 .98; som_torre -3.35 1.2; games 2.75 2.2; geladeira_velha .95 5.45; vitrola 4.55 1.35 20 .62; #q_tv -5.17 3.9 -90 1.8 .8; #c_tv 5.17 4.6 90 1.85 .85; relogio_loja 1.35 5.87 0 2.2; vent_parede -5.17 5.0 -90 2.2; fita_cassete -3.0 4.0 0 1.02	World/Shops13.cs
+rack_agacho -4.35 5.45; puxador -2.55 5.55; leg_press -.75 5.15 0 0 .95; torre_anilhas .75 5.95; espaldar -5.2 4.05 -90; remo13 1.95 3.1; colchonetes -4.75 2.35 -90; bola_suica 4.9 5.0; bola_med 1.0 5.4; bebedouro13 5.05 .75 90; banco_vest -4.75 .75 90 0 .8; ventilador -2 3 0 2.85; ventilador 2 3 0 2.85; #c_treino -5.17 4.95 -90 2.0 .8; #c_agua 5.17 4.0 90 2.0 .8; vent_parede 5.17 3.2 90 2.35; relogio_loja 4.6 6.37 0 2.35	World/Shops13.cs
+Lotérica Mão Fria	World/Shops13.cs
+apostas e consolos	World/Shops13.cs
+A Mão Fria fechou depois do último prêmio. O dono também jogava.	World/Shops13.cs
+Salão Tesoura Louca	World/Shops13.cs
+hora marcada, só com a Dona Neusa	World/Shops13.cs
+Só com hora marcada. A próxima é em março.	World/Shops13.cs
+Sapataria do Cacá	World/Shops13.cs
+meia sola e meia palavra	World/Shops13.cs
+"Pronto na sexta." Não diz qual sexta.	World/Shops13.cs
+Pastel do Chan	World/Shops13.cs
+volta quando o óleo esfriar	World/Shops13.cs
+O Chan foi buscar palmito. Em 1994.	World/Shops13.cs
+Ótica Vê Bem	World/Shops13.cs
+fechada para ver melhor	World/Shops13.cs
+Dá para ver que está fechado. Então a vista está boa.	World/Shops13.cs
+Armarinho Zuzu	World/Shops13.cs
+botão, linha e fofoca	World/Shops13.cs
+A Zuzu só abre em dia de chuva. É quando ela costura.	World/Shops13.cs
+Xerox & Cia	World/Shops13.cs
+cópia da cópia	World/Shops13.cs
+A máquina quebrou. O aviso é uma cópia do aviso.	World/Shops13.cs
+Papelaria Caderno	World/Shops13.cs
+volta às aulas, talvez	World/Shops13.cs
+Abre em fevereiro, com a volta às aulas e às dívidas.	World/Shops13.cs
+porta{0}	World/Shops13.cs
+#painel_led 0 0 1.1 .42; porquinho -.7 20 0 1.1; porquinho .1 -20 0 1.4; porquinho .8 0 0 .9; #c_mega -.95 0 .62 .55; #q_loteria .85 0 .55 .5	World/Shops13.cs
+manequim -.9 0 0 .95; @shampoo -.2 0 0 1.4; @shampoo 0 0 0 1.4; @creme .2 0 0 1.4; #c_corte .5 0 1.0 .9; abajur 1.05 0 0 .9	World/Shops13.cs
+sapatos -.55 0 0 .95; sapatos .65 0 0 .95; sapatos 0 0 .62 .9	World/Shops13.cs
+@pastel -.9 0 0 1.6; @pastel -.6 40 0 1.6; @caldo -.2 0 0 1.4; @caldo .1 0 0 1.4; #c_oferta .8 0 1.0 .8; @garrafa_600 .45 0 0 1.2; #q_peixe -.6 0 1.15 .5	World/Shops13.cs
+oculos -.95 0 0 1.1; oculos -.35 0 0 1.1; oculos .25 0 0 1.1; #c_perfume .95 0 .95 .9	World/Shops13.cs
+rolos_tecido -.65 0 0 .95; manequim .6 -15 0 .95	World/Shops13.cs
+fardo_som -.7 0; #q_tv -.5 0 1.0 .62; #c_revista .65 0 .95 .9; @pilha1 .3 10 0 1.2; @pilha0 .85 40 0 1.2	World/Shops13.cs
+cadernos -.8 0 0 1.1; cadernos .0 0 0 1.1; @livro_aberto .75 20 .1 1.3; #c_revista .85 0 1.0 .7; @pilha0 1.1 0 0 1; #q_treino -.5 0 1.15 .55	World/Shops13.cs
+{0}  •  fechada\n[E] Bater na cortina	World/Shops13.cs
 EXPOSIÇÃO DE CARROS	World/Show.cs
 todo sábado • das 9 às 17h	World/Show.cs
 SUA VAGA	World/Show.cs
@@ -13940,7 +14272,6 @@ Estrela Motors: aberta das 9h às 19h. Dá para olhar pela vitrine.	World/Showro
 Cuide bem dele. Carros assim não se compram, se adotam.	World/Showroom.cs
 Parabéns, querida! Já mandei encerar duas vezes. Uma pelo brilho, outra pela emoção.	World/Showroom.cs
 COLEÇÃO HELENA	World/Showroom.cs
-ESTRELA MOTORS	World/Showroom.cs
 {0}   •   {1} cv   •   {2}   •   {3} kg	World/Showroom.cs
 tração traseira	World/Showroom.cs
 tração dianteira	World/Showroom.cs
@@ -13975,12 +14306,12 @@ Borracharia:borracharia	World/Spots.cs
 {0}.cliente2	World/Spots.cs
 {0}.cliente3	World/Spots.cs
 {0}.vaga	World/Spots.cs
-Guincho trancado\n<color=#e5daed>Tem gente pedindo socorro: aceite no telefone, no caderno [J] ou no computador</color>	World/TowCalls.cs
-Guincho trancado\n<color=#e5daed>A chave só sai com um chamado aceito</color>	World/TowCalls.cs
-Guincho do Tião\n<color=#e5daed>A vaga está vazia. Ele aparece quando a oficina ficar conhecida</color>	World/TowCalls.cs
-Guincho do Tião\n<color=#e5daed>O caminhão agora é seu</color>	World/TowCalls.cs
+Guincho trancado\n<color=#e2dcc8>Tem gente pedindo socorro: aceite no telefone, no caderno [J] ou no computador</color>	World/TowCalls.cs
+Guincho trancado\n<color=#e2dcc8>A chave só sai com um chamado aceito</color>	World/TowCalls.cs
+Guincho do Tião\n<color=#e2dcc8>A vaga está vazia. Ele aparece quando a oficina ficar conhecida</color>	World/TowCalls.cs
+Guincho do Tião\n<color=#e2dcc8>O caminhão agora é seu</color>	World/TowCalls.cs
 Guincho do Tião\nEsperando socorro: {0}	World/TowCalls.cs
-Guincho do Tião\n<color=#e5daed>Ninguém na estrada agora. O telefone avisa</color>	World/TowCalls.cs
+Guincho do Tião\n<color=#e2dcc8>Ninguém na estrada agora. O telefone avisa</color>	World/TowCalls.cs
 Chevrolet C-40 Plataforma	World/TowCalls.cs
 O guincho é seu! A vaga ao lado do Pet Shop também.	World/TowCalls.cs
 Aluguel do guincho por um dia	World/TowCalls.cs
@@ -14106,12 +14437,14 @@ O {0} está todo em cima, na posição certa. Solte a alavanca e prenda as rodas
 (duas).	World/TowTruck.cs
 (quatro).	World/TowTruck.cs
 {0} no chão. Recolha a plataforma.	World/TowTruck.cs
+O {0} caiu do caminhão! Faltou prender as rodas com a cinta. Volte, desça a plataforma e carregue de novo.	World/TowTruck.cs
 Tudo preso. Recolha a plataforma e pé na estrada.	World/TowTruck.cs
 [E] Prender o gancho no {0}	World/TowTruck.cs
 O gancho voltou para o caminhão.	World/TowTruck.cs
 O cabo se soltou e o {0} ficou no chão.	World/TowTruck.cs
 Tem um carro no cabo! Puxe ou desça antes de andar.	World/TowTruck.cs
-O carro está solto na plataforma! Pare e prenda as cintas.	World/TowTruck.cs
+O carro está escorregando na plataforma! Pare e prenda as rodas com as cintas.	World/TowTruck.cs
+{0} v {1} acc {2} deck {3} tail {4} level {5} secure {6}	World/TowTruck.cs
 k={0} load={1} hooked={2} straps={3} dmg={4} u={5}/{6}	World/TowTruck.cs
 GUINCHO DO TIÃO  24 H	World/TowYard.cs
 COMO FUNCIONA	World/TowYard.cs
@@ -14130,7 +14463,7 @@ Alguém atende: "Pizzaria?" Você desliga em pânico.	World/TownStreet.cs
 O fone tem cheiro de infância e de cartão telefônico.	World/TownStreet.cs
 [E] Usar o orelhão	World/TownStreet.cs
 ÔNIBUS	World/TownStreet.cs
-Linha 157\nVila Kawaii	World/TownStreet.cs
+Linha 157\nVila Ipê	World/TownStreet.cs
 HORÁRIOS	World/TownStreet.cs
 Rua das Sakuras	World/TownStreet.cs
 Av. Hexacampeão	World/TownStreet.cs
@@ -14219,7 +14552,7 @@ BANCA DO NENÊ	World/Toys.cs
 [E] Comprar a Gazeta da Vila   R$ 4,00	World/Toys.cs
 Gazeta da Vila	World/Toys.cs
 "Garagem de mecânica local já tem {0} carros. Vizinhos pedem carona."	World/Toys.cs
-"Oficina Kawaii é eleita a mais confiável da região. Concorrência chora em posto de gasolina."	World/Toys.cs
+"Oficina do Vovô é eleita a mais confiável da região. Concorrência chora em posto de gasolina."	World/Toys.cs
 "Mecânica misteriosa é vista olhando vitrine da Estrela Motors."	World/Toys.cs
 "Capivara é flagrada atravessando na faixa. Motoristas aprendem com ela."	World/Toys.cs
 "Buraco da rua principal completa 10 anos e ganha bolo."	World/Toys.cs
@@ -14356,7 +14689,7 @@ ped06:1 ped03:1	World/Traffic.cs
 {0} s={1} v={2} b={3}	World/Traffic.cs
 veh{0}	World/Traffic.cs
 VIAÇÃO KAWAII	World/Traffic.cs
-157 VILA KAWAII	World/Traffic.cs
+157 VILA IPÊ	World/Traffic.cs
 Estrada da Usina	World/Vale.cs
 Estrada do Riacho	World/Vale.cs
 Estrada do Canavial	World/Vale.cs
@@ -14542,8 +14875,6 @@ Um grilo. Depois outro. Depois todos.	World/Vulto.cs
 {0} t {1} looked {2}	World/Vulto.cs
 O Vigia	World/Vulto.cs
 Madeira preta, duas pedras claras. Vai no capô. Peça única: ninguém fez, ninguém vende.	World/Vulto.cs
-MECÂNICA EM GERAL	World/Workshop.cs
-Fusca • Gol • Opala • Kombi\ndesde 1978  ♥  fiado só amanhã	World/Workshop.cs
 SOBE	World/Workshop.cs
 DESCE	World/Workshop.cs
 [E] Subir o elevador	World/Workshop.cs
@@ -14557,7 +14888,7 @@ MANUAL\nDO VOVÔ	World/Workshop.cs
 (desligado)	World/Workshop.cs
 [E] Usar o computador   e-mail, peças e carros	World/Workshop.cs
 Mais um café e você começa a ouvir cores.	World/Workshop.cs
-Quente, doce e forte. Igual à Hana.	World/Workshop.cs
+Quente, doce e forte. Do jeito que o Vovô fazia.	World/Workshop.cs
 Água fresquinha! Filtro de barro ganha de qualquer geladeira.	World/Workshop.cs
 Girafa (guincho de motor)\nNenhum carro sem motor nos boxes	World/Workshop.cs
 [E] Descer o motor no {0}	World/Workshop.cs
@@ -14577,19 +14908,18 @@ Sua casa	World/WorldMap.cs
 cama e garagem	World/WorldMap.cs
 Cassino	World/WorldMap.cs
 Encontro de carros	World/WorldMap.cs
-carros de luxo e clássicos	World/WorldMap.cs
 Praça	World/WorldMap.cs
 abandonada desde 1987	World/WorldMap.cs
 volta cronometrada, das 8h às 18h	World/WorldMap.cs
 Píer	World/WorldMap.cs
 Mapa da região	World/WorldMap.cs
 botão direito: caminho   dois cliques: marcação   canto de baixo: tamanho	World/WorldMap.cs
-arraste e use a roda. Botão direito traça um caminho, dois cliques põem uma marcação	World/WorldMap.cs
+arraste e use a roda. Botão direito traça um caminho. Dois cliques, ou o botão Marcar lugar, põem uma marcação sua	World/WorldMap.cs
 Destino	World/WorldMap.cs
 {0} km pelo caminho marcado	World/WorldMap.cs
 Serra da Capivara	World/WorldMap.cs
 Centro	World/WorldMap.cs
-Vila Kawaii	World/WorldMap.cs
+Vila Ipê	World/WorldMap.cs
 Bicicletas: {0}	World/WorldMap.cs
 grátis, deixe onde quiser	World/WorldMap.cs
 barco alugado	World/WorldMap.cs
@@ -14602,6 +14932,8 @@ Mapa pequeno	World/WorldMap.cs
 Você está em\n<b>{0}</b>	World/WorldMap.cs
 Apagar caminho	World/WorldMap.cs
 Ir à missão	World/WorldMap.cs
+Clique no mapa	World/WorldMap.cs
+Marcar lugar	World/WorldMap.cs
 Leva você e o carro até a oficina por {0}.	World/WorldMap.cs
 Chamar carro	World/WorldMap.cs
 Tem um carro a caminho.	World/WorldMap.cs
@@ -14612,7 +14944,7 @@ Guincho (o que deu)	World/WorldMap.cs
 O moço do guincho olhou para a sua carteira e suspirou. "Vai assim mesmo."	World/WorldMap.cs
 Guincho: entregue na porta. O moço elogiou o seu gosto para problema.	World/WorldMap.cs
 O guincho te deu carona. Você foi na janela.	World/WorldMap.cs
-<b>OFICINA KAWAII</b>	creditos
+<b>PROJECT B-CAR</b>	creditos
 Um jogo de graxa, amizade e etanol.	creditos
 <b>Personagens</b>	creditos
 Baseadas em modelos de exemplo do VRoid Studio (pixiv), em domínio público (CC0), com muitas mudanças nossas.	creditos
@@ -14638,6 +14970,18 @@ Unity 6, Blender 4.5.	creditos
 Marcas e nomes de carros pertencem aos seus donos e aparecem aqui só como homenagem. O dinheiro do cassino é de mentira. Se o jogo de azar virar problema na vida real, procure ajuda.	creditos
 Obrigada por jogar!	creditos
 Hana e Caramelo	creditos
+Project B-Car: graxa no lugar do glitter	novidades
+O jogo mudou de nome e de cara: agora é Project B-Car, com menus de chapa parafusada, dinheiro em rodinhas de número e ponteiros para fome, sono e fama.	novidades
+A oficina começa como o Vovô deixou. Outros estilos, até o kawaii, estão à venda no computador, no site Fachada & Cia.	novidades
+Escolha quem você é ao começar um jogo novo. Quem já joga continua sendo a Hana.	novidades
+Lojas do Centro, da Vila e da praia com móveis, produtos e fachadas novas, e o que tem dentro aparece de longe.	novidades
+Casas, prédios e lugares afastados com telhado, varanda e detalhe até de longe.	novidades
+Lanternas, placas e emblemas novos em todos os carros.	novidades
+Mapa: o caminho vermelho segue a estrada, o mapa abre maior e há um botão para marcar lugares.	novidades
+Guincho: carro sem cinta escorrega e cai na estrada.	novidades
+Batidas: um susto não acaba com o carro, mas bater toda hora ou muito rápido sai caro. O estrago vai para o lado que bateu.	novidades
+Toda missão paga alguma coisa, e os capítulos da história têm um envelope do Vovô.	novidades
+Chibis nas conversas, nos e-mails e nos avisos.	novidades
 Mar aberto, marcas no mapa e carro ensaboado	novidades
 Modo Mais FPS em Opções > Imagem: quase a mesma imagem, bem mais leve. O Máximo corta tudo o que pesa.	novidades
 Nadar de verdade, e o mar não some mais quando você cai nele.	novidades

@@ -10,7 +10,7 @@ public class DynoPanel : IPanel
     static readonly System.Globalization.CultureInfo Pt = new System.Globalization.CultureInfo("pt-BR");
     public void Draw()
     {
-        var g = DynoRig.I; if (!g) { Game.I.Close(); return; } float k = UI.Pop(t0); UI.Rect(new Rect(-700, 0, 3320, 1080), new Color(.05f, .03f, .1f, .30f * k)); GUI.color = new Color(1, 1, 1, k); var r = new Rect(50, 34, 1820, 1012); UI.Panel(r); UI.Icon(new Rect(r.x + 30, r.y + 20, 50, 54), "speed", UI.Pink, 40); UI.T(new Rect(r.x + 96, r.y + 18, 700, 58), "DINAMÔMETRO", UI.H2, 38, TextAnchor.MiddleLeft); if (UI.Close(r)) { Game.I.Close(); return; }
+        var g = DynoRig.I; if (!g) { Game.I.Close(); return; } float k = UI.Pop(t0); UI.Rect(new Rect(-700, 0, 3320, 1080), UI.Dk(.00f, .30f * k)); GUI.color = new Color(1, 1, 1, k); var r = new Rect(50, 34, 1820, 1012); UI.Panel(r); UI.Icon(new Rect(r.x + 30, r.y + 20, 50, 54), "speed", UI.Pink, 40); UI.T(new Rect(r.x + 96, r.y + 18, 700, 58), "DINAMÔMETRO", UI.H2, 38, TextAnchor.MiddleLeft); if (UI.Close(r)) { Game.I.Close(); return; }
         var c = g.Here; UI.T(new Rect(r.x + 700, r.y + 18, 1030, 58), c ? c.def.name + (c.motor ? "   •   " + Swap.Name(c.motor.spec) : "") : "Nenhum veículo na sala", UI.Label, 24, TextAnchor.MiddleRight, UI.Cream);
         var ph = new Rect(r.x + 30, r.y + 88, 1130, 636); UI.Chip(new Rect(ph.x - 5, ph.y - 5, ph.width + 10, ph.height + 10), new Color(1, 1, 1, .10f), 12); if (!g.screen) g.Plot(true); if (g.screen) GUI.DrawTexture(ph, g.screen, ScaleMode.StretchToFill, false);
         // what was noticed

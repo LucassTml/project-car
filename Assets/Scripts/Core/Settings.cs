@@ -6,7 +6,7 @@ using UnityEngine;
 public static class Settings
 {
     [Serializable] class D { public int lang, quality = 2, fps = 0, fullscreen = 1, resW, resH; public int fast; public bool autoGear, shiftHint, smooth; public bool vsync = true, blur, mirrors = true, invert, hints = true, torqueHelp = true, bob = true, subs = true, showFps; public float bright = 1, master = .7f, music = .45f, sfx = .85f, voice = .9f, sens = 1, fov = 68, uiHints = 1, ambient = .7f, scale = 1, seatFov = 78; public int aa = 2, shadows = -1, ao = -1, ssr = -1, textures = -1, view = -1, mirrorQ = 1; public bool bloom = true, vig = true, driveHints = true; public float shake = 1, radioVol = 1; public float padSens = 1; public bool padRumble = true; }
-    static D d = new D(); static string File_ { get { return Path.Combine(Application.persistentDataPath, "opcoes.json"); } }
+    static D d = new D(); static string File_ { get { return Path.Combine(Look.Home, "opcoes.json"); } }
     /// Volumes 0..1 for sources you create yourself (master is applied globally).
     public static float Music { get { return d.music; } set { d.music = value; } } /// Radios (workshop, cars) on top of the music volume.
     public static float RadioVol { get { return d.radioVol; } set { d.radioVol = value; } } public static float Voice { get { return d.voice; } set { d.voice = value; } } /// Birds, crickets, wind, sea, crowd: background noise of a place.

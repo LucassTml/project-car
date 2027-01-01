@@ -69,7 +69,7 @@ public static class Gfx
             if (r.gameObject.layer != 0 || r.GetComponent<Collider>() || r.GetComponentInParent<Rigidbody>() || r.GetComponentInParent<Girl>() || r.GetComponentInParent<Assembly>() || r.GetComponentInParent<Carryable>()) continue; var s = r.bounds.size; float m = Mathf.Max(s.x, Mathf.Max(s.y, s.z)); if (m <= 0) continue;
             if (m < .22f) { r.shadowCastingMode = ShadowCastingMode.Off; c++; } if (m < .55f) { r.gameObject.layer = Tiny; a++; } else if (m < 2.2f) { r.gameObject.layer = Small; b++; }
         }
-        for (int i = 0; i < 32; i++) far[i] = shadowFar[i] = 0; ready = true; Reach(); if (sun) sun.layerShadowCullDistances = shadowFar; foreach (var l in layers) if (l) Limits(l.GetComponent<Camera>()); Lean.Apply(world); Debug.Log("[gfx] near-only objects: " + a + " tiny, " + b + " small, " + c + " without shadow");
+        for (int i = 0; i < 32; i++) far[i] = shadowFar[i] = 0; ready = true; Reach(); if (sun) sun.layerShadowCullDistances = shadowFar; foreach (var l in layers) if (l) Limits(l.GetComponent<Camera>()); Lean.Apply(world); ShopSight.Take(world); Debug.Log("[gfx] near-only objects: " + a + " tiny, " + b + " small, " + c + " without shadow");
     }
     static bool ready;
     /// Small things disappear earlier on low settings.

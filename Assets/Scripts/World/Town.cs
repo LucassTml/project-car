@@ -89,7 +89,7 @@ public static partial class Town
             if (f.transform.childCount == 0 && f.GetComponents<Component>().Length == (f.GetComponent<OwnMesh>() ? 4 : 3)) { f.transform.gameObject.SetActive(false); UnityEngine.Object.Destroy(f.gameObject); } else { UnityEngine.Object.Destroy(r); UnityEngine.Object.Destroy(f); }
             yield return 0;
         }
-        foreach (var g in groups) { var mesh = g.Value.Mesh(); if (g.Key.Item1.shader.name == "BR/Prop" && g.Key.Item1.GetTexture("_BumpMap")) mesh.RecalculateTangents(); var made = Kit.MeshObj(root, mesh, g.Key.Item1, Vector3.zero, null, null, "merged"); OwnMesh.On(made, mesh); if (g.Key.Item2 >= 260000 && g.Key.Item2 < 261000) made.layer = 14; /* furniture of a room: Lean decides when it is drawn, and the sun ignores it a few metres away (Gfx.Reach) */ else if (g.Key.Item2 >= 290000) made.layer = 13; /* Gfx: small things, 110 m */ else if (g.Key.Item2 >= 90000) { made.layer = 12; /* Gfx: tiny things, 32 m */ made.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } yield return 1; }
+        foreach (var g in groups) { var mesh = g.Value.Mesh(); if (g.Key.Item1.shader.name == "BR/Prop" && g.Key.Item1.GetTexture("_BumpMap")) mesh.RecalculateTangents(); var made = Kit.MeshObj(root, mesh, g.Key.Item1, Vector3.zero, null, null, "merged"); OwnMesh.On(made, mesh); if (g.Key.Item2 >= 260000 && g.Key.Item2 < 261000) made.layer = 14; /* furniture of a room: Lean decides when it is drawn, and the sun ignores it a few metres away (Gfx.Reach) */ else if (g.Key.Item2 >= 250000 && g.Key.Item2 < 251000) { made.layer = 14; made.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; /* inside of a shop: ShopSight */ } else if (g.Key.Item2 >= 290000) made.layer = 13; /* Gfx: small things, 110 m */ else if (g.Key.Item2 >= 90000) { made.layer = 12; /* Gfx: tiny things, 32 m */ made.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } yield return 1; }
     }
 
     // ---------- free-space bookkeeping for trees and grass ----------
@@ -230,16 +230,13 @@ public static partial class Town
     }
     static void Morro(Transform st)
     {
-        var walls = new[] { Buildings.Brick, Buildings.Brick, Buildings.Brick, Buildings.M("e7a45c"), Buildings.M("7fb8c9"), Buildings.M("e58f9a"), Buildings.M("d9cfb8") }; var dark = Buildings.M("2a2f35", .5f); var slab = Buildings.M("9d978c"); var tank = Buildings.M("2a78c8", .4f);
         for (int k = 0; k < 2; k++)
         {
             var m = morros[k]; int face = k == 0 ? 1 : -1;
             for (int i = 0; i < 130; i++)
             {
-                float x = m.x + R(-58, 58), z = m.y + face * R(-14, 66), h = Land.Y(x, z); if (h < 2.5f || x < -96) continue; float w = R(4, 7.5f), d = R(4, 6), fl = 2.8f * (1 + rng.Next(3)), y = h - 1.5f, lo = h; foreach (int ex in new[] { -1, 1 }) foreach (int ez in new[] { -1, 1 }) lo = Mathf.Min(lo, Land.Y(x + ex * (w / 2 + .5f), z + ez * (d / 2 + .5f))); lo -= y + .4f; if (lo < -4.5f) continue; /* walls go down to the lowest corner: on the steep side the houses hung in the air */
-                var n = Kit.Node(st, new Vector3(x, y, z), "barraco", new Vector3(0, R(-14, 14) + (face > 0 ? 180 : 0), 0)).transform; Kit.Box(n, new Vector3(0, (fl + .5f + Mathf.Min(lo, -.5f)) / 2, 0), new Vector3(w, fl + .5f - Mathf.Min(lo, -.5f), d), walls[i % walls.Length], false); Kit.Box(n, new Vector3(0, fl + .55f, 0), new Vector3(w + .4f, .18f, d + .4f), slab, false);
-                for (float yy = 1.9f; yy < fl; yy += 2.8f) for (int c = 0; c < 2; c++) Kit.Box(n, new Vector3((c - .5f) * w * .5f, yy, -d / 2), new Vector3(1, 1.1f, .08f), R(0, 1) < .55f ? WinMat : dark, false);
-                if (i % 3 == 0) Kit.Cone(n, new Vector3(w * .25f, fl + 1.1f, 0), .55f, .7f, .9f, tank, null, 10);
+                float x = m.x + R(-58, 58), z = m.y + face * R(-14, 66), h = Land.Y(x, z); if (h < 2.5f || x < -96) continue; float w = R(4, 7.5f), d = R(4, 6); int fl = 1 + rng.Next(3); float y = h - 1.5f, lo = h; foreach (int ex in new[] { -1, 1 }) foreach (int ez in new[] { -1, 1 }) lo = Mathf.Min(lo, Land.Y(x + ex * (w / 2 + .5f), z + ez * (d / 2 + .5f))); lo -= y + .4f; if (lo < -4.5f) continue; /* walls go down to the lowest corner: on the steep side the houses hung in the air */
+                Casario.Barraco(Kit.Node(st, new Vector3(x, y, z), "barraco", new Vector3(0, R(-14, 14) + (face > 0 ? 180 : 0), 0)).transform, w, d, fl, Mathf.Min(lo, -.5f), i);
             }
         }
         // cattle fence along the limits
@@ -260,5 +257,5 @@ public static partial class Town
 /// Keeps grass and small plants (layer 21) from being drawn far away.
 public class TownView : MonoBehaviour
 {
-    Camera done; float t; void Update() { t -= Time.deltaTime; if (t > 0) return; t = 1; var c = Game.I && Game.I.player ? Game.I.player.cam : null; if (!c || c == done) return; done = c; var d = new float[32]; d[21] = 62; c.layerCullDistances = d; c.layerCullSpherical = true; }
+    Camera done; float t; void Update() { t -= Time.deltaTime; if (t > 0) return; t = 1; var c = Game.I && Game.I.player ? Game.I.player.cam : null; if (!c || c == done) return; done = c; var d = c.layerCullDistances; d[21] = 62; /* the other limits are Gfx's */ c.layerCullDistances = d; c.layerCullSpherical = true; }
 }

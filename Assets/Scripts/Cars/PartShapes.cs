@@ -126,7 +126,7 @@ public static partial class PartShapes
             default: Box(0, 0, 0, .15f, .1f, .15f, Iron); break;
         }
     }
-    static void Mats(PartDef d, float cond) { Iron = Aged("6e7276", cond, .35f, .7f); Alu = Aged("c4c8cc", cond, .5f, .75f); Dark = Aged("33363a", cond, .3f, .4f); Black = Aged("17181a", cond, .35f, .1f); Chrome = Aged("e2e6ea", cond, .85f, .95f); Copper = Aged("c07840", cond, .5f, .8f); Rubber = Aged("1c1c1e", cond, .1f, 0); Red = Aged(d.quality > 1.1f ? "e0338a" : "c8352e", cond, .5f, .1f); Yellow = Aged("e0b13a", cond, .5f, .2f); White = Aged("ece8e0", cond, .4f, 0); Blue = Aged("3465b8", cond, .5f, .1f); }
+    static void Mats(PartDef d, float cond) { Iron = Aged("6e7276", cond, .35f, .7f); Alu = Aged("c4c8cc", cond, .5f, .75f); Dark = Aged("33363a", cond, .3f, .4f); Black = Aged("17181a", cond, .35f, .1f); Chrome = Aged("e2e6ea", cond, .85f, .95f); Copper = Aged("c07840", cond, .5f, .8f); Rubber = Aged("1c1c1e", cond, .1f, 0); Red = Aged(d.quality > 1.1f ? "e86a1f" : "c8352e", cond, .5f, .1f); Yellow = Aged("e0b13a", cond, .5f, .2f); White = Aged("ece8e0", cond, .4f, 0); Blue = Aged("3465b8", cond, .5f, .1f); }
     static float PartDB_Z(int n, int i) { return (n - 1) * .05f - i * .1f; }
     static Vector3[] Arc(float w) { return new[] { new Vector3(-w, -.04f, 0), new Vector3(-w * .7f, .03f, 0), new Vector3(0, .06f, 0), new Vector3(w * .7f, .03f, 0), new Vector3(w, -.04f, 0) }; }
     static void Loop(Vector2 a, float ra, Vector2 b, float rb, float w, Material m)
@@ -139,7 +139,7 @@ public static partial class PartShapes
     }
     static void Wires(PartDef d, Slot slot, Motor mo, int n)
     {
-        var m = Kit.Mat(Kit.Hex(d.quality > 1.1f ? "ff4fa0" : "2255c8"), .5f); if (mo == null) { for (int i = 0; i < n; i++) Kit.Torus(P, new Vector3(0, i * .012f, 0), .07f + i * .006f, .005f, m); return; }
+        var m = Kit.Mat(Kit.Hex(d.quality > 1.1f ? "e86a1f" : "2255c8"), .5f); if (mo == null) { for (int i = 0; i < n; i++) Kit.Torus(P, new Vector3(0, i * .012f, 0), .07f + i * .006f, .005f, m); return; }
         var ds = mo["distributor"] ?? mo["coilpack"]; Vector3 o = P.InverseTransformPoint(ds.anchor.position) + Vector3.up * .08f; for (int i = 0; i < n; i++) { var ps = mo["plug" + (i + 1)]; Vector3 e = P.InverseTransformPoint(ps.anchor.TransformPoint(mo.AirCooled ? new Vector3(0, .07f, 0) : new Vector3(.065f, .026f, 0))); Vector3 a = o + new Vector3(Mathf.Cos(i * 6.28f / n), 0, Mathf.Sin(i * 6.28f / n)) * .024f; Vector3 up = Vector3.up * (.07f + i * .012f); var pts = new Vector3[9]; for (int k = 0; k < 9; k++) { float t = k / 8f; pts[k] = Vector3.Lerp(a, e, t) + up * Mathf.Sin(t * Mathf.PI); } Kit.Pipe(P, pts, .0055f, m, 6); Kit.Ball(P, e, Vector3.one * .02f, Rubber); }
     }
     static void Wheel(PartDef d, Slot slot, float cond)

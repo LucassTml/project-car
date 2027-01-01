@@ -13,7 +13,7 @@ public static partial class Fill
     static Transform N(Transform p, float x, float z, float yaw, string name = "node") { return Bits.N(p, x, z, yaw, name); }
     static readonly string[] Wall = { "f7e08a", "a9d6e5", "f4c28a", "e8a0a0", "f4efe2", "b7dba0", "d9b8e8", "ffd0a8" }, Band = { "1a6f9a", "8c3b2a", "2f8f83", "b5532f", "28527a", "6a3f80", "3f6f3a", "8c3b2a" };
 
-    public static void Plan() { BeachPlan(); CentroPlan(); RoadPlan(); Horizon(); Patio.Plan(); Vida.Plan(); Beiras.Plan(); }
+    public static void Plan() { BeachPlan(); CentroPlan(); RoadPlan(); Horizon(); Patio.Plan(); Vida.Plan(); Beiras.Plan(); Arredores.Plan(); }
     static Region.Area Extra(string id, float x, float z, float r, float show, float low = -1) { var a = Region.New(id, x, z, r, show); a.low = low; return a; }
 
     // ---------- pieces ----------
@@ -51,24 +51,12 @@ public static partial class Fill
         Kit.Pipe(n, new[] { r, b, h, w }, .018f, f, 5); Kit.Pipe(n, new[] { r, s, b }, .016f, f, 5); Kit.Pipe(n, new[] { s, h, h + Vector3.up * .14f }, .018f, f, 5); Kit.Box(n, s + Vector3.up * .03f, new Vector3(.12f, .05f, .24f), k, false); Kit.Pipe(n, new[] { new Vector3(-.26f, 1.02f, .28f), new Vector3(0, 1, .36f), new Vector3(.26f, 1.02f, .28f) }, .014f, k, 5);
     }
     static void BikeRack(Transform st, Vector3 at, float yaw, int n) { var q = N(st, at, yaw, "bicicletario"); var s = M("aeb6bc", .6f, .7f); string[] c = { "d8342c", "2f7fd0", "f2b81e", "2f8f83", "e8447c" }; for (int i = 0; i <= n; i++) Kit.Pipe(q, new[] { new Vector3(i * .6f, 0, -.3f), new Vector3(i * .6f, .7f, -.3f), new Vector3(i * .6f, .7f, .3f), new Vector3(i * .6f, 0, .3f) }, .02f, s, 5); for (int i = 0; i < n; i++) if (i != 1) Bike(q, new Vector3(i * .6f + .3f, 0, R(-.05f, .05f)), R(-3, 3), c[i % 5]); }
-    /// What stands on flat roofs: tanks, dishes, aerials, washing. y = roof level.
-    static void Roof(Transform n, float w, float d, float y, int id)
-    {
-        Buildings.Tank(n, new Vector3(-w * .3f, y, d * .2f), .8f); if (id % 2 == 0) Buildings.Tank(n, new Vector3(-w * .3f + 1.9f, y, d * .2f), .8f); var s = M("8b8f92", .4f, .5f); float x = w * .28f; Kit.Cyl(n, new Vector3(x, y + 1.7f, d * .8f), .03f, 3.4f, s, null, false, 6); for (int i = 0; i < 5; i++) Kit.Box(n, new Vector3(x, y + 2.3f + i * .22f, d * .8f), new Vector3(1.2f - i * .14f, .025f, .025f), s, false);
-        if (id % 3 != 1) { foreach (float z in new[] { d * .3f, d * .65f }) Bx(n, x - .03f, x + .03f, y, y + 1.8f, z - .03f, z + .03f, s); Bx(n, x - .01f, x + .01f, y + 1.7f, y + 1.72f, d * .3f, d * .65f, s); for (float z = d * .3f + .3f; z < d * .65f - .4f; z += .62f) Bx(n, x - .012f, x + .012f, y + 1.7f - R(.6f, 1.1f), y + 1.7f, z, z + R(.4f, .55f), M(Town.Pick("f4f4f0", "e85a6b", "4aa3d8", "f6d04a", "77c37a", "f4f4f0"))); }
-    }
-    /// Air conditioners, clothes and plants on the balconies of a block of flats that already stands (front at z = 0).
-    static void Lived(Transform n, float w, float d, int floors, int id)
-    {
-        int bays = Mathf.Max(2, Mathf.RoundToInt(w / 3)); float bw = w / bays, hw = w / 2; var ac = M("dfe0dc", .3f); var fan = M("6f757a", .3f); for (int f = 1; f < floors; f++) for (int i = 0; i < bays; i++) { float cx = -hw + bw * (i + .5f), y = .2f + f * 3; bool bal = i % 2 == (f % 2 == 0 ? 0 : 1) || bays < 3; if (bal) { if (R(0, 1) < .45f) { for (int k = 0; k < 3; k++) Bx(n, cx - .9f + k * .55f, cx - .5f + k * .55f, y + .25f, y + .9f, -.985f, -.965f, M(Town.Pick("f4f4f0", "e85a6b", "4aa3d8", "f6d04a", "77c37a"))); } else if (R(0, 1) < .6f) Buildings.Pot(n, new Vector3(cx + .8f, y + .1f, -.6f), .8f, "e8447c"); } else if (R(0, 1) < .55f) { Bx(n, cx - .4f, cx + .4f, y + .28f, y + .8f, -.36f, 0, ac); Kit.Cyl(n, new Vector3(cx - .1f, y + .54f, -.37f), .2f, .02f, fan, new Vector3(90, 0, 0), false, 12); } }
-        Roof(n, w, d, .38f + floors * 3, id);
-    }
     /// Iron stairs on the back or side of a block, one flight per floor.
     static void FireStairs(Transform st, Vector3 at, float yaw, int floors)
     {
         var n = N(st, at, yaw, "escada"); var m = M("3a4046", .35f, .5f); for (int f = 1; f < floors; f++) { float y = .2f + f * 3; Bx(n, -1.8f, 1.8f, y - .06f, y, -1.15f, 0, m); foreach (float yy in new[] { .5f, .98f }) Bx(n, -1.8f, 1.8f, y + yy, y + yy + .035f, -1.15f, -1.12f, m); foreach (float x in new[] { -1.78f, -.6f, .6f, 1.75f }) Bx(n, x, x + .035f, y, y + 1, -1.15f, -1.12f, m); float s = f % 2 == 0 ? 1 : -1; var o = Kit.Box(n, new Vector3(0, y - 1.5f, -.85f), new Vector3(4.15f, .05f, .5f), m, false, new Vector3(0, 0, s * 46)); for (int k = 0; k < 9; k++) Bx(n, -1.35f + k * .3f, -1.05f + k * .3f, s > 0 ? y - 2.86f + k * .33f : y - .2f - k * .33f, s > 0 ? y - 2.83f + k * .33f : y - .17f - k * .33f, -1.1f, -.6f, m); foreach (float x in new[] { -1.7f, 1.7f }) Bx(n, x - .04f, x + .04f, y - 3, y, -1.13f, -1.05f, m); }
     }
-    static void Flat(Transform st, float x, float z, float yaw, float w, float d, int floors, int col, string shop = null, string sub = null) { var n = Bits.Flats(st, x, z, yaw, w, d, floors, Wall[col % 8], Band[(col + 2) % 8]); Lived(n, w, d, floors, col); if (shop != null) { var g = M("27343c", .88f, .1f); foreach (float e in new[] { -w * .25f, w * .25f }) Bx(n, e - w * .2f, e + w * .2f, .2f, 2.55f, -.063f, 0, g); Buildings.Sign(n, -w * .45f, w * .45f, 2.62f, 3.22f, -.08f, shop, Band[col % 8], "fff6df", sub); Buildings.Awning(n, -w * .45f, w * .45f, 2.6f, 1.1f, Band[col % 8], "f6f0e2"); } }
+    static void Flat(Transform st, float x, float z, float yaw, float w, float d, int floors, int col, string shop = null, string sub = null) { var n = Bits.Flats(st, x, z, yaw, w, d, floors, Wall[col % 8], Band[(col + 2) % 8], 0, shop != null); if (shop != null) Casario.Vitrine(n, Vector3.zero, 0, w * .9f, shop, sub, Band[col % 8], "fff6df", "f6f0e2"); }
     /// House on sloping ground: a plinth of stone fills what is missing on the low side.
     static Transform HillHouse(Transform st, float x, float z, float yaw, float w, float d, int floors, int col, int roof)
     {

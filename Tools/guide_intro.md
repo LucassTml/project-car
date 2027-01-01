@@ -1,4 +1,4 @@
-# Oficina Kawaii: a história e todas as missões
+# Project B-Car: a história e todas as missões
 
 > Aviso: este guia conta a história inteira, até o fim.
 

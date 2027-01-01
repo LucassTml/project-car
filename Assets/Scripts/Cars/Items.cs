@@ -40,7 +40,7 @@ public class PartItem : Carryable
     public bool seen; public void Detach() { slot = null; seen = true; transform.SetParent(null, true); BuildVisual(null); gameObject.layer = 0; MakePhysical(def.mass); }
     public void Refresh() { BuildVisual(slot); } public Transform Vis { get { return vis.transform; } }
     public static string Word(float c) { return c > .9f ? "como nova" : c > .7f ? "boa" : c > .5f ? "usada" : c > .3f ? "gasta" : c > .08f ? "muito gasta" : "destruída"; }
-    public override string Title { get { return def.name + "  <color=#e5daed>(" + Word(cond) + ")</color>"; } }
+    public override string Title { get { return def.name + "  <color=#e2dcc8>(" + Word(cond) + ")</color>"; } }
     public override string Prompt(Player p)
     {
         if (slot == null) return p.tool == Tool.Scan && Scanner.Owned && !p.held && !stowed ? Scanner.Prompt(this, p) : base.Prompt(p);
